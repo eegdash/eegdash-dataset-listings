@@ -1,0 +1,95 @@
+{
+  "dataset_id": "nm001008",
+  "name": "Long-COVID-fNIRS Data Processing and Model Analysis",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001008-blue)](https://doi.org/10.82901/nemar.nm001008)\n# Long-COVID-fNIRS Data Processing and Model Analysis\n## What this dataset is\nThis is a DERIVATIVE dataset. It does not contain raw continuous fNIRS recordings. Each `*_nirs.snirf` file holds\nthe averaged haemodynamic response (HRF columns of the authors' `patient_<n>_data.tsv`, starting 2 s before stimulus onset) of one participant for one condition.\nThe Zenodo record says: \"The data were preprocessed to remove noise and artifacts, and then statistical features were extracted from the fNIRS time series data.\" The upstream folder is named `Long_COVID_fNIRS_Raw_Data`, but its TSV files hold HRF (averaged response) columns, not continuous recordings.\nThe source record offers only these processed responses; the raw continuous recordings are not part of it.\n## Contents\n- 17 participants, 34 files. Task labels (files): nirs (34).\n- Each file is one averaged response of 27.04 s sampled at 25 Hz: HbO, HbR and HbT concentration changes per source-detector channel (channels.tsv labels the unit M, mol/L; the source export does not state a unit and values are of order 1e-6).\n- Sidecars declare `RecordingType: epoched` with `EpochLength` equal to the length of the averaged response; the\n  events file marks the stimulus onset inside the averaged window as stored in the source.\n## Conversion done for NEMAR\nFormat conversion only: the authors' processed export was written to SNIRF (processed data type 99999) with BIDS sidecars. No filtering, averaging, baseline correction or rescaling.\n## Source and licence\n- Source record: https://zenodo.org/doi/10.5281/zenodo.13358021 (doi:10.5281/zenodo.13358021), licence CC-BY-4.0.\n- Record creators: Morales-Cervantes, Antony; Herrera, Victor; Zamora-Mendoza, Blanca Nohem\u00ed; Flores-Ram\u00edrez, Rogelio; Guevara, Edgar.\n## Ethics\nEthics statement The studies were conducted on human participants who signed informed consent according to the Declaration of Helsinki (with registration number 77-21) at the Neurology Department of the Central Hospital \"Dr. Ignacio Morones Prieto\" in Mexico from October 2021 to October 2022. (description of the upstream Zenodo record, doi:10.5281/zenodo.13358021)\n## SNIRF container notes\n- `/nirs/probe/wavelengths` holds `[0, 0]`. The source does not state the wavelengths. The two zeros are a placeholder, not acquisition values; they are present only because some readers (for example `mne.io.read_raw_snirf`) require the field before they open a file of concentrations.\n- HbO and HbR are in `/nirs/data1`, ordered by source-detector pair. HbT is in a second data block of the same file (`/nirs/data2`) with the same time vector, because MNE-Python has no channel type for it and reads `/nirs/data1` only. No value was changed.\n- Optode positions are not given by the source and are stored as NaN in the SNIRF probe.\n- All 34 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Morales-Cervantes, Antony",
+    "Herrera, Victor",
+    "Zamora-Mendoza, Blanca Nohem\u00ed",
+    "Flores-Ram\u00edrez, Rogelio",
+    "Guevara, Edgar"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001008",
+  "associated_paper_doi": null,
+  "tasks": [
+    "nirs"
+  ],
+  "sessions": [],
+  "total_files": 34,
+  "size_bytes": 17765624,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 17,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Guevara, Edgar",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:31:47.078692+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 06:49:12"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001008",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001008",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Ethics statement The studies were conducted on human participants who signed informed consent according to the Declaration of Helsinki (with registration number 77-21) at the Neurology Department of the Central Hospital \"Dr. Ignacio Morones Prieto\" in Mexico from October 2021 to October 2022. (description of the upstream Zenodo record, doi:10.5281/zenodo.13358021)"
+  ],
+  "references_and_links": [
+    "https://zenodo.org/doi/10.5281/zenodo.13358021"
+  ],
+  "generated_by": [
+    {
+      "Name": "Original authors' processing",
+      "Description": "Averaged haemodynamic responses (HRF columns) provided by the original authors; \"The data were preprocessed to remove noise and artifacts\" (Zenodo record 13358021)."
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "Format conversion only: the authors' processed export was written to SNIRF (processed data type 99999) with BIDS sidecars. No filtering, averaging, baseline correction or rescaling."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/doi/10.5281/zenodo.13358021",
+      "DOI": "doi:10.5281/zenodo.13358021"
+    }
+  ],
+  "ingestion_fingerprint": "dd4f45739a3e718b213fd23a0a463ae27117cd0974685853116712ecc184030f"
+}

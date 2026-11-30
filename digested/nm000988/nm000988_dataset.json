@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm000988",
+  "name": "A diffuse optical tomography system to scan acute traumatic brain injury patients in the intensive care unit: a prospective study on healthy volunteers",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000988-blue)](https://doi.org/10.82901/nemar.nm000988)\n# A diffuse optical tomography system to scan acute traumatic brain injury patients in the intensive care unit: a prospective study on healthy volunteers\n## What this dataset is\nThis is a DERIVATIVE dataset. It does not contain raw continuous fNIRS recordings. Each `*_nirs.snirf` file holds\nthe trial-averaged optical-density change of one volunteer around the Valsalva manoeuvre, at 690 and 830 nm (array `data` of the authors' `dataChannelSpace.mat`).\nThe figshare record says: \"Participants were scanned with a frequency-domain near-infrared spectroscopy device, during 5 Valsalva maneuvers (VM), in a simulated ICU environment.\" It does not describe how the channel-space array was computed; see the paper (doi:10.1117/1.jbo.30.s2.s23912).\nThe source record offers only these processed responses; the raw continuous recordings are not part of it.\n## Contents\n- 20 participants, 20 files. Task labels (files): valsalva (20).\n- Each file is one averaged response of 50.5 s sampled at 2 Hz: optical-density change per source-detector pair at 690 and 830 nm (240 measurement columns).\n- Sidecars declare `RecordingType: epoched` with `EpochLength` equal to the length of the averaged response; the\n  events file marks the stimulus onset inside the averaged window as stored in the source.\n- The source array has no time vector. The 101 samples are written with a 0-50 s time axis (2 Hz); this axis was reconstructed by the converter from the paper's description of a 50 s window (20 s before, 10 s manoeuvre, 20 s after) and should be treated as approximate. Channels that are NaN in the source are kept as NaN (no value was substituted). The source array has 22 entries while the record text mentions 18 volunteers; entries 14 and 15 are identical in the source file, so sub-15 was removed, and sub-03 was removed because more than half of its channels (50.4%) are NaN. One file contains measurement columns that are entirely zero in the source. Subject labels are the positions in the source array and were not renumbered.\n## Conversion done for NEMAR\nFormat conversion only: the authors' processed export was written to SNIRF (processed data type 99999) with BIDS sidecars. No filtering, averaging, baseline correction or rescaling.\n## Source and licence\n- Source record: https://figshare.com/articles/dataset/A_diffuse_optical_tomography_system_to_scan_acute_traumatic_brain_injury_patients_in_the_intensive_care_unit_a_prospective_study_on_healthy_volunteers/25866682/1 (doi:10.6084/m9.figshare.25866682), licence CC-BY-4.0.\n- Record creators: Antonio Maria Chiarelli.\n- Associated paper(s): https://doi.org/10.1117/1.jbo.30.s2.s23912\n## Ethics\nThe study was conformed to the Declaration of Helsinki and was approved by the East of England-Essex Research Ethics Committee on September 22, 2017. (europepmc:PMC12443069 (doi:10.1117/1.jbo.30.s2.s23912))\n## SNIRF container notes\n- The data type label is `dOD`, the SNIRF name for change in optical density (it was written as `OD` before).\n- All 20 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Antonio Maria Chiarelli"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000988",
+  "associated_paper_doi": null,
+  "tasks": [
+    "valsalva"
+  ],
+  "sessions": [],
+  "total_files": 20,
+  "size_bytes": 19093414,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Antonio Maria Chiarelli",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:30:24.904312+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 06:18:29"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000988",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000988",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study was conformed to the Declaration of Helsinki and was approved by the East of England-Essex Research Ethics Committee on September 22, 2017. (europepmc:PMC12443069 (doi:10.1117/1.jbo.30.s2.s23912))"
+  ],
+  "references_and_links": [
+    "https://figshare.com/articles/dataset/A_diffuse_optical_tomography_system_to_scan_acute_traumatic_brain_injury_patients_in_the_intensive_care_unit_a_prospective_study_on_healthy_volunteers/25866682/1",
+    "https://doi.org/10.1117/1.jbo.30.s2.s23912"
+  ],
+  "generated_by": [
+    {
+      "Name": "Original authors' processing",
+      "Description": "Per-volunteer averaged optical-density time courses in channel space provided by the original authors (`dataChannelSpace.mat`, figshare 25866682)."
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "Format conversion only: the authors' processed export was written to SNIRF (processed data type 99999) with BIDS sidecars. No filtering, averaging, baseline correction or rescaling."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://figshare.com/articles/dataset/A_diffuse_optical_tomography_system_to_scan_acute_traumatic_brain_injury_patients_in_the_intensive_care_unit_a_prospective_study_on_healthy_volunteers/25866682/1",
+      "DOI": "doi:10.6084/m9.figshare.25866682"
+    }
+  ],
+  "ingestion_fingerprint": "650caf1ae21aa12e08ceff947f0f312ae0c563ef4771bee265a1ae2042aab7e5"
+}

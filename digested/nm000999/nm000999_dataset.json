@@ -1,0 +1,143 @@
+{
+  "dataset_id": "nm000999",
+  "name": "Dataset for \u201cMaterial context moderates the occupation-adjusted association between Visualization and prefrontal hemodynamics during naturalistic design: An exploratory wearable fNIRS study\u201d",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000999-blue)](https://doi.org/10.82901/nemar.nm000999)\n# Dataset for \u201cMaterial context moderates the occupation-adjusted association between Visualization and prefrontal hemodynamics during naturalistic design: An exploratory wearable fNIRS study\u201d\nNEMAR BIDS-NIRS copy of a public data release (OSF project 6vtd2), converted to SNIRF. Please cite the original release and paper.\n## Dataset type: derivative\n- The release holds preprocessed total-hemoglobin change (dHbT) in arbitrary units, not raw device output.\n- dataset_description.json therefore says DatasetType \"derivative\".\n## Processing applied before release (as described by the source)\n- Quoted from README.txt of the release (\"Signal processing already applied\"): \"The released dHbT series are preprocessed: device-flagged samples linearly interpolated on the continuous signal; short source-detector (1 cm) regression out of the long (3 cm) channel (static, with intercept); linear detrending; baseline correction subtracting the mean of the preceding 30-s eyes-closed rest. No frequency-domain filtering or smoothing was applied. Values are in arbitrary units (a.u.) and represent a relative prefrontal hemodynamic index, not absolute concentration.\"\n- Device, from the same README: \"a NeU HOT-2000 wearable single-wavelength (810 nm) fNIRS device at 10 Hz\", recording at Fp1 (left) and Fp2 (right).\n## Contents of this copy\n- 78 recordings from 39 participants: one per participant and material-set condition (`constrained`, `broad`), self-paced, about 2 to 19 minutes at 10 Hz.\n- participants.tsv carries the release's participant-level table (group, Visualization score, age, sex, condition order). Subject labels are the release's public codes P01 to P39.\n- The release's `noise` column (device-flagged samples, already interpolated upstream) and the condition-level table are not included in the BIDS sidecars.\n## Channels, optodes and units\n- Two signals per recording: dHbT at Fp1 (S1_D1) and at Fp2 (S2_D2), type MISC because BIDS has no type for total hemoglobin. Each is the device's long (3 cm) channel after regression of its short (1 cm) channel, as described by the source.\n- optodes.tsv coordinates are n/a: the release gives the sites (Fp1, Fp2) and the source-detector separations but no coordinates. Version 1.0.0 listed schematic x/y values that the converter had made up; they have been removed from optodes.tsv.\n- Units: arbitrary units per the source; channels.tsv units are n/a.\n## Source and licence\n- Repository: OSF, https://osf.io/6vtd2/ (doi:10.17605/OSF.IO/6VTD2)\n- Creators (OSF contributors): Yusuke Nagamori, Fumika Suzuki, Mika Isobe, Haruhi Miyoshi, Towa Shikata, Takuo Ando, Kazaru Yaegashi\n- Licence: CC-BY-4.0 (OSF project licence; the release README says \"Released under CC-BY-4.0\")\n- Associated article: doi:10.3389/fnrgo.2026.1928775\n## Ethics\n- \"The study was approved by the Ethics Review Committee on Human Research of Tokyo City University (approval no. 2024-h08-02) and conducted in accordance with the Declaration of Helsinki. All participants provided written informed consent.\" (article, Methods)\n## Conversion notes\n- Per-participant CSV series were split by condition and written to SNIRF as a processed HbT series (dataType 99999); values are unchanged.\n- The SNIRF files list a single wavelength (810 nm); readers that require two wavelengths (for example mne.io.read_raw_snirf) will not open them, h5py or a SNIRF library will.\n- Acquisition dates are not kept (SNIRF MeasurementDate is the placeholder 1900-01-01).\n## SNIRF container notes\n- Optode positions are stored as NaN in the SNIRF probe: the source gives no coordinates, and the schematic coordinates an earlier version of these files carried were removed.\n- `mne.io.read_raw_snirf` (MNE-Python 1.13.2) still does not open these files because they hold total haemoglobin only, for which MNE-Python has no channel type. h5py or a SNIRF library reads them; they pass the pysnirf2 validator.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Yusuke Nagamori",
+    "Fumika Suzuki",
+    "Mika Isobe",
+    "Haruhi Miyoshi",
+    "Towa Shikata",
+    "Takuo Ando",
+    "Kazaru Yaegashi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000999",
+  "associated_paper_doi": null,
+  "tasks": [
+    "broad",
+    "constrained"
+  ],
+  "sessions": [],
+  "total_files": 78,
+  "size_bytes": 10315040,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 39,
+    "ages": [
+      28,
+      29,
+      28,
+      38,
+      34,
+      36,
+      27,
+      29,
+      25,
+      32,
+      37,
+      28,
+      37,
+      40,
+      29,
+      31,
+      32,
+      28,
+      30,
+      32,
+      37,
+      22,
+      32,
+      22,
+      31,
+      37,
+      27,
+      27,
+      32,
+      38,
+      23,
+      32,
+      24,
+      29,
+      34,
+      31,
+      23,
+      24,
+      29
+    ],
+    "age_min": 22,
+    "age_max": 40,
+    "age_mean": 30.358974358974358,
+    "species": null,
+    "sex_distribution": {
+      "f": 21,
+      "m": 18
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Kazaru Yaegashi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:31:41.014438+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 06:52:22"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000999",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000999",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the OSF release (doi:10.17605/OSF.IO/6VTD2) and the associated article (doi:10.3389/fnrgo.2026.1928775).",
+  "ethics_approvals": [
+    "The study was approved by the Ethics Review Committee on Human Research of Tokyo City University (approval no. 2024-h08-02) and conducted in accordance with the Declaration of Helsinki. All participants provided written informed consent. (associated article, doi:10.3389/fnrgo.2026.1928775, Methods; Europe PMC PMC13601332)"
+  ],
+  "references_and_links": [
+    "https://osf.io/6vtd2/",
+    "https://doi.org/10.3389/fnrgo.2026.1928775"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "Preprocessed total-hemoglobin change (dHbT) as released; this copy converts the released series, not raw device output. README.txt of the release: 'The released dHbT series are preprocessed: device-flagged samples linearly interpolated on the continuous signal; short source-detector (1 cm) regression out of the long (3 cm) channel (static, with intercept); linear detrending; baseline correction subtracting the mean of the preceding 30-s eyes-closed rest. No frequency-domain filtering or smoothing was applied. Values are in arbitrary units (a.u.) and represent a relative prefrontal hemodynamic index, not absolute concentration.'"
+    },
+    {
+      "Name": "nemar-digestion-framework fNIRS converter",
+      "Description": "Conversion of the public release to BIDS-NIRS (SNIRF) for a NEMAR BIDS release; no signal processing added."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/6vtd2/",
+      "DOI": "doi:10.17605/osf.io/6vtd2"
+    }
+  ],
+  "ingestion_fingerprint": "a866eef22fdfe7ce36eb62d4c99c1cec42f7b71dcb3c19f36bd8e668a23c5eb4"
+}

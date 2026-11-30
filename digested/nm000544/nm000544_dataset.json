@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm000544",
+  "name": "Brain-in-the-Loop Learning for Intelligent Vehicle Decision-Making",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000544-blue)](https://doi.org/10.82901/nemar.nm000544)\n# Brain-in-the-Loop Learning for Intelligent Vehicle Decision-Making\nFunctional near-infrared spectroscopy (fNIRS) from 20 participants of a brain-in-the-loop driving study in a driving\nsimulator, released by Xiaofei Zhang, Haoyi Zheng, Jun Li, Chaosheng Huang and Hong Wang on figshare\n(https://doi.org/10.6084/m9.figshare.27685629, CC BY 4.0). This is a BIDS copy of the fNIRS part of that release.\nThe dataset name is the title of the source record.\n## What the source contains, and what is here\nThe source release holds oxygenated (O2Hb) and deoxygenated (HHb) haemoglobin concentration values for 8 channels.\nIt does not hold raw light intensities. For that reason this dataset is typed as a BIDS derivative\n(`DatasetType: derivative`); `GeneratedBy` in `dataset_description.json` states the processing as the paper words it.\n- `task-rest`: one recording per participant, 20 s (1000 samples), described by the source as resting-state data\n  collected before the task. It is a continuous recording.\n- `task-driving`: the source does not release continuous driving recordings. For each of 10 driving episodes it\n  releases \"fNIRS data slices for classification model training\": one 5 s window (250 samples) per simulation step.\n  Consecutive windows cover almost the same 5 s and are not exact shifted copies of one another, so a continuous\n  recording cannot be rebuilt from them and none is rebuilt here. Each run of `task-driving` is ONE window, written\n  unchanged, with `RecordingType` \"epoched\". Runs are separate segments: the time between them is not in the release.\n- Of the 105231 windows in the source, 571 are in this copy. A window is kept when it no longer overlaps\n  the previously kept window of the same episode, judged by the shift that best aligns consecutive windows\n  (the shifts are added up until they reach 250 samples). The first window of each episode is always kept.\n  The windows left out remain available at the source record.\n- `run-EEKK`: EE is the driving episode (01 to 10), KK counts the kept windows of that episode. `*_events.tsv`\n  gives the human risk label the source stores for the window (low_risk = 0, high_risk = 1) and the position of the\n  window in the source arrays (`source_episode`, `source_window`, both 0-based).\n## What the source does not state\n- Wavelengths, optode positions, source-detector layout and the device model are not given in the release, so they\n  are not given here. SNIRF needs a source and a detector index for every channel: channel k is written as the\n  nominal pair S<k>_D<k>. These indices are labels only. SNIRF also needs a wavelength array and optode position\n  arrays: they hold zeros, which stand for \"not stated\".\n- The unit of the concentration values is not stated; `channels.tsv` has `n/a`.\n- Sampling rate: 50 Hz, from the source README (250 samples = 5 s; 1000 samples = 20 s).\n- According to the associated paper (https://doi.org/10.1109/tits.2025.3641715), the optical data were converted to\n  concentration changes by OxySoft with the modified Lambert-Beer law, with a differential pathlength factor\n  calculated from the participant's age, and participants' prefrontal activity was recorded.\n## Not converted\nSimulator observations, rewards, collisions, time stamps of the simulation steps, trained classifier models and the\nanalysis scripts of the source release are not part of this copy.\n## Ethics approval\n> This study complies with the Declaration of Helsinki and its later amendments. The content and procedures of this study is approved by the Institutional Review Board of Tsinghua University.\n(Quoted from the associated paper, https://doi.org/10.1109/tits.2025.3641715, section \"Experiment Subjects\".)\n## License and citation\nCC-BY-4.0. Please cite the source dataset (https://doi.org/10.6084/m9.figshare.27685629) and the associated paper\n(https://doi.org/10.1109/tits.2025.3641715).\n## SNIRF container notes\n- Optode positions are stored as NaN in the SNIRF probe: the conversion kept only positions stored inside the original recording files, and these carried none (earlier versions of these files held zeros, which are not positions). Positions kept elsewhere in the original release (for example probe or layout files) may still be recovered.\n- All 591 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Xiaofei Zhang",
+    "Haoyi Zheng",
+    "Jun Li",
+    "Chaosheng Huang",
+    "Hong Wang"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000544",
+  "associated_paper_doi": null,
+  "tasks": [
+    "driving",
+    "rest"
+  ],
+  "sessions": [],
+  "total_files": 591,
+  "size_bytes": 62114766,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Hong Wang",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:30:12.777226+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 07:14:38"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000544",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000544",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "This study complies with the Declaration of Helsinki and its later amendments. The content and procedures of this study is approved by the Institutional Review Board of Tsinghua University. (https://doi.org/10.1109/tits.2025.3641715)"
+  ],
+  "references_and_links": [
+    "https://figshare.com/articles/dataset/27685629",
+    "https://doi.org/10.1109/tits.2025.3641715"
+  ],
+  "generated_by": [
+    {
+      "Name": "OxySoft",
+      "Description": "Processing done by the authors before release, in the words of the associated paper (https://doi.org/10.1109/tits.2025.3641715): 'The original optical data is converted to concentration change by OxySoft using modified Lambert-Beer law, where the differential pathlength factor (DPF) is calculated according to the subject's age.' The source release holds only these concentration values; the driving data are released as 5 s windows ('fNIRS data slices for classification model training', source README)."
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "Format conversion of the released NumPy arrays to SNIRF/BIDS without changing values; each kept 5 s driving window is its own epoched run; windows overlapping the previously kept window were left out (see README and CHANGES)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://figshare.com/articles/dataset/27685629",
+      "DOI": "doi:10.6084/m9.figshare.27685629"
+    }
+  ],
+  "ingestion_fingerprint": "fc9bd795dd5c12d8d72183280cf56fe4f4baf05857554b8364c8b15230845146"
+}

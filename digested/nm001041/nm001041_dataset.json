@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm001041",
+  "name": "Coupling of Prefrontal Brain Activity and Respiratory Sinus Arrhythmia in Infants and Adults",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001041-blue)](https://doi.org/10.82901/nemar.nm001041)\n# Coupling of Prefrontal Brain Activity and Respiratory Sinus Arrhythmia in Infants and Adults\nNEMAR BIDS-NIRS copy of a public data release (OSF project sr6hf), converted to SNIRF. Please cite the original release and paper.\n## Dataset type: derivative\n- The release holds preprocessed haemoglobin time series (HbO and HbR), not raw intensities. The paper's data statement: \"Preprocessed fNIRS and RSA data, data processing and analysis scripts are made available on OSF: https://osf.io/sr6hf/\".\n- dataset_description.json therefore says DatasetType \"derivative\", with the upstream processing in GeneratedBy.\n## Processing applied before release (as described by the source)\n- Quoted from the associated paper (doi:10.1016/j.dcn.2022.101184, section 2.6.1): \"fNIRS measurements were processed using MATLAB-based functions derived from Homer 2. Raw data were automatically pruned using the enprunechannels function (dRange = [0.03 2.5]; SNRThresh = 10) and subsequently converted into optical density. Next, optical density data were motion-corrected with a wavelet-based algorithm with an interquartile range of 1.5. Motion-corrected time series were further visually inspected during a quality check procedure. We checked frequency-time plots of time-series for integrity, a clearly visible heart band, and visually observable motion artifacts resulting in the removal of 22.87% of channels of infants and caregivers. Then slow drifts and physiological noise were removed from the signals using a band-pass second-order Butterworth filter with cutoffs of 0.01 and 0.5 Hz and a slope of 12 dB per octave. The filtered data were converted to HbO and HbR values (uMol) based on the modified Beer-Lambert Law.\"\n- Acquisition, from the same paper: two NIRSport 8-8 devices (NIRx), wavelengths 760 and 850 nm, sampling frequency 7.81 Hz, 8 sources and 8 detectors per probe set, optode distances of about 2.3 cm (infants) and 3 cm (mothers). The paper text says this gave 16 measurement channels; the release files hold 22 channels per participant.\n- The paper's further steps for its own analysis (down-sampling to 5 Hz, RSA processing) are not applied to the released fNIRS files, which are at 7.8125 Hz.\n## Contents of this copy\n- 200 recordings from 116 participants: task `distalwatching` (106 recordings, release folder fNIRS_DW) and task `freeplay` (94 recordings, release folder fNIRS_FP). Each recording is the single segment stored in RNB_d<dyad>_02b_trial_002.mat (FieldTrip structure data_trial), about 90 s at 7.8125 Hz. The task labels are derived from the release folder names (DW, FP) and the paper's condition names.\n- Subject labels state the role: sub-d<dyad>infant holds data_trial.sub1, which the release's own scripts read as the infant (fNIRS_DW/process_out_infant.m); sub-d<dyad>mother holds data_trial.sub2, the mother (process_out_mother.m). Up to version 1.0.2 the labels were sub-d<dyad>m (infant) and sub-d<dyad>i (mother); column label_before_1.0.3 of participants.tsv gives the old label.\n- Overlap with another NEMAR dataset: 51 of the 53 files in the release folder fNIRS_FP are byte-identical (same MD5) to files of the OSF project fx4ud (\"Your turn, my turn\", NEMAR nm001019, same study cohort), and 4 fNIRS_DW files are identical to fx4ud files.\n- Not included: the RSA/ECG inter-beat-interval tables, analysis outputs and scripts of the OSF project.\n## Channels, optodes and units\n- The release stores 22 channels per participant with no source-detector pairing and no optode positions. Channel <k> is written as S<k>_D<k>: S<k> and D<k> are placeholder labels that index the source channel, not physical optodes. The optode counts in the *_nirs.json sidecars (22/22) count these placeholders; the paper reports 8 sources and 8 detectors per probe set.\n- Region grouping used by the release's scripts (process_out_*.m): channels 1-4 left IFG, 5-9 left lPFC, 10-13 mPFC, 14-18 right lPFC, 19-22 right IFG.\n- Channels rejected by the depositors are NaN in the release; they are kept as NaN and marked `bad` in channels.tsv.\n- optodes.tsv coordinates are n/a.\n- Units: the release files do not state a unit. The paper says the data were converted to \"HbO and HbR values (uMol)\". channels.tsv units are n/a. The SNIRF SubjectID repeats the subject label; it was written by the converter and is not a statement of the source.\n## Source and licence\n- Repository: OSF, https://osf.io/sr6hf/ (doi:10.17605/OSF.IO/SR6HF)\n- Creators (OSF contributors): Trinh Nguyen, Stefanie Hoehl, Bennett I. Bertenthal, Drew Abney\n- Licence stated by the OSF project: CC-By Attribution 4.0 International (CC-BY-4.0)\n- Papers: Nguyen T, Hoehl S, Bertenthal BI, Abney DH (2022) Coupling between prefrontal brain activity and respiratory sinus arrhythmia in infants and adults. Dev Cogn Neurosci 58:101184. doi:10.1016/j.dcn.2022.101184; Stage 1 registered report doi:10.1016/j.dcn.2021.101047\n## Ethics\n- \"Ethics approval was granted by the ethics committee of the University of Vienna (00352).\" (Stage 1 registered report, Ethics approval statement)\n## Conversion notes\n- FieldTrip .mat (HDF5) segments were written to SNIRF as processed HbO/HbR (dataType 99999) without further signal processing.\n- Acquisition dates are not kept (SNIRF MeasurementDate is the placeholder 1900-01-01).\n## SNIRF container notes\n- `/nirs/probe/wavelengths` holds `[0, 0]`. The source does not state the wavelengths. The two zeros are a placeholder, not acquisition values; they are present only because some readers (for example `mne.io.read_raw_snirf`) require the field before they open a file of concentrations.\n- Optode positions are not given by the source and are stored as NaN in the SNIRF probe.\n- No `dataUnit` is stored: the source does not state the unit of the concentration values. A reader that assumes a default unit (MNE-Python assumes mol/l) applies its own assumption.\n- All 200 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.\n## Relabelling (version 1.0.3, 2026-11-28)\n- Subjects were relabelled so that the label states the role (sub-d<dyad>infant, sub-d<dyad>mother). Files were renamed only; signal files are unchanged. The SubjectID tag inside each SNIRF file still holds the old label and should be ignored.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Trinh Nguyen",
+    "Stefanie Hoehl",
+    "Bennett I. Bertenthal",
+    "Drew Abney"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001041",
+  "associated_paper_doi": null,
+  "tasks": [
+    "distalwatching",
+    "freeplay"
+  ],
+  "sessions": [],
+  "total_files": 200,
+  "size_bytes": 85877671,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 116,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Drew Abney",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:32:36.306602+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 06:50:01"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001041",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001041",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the OSF release (doi:10.17605/OSF.IO/SR6HF) and the associated papers (doi:10.1016/j.dcn.2022.101184; Stage 1 registered report doi:10.1016/j.dcn.2021.101047).",
+  "ethics_approvals": [
+    "Ethics approval was granted by the ethics committee of the University of Vienna (00352). (Stage 1 registered report, doi:10.1016/j.dcn.2021.101047, Ethics approval statement; Europe PMC PMC8703057. The Stage 1 report links the OSF project https://osf.io/sr6hf.)"
+  ],
+  "references_and_links": [
+    "https://osf.io/sr6hf/",
+    "https://doi.org/10.1016/j.dcn.2022.101184",
+    "https://doi.org/10.1016/j.dcn.2021.101047"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "Preprocessed HbO/HbR as released by the depositors (the paper's data statement: 'Preprocessed fNIRS and RSA data, data processing and analysis scripts are made available on OSF: https://osf.io/sr6hf/'); this copy converts the released preprocessed files, not a raw recording. Processing quoted from the paper (doi:10.1016/j.dcn.2022.101184, section 2.6.1): \"fNIRS measurements were processed using MATLAB-based functions derived from Homer 2. Raw data were automatically pruned using the enprunechannels function (dRange = [0.03 2.5]; SNRThresh = 10) and subsequently converted into optical density. Next, optical density data were motion-corrected with a wavelet-based algorithm with an interquartile range of 1.5. Motion-corrected time series were further visually inspected during a quality check procedure. We checked frequency-time plots of time-series for integrity, a clearly visible heart band, and visually observable motion artifacts resulting in the removal of 22.87% of channels of infants and caregivers. Then slow drifts and physiological noise were removed from the signals using a band-pass second-order Butterworth filter with cutoffs of 0.01 and 0.5 Hz and a slope of 12 dB per octave. The filtered data were converted to HbO and HbR values (uMol) based on the modified Beer-Lambert Law.\""
+    },
+    {
+      "Name": "nemar-digestion-framework fNIRS converter",
+      "Description": "Conversion of the public release to BIDS-NIRS (SNIRF) for a NEMAR BIDS release; no signal processing added."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/sr6hf/",
+      "DOI": "doi:10.17605/osf.io/sr6hf"
+    }
+  ],
+  "ingestion_fingerprint": "0aa23b4d5a2c223a29d5ba0679b64bc2e35fd31dfc82c3c56e80e89caea29499"
+}

@@ -1,0 +1,142 @@
+{
+  "dataset_id": "nm000996",
+  "name": "An fNIRS dataset on prefrontal cortical activation and behavioral performance during Stroop task before and after acute VR-integrated cycling in healthy young adults",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000996-blue)](https://doi.org/10.82901/nemar.nm000996)\n# An fNIRS dataset on prefrontal cortical activation and behavioral performance during Stroop task before and after acute VR-integrated cycling in healthy young adults\nPrefrontal functional near-infrared spectroscopy (fNIRS) recorded during a colour-word Stroop task before (`ses-pre`) and after\n(`ses-post`) 20 minutes of VR-integrated cycling, conventional cycling, or quiet sitting, in 42 healthy university students\n(14 per group). Released on the Open Science Framework by Jingjing Li (https://doi.org/10.17605/OSF.IO/DHQB3, CC-By Attribution 4.0 International) and described in\na Scientific Data article (https://doi.org/10.1038/s41597-026-08608-y). This is a BIDS copy of the fNIRS recordings of that release. The dataset name is the title of\nthe source project.\n## What the source contains, and what is here\n- The fNIRS recordings are in `source_fNIRS_data/raw_fNIRS/<group>/sub-NN/` of the source, one text export of the Shimadzu LABNIRS\n  software per session. The source README and the paper call the raw format \".OMM\"; the files in the release are the text exports\n  (`NN.TXT`). Each holds oxy-, deoxy- and total-haemoglobin values for 22 channels at a 0.075 s step. The file headers state\n  `Data Type Hb`, `Smoothed Type None` and `Baseline Method None`. They are continuous recordings of the whole Stroop session,\n  but they are haemoglobin values computed by the device software, not light intensities. For that reason the dataset is typed as a\n  BIDS derivative (`DatasetType: derivative`).\n- 81 recordings of 42 participants are here. HbO and HbR are in the first SNIRF data block (`/nirs/data1`), total haemoglobin\n  (HbT), for which MNE-Python has no channel type, is in the second (`/nirs/data2`); `channels.tsv` lists all 66 channels.\n  Values and time stamps are unchanged.\n- Participants: the source numbers participants 01 to 14 inside each group folder. Here they are `sub-controlNN`,\n  `sub-traditionalNN` and `sub-vrNN`; `participants.tsv` gives the group and the sex and age from the source participant table.\n- Events: the `Task` column of each export carries the trigger sent at each Stroop stimulus onset (code 1 or 2, 32 trials per\n  session). `events.tsv` lists them; code 1 is the congruent and code 2 the incongruent condition (see `events.json` for how this\n  was established from the E-Prime logs and stimulus pictures of the release).\n- Source and detector of each channel come from the pair list in the export header; the same list is in all files.\n## Notes on individual recordings\n- Control Group sub-01: an extra copy of the post-session file lies outside the session folders; ignored.\n- Control Group sub-02: an extra copy of the post-session file lies outside the session folders; ignored.\n- Control Group sub-10: the source holds the same file in the pre and the post folder. Its trigger sequence equals the post-session behaviour log, so it is written once as ses-post; the pre-session recording is not in the release.\n- Traditional Cycling Group sub-02: the post-session file is not in a session folder at the source; identified as the post session by its trigger sequence, which equals the post-session behaviour log, and by its later recording time.\n- Traditional Cycling Group sub-08: the source holds the same file in the pre and the post folder. Its trigger sequence equals the post-session behaviour log, so it is written once as ses-post; the pre-session recording is not in the release.\n- VR Cycling Group sub-01: the file in the post folder of the source has exactly the data rows of the post-session file of Traditional Cycling Group sub-12, with the same recording date and time in its header, and its trigger sequence does not equal the E-Prime log of VR Cycling Group sub-01. It is written once, as sub-traditional12 ses-post; the post-session recording of sub-vr01 is not in the release.\n- Control Group sub-09 and VR Cycling Group sub-13 (both sessions): the trigger sequence of the fNIRS file does not equal the E-Prime log stored for the same participant and session. The session labels of the source folders are kept; users may wish to treat these recordings with care.\n- Traditional Cycling Group sub-06 (pre): 31 of the 32 trial triggers are in the file.\n- Control Group sub-03 (pre) and Traditional Cycling Group sub-07: no usable E-Prime log at the source to compare with; source folder labels kept.\n## What the source states, and what it does not\n- Device and probe (source README and paper): Shimadzu LABNIRS, wavelengths 780, 805 and 830 nm, 2 x 8 optode arrangement with\n  8 emitters and 8 detectors, 22 channels, inter-optode distance 3.0 cm, cap placed according to the international 10-20 system\n  with the lowest row approximately on the Fp1-Fp2 line, channels over the bilateral prefrontal cortex.\n- Optode coordinates are not in the release (coordinates are n/a here, NaN in the SNIRF arrays). The source gives MNI coordinates\n  and Brodmann areas per channel in `materials/channel_region_mapping.csv`; that table is not copied here.\n- The unit of the haemoglobin values is not stated in the files; `channels.tsv` has `n/a`.\n- Recording dates and the name/ID fields of the export headers are not copied.\n## Not converted\nE-Prime behaviour logs, heart-rate records, preprocessed and derived data, stimulus material and analysis code remain at the\nsource project. The first NEMAR copy of this dataset contained only an example file of the analysis toolbox in the source `code/`\nfolder; it is replaced by the study recordings.\n## Ethics approval\n> The study was approved by the Ethics Committee of Chengdu Sport University (Approval No. 53) and conducted in accordance with the Declaration of Helsinki. All participants provided written informed consent to participate in the study and to the public sharing of their anonymized data for research purposes.\n(Quoted from the associated article, https://doi.org/10.1038/s41597-026-08608-y, section \"Ethics statement\".)\n## License and citation\nCC-BY-4.0. Please cite the source project (https://doi.org/10.17605/OSF.IO/DHQB3) and the associated article (https://doi.org/10.1038/s41597-026-08608-y).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Jingjing Li"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000996",
+  "associated_paper_doi": null,
+  "tasks": [
+    "stroop"
+  ],
+  "sessions": [
+    "post",
+    "pre"
+  ],
+  "total_files": 81,
+  "size_bytes": 192200727,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 42,
+    "ages": [
+      19.1,
+      21.7,
+      21.8,
+      21.7,
+      18.9,
+      20.1,
+      19.4,
+      21.1,
+      22.1,
+      21.1,
+      20.1,
+      19.5,
+      20.8,
+      18.4,
+      22.4,
+      19.1,
+      21.7,
+      22.7,
+      21.1,
+      18.2,
+      20.9,
+      20.3,
+      21.1,
+      21.4,
+      19.4,
+      19.3,
+      20.3,
+      19.2,
+      20.8,
+      20.1,
+      20.9,
+      22.1,
+      19.8,
+      19.8,
+      22.1,
+      21.1,
+      19.5,
+      20.8,
+      19.5,
+      19.5,
+      20.4,
+      17.7
+    ],
+    "age_min": 17.7,
+    "age_max": 22.7,
+    "age_mean": 20.404761904761898,
+    "species": null,
+    "sex_distribution": {
+      "m": 30,
+      "f": 12
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Jingjing Li",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:30:55.965553+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 06:19:41"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000996",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000996",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study was approved by the Ethics Committee of Chengdu Sport University (Approval No. 53) and conducted in accordance with the Declaration of Helsinki. All participants provided written informed consent to participate in the study and to the public sharing of their anonymized data for research purposes. (https://doi.org/10.1038/s41597-026-08608-y)"
+  ],
+  "references_and_links": [
+    "https://osf.io/dhqb3",
+    "https://doi.org/10.1038/s41597-026-08608-y"
+  ],
+  "generated_by": [
+    {
+      "Name": "Shimadzu LABNIRS software (text export)",
+      "Description": "The release holds the LABNIRS text export of each session. The file headers state 'Data Type Hb', 'Smoothed Type None' and 'Baseline Method None': oxy-, deoxy- and total-haemoglobin values computed by the device software from the light measured at 780, 805 and 830 nm, without smoothing or baseline correction by the software."
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "Format conversion of the text exports to SNIRF/BIDS without changing values or time stamps; HbT moved to a second SNIRF data block."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/dhqb3",
+      "DOI": "doi:10.17605/osf.io/dhqb3"
+    }
+  ],
+  "ingestion_fingerprint": "bfd144f842a663ad8c45dd37647fe470852b794cd03bc30f307a19d5e3752461"
+}

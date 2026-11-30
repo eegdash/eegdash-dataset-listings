@@ -1,0 +1,108 @@
+{
+  "dataset_id": "nm001056",
+  "name": "Cortical activity measured with fNIRS related to freezing of gait in Parkinsons disease.",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001056-blue)](https://doi.org/10.82901/nemar.nm001056)\nOverview\n--------\nCockx, H.M. (Helena), Oostenveld, R. (Robert), Bloem, B.R. (Bastiaan), Cameron, I.G.M. (Ian), Wezel, R.J.A. van (Richard) (2023)\nCortical activity measured with fNIRS related to freezing of gait in Parkinsons disease. (https://doi.org/10.34973/k7ce-6n58) [Data set].\nPlease cite both dataset and paper when using this dataset. The final paper was not yet published at the time of publication of this dataset. Please, refer to the final publication of the paper when citing this dataset if available. If not, then cite this preprint:\nCockx, H.M. (Helena), Oostenveld, R. (Robert), Bloem, B.R. (Bastiaan), Cameron, I.G.M. (Ian), Wezel, R.J.A. van (Richard) (2023)\nFreezing of gait in Parkinson\u2019s disease is related to imbalanced stopping-related cortical activity. OSF Preprints. (https://doi.org/10.31219/osf.io/uvazs) [preprint].\nExperiment description\n----------------------\nThis dataset includes the raw data of 22 participants with Parkinson's disease and self-reported daily freezing, and 22 control participants performing a gait task including 180 degree turns, passing through a narrow doorway, stopping and starting. One participant with Parkinson's did not give permission to share research data and is excluded from this dataset.\nParticipants walked up and down a corridor, halfway passing through a narrow doorway frame (60 cm wide), and at the ends making 180 degree turns in a square taped on the floor (50 cm wide). The distance between the doorway and the square was set at an individualized walking distance of approximately 20 s. Each 2.5 corridor length, participants were instructed to stop in front of the door or in the square, to make one step through the door or turn around after 15 s, and then to resume walking after another 15 s. The direction of the turns was alternated between each side of the corridor and this direction was switched after each instructed stop. (see task_description.pdf)\nAll participants completed approximately 4 runs of 6.5 min each. However, runs could be terminated preliminary in case of technical issues or when encountering other problems (e.g., near-falls). In between runs, participants could rest as long as needed. Each run started with 60 s standing upright.\nNote that runs not containing any data (e.g., because of technical issues) were removed from the dataset. Some run numbers are therefor not sequential.\nfNIRS data was sampled with a multichannel fNIRS device (Artinis Medical Systems, 48 long and 16 short separation channels) bilaterally over the primary motor cortex, the premotor cortex, the supplementary motor cortex, the prefrontal cortex, and the posterior parietal cortex (see optode_layout.pdf).\nThe 3D positions of the optodes and anatomical landmarks were extracted from 3D scans of the participants head (made with a Structure Sensor, Occipital). Positions were extracted by manually selecting the optodes and anatomical landmarks in the 3D Viewer of MATLAB with the help of the FieldTrip toolbox (Hom\u00f6lle and Oostenveld, 2019).\nMotion data was collected with a full-body motion capture system (Xsens) consisting of 17 IMUs. The data of this dataset consists of the (.mvnx) exported data from the MVN Awinda software (version 2020.0.1) and includes acceleration, angular velocity and magnetometer data of each sensor ('sensor'), as well as positions, orientations, or other time derivatives of all body parts ('segments'). Additionally, center of mass position ('COM'), joint angles ('joint'), and foot contact data ('footcontact') are shared. Note that all data (including the sensor data but excluding the joint angles) are presented in a global reference frame with one global coordinate system.\nThe fNIRS and motion data was minimally processed (fNIRS data resampled from 50 to 60 Hz) and synchronized, so all runs start on time point 0.\nEvents were either extracted from the motion data, annotated based on videos, or extracted from the stimulus presentation file generated during the experiment (see events.json).\n## Dataset type: derivative\n- dataset_description.json says DatasetType \"derivative\" because the release holds optical density, not measured light intensities. The values are those of the release, unchanged.\n- The source describes the files as raw data (release README: \"This dataset includes the raw data of 22 participants with Parkinson's disease and self-reported daily freezing, and 22 control participants\"); the SNIRF files of the release hold optical density (BIDS channel type NIRSCWOPTICALDENSITY), not light intensities. How the optical density was computed from the measured intensities is not described by the source.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-SA-4.0",
+  "authors": [
+    "H.M. Cockx",
+    "R. Oostenveld",
+    "Y.A. Fl\u00f3rez R",
+    "B.R. Bloem",
+    "I.G.M. (Ian) Cameron",
+    "R.J.A. van Wezel"
+  ],
+  "funding": [
+    "Operational Program European Regional Development Fund (OP ERDF) (PROMPT project, PROJ-00872)"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001056",
+  "associated_paper_doi": null,
+  "tasks": [
+    "FOGcourse"
+  ],
+  "sessions": [],
+  "total_files": 183,
+  "size_bytes": 33127706819,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 44,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "m": 38,
+      "f": 6
+    },
+    "handedness_distribution": {
+      "r": 39,
+      "l": 5
+    }
+  },
+  "senior_author": "R.J.A. van Wezel",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:33:09.404314+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 06:37:57"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001056",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001056",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The medical ethics committee Arnhem-Nijmegen approved of the study (NL70915.091.19). All procedures were conducted in the respect of the Declaration of Helsinki and the Medical Research Involving Human Subjects Act (WMO). Data handling followed the General Data Protection Regulation (EU GDPR). All participants provided written informed consent before participating. (osf_preprint_pdf:10.31219/osf.io/uvazs (published Brain Communications 2024 doi:10.1093/braincomms/fcae259 PMC11369826))"
+  ],
+  "references_and_links": [
+    "https://data.ru.nl/collections/di/dcn/DSC_626810_0022_600",
+    "https://doi.org/10.31219/osf.io/uvazs,10.1093/braincomms/fcae259"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The release holds optical density and no measured light intensities; this copy converts the released values unchanged. The source describes the files as raw data (release README: \"This dataset includes the raw data of 22 participants with Parkinson's disease and self-reported daily freezing, and 22 control participants\"); the SNIRF files of the release hold optical density (BIDS channel type NIRSCWOPTICALDENSITY), not light intensities. How the optical density was computed from the measured intensities is not described by the source."
+    },
+    {
+      "Name": "FieldTrip",
+      "Description": "data2bids converter",
+      "URI": "https://www.fieldtriptoolbox.org",
+      "Version": "14f989924"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.34973/k7ce-6n58"
+    }
+  ],
+  "ingestion_fingerprint": "5d94862a6d3ad4f41d63c672f9fb3628d940fa2c0459ea76c7fded22fe3809d3"
+}

@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm000547",
+  "name": "Dataset of: \"Wearable and wireless time-domain near-infrared spectroscopy system for brain and muscle hemodynamic monitoring\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000547-blue)](https://doi.org/10.82901/nemar.nm000547)\n# Dataset of: \"Wearable and wireless time-domain near-infrared spectroscopy system for brain and muscle hemodynamic monitoring\"\nSource: doi:10.5281/zenodo.14785479 (CC-BY-4.0). Authors: Michele Lacerenza, Mauro Buttafava, Marco Renna, Alberto Dalla Mora, Lorenzo Spinelli, Franco Zappa, Antonio Pifferi, Alessandro Torricelli, Alberto Tosi, Davide Contini. Authors: the Zenodo record (doi:10.5281/zenodo.14785479) lists a single creator given only as the surname 'Dalla Mora'; the full author list in order is taken from the article whose figure data the record holds (doi:10.1364/boe.403327, Crossref).\nReferences: https://doi.org/10.1364/boe.403327\nPer-subject hemodynamic time courses published as the figure data of a wearable time-domain NIRS article: outdoor bike riding (Fig. 9) and regional saturation (Fig. 8), three subjects each.\nThis BIDS-NIRS conversion holds 6 recording(s) from 6 participant label(s). Dataset type: derivative.\n## What the data are\n- Sheet Fig.9 (caption: 'Report of the outdoor bike riding protocol'): HbO2 and HHb change in uM, 1 s steps, subjects 1-3 -> sub-bike01..03, labels HbO/HbR.\n- Sheet Fig8 (caption: 'Each column of the grid plot is referred to one volunteer and shows saturation behavior of the three investigated regions'): head StO2 (%) as the data channel; arm StO2 and SpO2 as aux channels -> sub-sat01..03.\n## What was changed in conversion\n- Spreadsheet columns converted to SNIRF; values unchanged.\n- Rows without a time or head value are not copied.\n## Not stated by the source (left n/a, NaN or nominal)\n- Whether the Fig. 8 and Fig. 9 subjects are the same people (subject labels are kept separate).\n- Wavelengths: probe/wavelengths is [0, 0], a placeholder required by readers.\n- Optode positions (NaN).\n## Reading the files\nsub-bike files (HbO/HbR) open with mne.io.read_raw_snirf. sub-sat files hold StO2, which released MNE (1.13.2) cannot open; mne-python PR #14608 reads it as misc.\n## Ethics\nEthics statement, verbatim from PMC full text PMC7587270 (doi:10.1364/boe.403327, the article whose figure data this record holds), Methods:\n> All subjects included in these measurements cooperated voluntarily and previously provided written informed consent to the procedures of the study, which was approved by the Ethics Committee of Politecnico di Milano.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Michele Lacerenza",
+    "Mauro Buttafava",
+    "Marco Renna",
+    "Alberto Dalla Mora",
+    "Lorenzo Spinelli",
+    "Franco Zappa",
+    "Antonio Pifferi",
+    "Alessandro Torricelli",
+    "Alberto Tosi",
+    "Davide Contini"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000547",
+  "associated_paper_doi": null,
+  "tasks": [
+    "bikeriding",
+    "saturation"
+  ],
+  "sessions": [],
+  "total_files": 6,
+  "size_bytes": 255638,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 6,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Davide Contini",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:30:12.795705+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 06:21:00"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000547",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000547",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "All subjects included in these measurements cooperated voluntarily and previously provided written informed consent to the procedures of the study, which was approved by the Ethics Committee of Politecnico di Milano."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1364/boe.403327"
+  ],
+  "generated_by": [
+    {
+      "Name": "Original authors / acquisition device",
+      "Description": "Time courses computed by the authors from their time-domain NIRS system and published as the data behind the article's figures (ALLDATA.xlsx)."
+    },
+    {
+      "Name": "nemar-digestion-framework fNIRS intake round 2 (claude-fnirs-intake2)",
+      "Description": "Format conversion of the per-subject figure-data columns (sheets Fig.9 and Fig8) to SNIRF; values unchanged."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/14785479",
+      "DOI": "doi:10.5281/zenodo.14785479"
+    }
+  ],
+  "ingestion_fingerprint": "5d4d49b829099ed078400dc10ea5c9778a5c69b568826e0c4e23ea7640176be6"
+}

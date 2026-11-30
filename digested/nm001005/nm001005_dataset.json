@@ -1,0 +1,104 @@
+{
+  "dataset_id": "nm001005",
+  "name": "Widespread ripples synchronize human cortical activity during sleep, waking, and memory recall",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001005-blue)](https://doi.org/10.82901/nemar.nm001005)\n# Widespread ripples synchronize human cortical activity during sleep, waking, and memory recall\n## What this dataset is\nDerived data from the analysis release of Dickey et al., PNAS 2022. From the release's Utah-array folder (three patients, U1-U3) this dataset holds the 'ripple LFPs': for every sorted unit, 4001-sample LFP segments (1000 Hz) centred on detected ripples, stored back to back in one file per unit (`RecordingType` is `epoched`). It is not a recording of continuous brain activity, and the rest of the release (ripple statistics, cross-correlograms, phase-locking results, spike rasters) is not included.\n## Source and license\n- Source record: https://zenodo.org/record/6270016 (doi:10.5281/zenodo.6270016)\n- License on the source record: CC-BY 4.0\n- Paper: https://doi.org/10.1073/pnas.2107797119\n## Conversion for NEMAR\nSegments were written in their stored order. Identical segment matrices appearing under both unit classes were written once.\n## Known limitations\n- Amplitude unit: not stated by the source; stored values have a s.d. of several thousand to tens of thousands and are not microvolts. `channels.tsv` gives `n/a`; the BrainVision headers give `ARU` (arbitrary units).\n- Channel labels (`UA01`, ...) are positional; the source does not name the electrode of each unit.\n- Whether the average reference of the authors' script was applied is not stated (`iEEGReference` is `n/a`).\n- Segments are selected by a ripple detector and can overlap in time; they are not independent samples of ongoing activity.\n## Ethics\n> All patients gave fully informed written consent for their data to be used for research. This study was approved by the local Institutional Review Boards at Cleveland Clinic, University of California San Diego, Oregon Health & Science University, and Partners HealthCare (including Massachusetts General Hospital).\nSource of this statement: Dickey et al. 2022, doi:10.1073/pnas.2107797119 (Europe PMC PMC9282280).\n## How to cite\nCite the Zenodo record (doi:10.5281/zenodo.6270016) and Dickey et al., PNAS 2022, doi:10.1073/pnas.2107797119.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Dickey, Charles W",
+    "Verzhbinsky, Ilya A",
+    "Jiang, Xi",
+    "Rosen, Burke Q",
+    "Kajfez, Sophie",
+    "Stedelin, Brittany",
+    "Shih, Jerry J",
+    "Ben-Haim, Sharona",
+    "Raslan, Ahmed M",
+    "Eskandar, Emad N",
+    "Gonzalez-Martinez, Jorge",
+    "Cash, Sydney S",
+    "Halgren, Eric"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001005",
+  "associated_paper_doi": null,
+  "tasks": [
+    "ripple"
+  ],
+  "sessions": [],
+  "total_files": 97,
+  "size_bytes": 1851944725,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 3,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Halgren, Eric",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:31:41.035636+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 04:54:59"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001005",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001005",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "All patients gave fully informed written consent for their data to be used for research. This study was approved by the local Institutional Review Boards at Cleveland Clinic, University of California San Diego, Oregon Health & Science University, and Partners HealthCare (including Massachusetts General Hospital)."
+  ],
+  "references_and_links": [
+    "https://zenodo.org/record/6270016",
+    "https://doi.org/10.1073/pnas.2107797119"
+  ],
+  "generated_by": [
+    {
+      "Name": "Source authors' analysis pipeline (Dickey et al., PNAS 2022)",
+      "Description": "Utah-array channels processed with the authors' PreprocessUtahArray.m (unit spikes removed by template subtraction, resampled to 1000 Hz, 60 Hz and harmonics notch-filtered; an average reference is optional in that script) and cut into 4001-sample segments around detected ripples for each sorted unit (files ripple_spike_mat_LFP_DR_{pyr,int}.mat, described by the source README as 'ripple LFPs')."
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "Conversion of the source files to BrainVision (IEEE float32) with BIDS sidecars; no filtering, re-referencing or resampling was applied in this step."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/record/6270016",
+      "DOI": "doi:10.5281/zenodo.6270016"
+    }
+  ],
+  "ingestion_fingerprint": "f31d53b13511ae8c0cc403358628d5b3d18d33bc92a6c9e1de4e08c4d874aad9"
+}

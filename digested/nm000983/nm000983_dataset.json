@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm000983",
+  "name": "A potential biomarker of brain activity in ASD: a pilot fNIRS study in female preschoolers",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000983-blue)](https://doi.org/10.82901/nemar.nm000983)\n# A potential biomarker of brain activity in ASD: a pilot fNIRS study in female preschoolers\n## What this dataset is\nThis is a DERIVATIVE dataset. It does not contain raw continuous fNIRS recordings. Each `*_nirs.snirf` file holds\nthe block-averaged haemodynamic response of one child for one stimulus condition (Homer HRF text export).\nThe Zenodo record (doi:10.5281/zenodo.7558642) does not describe the signal processing. Its files (`PRA_DATASET/F<n>.txt`) have the same HRF-export structure as the same group's earlier record zenodo:5101912, which describes its files as \"artifact-free visually-evoked transients HDF data, exported from Homer 3 (https://github.com/BUNPC/Homer3) in '.txt' format\". The processing is described in the associated paper (doi:10.3390/brainsci13060951).\nThe source record offers only these processed responses; the raw continuous recordings are not part of it.\n## Contents\n- 25 participants, 50 files. Task labels (files): nirs (50).\n- Each file is one averaged response of 22.02 s sampled at 10.2041 Hz: HbO, HbR and HbT concentration changes per source-detector channel (channels.tsv labels the unit M, mol/L; the source export does not state a unit and values are of order 1e-6).\n- Sidecars declare `RecordingType: epoched` with `EpochLength` equal to the length of the averaged response; the\n  events file marks the stimulus onset inside the averaged window as stored in the source.\n## Conversion done for NEMAR\nFormat conversion only: the authors' processed export was written to SNIRF (processed data type 99999) with BIDS sidecars. No filtering, averaging, baseline correction or rescaling.\n## Source and licence\n- Source record: https://zenodo.org/record/7558642 (doi:10.5281/zenodo.7558642), licence CC-BY-4.0.\n- Record creators: Mazziotti, Raffaele; Scaffei, Elena; Conti, Eugenia; Tancredi, Roberta; Stoccoro, Andrea; Costanzo, Valeria; Calderoni, Sara; Carmassi, Claudia; Baroncelli, Laura; Battini, Roberta.\n- Associated paper(s): https://doi.org/10.3390/brainsci13060951\n## Ethics\nThe experimental procedures were authorized by the Regional Pediatrics Ethics Board (Comitato Etico Pediatrico Regionale-Azienda Ospedaliero-Universitaria Meyer-Firenze, Italy; authorization number 119/2021 (13 April 2021), and were performed according to the declaration of Helsinki. Institutional Review Board Statement The STUDY was conducted in accordance with the Declaration of Helsinki, and was approved by the Institutional Review Board (or Ethics Committee) of the Regional Pediatrics Ethics Board (Comitato Etico Pediatrico Regionale-Azienda Ospedaliero-Universitaria Meyer-Firenze, Italy); authorization number 119/2021 (13 April 2021). (europepmc:PMC10296408 (title-matched doi:10.3390/brainsci13060951))\n## SNIRF container notes\n- `/nirs/probe/wavelengths` holds `[0, 0]`. The source does not state the wavelengths. The two zeros are a placeholder, not acquisition values; they are present only because some readers (for example `mne.io.read_raw_snirf`) require the field before they open a file of concentrations.\n- HbO and HbR are in `/nirs/data1`, ordered by source-detector pair. HbT is in a second data block of the same file (`/nirs/data2`) with the same time vector, because MNE-Python has no channel type for it and reads `/nirs/data1` only. No value was changed.\n- Optode positions are not given by the source and are stored as NaN in the SNIRF probe.\n- All 50 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Mazziotti, Raffaele",
+    "Scaffei, Elena",
+    "Conti, Eugenia",
+    "Tancredi, Roberta",
+    "Stoccoro, Andrea",
+    "Costanzo, Valeria",
+    "Calderoni, Sara",
+    "Carmassi, Claudia",
+    "Baroncelli, Laura",
+    "Battini, Roberta"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000983",
+  "associated_paper_doi": null,
+  "tasks": [
+    "nirs"
+  ],
+  "sessions": [],
+  "total_files": 50,
+  "size_bytes": 13753018,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 25,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Battini, Roberta",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:30:12.870328+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 06:41:15"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000983",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000983",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The experimental procedures were authorized by the Regional Pediatrics Ethics Board (Comitato Etico Pediatrico Regionale-Azienda Ospedaliero-Universitaria Meyer-Firenze, Italy; authorization number 119/2021 (13 April 2021), and were performed according to the declaration of Helsinki. Institutional Review Board Statement The STUDY was conducted in accordance with the Declaration of Helsinki, and was approved by the Institutional Review Board (or Ethics Committee) of the Regional Pediatrics Ethics Board (Comitato Etico Pediatrico Regionale-Azienda Ospedaliero-Universitaria Meyer-Firenze, Italy); authorization number 119/2021 (13 April 2021). (europepmc:PMC10296408 (title-matched doi:10.3390/brainsci13060951))"
+  ],
+  "references_and_links": [
+    "https://zenodo.org/record/7558642",
+    "https://doi.org/10.3390/brainsci13060951"
+  ],
+  "generated_by": [
+    {
+      "Name": "Original authors' processing",
+      "Description": "Block-averaged haemodynamic responses exported by the original authors as Homer HRF text files (the record itself does not describe the processing; see doi:10.3390/brainsci13060951)."
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "Format conversion only: the authors' processed export was written to SNIRF (processed data type 99999) with BIDS sidecars. No filtering, averaging, baseline correction or rescaling."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/record/7558642",
+      "DOI": "doi:10.5281/zenodo.7558642"
+    }
+  ],
+  "ingestion_fingerprint": "3b0fa593b01dbf4baa4c61422055ab57349b0bb9e2d040f13dde9e8aba684006"
+}

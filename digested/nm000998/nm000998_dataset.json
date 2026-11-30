@@ -1,0 +1,94 @@
+{
+  "dataset_id": "nm000998",
+  "name": "Additional Data for Safety Decision-Making for Autonomous Vehicles Integrating Passenger Physiological States by fNIRS.zip",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000998-blue)](https://doi.org/10.82901/nemar.nm000998)\n# Additional Data for Safety Decision-Making for Autonomous Vehicles Integrating Passenger Physiological States by fNIRS.zip\nFunctional near-infrared spectroscopy (fNIRS) slices from 10 participants who watched simulated autonomous-driving scenarios and\npressed a button when they perceived the situation as risky. Released by Haoyi Zheng on figshare\n(https://doi.org/10.6084/m9.figshare.28528001, version 2, CC BY 4.0) as \"the additional data for reproduction of results and figures\nin the paper 'Safety Decision-Making for Autonomous Vehicles Integrating Passenger Physiological States by fNIRS'\" (https://doi.org/10.34133/cbsystems.0205).\nThis is a BIDS copy of the fNIRS arrays of that release. The dataset name is the title of the source record.\n## What the source contains, and what is here\nThe source holds oxygenated (O2Hb) and deoxygenated (HHb) haemoglobin concentration changes for 8 channels, as NumPy arrays. It does\nnot hold raw light intensities and it does not hold continuous recordings. For that reason the dataset is typed as a BIDS derivative\n(`DatasetType: derivative`); `GeneratedBy` in `dataset_description.json` quotes the paper's description of the processing.\n- Three scenarios, one BIDS task each: `task-aeb` (autonomous emergency braking (AEB) scenario), `task-cutin` (front car cutting-in scenario), `task-ped` (pedestrian crossing scenario).\n  Each participant has 30 episodes per scenario in the source.\n- For each episode the source stores one 5 s slice (250 samples) per time step (\"numerous 5-second slices of fNIRS data were\n  gathered from 8 channels of our device, saved as 2 arrays (one for HHb and the other for O2Hb) with the dimensions of 8 x 250\",\n  associated paper). Consecutive slices cover almost the same 5 s. In this release none of the 174793 consecutive slice pairs is an\n  exact shifted copy of its predecessor, so a continuous recording cannot be rebuilt from the slices and none is rebuilt here.\n- Each run is ONE slice, written unchanged, with `RecordingType` \"epoched\". Runs are separate segments; the time between them is\n  not in the release.\n- Of the 175693 slices in the source, 2099 are in this copy. Consecutive slices are best aligned by a shift of about one\n  sample (median best-correlation shift 1), so they are near-copies of each other. The first slice of each episode is\n  kept; a later slice is kept when it no longer overlaps the previously kept slice (the best-aligning shifts are added up until\n  they reach 250 samples); and the last slice of each episode is always kept, so that the end of the episode is not lost. The last\n  slice therefore usually overlaps the slice kept before it in time. This selection is a choice of this conversion, made to avoid\n  publishing 175 thousand near-identical segments; the slices left out remain available at the source record, and\n  `source_window` in `events.tsv` gives the position of each kept slice in the source array.\n- `run-EEKK`: EE is the episode (01 to 30), KK counts the kept slices of that episode (the highest KK is the last slice). `*_events.tsv` gives the label the source\n  stores for the slice (button_not_pushed = 0, button_pushed = 1) and the position of the slice in the source arrays\n  (`source_episode`, `source_window`, both 0-based).\n## What the source states, and what it does not\n- Device, from the associated paper: \"an OctaMon 2 x 4 channel (Artinis, the Netherlands) continuous wave (CW) NIRS device,\n  consisting of 8 active channels (8 light-emitting diodes as transmitters Tx1 to Tx8, along with 2 photodiodes as detectors Rx1\n  and Rx2)\", nominal wavelengths 760 and 850 nm. The SNIRF wavelength array holds these two nominal values from the paper.\n- Which transmitter and receiver form each of the 8 array channels is not stated, and optode positions are not given. Channel k is\n  written as the nominal pair S<k>_D<k>; these indices are labels only. Optode coordinates are n/a (NaN in the SNIRF arrays).\n- The unit of the concentration values is not stated; `channels.tsv` has `n/a`.\n- Sampling rate 50 Hz: the paper states that the signal was resampled to 50 Hz and that a slice is 5 s = 250 samples.\n- The paper describes three processing steps (baseline correction with 20 s of resting data, resampling to 50 Hz with cubic spline\n  interpolation, and a double exponential moving average filter). It does not say explicitly whether the released slices were\n  stored before or after the filter.\n- The paper reports 10 participants (5 males and 5 females, aged 18 to 29). The release numbers the files 1 to 10 and gives no\n  per-participant age or sex, so `participants.tsv` lists identifiers only.\n## Not converted\n`classifier_acc.csv` (classifier accuracies, an analysis result) is not part of this copy.\n## Ethics approval\n> This study complied with the Declaration of Helsinki and later amendments of it. The content and procedures of this study were approved by the Institutional Review Board of Tsinghua University.\n(Quoted from the associated paper, https://doi.org/10.34133/cbsystems.0205, section \"Ethics statement\".)\n## License and citation\nCC-BY-4.0. Please cite the source dataset (https://doi.org/10.6084/m9.figshare.28528001) and the associated paper (https://doi.org/10.34133/cbsystems.0205).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Haoyi Zheng"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000998",
+  "associated_paper_doi": null,
+  "tasks": [
+    "aeb",
+    "cutin",
+    "ped"
+  ],
+  "sessions": [],
+  "total_files": 2099,
+  "size_bytes": 214625922,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 10,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Haoyi Zheng",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:31:18.999380+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 06:22:42"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000998",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000998",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "This study complied with the Declaration of Helsinki and later amendments of it. The content and procedures of this study were approved by the Institutional Review Board of Tsinghua University. (https://doi.org/10.34133/cbsystems.0205)"
+  ],
+  "references_and_links": [
+    "https://figshare.com/articles/dataset/28528001",
+    "https://doi.org/10.34133/cbsystems.0205"
+  ],
+  "generated_by": [
+    {
+      "Name": "Authors' processing before release",
+      "Description": "In the words of the associated paper (https://doi.org/10.34133/cbsystems.0205): 'First, 20 s of resting state data was collected before the onset of the stimulus, which was later used for baseline correction so that changes in hemoglobin concentration could be attained with our continuous-wave fNIRS device. Second, we resampled the signal with cubic spline interpolation at the sampling rate of 50 Hz to ensure that the signal was not affected by the unstable execution time. Finally, a double exponential moving average (DEMA) technique was used to exclude interference.' The release holds 5 s slices of O2Hb and HHb concentration changes; the paper does not say whether the slices were stored before or after the DEMA filter."
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "Format conversion of the released NumPy arrays to SNIRF/BIDS without changing values; each kept 5 s slice is its own epoched run; slices overlapping the previously kept slice were left out, except the last slice of each episode (see README and CHANGES)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://figshare.com/articles/dataset/28528001",
+      "DOI": "doi:10.6084/m9.figshare.28528001"
+    }
+  ],
+  "ingestion_fingerprint": "dcf065b17a6a9842cb99d3faa59b61453ebb666d70d24e3b28eff068b0e71924"
+}

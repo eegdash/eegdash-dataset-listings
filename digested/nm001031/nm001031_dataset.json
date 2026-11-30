@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm001031",
+  "name": "The Neural Correlates and Behavioural Development of Response Inhibition across the Transition from Infancy to Toddlerhood: An fNIRS study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001031-blue)](https://doi.org/10.82901/nemar.nm001031)\n# The Neural Correlates and Behavioural Development of Response Inhibition across the Transition from Infancy to Toddlerhood: An fNIRS study\n## What this dataset is\nThis is a DERIVATIVE dataset. It does not contain raw continuous fNIRS recordings. Each `*_nirs.snirf` file holds\nthe block-averaged haemodynamic response of one toddler for one condition (Homer2 `dcAvg` from the authors' `groupResults.mat`).\nThe OSF project says: \"This project contains materials (pre-registration, behavioural coding schemes, figures) that form part of a manuscript by Fiske et al.\" The fNIRS data shared there are the Homer2 group results file; the processing is described in the paper (doi:10.1162/imag_a_00206).\nThe source record offers only these processed responses; the raw continuous recordings are not part of it.\n## Contents\n- 43 participants, 129 files. Task labels (files): baseline (43), control (43), experimental (43).\n- Each file is one averaged response of 37.1 s sampled at 10 Hz: HbO, HbR and HbT concentration changes per source-detector channel (channels.tsv labels the unit M, mol/L; the source export does not state a unit and values are of order 1e-6).\n- Sidecars declare `RecordingType: epoched` with `EpochLength` equal to the length of the averaged response; the\n  events file marks the stimulus onset inside the averaged window as stored in the source.\n- Channels excluded upstream are NaN in the source and are kept as NaN here (no value was substituted); 123 of 129 files have at least one such channel, at most 48% of channels in a file.\n## Conversion done for NEMAR\nFormat conversion only: the authors' processed export was written to SNIRF (processed data type 99999) with BIDS sidecars. No filtering, averaging, baseline correction or rescaling.\n## Source and licence\n- Source record: https://osf.io/j3s7g, licence CC-BY-4.0.\n- Record creators: Abigail Fiske; Carina de Klerk; Liam H Collins-Jones; Gaia Scerif; Karla Holmboe.\n- Associated paper(s): https://doi.org/10.1162/imag_a_00206, https://doi.org/10.31234/osf.io/w7mkq\n## Ethics\nThe OEEF study is a larger longitudinal study that aims to examine the development of early executive functions in the first years of life (University of Oxford Central University Research Ethics Committee: R57972/RE010). Written informed consent was obtained from the caregivers of all participants before being included in the study. (pmc_efetch:PMC12272267 (doi:10.1162/imag_a_00206))\n## SNIRF container notes\n- `/nirs/probe/wavelengths` holds `[0, 0]`. The source does not state the wavelengths. The two zeros are a placeholder, not acquisition values; they are present only because some readers (for example `mne.io.read_raw_snirf`) require the field before they open a file of concentrations.\n- HbO and HbR are in `/nirs/data1`, ordered by source-detector pair. HbT is in a second data block of the same file (`/nirs/data2`) with the same time vector, because MNE-Python has no channel type for it and reads `/nirs/data1` only. No value was changed.\n- All 129 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Abigail Fiske",
+    "Carina de Klerk",
+    "Liam H Collins-Jones",
+    "Gaia Scerif",
+    "Karla Holmboe"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001031",
+  "associated_paper_doi": null,
+  "tasks": [
+    "baseline",
+    "control",
+    "experimental"
+  ],
+  "sessions": [],
+  "total_files": 129,
+  "size_bytes": 93228837,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 43,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Karla Holmboe",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:32:22.233889+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 06:46:48"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001031",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001031",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The OEEF study is a larger longitudinal study that aims to examine the development of early executive functions in the first years of life (University of Oxford Central University Research Ethics Committee: R57972/RE010). Written informed consent was obtained from the caregivers of all participants before being included in the study. (pmc_efetch:PMC12272267 (doi:10.1162/imag_a_00206))"
+  ],
+  "references_and_links": [
+    "https://osf.io/j3s7g",
+    "https://doi.org/10.1162/imag_a_00206",
+    "https://doi.org/10.31234/osf.io/w7mkq"
+  ],
+  "generated_by": [
+    {
+      "Name": "Original authors' processing",
+      "Description": "Per-participant, per-condition block averages (Homer2 dcAvg) taken from the authors' groupResults.mat (OSF project j3s7g)."
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "Format conversion only: the authors' processed export was written to SNIRF (processed data type 99999) with BIDS sidecars. No filtering, averaging, baseline correction or rescaling."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/j3s7g"
+    }
+  ],
+  "ingestion_fingerprint": "24fc9a406efa0da4c29fc037e32a2e9a79e6706c3519af1e84099a20ef353e7c"
+}

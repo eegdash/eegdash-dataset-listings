@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm001010",
+  "name": "Neural selectivity for social interactions in the infant brain",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001010-blue)](https://doi.org/10.82901/nemar.nm001010)\n# Neural selectivity for social interactions in the infant brain\n## What this dataset is\nThis is a DERIVATIVE dataset. It does not contain raw continuous fNIRS recordings. Each `*_nirs.snirf` file holds\nthe trial-averaged response of one participant for one condition (MNE-Python Evoked objects from the authors' `all_evokeds_*.pkl` files).\nThe OSF project description does not describe the signal processing; the shared data files are pickled MNE-Python Evoked (trial-average) objects per cohort. The processing is described in the associated manuscript (doi:10.1016/j.isci.2026.116287; preprint doi:10.31234/osf.io/qydmj_v1).\nThe source record offers only these processed responses; the raw continuous recordings are not part of it.\n## Contents\n- 61 participants, 163 files. Task labels (files): interacting (61), noninteracting (61), single (41).\n- Each file is one averaged response of 16.1219-18.2477 s sampled at 5.08626, 5.42535 Hz: HbO and HbR concentration changes per channel (channels.tsv labels the unit M, mol/L; the source files do not state a unit and values are of order 1e-6 or smaller).\n- Sidecars declare `RecordingType: epoched` with `EpochLength` equal to the length of the averaged response; the\n  events file marks the stimulus onset inside the averaged window as stored in the source.\n## Conversion done for NEMAR\nFormat conversion only: the authors' processed export was written to SNIRF (processed data type 99999) with BIDS sidecars. No filtering, averaging, baseline correction or rescaling.\n## Source and licence\n- Source record: https://osf.io/874rw/ (doi:10.17605/osf.io/874rw), licence CC-BY-4.0.\n- Record creators: Manuel Mello; Emilie Serraille; Jean-R\u00e9my Hochmann; Liuba Papeo.\n- Associated paper(s): https://doi.org/10.1016/j.isci.2026.116287, https://doi.org/10.31234/osf.io/qydmj_v1\n## Ethics\nExperiments were carried out in accordance with the Declaration of Helsinki (World Medical Association, 2013), and approved by the local ethics committee (CPP Sud-Est II, protocol number: 2023-A00545-40). (europepmc:PMC13264107 (title-matched doi:10.1016/j.isci.2026.116287))\n## SNIRF container notes\n- `/nirs/probe/wavelengths` holds `[0, 0]`. The source does not state the wavelengths. The two zeros are a placeholder, not acquisition values; they are present only because some readers (for example `mne.io.read_raw_snirf`) require the field before they open a file of concentrations.\n- All 163 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Manuel Mello",
+    "Emilie Serraille",
+    "Jean-R\u00e9my Hochmann",
+    "Liuba Papeo"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001010",
+  "associated_paper_doi": null,
+  "tasks": [
+    "interacting",
+    "noninteracting",
+    "single"
+  ],
+  "sessions": [],
+  "total_files": 163,
+  "size_bytes": 55653107,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 61,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Liuba Papeo",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:31:53.102190+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 06:42:12"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001010",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001010",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Experiments were carried out in accordance with the Declaration of Helsinki (World Medical Association, 2013), and approved by the local ethics committee (CPP Sud-Est II, protocol number: 2023-A00545-40). (europepmc:PMC13264107 (title-matched doi:10.1016/j.isci.2026.116287))"
+  ],
+  "references_and_links": [
+    "https://osf.io/874rw/",
+    "https://doi.org/10.31234/osf.io/qydmj_v1"
+  ],
+  "generated_by": [
+    {
+      "Name": "Original authors' processing",
+      "Description": "Per-participant, per-condition trial averages stored by the original authors as MNE-Python Evoked objects (OSF project 874rw)."
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "Format conversion only: the authors' processed export was written to SNIRF (processed data type 99999) with BIDS sidecars. No filtering, averaging, baseline correction or rescaling."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/874rw/",
+      "DOI": "doi:10.17605/osf.io/874rw"
+    }
+  ],
+  "ingestion_fingerprint": "5f9aaf74a775af7d866ef0a204ce992a16a7af896b1ba3576fc4052a02eb8069"
+}

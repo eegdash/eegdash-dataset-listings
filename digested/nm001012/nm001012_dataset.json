@@ -1,0 +1,89 @@
+{
+  "dataset_id": "nm001012",
+  "name": "Real-time Synthesis of Imagined Speech Processes from Minimally Invasive Recordings of Neural Activity",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001012-blue)](https://doi.org/10.82901/nemar.nm001012)\n# Real-time Synthesis of Imagined Speech Processes from Minimally Invasive Recordings of Neural Activity\n## What this dataset is\nStereotactic EEG (sEEG) recorded from one epilepsy patient during overt, whispered and imagined speech and a follow-the-dot task, released by the authors with the paper named in the title (Angrick et al., Communications Biology 2021). Six continuous recordings: tasks `exec`, `imag`, `imagine`, `speech`, `whisper` and `followthedot` (labels as in the source file names).\n## Source and license\n- Source record: https://osf.io/cng9b/ (doi:10.17605/osf.io/cng9b)\n- License on the source record: CC-BY 4.0 (as returned by the OSF API)\n- Paper: https://doi.org/10.1038/s42003-021-02578-0\n## Conversion for NEMAR\nThe source recordings were written to BrainVision without filtering, re-referencing or resampling. Channel types (SEEG, TRIG, ECG) follow the source channel labels.\n## Known limitations\n- Electrode coordinates are not part of the source release; `electrodes.tsv` is `n/a`.\n- The recording reference is not stated in the source files (`iEEGReference` is `n/a`).\n- No participant demographics are provided by the source.\n## Ethics\n> The experiment design was approved by the IRB of Maastricht University and Epilepsy Center Kempenhaeghe and was conducted in a clinical environment under the supervision of experienced healthcare staff.\nSource of this statement: Angrick et al. 2021, doi:10.1038/s42003-021-02578-0 (Europe PMC PMC8460739), checked verbatim on 2026-11-28.\n## How to cite\nCite the OSF record (doi:10.17605/osf.io/cng9b) and Angrick et al., Communications Biology 2021, doi:10.1038/s42003-021-02578-0.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Christian Herff"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001012",
+  "associated_paper_doi": null,
+  "tasks": [
+    "exec",
+    "followthedot",
+    "imag",
+    "imagine",
+    "speech",
+    "whisper"
+  ],
+  "sessions": [],
+  "total_files": 6,
+  "size_bytes": 1989619779,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Christian Herff",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:31:56.122842+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 06:55:16"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001012",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001012",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The experiment design was approved by the IRB of Maastricht University and Epilepsy Center Kempenhaeghe and was conducted in a clinical environment under the supervision of experienced healthcare staff."
+  ],
+  "references_and_links": [
+    "https://osf.io/cng9b/",
+    "https://doi.org/10.1038/s42003-021-02578-0",
+    "https://doi.org/10.1088/1741-2552/ae2ccd",
+    "https://doi.org/10.1101/2020.12.11.421149"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/cng9b/",
+      "DOI": "doi:10.17605/osf.io/cng9b"
+    }
+  ],
+  "ingestion_fingerprint": "3f233f3a4535b6d9530921f9ca3cae5735ff99d3d02be26d01b0832c72b7f126"
+}

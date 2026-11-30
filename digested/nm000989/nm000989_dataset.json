@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm000989",
+  "name": "Early detection of distinct language development in infants of mothers with severe mental illness using fNIRS.",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000989-blue)](https://doi.org/10.82901/nemar.nm000989)\n# Early detection of distinct language development in infants of mothers with severe mental illness using fNIRS.\n## What this dataset is\nThis is a DERIVATIVE dataset. It does not contain raw continuous fNIRS recordings. Each `*_nirs.snirf` file holds\nthe trial-averaged response of one infant for one condition (FieldTrip timelock average `.avg` from the authors' `.mat` files).\nThe Mendeley Data record says: \"The .mat file contains the timeseries dataset, participants order is the same across conditions. Subjects 1:30 are exposed infants, 31:60 are controls. [...] The Time series plots forlder contains individual fNIRS data for all channels and conditions, with .m scripts for statistical analysis in Fieldtrip (version 20181231).\"\nThe source record offers only these processed responses; the raw continuous recordings are not part of it.\n## Contents\n- 60 participants, 300 files. Task labels (files): exp1 (120), exp2 (180).\n- Each file is one averaged response of 22.1 s sampled at 10 Hz: HbO and HbR concentration changes per channel (channels.tsv labels the unit M, mol/L; the source files do not state a unit and values are of order 1e-6 or smaller).\n- Sidecars declare `RecordingType: epoched` with `EpochLength` equal to the length of the averaged response; the\n  events file marks the stimulus onset inside the averaged window as stored in the source.\n- Optode coordinates are 2-D layout positions from the authors' FieldTrip layout file (`capri_ale.lay`), not measured 3-D positions.\n## Conversion done for NEMAR\nFormat conversion only: the authors' processed export was written to SNIRF (processed data type 99999) with BIDS sidecars. No filtering, averaging, baseline correction or rescaling.\n## Source and licence\n- Source record: https://data.mendeley.com/datasets/zcct58pryk/1 (doi:10.17632/zcct58pryk), licence CC-BY-4.0.\n- Record creators: Alessandra Piatti.\n- Associated paper(s): https://doi.org/10.1038/s44271-026-00475-y\n## Ethics\nThe study was approved through North West\u2013Greater Manchester West Research Ethics Committee (17/NW/0074) and Health Research Authority (212715). (europepmc:PMC13630572 (title-matched doi:10.1038/s44271-026-00475-y))\n## SNIRF container notes\n- `/nirs/probe/wavelengths` holds `[0, 0]`. The source does not state the wavelengths. The two zeros are a placeholder, not acquisition values; they are present only because some readers (for example `mne.io.read_raw_snirf`) require the field before they open a file of concentrations.\n- All 300 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Alessandra Piatti"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000989",
+  "associated_paper_doi": null,
+  "tasks": [
+    "exp1",
+    "exp2"
+  ],
+  "sessions": [],
+  "total_files": 300,
+  "size_bytes": 67214415,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 60,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Alessandra Piatti",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:30:32.928703+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 06:44:11"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000989",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000989",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study was approved through North West\u2013Greater Manchester West Research Ethics Committee (17/NW/0074) and Health Research Authority (212715). (europepmc:PMC13630572 (title-matched doi:10.1038/s44271-026-00475-y))"
+  ],
+  "references_and_links": [
+    "https://data.mendeley.com/datasets/zcct58pryk/1",
+    "https://doi.org/10.1038/s44271-026-00475-y"
+  ],
+  "generated_by": [
+    {
+      "Name": "Original authors' processing",
+      "Description": "Per-infant, per-condition averaged time series stored by the original authors as FieldTrip timelock structures (Mendeley Data record zcct58pryk)."
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "Format conversion only: the authors' processed export was written to SNIRF (processed data type 99999) with BIDS sidecars. No filtering, averaging, baseline correction or rescaling."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://data.mendeley.com/datasets/zcct58pryk/1",
+      "DOI": "doi:10.17632/zcct58pryk"
+    }
+  ],
+  "ingestion_fingerprint": "a2d126990ddc68c39b53e6399bdc87a7c161965e5a0127aef4edee7fd5f0dec4"
+}

@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001036",
+  "name": "RAW Deep Brain Stmulation Recordings",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001036-blue)](https://doi.org/10.82901/nemar.nm001036)\n# RAW Deep Brain Stmulation Recordings\n## What this dataset is\nIntra-operative microelectrode recordings (MER) acquired during 46 deep brain stimulation surgeries for Parkinson's disease. The Mendeley record describes 4650 recordings with patient, surgery, hemisphere, electrode name, recording depth, length and a class label (1 = recorded within the subthalamic nucleus, 0 otherwise). Here each run holds the trajectories recorded simultaneously at one depth (up to a few channels), 24 kHz, about 10 s each; `ses-left` / `ses-right` are the hemispheres. The dataset title is spelled as on the source record.\n## Source and license\n- Source record: https://data.mendeley.com/datasets/tr93krswn2 (doi:10.17632/tr93krswn2)\n- License on the source record: CC BY-NC 3.0 (DataCite `cc-by-nc-3.0`); this copy carries the same license.\n- Paper: https://doi.org/10.1016/j.neunet.2023.11.021\n- A sibling release by the same authors (doi:10.17632/h9tbvgjgjv, 83 surgeries, STN/SNr) is NEMAR nm000486.\n## Conversion for NEMAR\nThe release's `npz` rows were written to BrainVision; trailing zero padding beyond the release's `length` field was dropped. No filtering, re-referencing or resampling was applied.\n## Known limitations\n- Sample values in the release do not exceed +/-250; samples at that bound are probably saturated. The source record does not describe the amplifier range or any clipping step.\n- Amplitudes are labelled uV as in the release's example code; the record text itself does not state the unit.\n- Electrode coordinates and the recording reference are not provided by the source (`n/a`).\n## Ethics\n> All medical data were gathered with the written permission of the bioethics committee. Informed consent was obtained from all subjects before undergoing the DBS procedure.\nSource of this statement: Ciecierski & Mandat 2023, doi:10.1016/j.neunet.2023.11.021 (publisher full text; not re-checked on 2026-11-28 because the article is not openly readable).\n## How to cite\nCite the Mendeley Data release: Ciecierski K. RAW Deep Brain Stmulation Recordings. Mendeley Data, doi:10.17632/tr93krswn2 (CC BY-NC 3.0), and Ciecierski & Mandat, Neural Networks 2023, doi:10.1016/j.neunet.2023.11.021.\n## Overlap with NEMAR nm000486\n1,618 of the 4,650 recordings in this release (34.8%) are sample-identical to recordings of the authors' sibling release doi:10.17632/h9tbvgjgjv, hosted as NEMAR nm000486. They include 1,438 of the 1,440 recordings labelled class 1 (recorded within the subthalamic nucleus). Every patient of this release has some overlapping recordings (16% to 51% per patient). Measured on 2026-11-28 by comparing the first 4,096 samples of every recording of both releases; 150 matched pairs were also compared over their full length and were identical. Do not pool the two datasets without removing these recordings.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-NC-3.0",
+  "authors": [
+    "Konrad Ciecierski",
+    "Tomasz Mandat"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001036",
+  "associated_paper_doi": null,
+  "tasks": [
+    "dbsmer"
+  ],
+  "sessions": [
+    "left",
+    "right"
+  ],
+  "total_files": 1556,
+  "size_bytes": 4147989459,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 46,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Tomasz Mandat",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:32:29.264987+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 07:08:48"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001036",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001036",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the Mendeley Data release: Ciecierski K. RAW Deep Brain Stmulation Recordings. Mendeley Data, doi:10.17632/tr93krswn2 (CC BY-NC 3.0), and Ciecierski & Mandat, Neural Networks 2023, doi:10.1016/j.neunet.2023.11.021.",
+  "ethics_approvals": [
+    "All medical data were gathered with the written permission of the bioethics committee. Informed consent was obtained from all subjects before undergoing the DBS procedure."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17632/tr93krswn2",
+    "https://data.mendeley.com/datasets/tr93krswn2",
+    "https://doi.org/10.1016/j.neunet.2023.11.021"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://data.mendeley.com/datasets/tr93krswn2",
+      "DOI": "doi:10.17632/tr93krswn2"
+    }
+  ],
+  "ingestion_fingerprint": "6773f21cebc2d208277fc89cebcd18255aa0d49f6de70966585d69c55db86ad7"
+}

@@ -1,0 +1,171 @@
+{
+  "dataset_id": "nm000986",
+  "name": "Functional near-infrared spectroscopy visually evoked measurements and Autism Questionnaire score in adults and children",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000986-blue)](https://doi.org/10.82901/nemar.nm000986)\n# Functional near-infrared spectroscopy visually evoked measurements and Autism Questionnaire score in adults and children\n## What this dataset is\nThis is a DERIVATIVE dataset. It does not contain raw continuous fNIRS recordings. Each `*_nirs.snirf` file holds\nthe block-averaged visually evoked haemodynamic response of one participant for one stimulation condition (Homer 3 HRF text export).\nThe Zenodo record says: \"The dataset includes 2 '.zip' files containing artifact-free visually-evoked transients HDF data, exported from Homer 3 (https://github.com/BUNPC/Homer3) in '.txt' format. Subfolders correspond to different stimulation conditions [...] Each txt file is named with the corresponding subject code and contains two events [tagged as 1 (baseline) and 2 (stimulus)].\"\nThe source record offers only these processed responses; the raw continuous recordings are not part of it.\n## Contents\n- 59 participants, 444 files. Task labels (files): cartoonchosen (80), cartooncontrasthigh (30), cartooncontrasthigh1 (38), cartooncontrastlow (30), cartooncontrastlow1 (38), cartooncontrastlow2 (38), cartooncontrastmid (30), cartoonfixed (80), grayradialcheckerboard (80).\n- Each file is one averaged response of 17.105-22.02 s sampled at 10.2041 Hz: HbO, HbR and HbT concentration changes per source-detector channel (channels.tsv labels the unit M, mol/L; the source export does not state a unit and values are of order 1e-6).\n- Sidecars declare `RecordingType: epoched` with `EpochLength` equal to the length of the averaged response; the\n  events file marks the stimulus onset inside the averaged window as stored in the source.\n## Conversion done for NEMAR\nFormat conversion only: the authors' processed export was written to SNIRF (processed data type 99999) with BIDS sidecars. No filtering, averaging, baseline correction or rescaling.\n## Source and licence\n- Source record: https://zenodo.org/records/5101912 (doi:10.5281/zenodo.5101911), licence CC-BY-4.0.\n- Record creators: Raffaele Mazziotti; Elena Scaffei; Eugenia Conti; Viviana Marchi; Riccardo Rizzi; Giovanni Cioni; Roberta Battini; Laura Baroncelli.\n- Associated paper(s): https://doi.org/10.1038/s41398-022-01820-5, https://doi.org/10.1117/1.nph.9.2.025003\n## Ethics\nExperimental procedures on children were authorized by the Regional Pediatrics Ethics Board (Comitato Etico Pediatrico Regionale-Azienda Ospedaliero-Universitaria Meyer-Firenze, Italy; authorization number 201/2019) and were performed according to the declaration of Helsinki. (europepmc:PMC8826368 (doi:10.1038/s41398-022-01820-5))\n## SNIRF container notes\n- `/nirs/probe/wavelengths` holds `[0, 0]`. The source does not state the wavelengths. The two zeros are a placeholder, not acquisition values; they are present only because some readers (for example `mne.io.read_raw_snirf`) require the field before they open a file of concentrations.\n- HbO and HbR are in `/nirs/data1`, ordered by source-detector pair. HbT is in a second data block of the same file (`/nirs/data2`) with the same time vector, because MNE-Python has no channel type for it and reads `/nirs/data1` only. No value was changed.\n- Optode positions are not given by the source and are stored as NaN in the SNIRF probe.\n- All 444 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Raffaele Mazziotti",
+    "Elena Scaffei",
+    "Eugenia Conti",
+    "Viviana Marchi",
+    "Riccardo Rizzi",
+    "Giovanni Cioni",
+    "Roberta Battini",
+    "Laura Baroncelli"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000986",
+  "associated_paper_doi": null,
+  "tasks": [
+    "cartoonchosen",
+    "cartooncontrasthigh",
+    "cartooncontrasthigh1",
+    "cartooncontrastlow",
+    "cartooncontrastlow1",
+    "cartooncontrastlow2",
+    "cartooncontrastmid",
+    "cartoonfixed",
+    "grayradialcheckerboard"
+  ],
+  "sessions": [],
+  "total_files": 444,
+  "size_bytes": 121652836,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 59,
+    "ages": [
+      29,
+      36,
+      35,
+      28,
+      25,
+      35,
+      29,
+      30,
+      29,
+      29,
+      27,
+      30,
+      29,
+      36,
+      36,
+      29,
+      28,
+      29,
+      34,
+      26,
+      36,
+      30,
+      26,
+      32,
+      34,
+      29,
+      31,
+      39,
+      29,
+      29,
+      36,
+      27,
+      40,
+      31,
+      27,
+      30,
+      25,
+      31,
+      38,
+      33,
+      5,
+      5,
+      13,
+      12,
+      12,
+      6,
+      7,
+      4,
+      4,
+      4,
+      9,
+      8,
+      4,
+      6,
+      7,
+      10,
+      10,
+      4,
+      7
+    ],
+    "age_min": 4,
+    "age_max": 40,
+    "age_mean": 23.372881355932204,
+    "species": null,
+    "sex_distribution": {
+      "f": 24,
+      "m": 35
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Laura Baroncelli",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:30:13.888595+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 06:45:27"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000986",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000986",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Experimental procedures on children were authorized by the Regional Pediatrics Ethics Board (Comitato Etico Pediatrico Regionale-Azienda Ospedaliero-Universitaria Meyer-Firenze, Italy; authorization number 201/2019) and were performed according to the declaration of Helsinki. (europepmc:PMC8826368 (doi:10.1038/s41398-022-01820-5))"
+  ],
+  "references_and_links": [
+    "https://zenodo.org/records/5101912",
+    "https://doi.org/10.1038/s41398-022-01820-5",
+    "https://doi.org/10.1117/1.nph.9.2.025003"
+  ],
+  "generated_by": [
+    {
+      "Name": "Original authors' processing",
+      "Description": "\"artifact-free visually-evoked transients HDF data, exported from Homer 3 (https://github.com/BUNPC/Homer3) in '.txt' format\" (Zenodo record 5101912)."
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "Format conversion only: the authors' processed export was written to SNIRF (processed data type 99999) with BIDS sidecars. No filtering, averaging, baseline correction or rescaling."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/5101912",
+      "DOI": "doi:10.5281/zenodo.5101911"
+    }
+  ],
+  "ingestion_fingerprint": "98b119e18c4afbdb6fbf6b333521b387b947a9716ed3b46fca57671fc846db5c"
+}

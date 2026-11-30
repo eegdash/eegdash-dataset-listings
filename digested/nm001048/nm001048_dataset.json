@@ -1,0 +1,82 @@
+{
+  "dataset_id": "nm001048",
+  "name": "Dataset for: Shedding light on the prefrontal correlates of cognitive offloading: A functional near-infrared spectrosco-py study on the supportive effects of a personal knowledge assistant",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001048-blue)](https://doi.org/10.82901/nemar.nm001048)\n# Dataset for: Shedding light on the prefrontal correlates of cognitive offloading: A functional near-infrared spectrosco-py study on the supportive effects of a personal knowledge assistant\nPrefrontal fNIRS recorded while adults solved modular arithmetic problems after the facts they had collected in a web inquiry were either saved or deleted by a personal knowledge assistant (an interactive sidebar). NEMAR copy of the fNIRS part of the PsychArchives release by Gei\u00dfler and Gauselmann (2023), converted to BIDS-NIRS (SNIRF). Please cite the original release and the paper.\n## What was recorded\n- Continuous-wave fNIRS light intensity at 760 and 850 nm over the left and right dorsolateral prefrontal cortex (middle frontal gyrus), one recording per participant (35 to 51 minutes, sampled at 7.8125 Hz).\n- The release record describes its content as behavioural data (proportion of recalled facts, reaction times and accuracy in the arithmetic tasks) and prefrontal fNIRS recordings during mental arithmetic. Only the fNIRS recordings are in this copy; the behavioural data stay in the release.\n## Participants\n- 26 adults (22 female; mean age 25.4 years, SD 6.11), who took part for course credit or 15 euros, as reported in the paper. participants.tsv lists the 26 participant labels only; the release gives no per-participant demographics.\n## Task\n- Within-subject design, 2 (sidebar saved vs. sidebar deleted) x 2 (first vs. second inquiry), with the order of the saved and deleted trials balanced between participants.\n- In each trial participants searched the web for facts needed to answer a fact sheet and could store information in the sidebar. They were interrupted by blocks of modular arithmetic problems; before the interruption the sidebar content was either saved or deleted. They then filled in the fact sheet.\n- events.tsv holds the markers as stored in the release (trial_type stim_channel1 to stim_channel11, value 1). The release does not say which marker stands for which phase, so they are kept under their stored names.\n## Device and montage\n- NIRSport (NIRx Medical Technologies), 8 sources and 8 detectors, two wavelengths, NIRScaps 10-10 cap, recorded with NIRStar at 7.81 Hz (paper).\n- Sources at AF3, AF4, AF7, AF8, F3, F4, FC1, FC2 and detectors at FP1, FP2, F1, F2, F5, F6, FC3, FC4 (fOLD v2.2 placement), giving 18 channels (36 channel-wavelength pairs in the files).\n## Files\n- sub-01 to sub-26, each with nirs/sub-XX_task-nirs_nirs.snirf and its _nirs.json, _channels.tsv, _events.tsv/.json, _optodes.tsv and _coordsystem.json.\n- participants.tsv at the root.\n## Processing\n- The release file Neuro_SemanticDesktop_Data.mat holds one NIRS Brain AnalyzIR toolbox data object per participant. Each object's light-intensity values, time vector, measurement list (source, detector, wavelength) and stimulus marks were written to SNIRF with the values as stored in the object.\n- In the paper the authors converted the raw data to light intensity and then to oxygenated and deoxygenated haemoglobin with the modified Beer-Lambert law in the NIRS Brain AnalyzIR toolbox; those processed values are not part of this copy.\n## Optode positions\n- The recording files now carry optode positions (SNIRF probe/sourcePos3D and detectorPos3D, millimetres) and optodes.tsv lists the same coordinates.\n- Source: the probe.optodes table of the NIRS-toolbox objects in the release file 'Neuro_SemanticDesktop_Data.mat' (Name Source-0001..0008 / Detector-0001..0008, X, Y, Z, Units 'mm'). Values are written as stored; nothing was fitted, scaled or re-referenced.\n- All 26 objects of the file hold identical coordinates: this is the montage layout of the probe, not per-participant digitised positions.\n- The release does not name the coordinate frame, so coordsystem.json says 'Other'. The coordinates give the arrangement of the optodes and their source-detector distances; they are not stated to be head, MNI or 10-20 coordinates.\n- Added on 2026-11-28; signal samples, time vectors, channel lists, wavelengths and events are unchanged.\n## Licence\n- ODC-By-1.0 (Open Data Commons Attribution License), the licence the release states on PsychArchives (https://opendatacommons.org/licenses/by/1-0/). This copy is distributed under the same licence.\n## Ethics\n> Participants gave written informed consent to participation as well as publication of anonymized data before examination. The study was conducted in accordance with the Declaration of Helsinki (World Medical Association, 2003). Furthermore, the local ethical review committee at the University of Trier (Ethik-Kommission des Senats der Universit\u00e4t Trier) evaluated and approved the study (Decision to motion 72/2018, 11.12.2018).\n  (Quoted from the paper, PMC10457398.)\n## Citation\n- Data: Gei\u00dfler, C., & Gauselmann, P. (2023). Dataset for: Shedding light on the prefrontal correlates of cognitive offloading: A functional near-infrared spectroscopy study on the supportive effects of a personal knowledge assistant. PsychArchives. https://doi.org/10.23668/psycharchives.12527\n- Paper: Geissler, C., Gauselmann, P., Jilek, C., Maus, H., Frings, C., & Tempel, T. (2023). A functional near-infrared spectroscopy study on the prefrontal correlates of cognitive offloading via a personal knowledge assistant. Scientific Reports. https://doi.org/10.1038/s41598-023-39540-5\n- The authors' analysis code is published separately on PsychArchives (https://www.psycharchives.org/jspui/handle/20.500.12034/8066) and is not part of this copy.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "ODC-By-1.0",
+  "authors": [
+    "Christoph Gei\u00dfler",
+    "Paula Gauselmann"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001048",
+  "associated_paper_doi": null,
+  "tasks": [
+    "nirs"
+  ],
+  "sessions": [],
+  "total_files": 26,
+  "size_bytes": 157035748,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 26,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Paula Gauselmann",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-11-30T11:32:59.379414+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-11-30 06:08:53"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001048",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001048",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Participants gave written informed consent to participation as well as publication of anonymized data before examination. The study was conducted in accordance with the Declaration of Helsinki (World Medical Association, 2003). Furthermore, the local ethical review committee at the University of Trier (Ethik-Kommission des Senats der Universit\u00e4t Trier) evaluated and approved the study (Decision to motion 72/2018, 11.12.2018). (pmc:PMC10457398 (doi:10.1038/s41598-023-39540-5))"
+  ],
+  "references_and_links": [
+    "https://www.psycharchives.org/jspui/handle/20.500.12034/8065",
+    "https://doi.org/10.1038/s41598-023-39540-5"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://www.psycharchives.org/jspui/handle/20.500.12034/8065",
+      "DOI": "doi:10.23668/psycharchives.12527"
+    }
+  ],
+  "ingestion_fingerprint": "48266a4f325250c10dad209d83a954b10e7dd5889c88f0aa363d8567e5fd42ad"
+}
