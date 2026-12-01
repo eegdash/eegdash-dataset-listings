@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm000549",
+  "name": "Prefrontal Cortex Asymmetry Modulation during Neurofeedback Training: fNIRS Dataset",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000549-blue)](https://doi.org/10.82901/nemar.nm000549)\n# Prefrontal Cortex Asymmetry Modulation during Neurofeedback Training: fNIRS Dataset\nSource: doi:10.5281/zenodo.15022476 (CC-BY-4.0). Authors as listed by the source: Ryosuke Hiyama, Tatsuo Hirata, Hiroki Sato.\nReferences: https://doi.org/10.1109/ACCESS.2025.3552625\nPrefrontal total-hemoglobin change recorded with the HOT-2000 headband during a laterality neurofeedback task (Main and Preliminary experiments; two days of 20 sessions per participant).\nThis BIDS-NIRS conversion holds 560 recording(s) from 14 participant label(s). Dataset type: derivative.\n## What the data are\n- Six HbT channels per session (left/right after skin-blood-flow removal; left/right 3 cm and 1 cm pairs), unit 'mMmm' as stated by the source (concentration change times path length), about 10 Hz.\n- Device-computed moving averages, laterality indices, pulse rate, accelerometer and gyroscope are kept as SNIRF aux channels.\n- Events: the upstream 'Mark' column (0 = Rest Period, 1 = Feedback Period) as rest/feedback segments.\n## What was changed in conversion\n- CSV exports converted to SNIRF; signal values unchanged.\n- The 'Device time' column (smartphone clock) and all '#' header lines (including the headset Bluetooth address) are not copied; time is 'Headset time(sec)' shifted to start at 0.\n- Subject labels: 'main' or 'prelim' plus the upstream ID number; sessions 'day1'/'day2'; run = session number within the day.\n## Not stated by the source (left n/a, NaN or nominal)\n- Optode positions (NaN). Source/detector indices are nominal, one pair per channel; the description column says which signal each channel is.\n- Which day was the neurofeedback and which the placebo condition, per participant.\n- Whether IDs in the Main and Preliminary experiments refer to the same people.\n- Wavelengths: the files hold HbT only; probe/wavelengths is written as [0, 0], a placeholder required by readers, not an acquisition fact.\n## Reading the files\nThese are processed SNIRF files whose only fNIRS quantity is HbT. Released MNE (1.13.2) does not read HbT; mne-python PR #14608 reads these channels as misc. h5py or pysnirf2 read them directly.\n## Ethics\nEthics statement, verbatim from ieee_access_oa_pdf:10.1109/ACCESS.2025.3552625 (IEEE Xplore arnumber 10930884):\n> This work involved human subjects or animals in its research. Approval of all ethical and experimental procedures and protocols was granted by the Ethics Committee of the Shibaura Institute of Technology. This study was approved by the Ethics Committee of Shibaura Institute of Technology.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Ryosuke Hiyama",
+    "Tatsuo Hirata",
+    "Hiroki Sato"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000549",
+  "associated_paper_doi": null,
+  "tasks": [
+    "neurofeedback"
+  ],
+  "sessions": [
+    "day1",
+    "day2"
+  ],
+  "total_files": 560,
+  "size_bytes": 108154151,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 14,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Hiroki Sato",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-01T19:07:25.911998+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-01 03:20:51"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000549",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000549",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "This work involved human subjects or animals in its research. Approval of all ethical and experimental procedures and protocols was granted by the Ethics Committee of the Shibaura Institute of Technology. This study was approved by the Ethics Committee of Shibaura Institute of Technology."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1109/ACCESS.2025.3552625"
+  ],
+  "generated_by": [
+    {
+      "Name": "Original authors / acquisition device",
+      "Description": "HbT change values computed on board by the HOT-2000 headband neurofeedback system; 'HbT change(left/right)' have the skin blood flow component removed (upstream README_data_description.md)."
+    },
+    {
+      "Name": "nemar-digestion-framework fNIRS intake round 2 (claude-fnirs-intake2)",
+      "Description": "Format conversion of the per-session CSV exports to SNIRF; values unchanged."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/15022476",
+      "DOI": "doi:10.5281/zenodo.15022476"
+    }
+  ],
+  "ingestion_fingerprint": "b1094c712f81a48ccc1cd9172e6b1419d86693cb3aeba769e219f72b0cb69d61"
+}

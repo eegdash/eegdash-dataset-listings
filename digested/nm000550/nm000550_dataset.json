@@ -1,0 +1,100 @@
+{
+  "dataset_id": "nm000550",
+  "name": "Functional Near Infrared Spectroscopy_AAT_Healthy",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000550-blue)](https://doi.org/10.82901/nemar.nm000550)\n# Functional Near Infrared Spectroscopy_AAT_Healthy\nSource: doi:10.7910/DVN/U57AK0 (CC0-1.0). Authors as listed by the source: Karin Hediger, Rahel Marti.\nReferences: https://doi.org/10.1371/journal.pone.0274833\nPrefrontal cerebral oximetry (two forehead sensors, one sample every 4 s) during therapy sessions with and without a dog.\nThis BIDS-NIRS conversion holds 119 recording(s) from 20 participant label(s). Dataset type: derivative.\n## What the data are\n- Device as named in the paper: SenSmart Model X-100 oximeter, wavelengths 730, 760, 810 and 880 nm (written to probe/wavelengths), 0.25 Hz.\n- One recording per upstream session (column SN); sessions are numbered per participant in upstream order.\n- Data channels: rSO2 of sensor 1 and 2 (label StO2, unit %). Aux channels: HbI_1/HbI_2 (g/dL) and Ref_1/Ref_2 as given.\n- Events: segments of the upstream 'phase' column (phase_a..phase_e) and non-empty 'Marker' cells. scans.tsv carries the upstream condition and dog columns.\n## What was changed in conversion\n- Rows converted to SNIRF; values unchanged.\n- Time is built from the row order and the sampling rate stated in the paper ('measurements were recorded at a frequency of 0.25 Hz'); the source's time column is not used because, as exported, it advances 96 s per row and wraps at midnight.\n- The date column, the time column and the 'file' and 'folder' columns are not copied.\n## Not stated by the source (left n/a, NaN or nominal)\n- Optode positions (NaN). The paper places the two sensors right and left of the midline on the forehead, corresponding to F1, F3, F2 and F4; it does not give per-sensor coordinates.\n- Meaning of the Ref channels beyond 'Ref channel 1/2'.\n## Reading the files\nStO2 has no channel type in released MNE (1.13.2), which cannot open these files; mne-python PR #14608 reads them as misc.\n## Ethics\nEthics statement, verbatim from Europe PMC full text PMC9534402 (doi:10.1371/journal.pone.0274833, the article the dataset accompanies), Methods:\n> The study design was approved by the local ethics committee, Ethics Commission Northwest and Central Switzerland (Project ID 2017\u201300540), and by the Veterinary Office of the Canton of Basel-Stadt, Switzerland (No. 2713) and was registered at clinicaltrials.gov (NCT03341325).\n## Coverage vs the paper\nThe paper reports 21 healthy adults x 6 sessions (3 live dog, 3 plush animal; 126 sessions). This conversion contains 20 participants and 119 sessions: sub-02, 03, 04, 05, 06, 07, 09, 11, 12, 13, 14, 15, 16, 17, 19, 23, 24, 27, 28 with 6 sessions each (3 AAT/live-dog + 3 control/plush) and sub-25 with 5 sessions (2 AAT + 3 control). Upstream session numbers run 001-132 with 091-102 and 120 absent. The source workbook and paper do not state why these sessions/participants are absent; whether the absent sessions were excluded upstream or in conversion is not stated in this deposit. Original Dataverse title: \"Functional Near Infrared Spectroscopy_AAT_Healthy\" (doi:10.7910/DVN/U57AK0, CC0-1.0).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Karin Hediger",
+    "Rahel Marti"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000550",
+  "associated_paper_doi": null,
+  "tasks": [
+    "session"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06"
+  ],
+  "total_files": 119,
+  "size_bytes": 6629643,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Rahel Marti",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-01T19:07:25.933319+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-01 13:06:30"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000550",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000550",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The study design was approved by the local ethics committee, Ethics Commission Northwest and Central Switzerland (Project ID 2017\u201300540), and by the Veterinary Office of the Canton of Basel-Stadt, Switzerland (No. 2713) and was registered at clinicaltrials.gov (NCT03341325)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0274833"
+  ],
+  "generated_by": [
+    {
+      "Name": "Original authors / acquisition device",
+      "Description": "Regional oxygen saturation (rSO2) and hemoglobin index (HbI) as output by the cerebral oximeter, sheet 'raw data' of the source workbook."
+    },
+    {
+      "Name": "nemar-digestion-framework fNIRS intake round 2 (claude-fnirs-intake2)",
+      "Description": "Format conversion of the per-sample rows of sheet 'raw data', grouped by session, to SNIRF; values unchanged."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.7910/DVN/U57AK0",
+      "DOI": "10.7910/DVN/U57AK0"
+    }
+  ],
+  "ingestion_fingerprint": "89a5f5598331fcc2bc90c44761856c8e7f490924414aaf13d0ee630cd319dcf4"
+}
