@@ -1,0 +1,86 @@
+{
+  "dataset_id": "nm001033",
+  "name": "Parent-Infant Sync: Play and Video",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001033-blue)](https://doi.org/10.82901/nemar.nm001033)\n# Parent-Infant Sync: Play and Video\nBIDS-formatted FNIRS dataset prepared for open release on NEMAR under **CC-BY-NC-4.0**.\n## Citation and contact\nAzhari, Atiqah, Gabrieli, Giulio, Esposito, Gianluca. \"Parent-Infant Sync: Play and Video\". https://researchdata.ntu.edu.sg/citation?persistentId=doi:10.21979/N9/R7D1UP. This deposit is a signal-identical BIDS conversion of that release.\n## Source & Attribution\n- **Source URL:** https://researchdata.ntu.edu.sg/citation?persistentId=doi:10.21979/N9/R7D1UP\n- **Source DOI:** 10.21979/N9/R7D1UP (version 1.0)\n- **License:** CC-BY-NC-4.0\n## Ethics Approval\n> The study was conducted according to the guidelines of the Declaration of Helsinki, and approved by the Institutional Review Board (or Ethics Committee) of Nanyang Technological University (protocol code IRB-2018-06-016, 16 June 2018). (exa_primary:https://www.mdpi.com/2073-8994/14/5/998)\n## Overlap, identical recordings and missing values (checked 2026-11-28)\n- Shared recordings with NEMAR dataset nm000887 (DR-NTU 10.21979/N9/35DNCW ('Dataset of parent-child hyperscanning fNIRS recordings', 2022)): 178 of the 239 fNIRS recordings in this dataset hold the same data values as 115 recordings of nm000887 (compared over all files by hashing the stored time series, 2026-11-28; 115 are identical arrays, the rest have the same channel columns in a different order). The two datasets come from separate upstream records; the pairs are listed in code/shared_recordings_nm000887.tsv.\n- Identical recordings inside this dataset: 63 groups (126 files) hold exactly the same data values under different labels (for example sub-01_task-nirs = sub-01_task-nirs_run-02; sub-01_task-nirs_run-05 = sub-01_task-nirs_run-06; sub-03_task-nirs_run-04 = sub-03_task-nirs_run-05); all groups are listed in code/identical_recordings.tsv. Some groups differ only in the order of the channel columns. Whether the release itself holds these recordings more than once or the conversion of this copy duplicated them was not established; they were not removed here.\n- Missing values: 108 of the 239 recordings contain NaN, in parts of channels (NaN segments inside otherwise valid channels); up to 55% of the values of a recording. NaN values are kept as NaN (not replaced by zero, not interpolated). They are in the released files: the same arrays, NaN included, are in NEMAR dataset nm000887, which was converted independently from the DR-NTU collection record.\n## SNIRF container notes\n- All 239 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.\n## Subject structure (corrected 2026-11-28)\n- One BIDS subject per person. Earlier versions put the 123 recordings of the mother-child study under a single subject, sub-2018 (a year read from the NIRx folder names), and filed each father-child dyad's child and father as runs of one subject.\n- Each recording is present twice, converted from the NIRx raw folder (acq-nirx) and from the Homer .nirs copy that the source release ships next to it (acq-homer).\n- `participants.tsv` lists non-identifying dyad, study, role, and source member codes. The raw source-path mapping (`code/subject_mapping.tsv`) is omitted from this public release so published participant codes are not linked to source paths containing day-level dates (see `code/README`).\n- Optode positions (checked on the current files of both variants): every recording carries the same probe coordinates, those of SD.SrcPos / SD.DetPos in the release's Homer .nirs files (SD.SpatialUnit cm), 8 sources and 7 detectors in 3D. The acq-homer SNIRF files store them in centimetres (LengthUnit cm), as in the source; the acq-nirx SNIRF files store the same layout in millimetres (LengthUnit mm); optodes.tsv and coordsystem.json give them in millimetres. They are probe coordinates from the source files, not positions digitised on the participants; no head coordinate frame is stated (coordinate system Other). The release's NIRStar probeInfo.mat files describe the same montage in another frame and are not used.\n## Overview\n- Study (DR-NTU description): hyperscanning fNIRS of parent-child dyads, 29 father-child dyads (18 boys, 11 girls; fathers' mean age 38.07 years, children's 42.21 months) and 36 mother-child dyads (21 boys, 15 girls; mothers' mean age 34.75 years, children's 41.72 months), recorded during a 10-min free-play session with toys; the release also holds data of the dyads' co-viewing of animation clips (video task). Paper: Azhari et al. (2022), Symmetry 14(5):998 (NIRSport, NIRx; 8 sources, 7 detectors, 20 prefrontal channels; 760 and 850 nm; 7.81 Hz).\n- Source release: DR-NTU (Data) doi:10.21979/N9/R7D1UP, version 1.0 (2020-10-21, the only version), CC BY-NC 4.0.\n- This copy: 124 participants (one BIDS subject per person; participants.tsv gives dyad, study, role and source member), 239 SNIRF recordings of 40 channels (20 channels x 2 wavelengths, raw CW amplitude, 7.8125 Hz), each recording converted twice (acq-nirx from the NIRx raw folder, acq-homer from the Homer .nirs copy; see Subject structure). All of them are raw-intensity recordings, so they come from the release's raw archives (F-C_NIRS_Play_Raw.zip, M-C_NIRS_Play_Raw.zip) of the play session; the video co-viewing data of the release are processed OxyHb/DeoxyHb files (F-C_ and M-C_NIRS_Video_OxyHb.zip / _DeoxyHb.zip) and are not converted.\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-NC-4.0 (matching the CC BY-NC 4.0 licence stated on the pinned DR-NTU version 1.0 source record, doi:10.21979/N9/R7D1UP).\n- Ethics approvals recorded in dataset_description.json: The study was conducted according to the guidelines of the Declaration of Helsinki, and approved by the Institutional Review Board (or Ethics Committee) of Nanyang Technological University (protocol code IRB-2018-06-016, 16 June 2018). (exa_primary:https://www.mdpi.com/2073-8994/14/5/998).\n## At a glance\n- 124 participant(s); 239 SNIRF recording(s); task(s): nirs; sampling 7.8125 Hz (conversion is signal-identical; play-only raw fNIRS scope documented in Subject structure and Overview above).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-NC-4.0",
+  "authors": [
+    "Azhari, Atiqah",
+    "Gabrieli, Giulio",
+    "Esposito, Gianluca"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001033",
+  "associated_paper_doi": null,
+  "tasks": [
+    "nirs"
+  ],
+  "sessions": [],
+  "total_files": 239,
+  "size_bytes": 407243321,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 124,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Esposito, Gianluca",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-03T00:19:44.211173+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-02 20:13:19"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001033",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001033",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study was conducted according to the guidelines of the Declaration of Helsinki, and approved by the Institutional Review Board (or Ethics Committee) of Nanyang Technological University (protocol code IRB-2018-06-016, 16 June 2018). (exa_primary:https://www.mdpi.com/2073-8994/14/5/998)"
+  ],
+  "references_and_links": [
+    "https://researchdata.ntu.edu.sg/citation?persistentId=doi:10.21979/N9/R7D1UP",
+    "https://doi.org/10.3390/sym14050998"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://researchdata.ntu.edu.sg/citation?persistentId=doi:10.21979/N9/R7D1UP",
+      "DOI": "10.21979/N9/R7D1UP",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "0738179a14fcb77eb9c5b51b81697ed3c79a4b2532ff15ba2900e7c242c3263e"
+}

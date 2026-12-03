@@ -1,0 +1,94 @@
+{
+  "dataset_id": "nm000551",
+  "name": "NIRS Transfusion data set",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000551-blue)](https://doi.org/10.82901/nemar.nm000551)\n# NIRS Transfusion data set\nSource dataset: \"NIRS Transfusion data set\" (Mendeley Data v1, https://doi.org/10.17632/68g278cx8t.1, CC-BY-4.0). Authors as listed by the source: Kiran Kumar Balegar V.\nAssociated data article: https://doi.org/10.1016/j.dib.2022.108824\nCerebral and splanchnic regional oxygen saturation in stable preterm infants receiving an elective red blood cell transfusion, 1 sample per second.\nThis BIDS-NIRS conversion holds 29 recording(s) from 29 participant label(s). Dataset type: derivative.\n## What the data are\n- One recording per infant: cerebral rSO2 (sheet 'Head') as the SNIRF data channel with label StO2, unit %.\n- Splanchnic rSO2 (sheet 'Abdomen') is kept as a SNIRF aux channel named StO2_splanchnic_abdomen_not_brain.\n- Time is the source's 'Time in sec' shifted to start at the first sample with data; the event time_zero marks the source's time 0 (the transfusion reference; negative times were before it).\n## What was changed in conversion\n- Spreadsheet columns converted to SNIRF; values unchanged; missing samples stay NaN.\n- Leading and trailing rows with no data for an infant are not copied.\n- The 'Abdomen' sheet has its own time column; its values are placed on the 'Head' time base by exact time stamp (no interpolation); abdomen times absent from the Head sheet are not copied.\n## Not stated by the source (left n/a, NaN or nominal)\n- Device and wavelengths: probe/wavelengths is [0, 0], a placeholder required by readers.\n- Optode positions (NaN).\n## Reading the files\nStO2 has no channel type in released MNE (1.13.2), which cannot open these files; mne-python PR #14608 reads them as misc. h5py or pysnirf2 read them directly.\n## Ethics\nEthics statement, verbatim from Europe PMC full text PMC9803924 (doi:10.1016/j.dib.2022.108824, Data in Brief data article for this dataset), section Ethics Statements:\n> The study protocol, including parental consent, was approved by the human research ethics committee, Nepean Blue Mountain Local Health Committee (Approval number: Study 12/67 - HREC/12/NEPEAN/148).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Kiran Kumar Balegar V"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000551",
+  "associated_paper_doi": null,
+  "tasks": [
+    "transfusion"
+  ],
+  "sessions": [],
+  "total_files": 29,
+  "size_bytes": 110175173,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 29,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Kiran Kumar Balegar V",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-03T00:18:22.707974+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-02 14:03:24"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000551",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000551",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Mendeley Data v1 dataset (Balegar V, K. K., 'NIRS Transfusion data set', https://doi.org/10.17632/68g278cx8t.1, CC-BY-4.0) and the associated Data in Brief article (https://doi.org/10.1016/j.dib.2022.108824).",
+  "ethics_approvals": [
+    "The study protocol, including parental consent, was approved by the human research ethics committee, Nepean Blue Mountain Local Health Committee (Approval number: Study 12/67 - HREC/12/NEPEAN/148)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17632/68g278cx8t.1",
+    "https://doi.org/10.1016/j.dib.2022.108824"
+  ],
+  "generated_by": [
+    {
+      "Name": "Original authors / acquisition device",
+      "Description": "Regional oxygen saturation (rSO2) values computed by the NIRS oximeter, as published in the source spreadsheet."
+    },
+    {
+      "Name": "nemar-digestion-framework fNIRS intake round 2 (claude-fnirs-intake2)",
+      "Description": "Format conversion of the per-infant spreadsheet columns to SNIRF; values unchanged."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.17632/68g278cx8t.1",
+      "DOI": "10.17632/68g278cx8t.1"
+    }
+  ],
+  "ingestion_fingerprint": "4fba3a2936aea2fbe0dc3d20a38037de806dd33af498551abc19647741b312cc"
+}

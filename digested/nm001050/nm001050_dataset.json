@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001050",
+  "name": "Neural Reorganisation of Dialect Perception in Four- and Six-Month-Old Infants [data]",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001050-blue)](https://doi.org/10.82901/nemar.nm001050)\n# Neural Reorganisation of Dialect Perception in Four- and Six-Month-Old Infants [data]\nBIDS-formatted FNIRS dataset prepared for open release on NEMAR under **CC-BY-4.0**.\n## Source & Attribution\n- **Source URL:** https://heidata.uni-heidelberg.de/dataset.xhtml?persistentId=doi:10.11588/data/A8SP7X\n- **Source DOI:** 10.11588/data/a8sp7x\n- **License:** CC-BY-4.0\n## Ethics Approval\n> The study protocol was reviewed and approved by the Ethics Committee of the Institute of Psychology of the Czech Academy of Sciences (approval reference number PSU-538/Brno/2024, dated June 3, 2024). All procedures performed in this study were conducted in accordance with the relevant laws, institutional guidelines, and the ethical standards outlined in the Declaration of Helsinki. (elsevier_xml:10.1016/j.neuroimage.2026.122006)\n## Structure of this copy (version 1.0.2, 2026-11-28)\n- One subject per infant of the source release: `sub-<NNN>` is the infant code that starts the source file name (02_fNIRS_rawData/<age>/<NNN>_dial_<age>_mono_<date>.snirf), zero-padded to three digits.\n- `ses-4m` and `ses-6m`: the recording at four and at six months (source folders 4m and 6m). 37 infants, 73 recordings; 36 infants have both sessions.\n- The acquisition dates in the source file names are not included in this copy.\n- Up to version 1.0.1 each recording was a separate subject (sub-02 to sub-74). Files were renamed only, after each was matched to its source file by content; signal files are unchanged. The SubjectID tag inside each SNIRF file still holds the old label and should be ignored.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "W\u00fcstenberg, Torsten",
+    "Paillereau, Nikola"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001050",
+  "associated_paper_doi": null,
+  "tasks": [
+    "dialect"
+  ],
+  "sessions": [
+    "4m",
+    "6m"
+  ],
+  "total_files": 73,
+  "size_bytes": 61030845,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 37,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Paillereau, Nikola",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-03T00:21:51.349567+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-02 15:07:23"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001050",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001050",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study protocol was reviewed and approved by the Ethics Committee of the Institute of Psychology of the Czech Academy of Sciences (approval reference number PSU-538/Brno/2024, dated June 3, 2024). All procedures performed in this study were conducted in accordance with the relevant laws, institutional guidelines, and the ethical standards outlined in the Declaration of Helsinki. (elsevier_xml:10.1016/j.neuroimage.2026.122006)"
+  ],
+  "references_and_links": [
+    "https://heidata.uni-heidelberg.de/dataset.xhtml?persistentId=doi:10.11588/data/A8SP7X",
+    "https://doi.org/10.1016/j.neuroimage.2026.122006"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://heidata.uni-heidelberg.de/dataset.xhtml?persistentId=doi:10.11588/data/A8SP7X",
+      "DOI": "doi:10.11588/data/a8sp7x"
+    }
+  ],
+  "ingestion_fingerprint": "d9cc58ebe40fce2453fc57269928cf758342cabe74cd32adae0dc340df0a451a"
+}

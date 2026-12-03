@@ -1,0 +1,84 @@
+{
+  "dataset_id": "nm001026",
+  "name": "Viewing videos of different Social Relationship interactions: fNIRS and Social Relationship Data",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001026-blue)](https://doi.org/10.82901/nemar.nm001026)\n# Viewing videos of different Social Relationship interactions: fNIRS and Social Relationship Data\nBIDS-formatted FNIRS dataset prepared for open release on NEMAR under **CC-BY-NC-4.0**.\n## Citation and contact\nEsposito, Gianluca. \"Viewing videos of different Social Relationship interactions: fNIRS and Social Relationship Data\". https://researchdata.ntu.edu.sg/citation?persistentId=doi:10.21979/N9/TSVWRR. This deposit is a signal-identical BIDS conversion of that release.\n## Source & Attribution\n- **Source URL:** https://researchdata.ntu.edu.sg/citation?persistentId=doi:10.21979/N9/TSVWRR\n- **Source DOI:** 10.21979/n9/tsvwrr\n- **License:** CC-BY-NC-4.0\n## Ethics Approval\n> The study was approved by the ethics committee and informed consent was obtained from all participants prior to the study. Ethics Statement The studies involving human participants were reviewed and approved by the Nanyang Technological University, Psychology Program, Ethics Committee. (europepmc:PMC7108494 (doi:10.3389/fpsyg.2020.00490))\n## SNIRF container notes\n- All 69 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.\n## Optode positions\n- The recording files now carry 3D optode positions (SNIRF probe/sourcePos3D and detectorPos3D, millimetres) and optodes.tsv lists the same coordinates.\n- Source: the NIRStar `*_probeInfo.mat` files of the release (NTU DR-NTU Dataverse doi:10.21979/N9/TSVWRR, one *_probeInfo.mat per participant archive; fields probeInfo.probes.coords_s3 and coords_d3; the files do not name the head model). All 70 probeInfo files of the release hold the same optode coordinates (8 sources, 7 detectors), so one layout is used for every recording.\n- These are template positions of the cap layout on a standard head model written by the acquisition software. They were not digitised per participant. The probeInfo files carry no unit field; the values are centimetres (the convention of this NIRx format, as read by MNE-Python's NIRx reader, and the only reading under which the distances match the nominal values of the NIRStar headers) and are written here in millimetres. coordsystem.json says Other because the files do not state the exact template variant or coordinate frame.\n- Source-detector distances computed from these positions: 25.6-46.8 mm for the regular channels (the NIRStar headers give nominal 30 mm).\n- The 2D layout coordinates of probeInfo (coords_s2/coords_d2, unitless drawing coordinates) are not converted.\n## Structure of this copy (revised 2026-11-28)\n- One subject per participant archive of the source release: `sub-<NN>` is the archive `3Love_<N>.zip` (participants.tsv, column source_id).\n- An earlier revision of this copy filed all recordings under a single subject `sub-2016` (the year in the NIRx file names was read as a subject number). Files were renamed; signal files are unchanged.\n- Each recording was matched to its source archive by content (number of samples and per-channel means of the first 1000 samples of the NIRx .wl1/.wl2 files).\n- Removed `sub-2016_task-nirs_run-677_nirs.snirf`: the source archive 3Love_65.zip stores the same NIRx recording twice (top level and a sub-folder); it is kept once.\n- The SNIRF files were not rewritten when the subjects were relabelled: the `SubjectID` tag inside each SNIRF file still holds the old label and should be ignored.\n- Missing samples in the source NIRx files are kept as NaN.\n## Overview\n- Study (DR-NTU description; Azhari et al. 2020, doi:10.3389/fpsyg.2020.00490): adults watched three 60-s mute video clips of a male-female pair eating, exercising or baking together. Before each clip they were told whether the pair were friends, siblings or romantic partners; the clip order was the same for everyone and only the relationship labels changed. A 30-s fixation cross preceded the first clip and separated the clips. Prefrontal activity was recorded with a NIRSport (NIRx; 8 sources, 7 detectors, 20 channels; 760 and 850 nm; 7.81 Hz).\n- Cohort (aggregate, paper): 69 adults, 44 women and 25 men, mean age about 21 years.\n- Source release: DR-NTU (Data) doi:10.21979/N9/TSVWRR, version 3.1 (2020-05-18), CC BY-NC 4.0. It lists 69 public recording archives (3Love_<N>.zip), three restricted stimulus videos (3Love_Stimuli 1-3.mp4) and 6 other public files (2 tables, 2 documents, 1 image, 1 text file).\n- What was converted: the NIRx recordings of the 69 public archives, one BIDS subject per archive (sub-<NN> = 3Love_<N>.zip; participants.tsv column source_id), task videoviewing: 69 SNIRF files with 40 channels each (20 channels x 2 wavelengths, raw CW amplitude; 7.8125 Hz in 66 files, 15.625 Hz in 3) and template optode positions (see Optode positions).\n- What was excluded: the three restricted stimulus videos are not in this copy and are not redistributed; the other public files of the release are not converted and stay at the source.\n## Licence and ethics status (2026-12-01)\n- Licence recorded for this deposit: CC-BY-NC-4.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).\n- Ethics approvals recorded in dataset_description.json: The study was approved by the ethics committee and informed consent was obtained from all participants prior to the study. Ethics Statement The studies involving human participants were reviewed and approved by the Nanyang Technological University, Psychology Program, Ethics Committee. (europepmc:PMC7108494 (doi:10.3389/fpsyg.2020.00490)).\n## At a glance\n- 69 participant(s); 69 SNIRF recording(s); task(s): videoviewing; device (sidecar): NIRx Medizintechnik GmbH NIRSport 8x8; sampling 7.8125 Hz (conversion is signal-identical; details in Conversion below).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-NC-4.0",
+  "authors": [
+    "Esposito, Gianluca"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001026",
+  "associated_paper_doi": null,
+  "tasks": [
+    "videoviewing"
+  ],
+  "sessions": [],
+  "total_files": 69,
+  "size_bytes": 89886098,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 69,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Esposito, Gianluca",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-03T00:19:11.148575+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-02 23:07:13"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001026",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001026",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study was approved by the ethics committee and informed consent was obtained from all participants prior to the study. Ethics Statement The studies involving human participants were reviewed and approved by the Nanyang Technological University, Psychology Program, Ethics Committee. (europepmc:PMC7108494 (doi:10.3389/fpsyg.2020.00490))"
+  ],
+  "references_and_links": [
+    "https://researchdata.ntu.edu.sg/citation?persistentId=doi:10.21979/N9/TSVWRR",
+    "https://doi.org/10.3389/fpsyg.2020.00490"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://researchdata.ntu.edu.sg/citation?persistentId=doi:10.21979/N9/TSVWRR",
+      "DOI": "10.21979/n9/tsvwrr",
+      "Version": "3.1"
+    }
+  ],
+  "ingestion_fingerprint": "ac7aa2052313323ef0cc145b2ea2e299ace99a60113d3d5b6a7d54afa40c5477"
+}

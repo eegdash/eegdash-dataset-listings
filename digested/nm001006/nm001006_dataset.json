@@ -1,0 +1,120 @@
+{
+  "dataset_id": "nm001006",
+  "name": "Perceived Mental Workload Detection using Multimodal Physiological Data - Deep Learning, GitHub Linked",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001006-blue)](https://doi.org/10.82901/nemar.nm001006)\n# Perceived Mental Workload Detection using Multimodal Physiological Data - Deep Learning, GitHub Linked\nBIDS-formatted FNIRS dataset prepared for open release on NEMAR under **CC0-1.0**.\n## Dataset type: derivative\n- dataset_description.json says DatasetType \"derivative\" because the release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes, not measured light intensities. The values are those of the release, unchanged.\n- Processing not described by the source: neither the repository record nor the files of the release say how these values were produced from the measured intensities.\n## Citation and contact\nTenzing Dolmans, Mannes Poel, Jan-Willem van 't Klooster, Bernard P. Veldkamp. \"Perceived Mental Workload Detection using Multimodal Physiological Data - Deep Learning, GitHub Linked\". 4TU.ResearchData, version 1, https://doi.org/10.4121/12932801.v1 (https://data.4tu.nl/articles/_/12932801/1). This deposit is a signal-identical BIDS conversion of that CC0 release.\n## Source & Attribution\n- **Source URL:** https://data.4tu.nl/articles/_/12932801/1\n- **Source DOI:** 10.4121/12932801.v1 (https://doi.org/10.4121/12932801.v1, version 1)\n- **License:** CC0-1.0\n## Ethics Approval\n> The studies involving human participants were reviewed and approved by University of Twente Behavioural, Management and Social Sciences Ethics Committee. The patients/participants provided their written informed consent to participate in this study. (europepmc:PMC7829255 (doi:10.3389/fnhum.2020.609096))\n## SNIRF container notes\n- `/nirs/probe/wavelengths` holds `[0, 0]`. The source does not state the wavelengths. The two zeros are a placeholder, not acquisition values; they are present only because some readers (for example `mne.io.read_raw_snirf`) require the field before they open a file of concentrations.\n- HbO and HbR are in `/nirs/data1`, ordered by source-detector pair. No value was changed.\n- Optode positions are not given by the source and are stored as NaN in the SNIRF probe.\n- All 22 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.\n## Overview\n- Study: mental workload while solving logic puzzles. The data were collected in June/July 2020 in the Behavioural, Management and Social Sciences Lab of the University of Twente (source README). Participants solved up to five zebra puzzles (verbal logic puzzles) in random order within one hour and rated each puzzle's difficulty from 1 to 7 (paper doi:10.3389/fnhum.2020.609096).\n- Recording: four modalities were streamed with LabStreamingLayer and saved by LabRecorder as one XDF file per participant: fNIRS (Artinis Brite24; 27 channels from 10 transmitters and 8 receivers; 756 and 853 nm; 10 Hz), photoplethysmography and galvanic skin response (Shimmer3 GSR+, 256 Hz) and eye tracking (Tobii Pro X3-120, 120 Hz). The fNIRS stream holds oxygenated (O2Hb) and deoxygenated (HHb) haemoglobin values computed by the acquisition software (paper: Beer-Lambert modified optical densities).\n- Cohort (aggregate): 22 participants. The paper reports 23 recorded (11 male, 12 female; mean age 24.7, range 20-57 years), one excluded for poor data quality. participants.tsv: Gender 10 F, 9 M, 3 n/a; Age given for 19 (20-57 years).\n- Source release: 4TU.ResearchData doi:10.4121/12932801.v1, version 1 (CC0): Data.rar, with the raw recordings (folder all/: one XDF file per participant with all streams and markers), marker files, per-participant epoch csv files, TFRecord files and weights, and README.md. These raw recordings are not part of this deposit.\n- This deposit: only the fNIRS signals, as 22 SNIRF files (sub-<NN>/nirs/sub-<NN>_task-nirs_nirs.snirf), each with 54 channels (27 channels x HbO and HbR; BIDS types NIRSCWHBO and NIRSCWHBR), sampled at about 10.02 Hz (from each file's time vector), with channels.tsv, events.tsv, optodes.tsv (no positions) and coordsystem.json. PPG, GSR and eye tracking are not included.\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC0-1.0 (matching the CC0 licence confirmed on the 4TU.ResearchData version 1 source record, doi:10.4121/12932801.v1).\n- Ethics approvals recorded in dataset_description.json: The studies involving human participants were reviewed and approved by University of Twente Behavioural, Management and Social Sciences Ethics Committee. The patients/participants provided their written informed consent to participate in this study. (europepmc:PMC7829255 (doi:10.3389/fnhum.2020.609096)).\n## At a glance\n- 22 participant(s); 22 SNIRF recording(s); task(s): nirs; device (sidecar): Artinis Medical Systems B.V.; sampling 10.0247 Hz (conversion is signal-identical; see SNIRF container notes and Overview above).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Tenzing Dolmans",
+    "Mannes Poel",
+    "Jan-Willem van 't Klooster",
+    "Bernard P. Veldkamp"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001006",
+  "associated_paper_doi": null,
+  "tasks": [
+    "nirs"
+  ],
+  "sessions": [],
+  "total_files": 22,
+  "size_bytes": 336729421,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 22,
+    "ages": [
+      21,
+      20,
+      22,
+      20,
+      24,
+      24,
+      21,
+      22,
+      57,
+      55,
+      22,
+      26,
+      20,
+      21,
+      22,
+      21,
+      21,
+      20,
+      22
+    ],
+    "age_min": 20,
+    "age_max": 57,
+    "age_mean": 25.31578947368421,
+    "species": null,
+    "sex_distribution": {
+      "f": 10,
+      "m": 9
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Bernard P. Veldkamp",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-03T00:18:43.983969+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-02 19:04:29"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001006",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001006",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The studies involving human participants were reviewed and approved by University of Twente Behavioural, Management and Social Sciences Ethics Committee. The patients/participants provided their written informed consent to participate in this study. (europepmc:PMC7829255 (doi:10.3389/fnhum.2020.609096))"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.4121/12932801.v1",
+    "https://data.4tu.nl/articles/_/12932801/1",
+    "https://doi.org/10.3389/fnhum.2020.609096"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. Processing not described by the source: neither the repository record nor the files of the release say how these values were produced from the measured intensities."
+    },
+    {
+      "Name": "nemar-digestion-framework fNIRS converter",
+      "Description": "Conversion of the public release to BIDS-NIRS (SNIRF); no signal processing added."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://data.4tu.nl/articles/_/12932801/1",
+      "DOI": "10.4121/12932801.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "7bb98ff9d35bf023f9c8751e8da66000da78fc275d7cf5ae15f27242430753f4"
+}

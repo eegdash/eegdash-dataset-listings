@@ -1,0 +1,100 @@
+{
+  "dataset_id": "nm001001",
+  "name": "Criteria for defining interictal epileptiform discharges in EEG: a clinical validation study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001001-blue)](https://doi.org/10.82901/nemar.nm001001)\n# Criteria for defining interictal epileptiform discharges in EEG: a clinical validation study\n## What this dataset is\nThis BIDS dataset contains 100 anonymized routine clinical scalp EEG excerpts (11.0-14.0 s each, 500 Hz, 20-26 channels) from 100 patients (`sub-01` through `sub-100`), released on Dryad as supplementary data for Kural et al. (2020, *Neurology*). The recordings were used by seven clinical neurophysiologists to validate the six sensor-space criteria of the International Federation of Clinical Neurophysiology (IFCN) and a source-space method for identifying interictal epileptiform discharges (IEDs).\n## Source and license\n- Source record: https://doi.org/10.5061/dryad.xsj3tx99w (Dryad, `doi:10.5061/dryad.xsj3tx99w`)\n- License on the source record: CC0-1.0\n- Primary publication: Kural MA, Duez L, Sejer Hansen V, Larsson PG, Rampp S, Schulz R, Tankisi H, Wennberg R, Bibby BM, Scherg M, Beniczky S. *Criteria for defining interictal epileptiform discharges in EEG: a clinical validation study.* Neurology (2020), https://doi.org/10.1212/WNL.0000000000009439 (PMC7526669)\n## Contents\n- Participants: 100 (`sub-01` through `sub-100`).\n- Recordings: 100 continuous scalp EEG BrainVision recordings (`sub-<NN>/eeg/sub-<NN>_task-clinical_eeg.{vhdr,vmrk,eeg}`), 1 per participant, 11.00-14.00 s each (0.351 h total).\n- Sampling rate: 500 Hz (`PowerLineFrequency`: 50 Hz; sidecar `Manufacturer`: Brain Products).\n- Channels: 26 channels (25 scalp `EEG` + 1 `ECG` channel `P EKG`) in 97 recordings and 20 channels (19 scalp `EEG` + 1 `ECG` channel `P EKG`) in 3 recordings (2,482 `EEG` + 100 `ECG` = 2,582 channels total, units `uV`, standard 10-20 / IFCN inferior temporal scalp labels `E FP1-Ref`, `E FP2-Ref`, etc.).\n- Events: 100 `*_events.tsv` files preserving EDF annotation markers (predominantly `Marker: Annotation` and `Marker: Review Progress`).\n## Conversion\nThe 100 source EDF files from Dryad were converted to BrainVision format using MNE-BIDS 0.20.0 without altering signal values or sampling rate (500 Hz, units `uV`), and organized under BIDS scalp `eeg/` (`task-clinical`). EDF annotations were exported to `*_events.tsv` and BrainVision `.vmrk` markers verbatim. Channels exhibiting held or clipped rail samples were flagged `status = bad` in `*_channels.tsv` with quantitative `status_description` entries.\n## Known limitations\n- 3D electrode coordinates and recording reference (`EEGReference`) were not provided in the source EDF files, so `EEGReference` is recorded as `n/a` and no `*_electrodes.tsv` or `*_coordsystem.json` files are included.\n- Participant demographics (`age`, `sex`, `hand`, `weight`, `height` in `participants.tsv`) are `n/a` (not included in the Dryad release).\n- Per-recording clinical diagnosis and expert rater scores are described in the published article and Dryad metadata rather than in BIDS tables.\n## Ethics\n> The regional ethics committee reviewed and cleared this project, in which only deidentified patient data were collected. According to Danish regulations, this study did not need written informed consent from the patients because it involved a retrospective analysis of anonymized data. The study was registered in ClinicalTrials.gov (Unique Protocol ID: CIED; identifier: NCT03533374).\nSource: Kural et al. (2020), *Neurology*, https://doi.org/10.1212/WNL.0000000000009439 (Europe PMC PMC7526669, section \"Standard protocol approvals, registrations, and patient consents\").\n## Citation and contact\nMustafa Aykut Kural, Lene Duez, Vibeke Sejer Hansen, P\u00e5l Gunnar Larsson, Stefan Rampp, Reinhard Schulz, Hatice Tankisi, Richard Wennberg, Bo Bibby, Michael Scherg, Sandor Beniczky. \"Criteria for defining interictal epileptiform discharges in EEG: a clinical validation study\". Dryad, https://doi.org/10.5061/dryad.xsj3tx99w, and *Neurology* (2020), https://doi.org/10.1212/WNL.0000000000009439.\nSoftware references:\n- Appelhoff et al. (2019), MNE-BIDS, *Journal of Open Source Software* 4:1896, https://doi.org/10.21105/joss.01896\n- Pernet et al. (2019), EEG-BIDS, *Scientific Data* 6:103, https://doi.org/10.1038/s41597-019-0104-8\n## At a glance\n- 100 participant(s); 100 scalp EEG BrainVision recording(s); 500 Hz; 20-26 channels (19-25 EEG + 1 ECG); task(s): clinical (conversion is signal-identical; details in Conversion above).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Mustafa Aykut Kural",
+    "Lene Duez",
+    "Vibeke Sejer Hansen",
+    "P\u00e5l Gunnar Larsson",
+    "Stefan Rampp",
+    "Reinhard Schulz",
+    "Hatice Tankisi",
+    "Richard Wennberg",
+    "Bo Bibby",
+    "Michael Scherg",
+    "Sandor Beniczky"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001001",
+  "associated_paper_doi": null,
+  "tasks": [
+    "clinical"
+  ],
+  "sessions": [],
+  "total_files": 100,
+  "size_bytes": 65857239,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 100,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Sandor Beniczky",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-03T00:18:42.954359+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-02 21:02:35"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001001",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001001",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The regional ethics committee reviewed and cleared this project, in which only deidentified patient data were collected. According to Danish regulations, this study did not need written informed consent from the patients because it involved a retrospective analysis of anonymized data. The study was registered in ClinicalTrials.gov (Unique Protocol ID: CIED; identifier: NCT03533374). (europepmc:PMC7526669 (doi:10.1212/WNL.0000000000009439))"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5061/dryad.xsj3tx99w",
+    "https://doi.org/10.1212/WNL.0000000000009439"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5061/dryad.xsj3tx99w",
+      "DOI": "10.5061/dryad.xsj3tx99w"
+    }
+  ],
+  "ingestion_fingerprint": "eee725e62a699f9078b845863bbe12577302cde9048cb305a17df8e242a8c2bb"
+}

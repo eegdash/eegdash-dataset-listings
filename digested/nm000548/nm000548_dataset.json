@@ -1,0 +1,100 @@
+{
+  "dataset_id": "nm000548",
+  "name": "Towards comprehensive multimodal neuromonitoring of surrogates of cerebral autoregulation in traumatic brain injury: insights from a hyperventilation protocol",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000548-blue)](https://doi.org/10.82901/nemar.nm000548)\n# Towards comprehensive multimodal neuromonitoring of surrogates of cerebral autoregulation in traumatic brain injury: insights from a hyperventilation protocol\nSource: doi:10.5281/zenodo.22133950 (CC-BY-4.0). Authors as listed by the source: Susanna Tagliabue, Turgut Durduran.\nReferences: https://doi.org/10.1117/1.nph.13.3.035010\nTwo neurocritical-care patients: tissue oxygen saturation (time-resolved NIRS), blood flow index (diffuse correlation spectroscopy), ICP, MABP and CPP in 5-s bins.\nThis BIDS-NIRS conversion holds 2 recording(s) from 2 participant label(s). Dataset type: derivative.\n## What the data are\n- Data channels: StO2 left/right (label StO2). Aux channels: BFI_left, BFI_right, ICP, MABP, CPP as given.\n- Time: the 'LCtimebin' column shifted to start at 0. Events: segments of the upstream 'Protocol' column.\n- participants.tsv age and sex come from the source's subject_by_subject_demographic_info.csv.\n## What was changed in conversion\n- CSV converted to SNIRF; values unchanged; NaN stays NaN.\n## Not stated by the source (left n/a, NaN or nominal)\n- Units of each column.\n- Wavelengths: probe/wavelengths is [0, 0], a placeholder.\n- Optode positions (NaN).\n## Reading the files\nStO2 has no channel type in released MNE (1.13.2), which cannot open these files; mne-python PR #14608 reads them as misc.\n## Ethics\nEthics statement, verbatim from pmc_html:PMC13585468 (doi:10.1117/1.nph.13.3.035010):\n> The clinical research ethics committee of the hospital (ACU-AT-203/2012-3531) has reviewed and approved the study protocol, which complied with the Declaration of Helsinki. World Medical Association, \u201cWorld Medical Association Declaration of Helsinki: ethical principles for medical research involving human subjects,\u201d JAMA 310(20), 2191\u20132194 (2013).\n## Citation and contact\nSusanna Tagliabue, Turgut Durduran. \"Towards comprehensive multimodal neuromonitoring of surrogates of cerebral autoregulation in traumatic brain injury: insights from a hyperventilation protocol\". https://zenodo.org/records/22133950. This deposit is a signal-identical BIDS conversion of that release.\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-4.0. (verified open license matching the upstream source record).\n- Ethics approvals recorded in dataset_description.json: The clinical research ethics committee of the hospital (ACU-AT-203/2012-3531) has reviewed and approved the study protocol, which complied with the Declaration of Helsinki. World Medical Association, \u201cWorld Medical Association Declaration of Helsinki: ethical principles for medical research involving human subjects,\u201d JAMA 310(20), 2191\u20132194 (2013).\n## At a glance\n- 2 participant(s); 2 SNIRF recording(s); task(s): monitoring; device (sidecar): n/a; sampling 0.2 Hz (signal-identical BIDS conversion).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Susanna Tagliabue",
+    "Turgut Durduran"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000548",
+  "associated_paper_doi": null,
+  "tasks": [
+    "monitoring"
+  ],
+  "sessions": [],
+  "total_files": 2,
+  "size_bytes": 297445,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 2,
+    "ages": [
+      23,
+      16
+    ],
+    "age_min": 16,
+    "age_max": 23,
+    "age_mean": 19.5,
+    "species": null,
+    "sex_distribution": {
+      "m": 1,
+      "f": 1
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Turgut Durduran",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-03T00:18:20.651551+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-02 21:03:47"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000548",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000548",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Susanna Tagliabue, Turgut Durduran. \"Towards comprehensive multimodal neuromonitoring of surrogates of cerebral autoregulation in traumatic brain injury: insights from a hyperventilation protocol\". https://zenodo.org/records/22133950, and this NEMAR deposit.",
+  "ethics_approvals": [
+    "The clinical research ethics committee of the hospital (ACU-AT-203/2012-3531) has reviewed and approved the study protocol, which complied with the Declaration of Helsinki. World Medical Association, \u201cWorld Medical Association Declaration of Helsinki: ethical principles for medical research involving human subjects,\u201d JAMA 310(20), 2191\u20132194 (2013)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1117/1.nph.13.3.035010"
+  ],
+  "generated_by": [
+    {
+      "Name": "Original authors / acquisition device",
+      "Description": "5-s binned traces computed by the authors (files hemodynamics_binned_data_id*.csv)."
+    },
+    {
+      "Name": "nemar-digestion-framework fNIRS intake round 2 (claude-fnirs-intake2)",
+      "Description": "Format conversion of the per-patient binned CSVs to SNIRF; values unchanged."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/22133950",
+      "DOI": "10.5281/zenodo.22133950"
+    }
+  ],
+  "ingestion_fingerprint": "a85ff04ba9b8cd8d11bad593b30de790d8ed399c158429936203cbaf4ea1704d"
+}

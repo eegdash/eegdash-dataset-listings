@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001029",
+  "name": "Replication Data for: Remove electrical stimulus artifact in local field potential recorded from subthalamic nucleus by using manifold denoising",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001029-blue)](https://doi.org/10.82901/nemar.nm001029)\n# Replication Data for: Remove electrical stimulus artifact in local field potential recorded from subthalamic nucleus by using manifold denoising\n## What this dataset is\nSemi-realistic subthalamic nucleus (STN) local field potential (LFP) benchmark dataset from 5 patients with advanced Parkinson's disease undergoing bilateral STN deep brain stimulation (DBS) lead implantation at Chang Gung Memorial Hospital (`sub-01` through `sub-05`), released on Harvard Dataverse (Version 1.0) with Liu et al. (2024, *Journal of Neuroscience Methods*, doi:10.1016/j.jneumeth.2023.110038) to validate the SMARTA manifold-denoising electrical stimulus artifact removal algorithm.\nEach ~60 s recording pairs two bipolar STN LFP channels sampled at 22,000 Hz: `STN_bipolar_orig` (base human STN LFP recorded without stimulation, source variable `x_ori`) and `STN_bipolar_stim` (semi-realistic DBS-contaminated LFP, source variable `x_add`, formed by adding electrical stimulation artifacts recorded in an agar brain phantom during the 10-50 s interval).\n## Source and license\n- Source record: https://dataverse.harvard.edu/citation?persistentId=doi:10.7910/DVN/BN1PIR (Harvard Dataverse, Version 1.0, `doi:10.7910/DVN/BN1PIR`)\n- License on the source record: CC0-1.0\n- Primary publication: Liu T-C et al. *Removal of electrical stimulus artifact in local field potential recorded from subthalamic nucleus by using manifold denoising.* Journal of Neuroscience Methods (2024), https://doi.org/10.1016/j.jneumeth.2023.110038\n## Contents\n- Participants: 5 (`sub-01` through `sub-05`).\n- Sessions and runs: 45 continuous BrainVision recordings (`ieeg/`), organized as 5 participants x 3 sessions (`ses-01`, `ses-02`, `ses-03`) x 3 runs (`run-01`, `run-02`, `run-03`), task `dbsstim`, ~60.00-60.01 s each (0.750 h total).\n- Sampling rate: 22,000 Hz (`PowerLineFrequency` 50 Hz; `iEEGReference`: `bipolar`).\n- Channels: 2 channels per recording (`STN_bipolar_orig` and `STN_bipolar_stim`; 90 channels across all runs; typed `SEEG`, units `uV`).\n## Conversion\nEach source MATLAB `.mat` file (`semiReal_bipolar_Iter_*.mat`, containing `x_ori`, `x_add`, and `fs`) was converted without filtering, resampling, or rescaling into a 2-channel continuous BrainVision file (`STN_bipolar_orig` from `x_ori`, `STN_bipolar_stim` from `x_add`) at 22,000 Hz. The source PDF (`Description of dataset.pdf`) is not redistributed in this deposit and remains available on Harvard Dataverse.\n## Known limitations\n- Semi-realistic benchmark data: `STN_bipolar_stim` contains agar-phantom electrical stimulation artifacts superimposed onto human resting STN LFP between 10 s and 50 s of each ~60 s recording.\n- No `*_events.tsv` files are included (stimulation window timing is described in the Dataverse notes rather than stored as discrete markers).\n- Electrode coordinates (`*_electrodes.tsv` / `*_coordsystem.json`) are not provided by the source (`n/a`).\n- `participants.tsv` lists `participant_id` only; clinical details are reported in Table 1 of the published article.\n## Ethics\n> Five patients undergoing bilateral STN DBS implantation for the treatment of advanced PD were recruited (CGMH-IRB No. 202300360B0). Clinical details of those patients are presented in Table 1. The details of the surgical procedures have been described in Chen et al. (2021). All such procedures were performed at Chang Gung Memorial Hospital, Linkou, Taoyuan, Taiwan, between 2020 and 2021.\nSource: Liu et al. (2024), *Journal of Neuroscience Methods*, https://doi.org/10.1016/j.jneumeth.2023.110038.\n## Citation and contact\nLiu, Tzu-chi. \"Replication Data for: Remove electrical stimulus artifact in local field potential recorded from subthalamic nucleus by using manifold denoising\". Harvard Dataverse, Version 1.0, https://dataverse.harvard.edu/citation?persistentId=doi:10.7910/DVN/BN1PIR, and *Journal of Neuroscience Methods* (2024), https://doi.org/10.1016/j.jneumeth.2023.110038.\n## At a glance\n- 5 participant(s); 15 sessions; 45 BrainVision recording(s); 2 bipolar channels at 22,000 Hz; 0.750 h total; task(s): dbsstim (conversion is signal-identical; details in Conversion above).",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Liu, Tzu-chi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001029",
+  "associated_paper_doi": null,
+  "tasks": [
+    "dbsstim"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03"
+  ],
+  "total_files": 45,
+  "size_bytes": 475290273,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 5,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Liu, Tzu-chi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-03T00:19:28.165958+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-02 17:24:06"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001029",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001029",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Five patients undergoing bilateral STN DBS implantation for the treatment of advanced PD were recruited (CGMH-IRB No. 202300360B0). Clinical details of those patients are presented in Table 1. The details of the surgical procedures have been described in Chen et al. (2021). All such procedures were performed at Chang Gung Memorial Hospital, Linkou, Taoyuan, Taiwan, between 2020 and 2021. (elsevier_xml:10.1016/j.jneumeth.2023.110038)"
+  ],
+  "references_and_links": [
+    "https://dataverse.harvard.edu/citation?persistentId=doi:10.7910/DVN/BN1PIR",
+    "https://doi.org/10.1016/j.jneumeth.2023.110038"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://dataverse.harvard.edu/citation?persistentId=doi:10.7910/DVN/BN1PIR",
+      "DOI": "10.7910/dvn/bn1pir",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "5b82a82179249276dc6d51a22db1b3f675fb44a32483ac87e4ee1e3de5716479"
+}

@@ -1,0 +1,91 @@
+{
+  "dataset_id": "nm000577",
+  "name": "Differentiating filter-induced oscillations from physiological stimulation-evoked potentials in intracranial recordings",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000577-blue)](https://doi.org/10.82901/nemar.nm000577)\n# Differentiating filter-induced oscillations from physiological stimulation-evoked potentials in intracranial recordings\n18 patients, 26 recordings (0.45 h) at 10 kHz, one channel each, from the globus pallidus internus (`acq-gpi`,\npatients p11-p18), subthalamic nucleus (`acq-stn`, p1-p5) and a white-matter tract target (`acq-wmt`, p6-p10), released as single-column\nCSV files `<loc>/p<patient>_s<site>_<loc>.csv` (column `Values`, \"voltage readouts only\"; sampling rate 10 kHz per the Zenodo description).\nSubjects keep the release patient numbers (`sub-pNN`), the site number is the run.\nValues are written unscaled (unit V as released; the amplifier gain is not stated and readouts clip at +-5). Stimulation trains are visible as\nartifacts; the authors' detection code (figure*_analysis.py) is kept in `sourcedata/zenodo-22805379/`. Not in the release: electrode type and\ncoordinates, reference, filters, stimulation parameters per file, participant age/sex, line frequency.\n## Units correction (2026-10)\nThe STN channel was labelled `V` in channels.tsv (the release calls the column \"voltage readouts\"). Read as volts, the median channel standard deviation is about 0.6 V and the readouts clip at +-5. That is the input range of an acquisition device, not a tissue potential: subthalamic LFPs are in the microvolt range. The amplifier gain is not stated in the release, so the true scale cannot be derived. The channel is now labelled `n/a` in channels.tsv. The stored values are unchanged, and relative amplitudes within a recording are unaffected.\nThe release files state no unit: each CSV has the single column header `Values`, and no axis label, comment or string\nin the authors' scripts in `sourcedata/` gives an amplitude unit. \"unit V as released\" above means the stored numbers,\nnot a stated unit.\nAll 26 `.vhdr` headers were updated in version 1.0.1 to declare `n/a` (matching `channels.tsv` and `code/c1014s7_conv_g13.py`), so MNE reads the stored values with scale 1. Receipt: `code/receipts/2026-10-29_vhdr-units-na.md`.\n## Review notes (Oct 2026, fix-all follow-up)\n- BrainVision headers (Oct 2026): the 26 `.vhdr` headers still gave the converter's default unit (V / uV) after channels.tsv\n  `units` was set to n/a; their unit fields now repeat channels.tsv (26 channel lines set to n/a; data unchanged). The headers\n  are plain git text files (the deposited header, verified against its annex key, with only the unit fields changed).\n## Ethics\nUniversity Health Network Research Ethics Board; written informed consent from all participants (Zivkovic et al. 2026, Neuromodulation, doi:10.1016/j.neurom.2026.10.005).\n## Citation and contact\nLuka Zivkovic, Luka Milosevic. \"Differentiating filter-induced oscillations from physiological stimulation-evoked potentials in intracranial recordings\". Zenodo, https://doi.org/10.5281/zenodo.22805379 (CC-BY-4.0); related publication: https://doi.org/10.1016/j.neurom.2026.10.005. This deposit is a signal-identical BIDS conversion of that release.\n## Conversion\n- Converted from Zenodo record 22805379 (`sourcedata/zenodo-22805379/`) via `code/c1014s7_conv_g13.py`: each single-column CSV (`Values` at 10 kHz) is written unscaled as one BrainVision float32 iEEG run (`sub-pNN/ieeg/`), with channel units set to `n/a` in both `.vhdr` headers and `_channels.tsv`.\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-4.0, matching Zenodo record 10.5281/zenodo.22805379 (CC-BY-4.0).\n- Ethics approvals recorded in dataset_description.json: University Health Network Research Ethics Board; written informed consent from all participants (Zivkovic et al. 2026, Neuromodulation, doi:10.1016/j.neurom.2026.10.005).\n## At a glance\n- 18 participant(s); 26 BrainVision iEEG recording(s); task(s): stim; sampling 10000 Hz (conversion is signal-identical; details in Conversion above).",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Luka Zivkovic",
+    "Luka Milosevic"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000577",
+  "associated_paper_doi": null,
+  "tasks": [
+    "stim"
+  ],
+  "sessions": [],
+  "total_files": 26,
+  "size_bytes": 109837117,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 18,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Luka Milosevic",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-03T00:18:22.723747+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-02 21:05:38"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000577",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000577",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite Zivkovic, L. & Milosevic, L. Differentiating filter-induced oscillations from physiological stimulation-evoked potentials in intracranial recordings. Zenodo, https://doi.org/10.5281/zenodo.22805379",
+  "ethics_approvals": [
+    "University Health Network Research Ethics Board; written informed consent from all participants (Zivkovic et al. 2026, Neuromodulation, doi:10.1016/j.neurom.2026.10.005)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.22805379",
+    "https://doi.org/10.1016/j.neurom.2026.10.005"
+  ],
+  "generated_by": [
+    {
+      "Name": "c1014s7_conv_g13.py",
+      "Description": "Each release CSV (one 'Values' column at 10 kHz) written as one BrainVision float32 run, unscaled. Code in code/."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5281/zenodo.22805379",
+      "DOI": "10.5281/zenodo.22805379",
+      "Version": "Zenodo record 22805379 (files as downloaded 2026-10, md5 verified)"
+    }
+  ],
+  "ingestion_fingerprint": "772b135edd981bd771f61d40c0cc93b0b33be8aba65fbf11b542d24108dd50a7"
+}
