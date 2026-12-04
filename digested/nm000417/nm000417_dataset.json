@@ -1,0 +1,119 @@
+{
+  "dataset_id": "nm000417",
+  "name": "Video-EEG Encoding-Decoding Dataset KU Leuven",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000417-blue)](https://doi.org/10.82901/nemar.nm000417)\n# Video-EEG Encoding-Decoding Dataset KU Leuven\nNeural-only open BIDS release; third-party copyrighted stimulus videos (`stimuli/*.mp4`/`*.avi`) and derived video features (`derivatives/video-features/`) were removed prior to public release on NEMAR.\n## Overview\n64-channel EEG plus 4 EOG channels (BioSemi, 2048 Hz) from 19 participants watching 13 muted single-shot YouTube videos (dancing, miming, acrobatics, or magic; 63 min total), plus a 24-minute muted *Mr. Bean* excerpt for 9 participants.\n## Citation and contact\nYuanyuan Yao, Axel Stebner, Tinne Tuytelaars, Simon Geirnaert, Alexander Bertrand. \"Video-EEG Encoding-Decoding Dataset KU Leuven\". https://zenodo.org/records/10512414. This deposit is a signal-identical BIDS conversion of that release.\n## Source & Paper\n- **Primary paper:** Yao, Y., Stebner, A., Tuytelaars, T., Geirnaert, S., & Bertrand, A. (2024). Identifying temporal correlations between natural single-shot videos and EEG signals. *Journal of Neural Engineering*, 21(1), 016018. DOI: [10.1088/1741-2552/ad2333](https://doi.org/10.1088/1741-2552/ad2333)\n- **Source deposit:** Zenodo [10.5281/zenodo.10512414](https://doi.org/10.5281/zenodo.10512414) (CC-BY-4.0).\n- **Conversion:** Converted from the released EEGLAB segments (already aligned to first video frame via photodiode) into BIDS BrainVision format with one task per video (`task-<video id>`, e.g., `task-01Dance1`, `task-MrBean`).\n## Stimuli & Events\n- Third-party copyrighted stimulus videos (`stimuli/*.mp4`) and derived video features (`derivatives/video-features/`) are omitted from this public NEMAR release.\n- Stimulus provenance metadata (YouTube IDs, cut points, duration, frame rate, and checksums) are retained in `stimuli/stimuli.tsv` (columns documented in `stimuli/stimuli.json`).\n- Each `*_events.tsv` contains one `video` row per recording (`onset=0`, `stim_file=n/a`, `stim_onset_s=0`, and `stim_id` referencing `stimuli/stimuli.tsv`).\n## License\n- **License:** CC-BY-4.0 (matching the upstream Zenodo 10512414 neural data deposit). Please cite the primary paper and source deposit listed in `dataset_description.json`.\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The study was approved by the KU Leuven Social and Societal Ethics Committee, and before participating, all participants provided their informed consent by signing a consent form. (Yao et al. 2024, J. Neural Eng.).\n## At a glance\n- 19 participant(s); task(s): 01Dance1, 03Acrob1, 04Magic1, 05Dance2, 06Mime2, 07Acrob2, 08Magic2, 09Dance3, 12Magic3, 13Dance4, 14Mime3, 15Dance5, 16Mime6, MrBean (conversion is signal-identical).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Yuanyuan Yao",
+    "Axel Stebner",
+    "Tinne Tuytelaars",
+    "Simon Geirnaert",
+    "Alexander Bertrand"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000417",
+  "associated_paper_doi": null,
+  "tasks": [
+    "01Dance1",
+    "03Acrob1",
+    "04Magic1",
+    "05Dance2",
+    "06Mime2",
+    "07Acrob2",
+    "08Magic2",
+    "09Dance3",
+    "12Magic3",
+    "13Dance4",
+    "14Mime3",
+    "15Dance5",
+    "16Mime6",
+    "MrBean"
+  ],
+  "sessions": [],
+  "total_files": 256,
+  "size_bytes": 47727033752,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 19,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Alexander Bertrand",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-04T03:12:12.934413+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-04 02:15:40"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000417",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv",
+      "task-01Dance1_events.json",
+      "task-03Acrob1_events.json",
+      "task-04Magic1_events.json",
+      "task-05Dance2_events.json",
+      "task-06Mime2_events.json",
+      "task-07Acrob2_events.json",
+      "task-08Magic2_events.json",
+      "task-09Dance3_events.json",
+      "task-12Magic3_events.json",
+      "task-13Dance4_events.json",
+      "task-14Mime3_events.json",
+      "task-15Dance5_events.json",
+      "task-16Mime6_events.json",
+      "task-MrBean_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000417",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the source dataset(s) in SourceDatasets.",
+  "ethics_approvals": [
+    "The study was approved by the KU Leuven Social and Societal Ethics Committee, and before participating, all participants provided their informed consent by signing a consent form. (Yao et al. 2024, J. Neural Eng.)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1088/1741-2552/ad2333",
+    "https://doi.org/10.5281/zenodo.10512414"
+  ],
+  "generated_by": [
+    {
+      "Name": "NEMAR BIDS curation",
+      "Description": "Neural-only open BIDS conversion from Zenodo 10512414 (CC-BY-4.0); third-party stimulus videos and derived video features omitted prior to public release."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/10512414",
+      "DOI": "10.5281/zenodo.10512414"
+    }
+  ],
+  "ingestion_fingerprint": "bf795975343c85665994668f3b786a9f590acf90f228649cf69fc36f97336401"
+}
