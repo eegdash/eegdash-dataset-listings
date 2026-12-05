@@ -1,0 +1,89 @@
+{
+  "dataset_id": "nm001126",
+  "name": "Neural synchronization is strongest to the spectral flux of slow music and depends on familiarity and beat salience",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001126-blue)](https://doi.org/10.82901/nemar.nm001126)\n# Neural synchronization is strongest to the spectral flux of slow music and depends on familiarity and beat salience\n## What this dataset is\nBIDS (raw) EEG dataset: Neural synchronization is strongest to the spectral flux of slow music and depends on familiarity and beat salience. This deposit contains 34 participant(s); 135 EEG recording(s); task(s): musentrain. Source record: https://osf.io/y5xhs/.\nNeural activity in the auditory system synchronizes to sound rhythms, and brain\u2013environment synchronization is thought to be fundamental to successful auditory perception. Sound rhythms are often operationalized in terms of the sound\u2019s amplitude envelope. We hypothesized that \u2013 especially for music \u2013 the envelope might not best capture the complex spectro-temporal fluctuations that give rise to beat perception and synchronized neural activity. This study investigated 1) neural synchronization to different musical features, 2) tempo-dependence of neural synchronization, and 3) dependence of synchronization on familiarity, enjoyment, and ease of beat perception. In this electroencephalography study, 37 human participants listened to tempo-modulated music (1\u20134 Hz). Independent of whether the analysis approach was based on temporal response functions (TRFs) or reliable components analysis (RCA), the spectral flux of music \u2013 as opposed to the amplitude envelope \u2013 evoked strongest neural synchronization. Moreover, music with slower beat rates, high familiarity, and easy-to-perceive beats elicited the strongest neural response. Our results demonstrate the importance of spectro-temporal fl\nThis BIDS dataset contains 135 recordings (135 BrainVision) from 34 subject labels, 58.6 h of data in total (measured from the file headers).\n## Citation and contact\nMolly J. Henry, Olivia Wen, Kristin Weineck. \"Neural synchronization is strongest to the spectral flux of slow music and depends on familiarity and beat salience\". https://osf.io/y5xhs/. This deposit is a signal-identical BIDS conversion of that release.\n## Source\nUpstream record: Neural synchronization is strongest to the spectral flux of slow music and depends on familiarity and beat salience, https://doi.org/10.17605/osf.io/y5xhs (CC-BY-4.0), retrieved 2026-12-05.\nAssociated publication: https://doi.org/10.1101/2021.11.29.470396\n## What was converted\n- Every EEG/physiological recording in EDF, BDF, BrainVision or WFDB format found in the upstream record, one BIDS recording per upstream file. Subject, session, task and run labels come from the upstream file and folder names.\n- BrainVision files (header, marker and data file) are copied unmodified apart from file renaming and the references between the three files; the markers are also listed in `events.tsv`.\n## What was left out\nEverything that is not a raw recording: stimulus files, analysis code, derived or preprocessed data, documents, spreadsheets and archives. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars without altering the underlying signal values. Sidecar sampling frequency: 1000.0 Hz.\n## Licence and ethics status (2026-12-05)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The study was approved by the Ethics Council of the Max Planck Society Ethics Council in compliance with the Declaration of Helsinki (Application No: 2019_04).\n## At a glance\n- 34 participant(s); 135 EEG recording(s); task(s): musentrain; device (sidecar): Brain Products; sampling 1000.0 Hz (conversion is signal-identical; details in Conversion above).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Molly J. Henry",
+    "Olivia Wen",
+    "Kristin Weineck"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001126",
+  "associated_paper_doi": null,
+  "tasks": [
+    "musentrain"
+  ],
+  "sessions": [],
+  "total_files": 135,
+  "size_bytes": 13924615364,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 34,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Kristin Weineck",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-05T10:39:07.620260+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-05 07:03:55"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001126",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001126",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study was approved by the Ethics Council of the Max Planck Society Ethics Council in compliance with the Declaration of Helsinki (Application No: 2019_04)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1101/2021.11.29.470396",
+    "https://osf.io/y5xhs/",
+    "https://doi.org/10.7554/elife.75515",
+    "https://doi.org/10.7554/elife.75515.sa0",
+    "https://doi.org/10.7554/elife.75515.sa1",
+    "https://doi.org/10.7554/elife.75515.sa2"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/osf.io/y5xhs",
+      "URL": "https://osf.io/y5xhs/"
+    }
+  ],
+  "ingestion_fingerprint": "f5cb65fb135d017a47cb3096a4c69f4e0349cf4462d84ecc4fb7003db7c30dde"
+}

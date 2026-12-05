@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm000790",
+  "name": "Hemodynamic responses link individual differences in informational masking to the vicinity of superior temporal gyrus",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000790-blue)](https://doi.org/10.82901/nemar.nm000790)\n# Hemodynamic responses link individual differences in informational masking to the vicinity of superior temporal gyrus\nfNIRS of informational masking by speech or noise maskers in normal-hearing young adults (Zhang et al. 2021).\n[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1101%2F2020.08.21.261222-blue)](https://doi.org/10.1101/2020.08.21.261222)\nNEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.\n## Original description (repository metadata, shortened)\nSuppressing unwanted background sound is crucial for aural communication. A particularly disruptive type of background sound, informational masking (IM), often interferes in social settings. However, IM mechanisms are incompletely understood. At present, IM is identified operationally: when a [...]\n## Citation and contact\nZhang, Min, Alamatsaz, Nima, Ihlefeld, Antje. \"Hemodynamic responses link individual differences in informational masking to the vicinity of superior temporal gyrus\". https://datadryad.org/dataset/doi:10.5061/dryad.gxd2547m6. This deposit is a signal-identical BIDS conversion of that release.\n## Source\n- Repository: dryad (dryad:10.5061/dryad.gxd2547m6)\n- Dataset DOI: https://doi.org/10.5061/dryad.gxd2547m6\n- URL: https://datadryad.org/dataset/doi:10.5061/dryad.gxd2547m6\n- Creators (repository metadata): Zhang, Min; Alamatsaz, Nima; Ihlefeld, Antje\n- Publication year: 2021\n- Licence stated by the source: CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/legalcode)\n- Associated paper: doi:10.3389/fnins.2021.675326 (Hemodynamic Responses Link Individual Differences in Informational Masking to the Vicinity of Superior Temporal Gyrus) [paper link (confirmed, repo;reverse;title)]\n## Licence and ethics status (2026-12-01)\n- Licence recorded for this deposit: CC0-1.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The studies involving human participants were reviewed and approved by Institutional Review Board of the New Jersey Institute of Technology..\n## At a glance\n- 27 participant(s); 28 SNIRF recording(s); task(s): exp1, exp2; device (sidecar): TechEn CW6; sampling 50.0 Hz (conversion is signal-identical; details in Conversion below).\n## Contents of this copy\n- Recordings converted: 28 of 28 selected (table files in the release); subjects: 27; total duration: 10.159 h.\n- fNIRS recording files found by the census, by format: {'table': 28}. Only the table files were converted.\n- Other files in the release, not converted (file type: count, from the census inventory): {'mat': 88, 'csv': 32, 'm': 2, 'rhistory': 1}. They stay available from the source repository.\n- Not converted: processed fNIRS files (processed data/*_processed_data.mat), behavioural response files and scripts, and R model outputs (csv); they remain available from the source repository.\n- Tasks (BIDS task labels): exp1, exp2.\n- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWAMPLITUDE': 1120}. channels.tsv units are n/a unless the SNIRF file states a dataUnit.\n## Participants\n- participants.tsv lists the 27 converted subjects. No per-subject demographic table was found in the release, so only participant_id is given.\n- Paper text on participants (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"For each of the resulting 16 deep and 4 shallow source-detector pairs, we then used simulated photon paths to estimate a sensitivity map across the surface of b\"\n- Paper text on sex split (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"In total, we recruited 40 paid listeners, who were right-handed native speakers of English, and between 19 and 25 years old (17 females).\"\n## Conversion\n- Homer-format MATLAB files (.mat with d, t, s, SD) were written to SNIRF 1.1: raw intensity `d` -> dataTimeSeries (dataType 1), `t` -> time, SD.MeasList -> measurementList, SD.Lambda -> wavelengths, SD.SrcPos/DetPos -> probe positions when non-zero, `s` onsets (or configured aux trigger rows, see Events) -> stim groups. Durations are not stored in Homer `s`, so events.tsv duration is n/a.\n- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.\n- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.\n- 28 of 28 converted files open with mne.io.read_raw_snirf (MNE-Python).\n- Notes from the readers: Homer .nirs MATLAB v5; aux channels in the source (.nirs aux) are not converted; events from rising edges of analog aux trigger rows (s is empty in the source): onset = first sample above 1.5 (source aux units); trial_type aux<k> = aux row k.\n## Optode positions\n- The source files store a flat 2-D probe layout (z = 0 or 2-D arrays only). optodes.tsv gives x, y of that layout with z n/a; these are layout coordinates, not anatomical positions.\n- Census position class: (e) none.\n## Events\n- 644 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.\n- Homer s is empty; events are the rising edges of the analog trigger rows aux 1 and aux 2 of the .mat aux matrix (SD.auxChannels 'Trig Stim 1'; pulses of about 2.9 V on a 0.04-0.06 V baseline, threshold 1.5 V; 17 and 6 pulses per file in the 5 files inspected; aux rows 3-8 stay below 0.1 V). The release does not label the two rows; trial_type aux1/aux2 is the row, not the condition.\n## Source data, code and quality checks (version 1.0.1)\n- sourcedata/dryad_10.5061_dryad.gxd2547m6/: the original release files as released by the source, except for the files listed as left out (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).\n- code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.\n- code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.\n- code/qc/: unit check OK; channel layout CONSISTENT, 5 outlier recordings.\n## Paper and verification\n- Preprint: Min Zhang (first author) (2021). Hemodynamic Responses Link Individual Differences in Informational Masking to the Vicinity of Superior Temporal Gyrus. https://doi.org/10.1101/2020.08.21.261222\n- Association with this dataset: confirmed (data statement: Dryad gxd2547m6 IsCitedBy doi:10.3389/fnins.2021.675326; paper says raw data available from the authors / deposit ReferencesAndLinks doi:10.5061 [...]; N: 14 participants in each of two fNIRS experiments (40 recruited incl. 11 behavioural pilot) / deposit 27 sub-* folders, 28 recordings (exp1 14, exp2 14); task: keyword detection in speech vs noise maskers (informational masking), experiments 1 and 2 / deposit TaskName exp1, exp2; device: TechEn CW6, 4 sources x 16 detectors, 690/830 nm, 50 Hz, 16 deep + 4 shallow channels / deposit 6 src, 16 det, 20 pairs, 690/830 nominal, 50 Hz; authors: Zhang M., Alamatsaz N., Ihlefeld A. (NJIT) / deposit Authors: Zhang, Min; Alamatsaz, Nima; Ihlefeld, Antje).\n- Checked against this deposit at commit 618f722976bb (match in code/paper_match/match.json; every fact with deposit value, paper value, verdict, quote and source/page in code/paper_match/MATCH.md).\n- Copy in this deposit: sourcedata/paper/10.1101_20200821.261222.txt (CC-BY; see sourcedata/paper/LICENSE.txt). The PDF of the published version (doi:10.3389/fnins.2021.675326) is not included; it is cited by DOI.\n- Agrees (3): device.wavelengths_nm (690, 830); device.sampling_rate_hz (50); placement.n_detectors (16).\n- Filled in from the preprint (5): CapManufacturersModelName = custom in *_nirs.json (28 files) (doi:10.1101/2020.08.21.261222, 4. Methods and Materials > 4.9. Recording Setup for fNIRS, paragraph 114); Manufacturer = TechEn in *_nirs.json (28 files) (doi:10.1101/2020.08.21.261222, 4. Methods and Materials > 4.9. Recording Setup for fNIRS, paragraph 115); ManufacturersModelName = CW6 in *_nirs.json (28 files) (doi:10.1101/2020.08.21.261222, 4. Methods and Materials > 4.9. Recording Setup for fNIRS, paragraph 115); EthicsApprovals = The studies involving human participants were reviewed and approved by Institutional Review Board of the New Jersey Inst [...] in dataset_description.json (doi:10.1101/2020.08.21.261222, Ethics Statement, paragraph 120); ReferencesAndLinks = https://doi.org/10.1101/2020.08.21.261222 in dataset_description.json (the preprint).\n- Stated by the preprint, not in the BIDS metadata of this deposit (documented in MATCH.md, not written into data or participant files) (9): placement.sd_distance_mm (30, 15); placement.regions (caudal inferior frontal sulcus (bilateral), superior temporal gyrus (bilateral)); placement.digitizer (Brainsight 2.0 (Rogue Research), camera-based 3D tracking and pointer); device.short_separation (yes); device.n_short (4); device.short_distance_mm (15); participants.age_range (19, 25); participants.age_unit (years); participants.population (adults (normal hearing, right-handed native English speakers)).\n- Disagrees (3): placement.n_sources: deposit 6, preprint 4; placement.n_channels: deposit 20, preprint 16; participants.n: deposit 27, preprint experiment_1: 14; experiment_2: 14. The data were kept; see Known issues.\n- Ethics (preprint): \"The studies involving human participants were reviewed and approved by Institutional Review Board of the New Jersey Institute of Technology.\" (doi:10.1101/2020.08.21.261222, Ethics Statement, paragraph 120); consent: \"All listeners gave written informed consent prior to participating in the study.\".\n## Known issues\n- Paper/report check, placement.n_sources: the preprint states 4 (doi:10.1101/2020.08.21.261222, 4. Methods and Materials > 4.9. Recording Setup for fNIRS, paragraph 115); the deposited data show 6 (match note: 2 sources and 8 detectors per side). The data were kept as released (raw data are the reference).\n- Paper/report check, placement.n_channels: the preprint states 16 (doi:10.1101/2020.08.21.261222, 4. Methods and Materials > 4.10. Signal Processing of the fNIRS Traces, paragraph 116); the deposited data show 20 (match note: 16 deep + 4 shallow reference channels (20 in total)). The data were kept as released (raw data are the reference).\n- Paper/report check, participants.n: the preprint states experiment_1: 14; experiment_2: 14 (doi:10.1101/2020.08.21.261222, 4. Methods and Materials > 4.1. Participants, paragraph 97); the deposited data show 27 (match note: 14 per fNIRS experiment; 40 listeners recruited in total including 11 behavioural-pilot participants; overlap between the two fNIRS groups not stated (deposit: 27 subjects, 28 recordings)). The data were kept as released (raw data are the reference).\n- Signal scale (OmniNIRS deposit check, 2026-11-12): converted to haemoglobin with the stored source-detector distance (30 mm; MNE-Python 1.13: optical_density, then beer_lambert_law with ppf 6; 0.01 Hz high-pass), the median per-channel HbO SD is 9.08 \u00b5M over 28 of 28 recordings (1.23-11.3 \u00b5M, 10th-90th percentile), larger than in most fNIRS datasets of this collection (0.05-5 \u00b5M). The data type (raw CW light intensity), the distances and their unit are those of the converted source files, so no unit was changed; the values are kept as released.\n## Source files not included in this release\nThe original upstream files that the BIDS conversion was made from (2 x .rar) are not part of this release; only the converted BIDS data are. The exact upstream source is cited in SourceDatasets and in the Source section above.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Zhang, Min",
+    "Alamatsaz, Nima",
+    "Ihlefeld, Antje"
+  ],
+  "funding": [
+    "National Institute on Deafness and Other Communication Disorders, R01-DC019126",
+    "NJACTS*, UL1TR003017"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000790",
+  "associated_paper_doi": "10.1101/2020.08.21.261222",
+  "tasks": [
+    "exp1",
+    "exp2"
+  ],
+  "sessions": [],
+  "total_files": 28,
+  "size_bytes": 604374056,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 27,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Ihlefeld, Antje",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-05T10:38:25.851688+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-05 07:02:46"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000790",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-exp1_events.json",
+      "task-exp2_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000790",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.3389/fnins.2021.675326).",
+  "ethics_approvals": [
+    "The studies involving human participants were reviewed and approved by Institutional Review Board of the New Jersey Institute of Technology."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5061/dryad.gxd2547m6",
+    "https://datadryad.org/dataset/doi:10.5061/dryad.gxd2547m6",
+    "https://doi.org/10.3389/fnins.2021.675326",
+    "https://doi.org/10.1101/2020.08.21.261222"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "fc1fc6c232",
+      "CodeURL": "https://github.com/nemarDatasets/nm000790/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5061/dryad.gxd2547m6",
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.gxd2547m6"
+    }
+  ],
+  "ingestion_fingerprint": "c7793c7894f538a5cad1c8aee8cb88cce43be9b3d188a1f905313d9a243082fe"
+}

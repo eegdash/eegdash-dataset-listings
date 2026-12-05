@@ -1,0 +1,118 @@
+{
+  "dataset_id": "nm001124",
+  "name": "A Continuous Multi-night EEG Sleep Database",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001124-blue)](https://doi.org/10.82901/nemar.nm001124)\n# A Continuous Multi-night EEG Sleep Database\n## What this dataset is\nBIDS (raw) EEG dataset: A Continuous Multi-night EEG Sleep Database. This deposit contains 20 participant(s); 3 session label(s); 58 EEG recording(s); task(s): sleep. Source record: https://osf.io/gx36m/.\nWhole-night recordings from 20 healthy adults over three consecutive nights (58 nights, 512.9 h in total), with sleep staging by three\nindependent physician experts (AASM criteria, 30 s epochs).\n## Citation and contact\nShaofei Ying, Junze Fu, Lin Wang, Haokai Zhang, Yue Yu, Hongqiong Wang, Jiaxin Xie, Tiejun Liu. \"A Continuous Multi-night EEG Sleep Database\". https://osf.io/gx36m/. This deposit is a signal-identical BIDS conversion of that release.\n## Source\nUpstream release: Ying S., \"A Continuous Multi-night EEG Sleep Database\", Open Science Framework, https://doi.org/10.17605/OSF.IO/GX36M (OSF node licence CC0 1.0 Universal; OSF\nfiles as downloaded on 2026-12-05). Data descriptor: https://doi.org/10.1038/s41597-025-05202-6 (Ying et al., Scientific Data 2025).\n## What was converted\n- One subject per upstream participant folder (SLP001 to SLP020), one session per recorded night (`ses-1`, `ses-2`, `ses-3` = upstream Day1 to Day3; SLP004 and SLP020\n  have no second night upstream). The EDF files are copied unmodified (500 Hz, no resampling or filtering by us); only the EDF header date, patient and\n  recording fields were anonymised. The data providers applied a 0.3-40 Hz band-pass filter before EDF export (data descriptor).\n- Channels per night: five EEG (F4-A1, C4-A1, FT8-A1, O2-A1, P4-A1), two EOG (EOG-R, EOG-L), one chin EMG; channel order differs between nights and\n  is preserved from each file.\n- Sleep stage labels of the three experts (`*_Expert{1,2,3}.txt`) become `events.tsv` (columns onset, duration, trial_type, annotator).\n- Sex and age from `Details information for subjects by Expert1.xlsx` become `participants.tsv`.\n## What was left out\nThe upstream per-30-second `.csv` label files (same labels as the `.txt` files), the three `Details information ... .xlsx` workbooks (only sex and age\nused), the spindle/slow-wave feature description workbook, normality-test workbook, `Code availability.zip` and `Readme.txt`.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars without altering the underlying signal values. Sidecar sampling frequency: 500.0 Hz.\n## Licence and ethics status (2026-12-05)\n- Licence recorded for this deposit: CC0-1.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The experiment received approval from UESTC Ethics Committee (Ethics approval number: 1061420210617002), and all procedures were conducted in accordance with the Helsinki Declaration. Furthermore, consent for data publication was obtained from all participants.\n## At a glance\n- 20 participant(s); 3 session(s); 58 EEG recording(s); task(s): sleep; device (sidecar): n/a; sampling 500.0 Hz (conversion is signal-identical; details in Conversion above).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Shaofei Ying",
+    "Junze Fu",
+    "Lin Wang",
+    "Haokai Zhang",
+    "Yue Yu",
+    "Hongqiong Wang",
+    "Jiaxin Xie",
+    "Tiejun Liu"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001124",
+  "associated_paper_doi": null,
+  "tasks": [
+    "sleep"
+  ],
+  "sessions": [
+    "1",
+    "2",
+    "3"
+  ],
+  "total_files": 58,
+  "size_bytes": 14909522993,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [
+      26,
+      22,
+      24,
+      23,
+      24,
+      22,
+      25,
+      25,
+      23,
+      22,
+      24,
+      23,
+      26,
+      27,
+      25,
+      29,
+      24,
+      29,
+      25,
+      24
+    ],
+    "age_min": 22,
+    "age_max": 29,
+    "age_mean": 24.6,
+    "species": null,
+    "sex_distribution": {
+      "m": 15,
+      "f": 5
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Tiejun Liu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-05T10:39:07.607732+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-05 06:16:52"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001124",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001124",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The experiment received approval from UESTC Ethics Committee (Ethics approval number: 1061420210617002), and all procedures were conducted in accordance with the Helsinki Declaration. Furthermore, consent for data publication was obtained from all participants."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-025-05202-6",
+    "https://osf.io/gx36m/"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/OSF.IO/GX36M",
+      "URL": "https://osf.io/gx36m/"
+    }
+  ],
+  "ingestion_fingerprint": "b9d39b6c95dc099ab900f85fff0824a1880abb0d934891116b3b03c6a893c7a0"
+}

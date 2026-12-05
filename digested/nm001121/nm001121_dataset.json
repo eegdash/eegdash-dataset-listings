@@ -1,0 +1,89 @@
+{
+  "dataset_id": "nm001121",
+  "name": "A dataset of neonatal EEG recordings with seizures annotations",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001121-blue)](https://doi.org/10.82901/nemar.nm001121)\n# A dataset of neonatal EEG recordings with seizures annotations\n## What this dataset is\nBIDS (raw) EEG dataset: A dataset of neonatal EEG recordings with seizures annotations. This deposit contains 79 participant(s); 79 EEG recording(s); task(s): neonatalicu. Source record: https://zenodo.org/records/4940267.\nMulti-channel EEG from 79 term neonates admitted to the neonatal intensive care unit of Helsinki University Hospital (median recording\nduration 74 minutes), visually annotated for seizures by three independent experts. 111.9 h of EEG in total.\n## Citation and contact\nNathan Stevenson, Karoliina Tapani, Leena Lauronen, Sampsa Vanhatalo. \"A dataset of neonatal EEG recordings with seizures annotations\". https://zenodo.org/records/4940267. This deposit is a signal-identical BIDS conversion of that release.\n## Source\nUpstream release: Stevenson et al., \"A dataset of neonatal EEG recordings with seizures annotations\", Zenodo version 4 (latest, record 4940267), https://doi.org/10.5281/zenodo.4940267 (CC-BY-4.0).\nData descriptor: https://doi.org/10.1038/sdata.2019.39\n## What was converted\n- `eeg<ID>.edf` are copied unmodified (no filtering, no resampling) to `sub-<ID>/eeg/`; only the EDF header date, patient and recording fields were anonymised.\n  All channels are EEG.\n- The three annotation matrices (`annotations_2017_A_fixed.csv`, `annotations_2017_B.csv`, `annotations_2017_C.csv`; one column per recording, one row per second,\n  1 = seizure) are converted to `events.tsv` as runs of consecutive seizure seconds (`annotator` = A, B or C). Annotation rows beyond the end of a recording are not\n  converted (0 seizure-marked samples across all annotators lie outside the recorded durations).\n- `clinical_information.csv` becomes `participants.tsv` (values kept as given upstream, which are banded).\n## What was left out\n`annotations_2017.mat`, `Ethics_approval.pdf` (a scanned document), and the CSV annotation matrices themselves (converted to events.tsv).\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars without altering the underlying signal values. Sidecar sampling frequency: 256.0 Hz.\n## Licence and ethics status (2026-12-05)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: Permission to publicly release the de-identified EEG recordings was received from the local ethics committee of the Children\u2019s Hospital, Helsinki University Hospital, Finland. (europepmc:PMC6400100 (doi:10.1038/sdata.2019.39)).\n## At a glance\n- 79 participant(s); 79 EEG recording(s); task(s): neonatalicu; device (sidecar): n/a; sampling 256.0 Hz (conversion is signal-identical; details in Conversion above).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Nathan Stevenson",
+    "Karoliina Tapani",
+    "Leena Lauronen",
+    "Sampsa Vanhatalo"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001121",
+  "associated_paper_doi": null,
+  "tasks": [
+    "neonatalicu"
+  ],
+  "sessions": [],
+  "total_files": 79,
+  "size_bytes": 4331876341,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 79,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "f": 35,
+      "m": 42
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Sampsa Vanhatalo",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-05T10:38:55.566022+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-05 04:16:48"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001121",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001121",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Permission to publicly release the de-identified EEG recordings was received from the local ethics committee of the Children\u2019s Hospital, Helsinki University Hospital, Finland. (europepmc:PMC6400100 (doi:10.1038/sdata.2019.39))"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/sdata.2019.39",
+    "https://zenodo.org/records/4940267"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.4940267",
+      "URL": "https://zenodo.org/records/4940267"
+    }
+  ],
+  "ingestion_fingerprint": "6d2dc6c71aa0bd14179eefdfdb53f0f0c230903832e15cd7a1971ef96f918ce0"
+}

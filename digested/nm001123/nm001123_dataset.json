@@ -1,0 +1,84 @@
+{
+  "dataset_id": "nm001123",
+  "name": "Haaglanden Medisch Centrum sleep staging database",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001123-blue)](https://doi.org/10.82901/nemar.nm001123)\n# Haaglanden Medisch Centrum sleep staging database\n## What this dataset is\nBIDS (raw) EEG dataset: Haaglanden Medisch Centrum sleep staging database. This deposit contains 151 participant(s); 151 EEG recording(s); task(s): sleep. Source record: https://doi.org/10.13026/t79q-fr32.\n151 whole-night polysomnographic recordings (1144.2 h in total) collected in 2018 at the sleep center of the Haaglanden Medisch Centrum\n(The Hague, The Netherlands) from a heterogeneous population referred for PSG examination, with sleep-stage scoring (AASM 2.4) by sleep technicians.\n## Citation and contact\nDiego Alvarez-Estevez, Roselyne Rijsman. \"Haaglanden Medisch Centrum sleep staging database\". https://doi.org/10.13026/t79q-fr32. This deposit is a signal-identical BIDS conversion of that release.\n## Source\nUpstream release: Alvarez-Estevez D., Rijsman R., \"Haaglanden Medisch Centrum sleep staging database\", PhysioNet version 1.1,\nhttps://doi.org/10.13026/t79q-fr32 (CC-BY-4.0). Associated publication: https://doi.org/10.1371/journal.pone.0256111\n## What was converted\n- One subject per upstream recording identifier (SN001 to SN151 as released in version 1.1, which removed SN014, SN064 and SN135). The `SNXXX.edf` files are copied\n  unmodified (256 Hz; four EEG, two EOG, one chin EMG and one ECG channel; no filtering or resampling by us); only the EDF header date, patient and recording\n  fields were anonymised. Recording periods are clipped upstream to the interval between 'lights off' and 'lights on'.\n- `SNXXX_sleepscoring.txt` (hypnogram with 30 s stage epochs and lights off/on markers) becomes `events.tsv` (onset, duration, trial_type, linked_channel).\n## What was left out\n`SNXXX_sleepscoring.edf` (EDF+ copy of the same hypnogram), `Subjects_info_aggregated.txt`, `HMCdatabase_quickcheck.xml`, `LICENSE.txt`, `RECORDS` and `SHA256SUMS.txt`.\nNo per-subject age or sex is published upstream (only aggregated statistics), so `participants.tsv` carries only identifiers.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars without altering the underlying signal values. Sidecar sampling frequency: 256.0 Hz.\n## Licence and ethics status (2026-12-05)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: Ethics approval for reuse of this dataset was granted by the Zuid-West Holland institutional review board (METC-19-065).\n## At a glance\n- 151 participant(s); 151 EEG recording(s); task(s): sleep; device (sidecar): n/a SOMNOscreen PSG, PSG+ or EEG 10-20 (SOMNOmedics); sampling 256.0 Hz (conversion is signal-identical; details in Conversion above).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Diego Alvarez-Estevez",
+    "Roselyne Rijsman"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001123",
+  "associated_paper_doi": null,
+  "tasks": [
+    "sleep"
+  ],
+  "sessions": [],
+  "total_files": 151,
+  "size_bytes": 16876578199,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 151,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Roselyne Rijsman",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-05T10:39:00.593771+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-05 04:17:58"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001123",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001123",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Ethics approval for reuse of this dataset was granted by the Zuid-West Holland institutional review board (METC-19-065)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0256111",
+    "https://physionet.org/content/hmc-sleep-staging/1.1/"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.13026/t79q-fr32",
+      "URL": "https://doi.org/10.13026/t79q-fr32"
+    }
+  ],
+  "ingestion_fingerprint": "b8725d481aa4f43a561b4d8482152982df6bb47a982a4e5c2faf59bbf29efcd4"
+}

@@ -1,0 +1,118 @@
+{
+  "dataset_id": "nm001079",
+  "name": "Cerebrovascular Dynamics in LVAD Patients",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001079-blue)](https://doi.org/10.82901/nemar.nm001079)\n# Cerebrovascular Dynamics in LVAD Patients\n## What this dataset is\nBIDS (derivative) fNIRS dataset: Cerebrovascular Dynamics in LVAD Patients. This deposit contains 16 participant(s); 2 session label(s); 31 SNIRF recording(s); task(s): nirs. Source record: https://doi.org/10.7910/DVN/6NJD1E.\nDerivative BIDS dataset converted from the Harvard Dataverse release doi:10.7910/DVN/6NJD1E (CC0-1.0; see SourceDatasets in dataset_description.json): prospective observational study of cerebral hemodynamics in end-stage heart failure patients receiving a left ventricular assist device (LVAD). Sixteen patients have a preoperative NINscan fNIRS session (ses-preop); fourteen also have a 1-month postoperative session (ses-postop; sub-01 has two post-op files, run-01 with a single 'A' event and run-02). participants.tsv carries age and sex from the source metadata spreadsheet.\nEach recording holds NINscan continuous-wave amplitudes in device counts: per 25 Hz scan cycle (10 subframes at the 250 Hz device tick, re-derived from every event file's counter-vs-wall-clock slope), each of 8 source drives contributes an SRC (source on) and BKG (all sources off) reading on 8 detectors. The stored CW amplitude is the SRC reading copied unchanged; the paired BKG reading is in SNIRF aux channels BKG_S<pos>_D<det>_<wavelength> on the same time vector, so the demodulated intensity SRC - BKG (which readers should compute before optical-density conversion) is exactly recoverable with no processing applied. The 8 drives form 4 co-located dual-wavelength source positions (S1 = drives 0/1, S2 = 2/3, S3 = 4/5, S4 = 6/7) x 8 detectors x 2 wavelengths = 64 channels. Wavelengths 780/830 nm are as stated for this device in doi:10.1152/japplphysiol.00297.2017 (cited by the Dataverse description for device information). WARNING: which drive of each pair is 780 vs 830 nm is not stated in the release or the cited papers; the encoding used here (even drive = 830 nm, odd drive = 780 nm) is inferred from cardiac optical-density amplitudes (median odd/even ratio 0.87, n = 347 channel pairs) and must be confirmed with the data authors before quantitative hemoglobin conversion; swapping the pair order would exchange HbO and HbR. Optode positions and source-detector distances are not stated anywhere in the release: optodes.tsv is n/a and channel names encode drive-pair/detector indices only.\nEvents: the device event files list single-letter codes (A once at the start, B/C repeatedly, D at the end when present) with 250 Hz counters; they are kept verbatim as trial_types with onsets counter/250 s and unknown (n/a) durations. The release does not define the letters or name the task performed during the NINscan sessions; the generic BIDS task label 'nirs' is used. Not converted: the .nin ExG (EstG), accelerometer (ACCE), auxiliary (AUXC), temperature (TEMP) and force (FORC) segments and the 250 Hz source-4 heart-rate channel (HRS4/HRB4, the same source-detector pairs as drive 4 in the cycle data); the per-file Config gain tables; and the spreadsheet's MoCA and KCCQ overall scores (preoperative and 12-month) and 12-month days-alive-and-out-of-hospital, which remain in the source release.\n## Citation and contact\nJulia Scarpa. \"Cerebrovascular Dynamics in LVAD Patients\". https://doi.org/10.7910/DVN/6NJD1E. This deposit is a signal-identical BIDS conversion of that release.\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC0-1.0 (as stated on Harvard Dataverse doi:10.7910/DVN/6NJD1E).\n- Ethics approvals recorded in dataset_description.json: Weill Cornell Medicine Institutional Review Board (WCM IRB 24-03027250), as reported in Scarpa et al. (2025), Br J Anaesth, doi:10.1016/j.bja.2025.08.045 (PMC12662590).\n## At a glance\n- 16 participant(s); 31 SNIRF recording(s); task(s): nirs; device (sidecar): Massachusetts General Hospital NINscan; sampling 25.0 Hz (conversion is signal-identical; details in Conversion below).\n## Conversion\nConverted to SNIRF (`.snirf`) (`DatasetType`: `derivative`) using NINscan device firmware (tagged .nin recording), nemar-digestion agent converter (convert_dataverse6njd1e.py) without altering the underlying signal values. Sidecar sampling frequency: 25.0 Hz.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Julia Scarpa"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001079",
+  "associated_paper_doi": null,
+  "tasks": [
+    "nirs"
+  ],
+  "sessions": [
+    "postop",
+    "preop"
+  ],
+  "total_files": 31,
+  "size_bytes": 1268844708,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 16,
+    "ages": [
+      74,
+      38,
+      40,
+      50,
+      65,
+      74,
+      32,
+      26,
+      61,
+      60,
+      45,
+      52,
+      43,
+      62,
+      66,
+      65
+    ],
+    "age_min": 26,
+    "age_max": 74,
+    "age_mean": 53.3125,
+    "species": null,
+    "sex_distribution": {
+      "f": 2,
+      "m": 14
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Julia Scarpa",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-05T10:38:27.438039+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-04 06:17:34"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001079",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001079",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release listed in SourceDatasets.",
+  "ethics_approvals": [
+    "Weill Cornell Medicine Institutional Review Board (WCM IRB 24-03027250), as reported in Scarpa et al. (2025), Br J Anaesth, doi:10.1016/j.bja.2025.08.045 (PMC12662590)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.7910/DVN/6NJD1E",
+    "https://doi.org/10.1016/j.bja.2025.08.045",
+    "https://doi.org/10.1152/japplphysiol.00297.2017",
+    "https://doi.org/10.1117/1.3615248"
+  ],
+  "generated_by": [
+    {
+      "Name": "NINscan device firmware (tagged .nin recording)",
+      "Description": "Time-division multiplexed CW fNIRS: 10 subframes per 25 Hz scan cycle at a 250 Hz tick; per source drive an SRC (source on) and BKG (all sources off) 8-detector uint16 reading. The release also records ExG, accelerometer, auxiliary, temperature, force and a 250 Hz source-4 heart-rate channel (HRS4/HRB4) segments, none of which are converted here."
+    },
+    {
+      "Name": "nemar-digestion agent converter (convert_dataverse6njd1e.py)",
+      "Description": "Format conversion to SNIRF/BIDS: CW amplitude = SRC<k> device counts copied unchanged, paired BKG<k> background counts stored as SNIRF aux channels BKG_S<pos>_D<det>_<wavelength> (demodulated intensity = SRC - BKG; no filtering, scaling or other processing); 4 source positions = co-located drive pairs (0,1),(2,3),(4,5),(6,7) x 8 detectors x 780/830 nm per doi:10.1152/japplphysiol.00297.2017 as cited by the Dataverse description; wavelength order (even drive = 830 nm, odd = 780 nm) is inferred from cardiac optical-density amplitudes in the data (median odd/even ratio 0.87 over 347 channel pairs) and is NOT stated in the release: confirm with the authors before hemoglobin conversion. Event onsets are device counters/250 s kept as verbatim letter codes A/B/C/D. Optode positions are not stated (n/a)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.7910/DVN/6NJD1E",
+      "URL": "https://doi.org/10.7910/DVN/6NJD1E"
+    }
+  ],
+  "ingestion_fingerprint": "ecc771dfb5b2fe8d5fb9f1985948973a4c6de7f017382c082a467085ea9822cf"
+}

@@ -1,0 +1,144 @@
+{
+  "dataset_id": "nm001106",
+  "name": "Gesture Recognition and Biometrics ElectroMyogram (GRABMyo)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001106-blue)](https://doi.org/10.82901/nemar.nm001106)\n# Gesture Recognition and Biometrics ElectroMyogram (GRABMyo)\n## Overview\nMulti-day surface electromyography (EMG) gesture dataset from 43 healthy participants across 3 recording sessions (Days 1, 8, and 29). Each session includes 16 hand and wrist gestures plus rest (7 trials of 5 s each, sampled at 2048 Hz via OT Bioelettronica EMG-USB2+ across 16 forearm and 12 wrist monopolar channels; 4 unused amplifier channels excluded).\n## References\n- Pradhan A, He J, Jiang N. A multi-day dataset of forearm and wrist electromyogram for hand gesture recognition and biometrics. Scientific Data 9:733 (2022). https://doi.org/10.1038/s41597-022-01836-y\n- PhysioNet v1.1.0: https://physionet.org/content/grabmyo/1.1.0/ (doi:10.13026/89dm-f662)\n## Citation and contact\nAshirbad Pradhan, Jiayuan He, Ning Jiang. \"Gesture Recognition and Biometrics ElectroMyogram (GRABMyo)\". https://physionet.org/content/grabmyo/1.1.0/. This deposit is a signal-identical BIDS conversion of that release.\n## Conversion\nConverted to BIDS-compliant files (`DatasetType`: `raw`) using MNE-BIDS without altering the underlying signal values.\n## Licence and ethics status (2026-12-04)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The experiments were conducted following the Declaration of Helsinki and the research protocol was approved by the Office of Research Ethics of the University of Waterloo (ORE# 31346).\n## At a glance\n- 43 participant(s); 3 session(s); task(s): gestures (conversion is signal-identical; details in Conversion above).",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Ashirbad Pradhan",
+    "Jiayuan He",
+    "Ning Jiang"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001106",
+  "associated_paper_doi": null,
+  "tasks": [
+    "gestures"
+  ],
+  "sessions": [
+    "1",
+    "2",
+    "3"
+  ],
+  "total_files": 129,
+  "size_bytes": 13210452417,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 43,
+    "ages": [
+      27,
+      25,
+      24,
+      29,
+      26,
+      26,
+      25,
+      27,
+      25,
+      32,
+      29,
+      29,
+      25,
+      27,
+      26,
+      28,
+      25,
+      31,
+      24,
+      19,
+      24,
+      24,
+      23,
+      26,
+      22,
+      24,
+      28,
+      28,
+      32,
+      30,
+      27,
+      25,
+      27,
+      23,
+      24,
+      27,
+      27,
+      28,
+      24,
+      28,
+      34,
+      24,
+      27
+    ],
+    "age_min": 19,
+    "age_max": 34,
+    "age_mean": 26.3953488372093,
+    "species": null,
+    "sex_distribution": {
+      "f": 20,
+      "m": 23
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Ning Jiang",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-05T10:38:44.524213+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-04 06:16:35"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001106",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "sessions.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001106",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The experiments were conducted following the Declaration of Helsinki and the research protocol was approved by the Office of Research Ethics of the University of Waterloo (ORE# 31346)."
+  ],
+  "references_and_links": [
+    "https://physionet.org/content/grabmyo/1.1.0/",
+    "https://doi.org/10.1038/s41597-022-01836-y"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://physionet.org/content/grabmyo/1.1.0/",
+      "DOI": "10.13026/89dm-f662"
+    }
+  ],
+  "ingestion_fingerprint": "12fe1c1dbb423ad7751382b30f6438d0340b284c2515f830b245ac47cb4d0da4"
+}

@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm001131",
+  "name": "Mobile Sleep Lab: Comparison of polysomnographic parameters with a conventional sleep laboratory",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001131-blue)](https://doi.org/10.82901/nemar.nm001131)\n# Mobile Sleep Lab: Comparison of polysomnographic parameters with a conventional sleep laboratory\n## What this dataset is\nBIDS (raw) EEG dataset: Mobile Sleep Lab: Comparison of polysomnographic parameters with a conventional sleep laboratory. This deposit contains 15 participant(s); 60 EEG recording(s); task(s): hsl1, hsl2, msl1, msl2. Source record: https://zenodo.org/records/14020530.\nIn remote areas, visiting a laboratory for sleep testing is inconvenient. We, therefore, developed a Mobile Sleep Lab in a bus powered by fuel cells with two sleep measurement chambers. As the environment in the bus could affect sleep, we examined whether sleep testing in the Mobile Sleep Lab was as feasible as in a conventional sleep laboratory (Human Sleep Lab). We tested 15 healthy adults for four nights using polysomnography (the first two nights at the Human Sleep Lab or Mobile Sleep Lab with a switch to the other facility for the next two nights). Sleep variables of the four measurements were used to assess the discrepancy of different places or different nights. No significant differences were found between the laboratories other than the percentage of total sleep time in stage N3. Next, we analyzed the intraclass correlation coefficient to evaluate the test-retest reliability. The intraclass correlation coefficient between these two measurements: the Human Sleep Lab and Mobile Sleep Lab showed similar reliability for the same sleep variables. The intraclass correlation coefficient revealed that several sleep indexes, such as total sleep time, sleep efficiency, wake after sl\nThis BIDS dataset contains 60 recordings (60 EDF) from 15 subject labels, 557.1 h of data in total (measured from the file headers).\n## Citation and contact\nSuzuki, Chihiro, Suzuki, Yoko, Abe, Takashi, Kanbayashi, Takashi, Fukusumi, Shoji, Kokubo, Toshio, Takahara, Isamu, Yanagisawa, Masashi. \"Mobile Sleep Lab: Comparison of polysomnographic parameters with a conventional sleep laboratory\". https://zenodo.org/records/14020530. This deposit is a signal-identical BIDS conversion of that release.\n## Source\nUpstream record: Mobile Sleep Lab: Comparison of polysomnographic parameters with a conventional sleep laboratory, https://doi.org/10.5281/zenodo.14020530 (CC-BY-4.0), retrieved 2026-12-05.\nAssociated publication: https://doi.org/10.1371/journal.pone.0316579\n## What was converted\n- Every EEG/physiological recording in EDF, BDF, BrainVision or WFDB format found in the upstream record, one BIDS recording per upstream file. Subject, session, task and run labels come from the upstream file and folder names.\n- EDF/BDF files are copied unmodified (no filtering, resampling or channel removal); only the header date, patient and recording fields were anonymised.\n## What was left out\nEverything that is not a raw recording: stimulus files, analysis code, derived or preprocessed data, documents, spreadsheets and archives. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars without altering the underlying signal values. Sidecar sampling frequency: 500.0 Hz.\n## Licence and ethics status (2026-12-05)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: This study was approved by the Tsukuba Clinical Research and Development Organization (Ethics Review No. R01-392) and was pre-registered in the University hospital Medical Information Network Clinical Trials Registry (UMIN-CTR; UMIN000040114). This study has been conducted based on the tenets of the Declaration of Helsinki.\n## At a glance\n- 15 participant(s); 60 EEG recording(s); task(s): hsl1, hsl2, msl1, msl2; device (sidecar): n/a; sampling 500.0 Hz (conversion is signal-identical; details in Conversion above).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Suzuki, Chihiro",
+    "Suzuki, Yoko",
+    "Abe, Takashi",
+    "Kanbayashi, Takashi",
+    "Fukusumi, Shoji",
+    "Kokubo, Toshio",
+    "Takahara, Isamu",
+    "Yanagisawa, Masashi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001131",
+  "associated_paper_doi": null,
+  "tasks": [
+    "hsl1",
+    "hsl2",
+    "msl1",
+    "msl2"
+  ],
+  "sessions": [],
+  "total_files": 60,
+  "size_bytes": 28076360688,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 15,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Yanagisawa, Masashi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-05T10:39:12.652608+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-05 08:10:15"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001131",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001131",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "This study was approved by the Tsukuba Clinical Research and Development Organization (Ethics Review No. R01-392) and was pre-registered in the University hospital Medical Information Network Clinical Trials Registry (UMIN-CTR; UMIN000040114). This study has been conducted based on the tenets of the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0316579",
+    "https://zenodo.org/records/14020530"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.14020530",
+      "URL": "https://zenodo.org/records/14020530"
+    }
+  ],
+  "ingestion_fingerprint": "82269274115f84ef89976e33cdd5559b838a8dc737f50f8fe6f13deee80a3b90"
+}

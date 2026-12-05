@@ -1,0 +1,185 @@
+{
+  "dataset_id": "nm001108",
+  "name": "PsPM-DoxMem2: Pupil, SCR, ECG, EMG and respiration measurement in a classical pavlovian discriminant delay fear conditioning task, reminder under doxycycline/placebo, retention and re-learning",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001108-blue)](https://doi.org/10.82901/nemar.nm001108)\n# PsPM-DoxMem2: Pupil, SCR, ECG, EMG and respiration measurement in a classical pavlovian discriminant delay fear conditioning task, reminder under doxycycline/placebo, retention and re-learning\n## Overview\nContinuous 1000 Hz orbicularis oculi startle-eyeblink EMG, limb ECG (Lead II), palmar skin conductance response (SCR), thoracic respiration, and acoustic startle sound channel recordings from 79 healthy human participants across 3 sessions (237 recordings, 54.48 total hours) during a Pavlovian discriminant delay fear conditioning, Day 8 pharmacological reminder (200 mg doxycycline vs placebo), and Day 15 retention/re-learning study.\n## Conversion and Quality Notes\nSource MATLAB PsPM WDQ/Cogent files were converted to BIDS-EMG (`*.bdf` at 1000 Hz, anonymized headers). EMG and ECG channels were scaled by `1e-3` V to millivolt-range electrode voltage for BDF storage; SCR is in uS, respiration and sound channels in A/D Volts. Note `sub-32` `ses-02` and `sub-40` `ses-01` had 100% NaN in the source SCR channel (marked `status=bad` in `channels.tsv` and zero-filled in BDF), and `sub-28` `ses-01` had a 26,000-sample NaN dropout zero-filled and documented in `channels.tsv`.\n## Citation and contact\nDominik R. Bach, Monika N\u00e4f, Markus Deutschmann, Shiva K. Tyagarajan, Boris B. Quednow. \"PsPM-DoxMem2: Pupil, SCR, ECG, EMG and respiration measurement in a classical pavlovian discriminant delay fear conditioning task, reminder under doxycycline/placebo, retention and re-learning\". https://zenodo.org/records/3460921. This deposit is a signal-identical BIDS conversion of that release.\n## Source\n- Bach DR, Naef M, Deutschmann M, Tyagarajan SK, Quednow BB (2019). Journal of Neuroscience 39(42):8408-8417. https://doi.org/10.1523/jneurosci.1285-19.2019\n- Zenodo: https://zenodo.org/records/3460921 (DOI: https://doi.org/10.5281/zenodo.3460921)\n## Licence and ethics status (2026-12-04)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The study was conducted in accord with the Declaration of Helsinki and approved by the governmental research ethics committee (Kantonale Ethikkomission Zurich, KEK-ZH 2014-0669) and the Swiss Agency for Therapeutic Products (Swissmedic, 2015DR1136). All participants gave written informed consent using a form approved by the ethics committee.\n## At a glance\n- 79 participant(s); 3 session(s); task(s): acquisition, reminder, retentionrelearning (conversion is signal-identical; details in Conversion above).\n## Exact source version\nConverted from Zenodo record 3460921, version 1.0.1 (DOI 10.5281/zenodo.3460921, https://zenodo.org/records/3460921). The all-versions (concept) DOI 10.5281/zenodo.3441715 is listed here only as a pointer to the other releases; the data in this deposit come from version 1.0.1.",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Dominik R. Bach",
+    "Monika N\u00e4f",
+    "Markus Deutschmann",
+    "Shiva K. Tyagarajan",
+    "Boris B. Quednow"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001108",
+  "associated_paper_doi": null,
+  "tasks": [
+    "acquisition",
+    "reminder",
+    "retentionrelearning"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03"
+  ],
+  "total_files": 237,
+  "size_bytes": 2953319122,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 79,
+    "ages": [
+      21,
+      26,
+      23,
+      25,
+      23,
+      26,
+      23,
+      30,
+      25,
+      24,
+      21,
+      21,
+      34,
+      25,
+      21,
+      24,
+      20,
+      23,
+      19,
+      26,
+      19,
+      40,
+      22,
+      26,
+      24,
+      19,
+      36,
+      29,
+      32,
+      23,
+      21,
+      22,
+      29,
+      24,
+      25,
+      24,
+      24,
+      33,
+      23,
+      32,
+      33,
+      21,
+      23,
+      25,
+      25,
+      21,
+      25,
+      18,
+      19,
+      31,
+      27,
+      22,
+      21,
+      22,
+      20,
+      23,
+      18,
+      25,
+      25,
+      20,
+      32,
+      37,
+      27,
+      22,
+      24,
+      27,
+      26,
+      28,
+      20,
+      26,
+      19,
+      19,
+      21,
+      19,
+      25,
+      28,
+      39,
+      24,
+      25
+    ],
+    "age_min": 18,
+    "age_max": 40,
+    "age_mean": 24.79746835443038,
+    "species": null,
+    "sex_distribution": {
+      "m": 40,
+      "f": 39
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Boris B. Quednow",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-05T10:38:45.538029+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-05 03:06:18"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001108",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001108",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study was conducted in accord with the Declaration of Helsinki and approved by the governmental research ethics committee (Kantonale Ethikkomission Zurich, KEK-ZH 2014-0669) and the Swiss Agency for Therapeutic Products (Swissmedic, 2015DR1136). All participants gave written informed consent using a form approved by the ethics committee."
+  ],
+  "references_and_links": [
+    "https://zenodo.org/records/3460921",
+    "https://doi.org/10.1523/jneurosci.1285-19.2019",
+    "https://doi.org/10.5281/zenodo.3441715"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/3460921",
+      "DOI": "10.5281/zenodo.3460921"
+    }
+  ],
+  "ingestion_fingerprint": "78598a89f4a7742715cf52a2764f90c17de57ba268969c3daa1dd819e514d5c6"
+}

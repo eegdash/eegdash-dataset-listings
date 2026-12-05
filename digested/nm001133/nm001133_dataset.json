@@ -1,0 +1,89 @@
+{
+  "dataset_id": "nm001133",
+  "name": "Large Language Models Show Signs of Alignment with Human Neurocognition During Abstract Reasoning",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001133-blue)](https://doi.org/10.82901/nemar.nm001133)\n# Large Language Models Show Signs of Alignment with Human Neurocognition During Abstract Reasoning\n## What this dataset is\nBIDS (raw) EEG dataset: Large Language Models Show Signs of Alignment with Human Neurocognition During Abstract Reasoning. This deposit contains 25 participant(s); 5 session label(s); 108 EEG recording(s); task(s): abspattcomp. Source record: https://uvaauas.figshare.com/articles/dataset/Raw_Data/29573534/5.\nHuman Neurocognition During Abstract Reasoning: EEG and Eye-Tracking DatasetStudy OverviewThis dataset contains electroencephalography (EEG) recording, eye-tracking recording, and behavioral data from human participants performing an abstract reasoning task (visual analogy problem-solving). The original study investigated the alignment between Large Language Models (LLMs) and the human neural responses during abstract pattern completion and reasoning.Primary Research QuestionTo what extent do LLM representations reflect the neural mechanisms underlying human abstract reasoning?Reference Publications Main preprint: Pinier, C., Vargas, S. A., Steeghs-Turchina, M., Matzke, D., Stevenson, C. E., & Nunez, M. D. (2025). Large Language Models Show Signs of Alignment with Human Neurocognition During Abstract Reasoning. arXiv preprint arXiv:2508.10057 . Conference publications: Pinier, C., Vargas, S. A., Steeghs-Turchina, M., Matzke, D., Stevenson, C. E., & Nunez, M. (2026, March 6). Large language models show signs of alignment with human neurocognition during abstract reasoning [Poster session]. ICLR 2026 Workshop - From Human Cognition to AI Reasoning: Models, Methods, and Applications .\nThis BIDS dataset contains 108 recordings (108 BDF) from 25 subject labels, 39.6 h of data in total (measured from the file headers).\n## Citation and contact\nC.O.M. Pinier, Michael Nunez. \"Large Language Models Show Signs of Alignment with Human Neurocognition During Abstract Reasoning\". https://uvaauas.figshare.com/articles/dataset/Raw_Data/29573534/5. This deposit is a signal-identical BIDS conversion of that release.\n## Source\nUpstream record: Large Language Models Show Signs of Alignment with Human Neurocognition During Abstract Reasoning, https://doi.org/10.21942/uva.29573534.v5 (CC-BY-4.0), retrieved 2026-12-05.\n## What was converted\n- Every EEG/physiological recording in EDF, BDF, BrainVision or WFDB format found in the upstream record, one BIDS recording per upstream file. Subject, session, task and run labels come from the upstream file and folder names.\n- EDF/BDF files are copied unmodified (no filtering, resampling or channel removal); only the header date, patient and recording fields were anonymised.\n## What was left out\nEverything that is not a raw recording: stimulus files, analysis code, derived or preprocessed data, documents, spreadsheets and archives. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars without altering the underlying signal values. Sidecar sampling frequency: 2048.0 Hz.\n## Licence and ethics status (2026-12-05)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: Ethics Review Board (FMG-UvA), University of Amsterdam, The Netherlands, approved 19-06-2024.\n## At a glance\n- 25 participant(s); 5 session(s); 108 EEG recording(s); task(s): abspattcomp; device (sidecar): Biosemi; sampling 2048.0 Hz (conversion is signal-identical; details in Conversion above).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "C.O.M. Pinier",
+    "Michael Nunez"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001133",
+  "associated_paper_doi": null,
+  "tasks": [
+    "abspattcomp"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05"
+  ],
+  "total_files": 108,
+  "size_bytes": 64069908041,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 25,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Michael Nunez",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-05T10:39:16.666850+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-05 08:11:03"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001133",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001133",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Ethics Review Board (FMG-UvA), University of Amsterdam, The Netherlands, approved 19-06-2024"
+  ],
+  "references_and_links": [
+    "https://uvaauas.figshare.com/articles/dataset/Raw_Data/29573534/5"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.21942/uva.29573534.v5",
+      "URL": "https://uvaauas.figshare.com/articles/dataset/Raw_Data/29573534/5"
+    }
+  ],
+  "ingestion_fingerprint": "0d515f07db1b2db5e9a3e155313921fe1aa7a80a298704253a58cb393849ac0b"
+}

@@ -1,0 +1,99 @@
+{
+  "dataset_id": "nm001105",
+  "name": "Electromyographic typing gesture classification dataset for neurotechnological human-machine interfaces",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001105-blue)](https://doi.org/10.82901/nemar.nm001105)\n# Electromyographic typing gesture classification dataset for neurotechnological human-machine interfaces\n## Overview\n16-channel bilateral forearm surface EMG recordings (2000 Hz, Intan RHD2000 + C3313 bipolar headstage, 10-500 Hz hardware bandpass) collected across two separate days from 19 healthy adult participants (5 male, 14 female, 31 +/- 7 years) performing a 26-letter QWERTY keypress typing task.\nEight bipolar gel electrode pairs were placed around each forearm starting at the extensor carpi radialis (clockwise on the right arm, counterclockwise on the left arm), with a ground electrode on the right wrist styloid process.\nFor BIDS continuity, chronological `.rhd` trial recordings within each `(participant, session)` are concatenated into one continuous BDF session file with exact trial segment boundaries (`onset`, `duration`, `trial_type`) and synchronization alignment metrics from `LAG_TIMINGS.csv` / `Warnings.csv` preserved in `*_events.tsv`. Original keylogger text files containing local host paths were excluded.\n## Ethics\nThe protocol was approved by the University Health Network Research Ethics Board (21-6137), and all participants provided written informed consent for study procedures and public release of de-identified data.\n## References\n- Eby J, Beutel M, Koivisto D, Achituve I, Fetaya E, Zariffa J (2025). Scientific Data 12, 440. https://doi.org/10.1038/s41597-025-04763-w\n- Scholars Portal Dataverse: https://doi.org/10.5683/SP3/KV65VI\n## Citation and contact\nJonathan Eby, Moshe Beutel, David Koivisto, Idan Achituve, Ethan Fetaya, Jos\u00e9 Zariffa. \"Electromyographic typing gesture classification dataset for neurotechnological human-machine interfaces\". https://doi.org/10.5683/sp3/kv65vi. This deposit is a signal-identical BIDS conversion of that release.\n## Licence and ethics status (2026-12-04)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The protocol was approved by the University Health Network Research Ethics Board (21-6137). Participants were recruited via study advertisements, and all provided written informed consent for the study procedures as well as for inclusion of the de-identified data in a public repository.\n## At a glance\n- 19 participant(s); 2 session(s); task(s): typing.",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Jonathan Eby",
+    "Moshe Beutel",
+    "David Koivisto",
+    "Idan Achituve",
+    "Ethan Fetaya",
+    "Jos\u00e9 Zariffa"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001105",
+  "associated_paper_doi": null,
+  "tasks": [
+    "typing"
+  ],
+  "sessions": [
+    "01",
+    "02"
+  ],
+  "total_files": 38,
+  "size_bytes": 2734888320,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 19,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Jos\u00e9 Zariffa",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-05T10:38:42.509950+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-04 06:14:26"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001105",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001105",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The protocol was approved by the University Health Network Research Ethics Board (21-6137). Participants were recruited via study advertisements, and all provided written informed consent for the study procedures as well as for inclusion of the de-identified data in a public repository."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5683/sp3/kv65vi",
+    "https://doi.org/10.1038/s41597-025-04763-w"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5683/sp3/kv65vi",
+      "DOI": "10.5683/sp3/kv65vi"
+    }
+  ],
+  "ingestion_fingerprint": "f6d1c717a6aaa59bd444e6c81f2f529e7c75785efa1db41ad6cdc557614881c4"
+}

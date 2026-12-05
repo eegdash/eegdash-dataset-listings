@@ -1,0 +1,94 @@
+{
+  "dataset_id": "nm001025",
+  "name": "fNIRS (DOT) data of the BabyGlucoLight clinical trial for rsFC",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001025-blue)](https://doi.org/10.82901/nemar.nm001025)\n# fNIRS (DOT) data of the BabyGlucoLight clinical trial for rsFC\n## What this dataset is\nContinuous-wave functional near-infrared spectroscopy / diffuse optical tomography (fNIRS/DOT) intensity recordings from three subjects (`sub-03`, `sub-10`, `sub-25`) converted exclusively from **Research Data Unipd record 1655** (`doi:10.25430/researchdata.cab.unipd.it.00001655`, `openAccess`, **CC-BY-4.0**, published 2025-10-07) accompanying the BabyGlucoLight rsFC study (doi:10.1117/1.NPh.13.S1.S13008). Unlike the separate embargoed Research Data Unipd record 1676 (`embargoedAccess`, not accessed), record 1655 is publicly open under CC-BY-4.0 and includes both reconstructed image volumes (`img_recon.mat`) and Homer2 continuous-wave intensity `.mat` files inside three subject ZIP archives.\nEach recording stores 128 continuous-wave amplitude channels (8 sources x 8 detectors at 780 nm and 850 nm) sampled at 10.0 Hz across first (`task-firsteu`) and last (`task-lasteu`) euglycemic/monitoring windows.\n## Source and license\n- Source record & version: https://researchdata.cab.unipd.it/id/eprint/1655 (`doi:10.25430/researchdata.cab.unipd.it.00001655`, Eprint 1655, published 2025-10-07, `openAccess`; separate record 1676 is `embargoedAccess` and was not used)\n- Exact archive members converted: out of 12 per-subject ZIP archives in record 1655, only `PD3.zip` (`sub-03`), `PD10.zip` (`sub-10`), and `PD25.zip` (`sub-25`) contain Homer2 raw CW intensity `.mat` files (`*_first_eu_tot.mat` and `*_last_eu_tot.mat`, alongside `img_recon.mat`); the remaining 9 archives in record 1655 contain only `img_recon.mat` and were omitted.\n- License on the source record: CC-BY-4.0 (Creative Commons Attribution 4.0 International, verified across record 1655 metadata and converted archives)\n- Primary publication: Perkins GA, Brigadoi S, Guiducci S, Galderisi A, Baraldi E, Trevisanuto D, Priante E, Savio F, Res G, Bianco G, De Pietri E. *Neurophotonics* 13(S1):S13008, https://doi.org/10.1117/1.NPh.13.S1.S13008 (PMC13037429)\n## Contents\n- Participants: 3 (`sub-03`, `sub-10`, `sub-25`).\n- Recordings: 182 continuous SNIRF recordings (`nirs/`), totaling 145.833 h (305.10-3,000.10 s per recording):\n  - `sub-03`: 111 recordings (79 `task-firsteu`, 32 `task-lasteu`).\n  - `sub-10`: 58 recordings (31 `task-firsteu`, 27 `task-lasteu`).\n  - `sub-25`: 13 recordings (4 `task-firsteu`, 9 `task-lasteu`).\n- Sampling rate: 10.0 Hz (`RecordingType`: `continuous`).\n- Channels and optodes: 128 channels per recording (`NIRSCWAMPLITUDE`, 8 sources `S1`-`S8` x 8 detectors `D1`-`D8` at nominal wavelengths 780.0 nm and 850.0 nm; `units` = `n/a`, `status` = `good`). Three `*_optodes.tsv` and `*_coordsystem.json` files store the 3-D probe optode coordinates in mm (`NIRSCoordinateSystem`: `Other`).\n## Conversion\nFrom Research Data Unipd record 1655 (`PD3.zip`, `PD10.zip`, `PD25.zip`), only non-`wrongbis` Homer2 continuous-wave `.mat` files (`*_first_eu_tot.mat` -> `task-firsteu`, `*_last_eu_tot.mat` -> `task-lasteu`) holding `t`, `d` (128 CW amplitude channels across 8 sources x 8 detectors at 780/850 nm), and `SD` probe geometry were converted. Continuous monitoring intervals within each file were segmented strictly at backward or non-increasing timestamp jumps (`dt <= 0`), keeping contiguous 10.0 Hz windows of >= 50 samples as separate SNIRF runs (`sub-*/nirs/`) without filtering, resampling, or altering the signal arrays. Probe optode coordinates from `SD` were exported to `*_optodes.tsv` and `*_coordsystem.json`.\n## Known limitations\n- No `*_events.tsv` files are included (resting-state continuous monitoring segments).\n- Device manufacturer and model fields are not populated in `*_nirs.json` sidecars; `NIRSCoordinateSystem` is recorded as `Other` (probe-local coordinates in mm as stored in the source files).\n- `participants.tsv` contains `participant_id` only; clinical and demographic cohort details are reported in the published article (doi:10.1117/1.NPh.13.S1.S13008).\n## Ethics\n> The trial was approved by the Institutional Ethics Committee of the University Hospital of Padua (Italy) (4773/AO/19 AOP1813 and 5005/AO/21 AOP2216) and conducted according to the Declaration of Helsinki.\nSource: https://doi.org/10.1117/1.NPh.13.S1.S13008 (Europe PMC PMC13037429).\n## Citation and contact\nGuy Antony Perkins, Sabrina Brigadoi, Silvia Guiducci, Alfonso Galderisi, Eugenio Baraldi, Daniele Trevisanuto, Elena Priante, Federica Savio, Giulia Res, Giacomo Bianco, Elisa De Pietri. \"fNIRS (DOT) data of the BabyGlucoLight clinical trial for rsFC\". Research Data Unipd, https://researchdata.cab.unipd.it/id/eprint/1655 (`doi:10.25430/researchdata.cab.unipd.it.00001655`), and *Neurophotonics* 13(S1):S13008, https://doi.org/10.1117/1.NPh.13.S1.S13008.\n## At a glance\n- 3 participant(s); 182 SNIRF recording(s); 128 CW-amplitude channels (8 sources, 8 detectors; 780/850 nm) at 10.0 Hz; 145.833 h total; task(s): firsteu, lasteu (conversion is signal-identical; details in Conversion above).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Guy Antony Perkins",
+    "Sabrina Brigadoi",
+    "Silvia Guiducci",
+    "Alfonso Galderisi",
+    "Eugenio Baraldi",
+    "Daniele Trevisanuto",
+    "Elena Priante",
+    "Federica Savio",
+    "Giulia Res",
+    "Giacomo Bianco",
+    "Elisa De Pietri"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001025",
+  "associated_paper_doi": null,
+  "tasks": [
+    "firsteu",
+    "lasteu"
+  ],
+  "sessions": [],
+  "total_files": 182,
+  "size_bytes": 5481420404,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 3,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Elisa De Pietri",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-05T10:38:27.194525+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-04 10:19:24"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001025",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001025",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The trial was approved by the Institutional Ethics Committee of the University Hospital of Padua (Italy) (4773/AO/19 AOP1813 and 5005/AO/21 AOP2216) and conducted according to the Declaration of Helsinki. (pmc_html:PMC13037429 (doi:10.1117/1.NPh.13.S1.S13008))"
+  ],
+  "references_and_links": [
+    "https://researchdata.cab.unipd.it/id/eprint/1655",
+    "https://doi.org/10.1117/1.NPh.13.S1.S13008"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://researchdata.cab.unipd.it/id/eprint/1655",
+      "DOI": "10.25430/researchdata.cab.unipd.it.00001655",
+      "Version": "Eprint 1655 (openAccess, published 2025-10-07)"
+    }
+  ],
+  "ingestion_fingerprint": "880ae7a61b92d28cec8777173f9ba2145f19a9da80ef95f60214b8ebf614933d"
+}
