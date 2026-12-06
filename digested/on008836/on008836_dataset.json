@@ -1,0 +1,156 @@
+{
+  "dataset_id": "on008836",
+  "name": "Heartbeat-evoked responses and self-reported meditative depth in Vipassana practitioners",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on008836-blue)](https://doi.org/10.82901/nemar.on008836)\n# Heartbeat-evoked responses and self-reported meditative depth\nEEG (64 channels), electrocardiography, respiration, electromyography and\nelectrodermal activity recorded from experienced Vipassana meditators during two\nsessions of meditation with repeated self-reports of meditative depth. The\ndataset derives from the experiment described in Reggente et al. (2024) and\naccompanies an article analysing heartbeat-evoked responses across reported\ndepth (reference to be added on publication). The dataset contains the raw\nrecordings only; no preprocessed data are included.\n## Participants\nParticipants were experienced Vipassana meditators who self-confirmed\nproficiency in Vipassana as taught by S.N. Goenka, with at least five years of\nmeditation experience and sessions of at least ten minutes practiced at least\nfive times per week. They reported no history of hypotension, neurological or\npsychiatric disorders, or use of central nervous system medications. All study\nmaterials were approved by the Advarra Institutional Review Board (Columbia, MD;\nProtocol No. Pro00063946) and informed consent was obtained from each\nparticipant through Castor eConsent.\n`participants.tsv` lists the participants in this dataset. The `in_analysis`\ncolumn marks those included in the analyses of the associated article, and the\nother columns give the age, sex and meditation practice reported at screening\n(`participants.json`). Participant labels are sequential; study record\nidentifiers and session dates are not included.\n## Design\nEach session (`ses-1`, `ses-2`, at least one week apart) consisted of six blocks\nperformed with eyes closed: resting state (5 min), pre-up meditation (5 min),\nmeditation with a sustained attention passive oddball sequence (SAPO; 35 min),\nan active oddball task (5 min), meditation without the sequence (SILENT; 35 min)\nand a cool-down meditation (5 min). The two 35-minute blocks were interchanged\nbetween a participant's two sessions. During these blocks participants\nindicated the deepest level of meditation since their last report (1 to 5)\nfollowed by their confidence (1 to 5) with a clicker, either spontaneously\n(emerge) or when prompted (probe). See `task-meditation_eeg.json` for the full\ntask description.\n## Recording\n- EEG: BrainAmp DC 64 (Brain Products; two stacked 32-channel units, hence the\n  \"dual-amp\" system of Reggente et al.) with a 64-channel BrainCap TMS fitted with\n  sintered Ag/AgCl multitrodes plus one ground and one reference, 500 Hz, online\n  reference FCz, ground AFz, impedances below 10 kOhm. The cap was used unmodified:\n  the holes it allows were never cut, and no transcranial magnetic stimulation was\n  part of this study. The scalp was exfoliated with NuPrep (Weaver and Co.) and the\n  electrodes filled with Abralyt 2000, a high-chloride abrasive electrolyte gel\n  (Neurospec; EASYCAP).\n- Physiology: Cognionics Aim II system, recording electromyography from the left\n  and right sternocleidomastoid muscles, respiration by bio-impedance on the left\n  and right pectoralis major (the same leads recorded the ECG), and electrodermal\n  activity from the non-dominant palm.\n- All streams were acquired and synchronized with NeuroPype Experiment Recorder\n  (Intheon) over the Lab Streaming Layer and saved as XDF files.\n## Conversion to BIDS\nThe conversion code is in `code/` (`step0_convert_to_bids.m` for the recordings,\n`step0_convert_questionnaires.m` for the questionnaires). For each session,\nthe XDF streams were read with clock synchronization and jitter removal (EEGLAB\nxdfimport plugin) and cropped to the time span common to the EEG, physiological\nand marker streams. The physiological channels were resampled onto the EEG\nsample times by linear interpolation, and each marker was placed at the nearest\nEEG sample. Intervals of more than 0.1 s between consecutive time stamps were\ntreated as missing data (see Known issues). No filtering or re-referencing was\napplied.\nChannels: 64 EEG channels, `EMG1` to `EMG4` (the ExG channels of the Aim II),\n`ECG`, `RESP`, `GSR` and `PPG`. No photoplethysmography sensor was attached in\nthis study: `PPG` is the unused device slot and holds no physiological signal\n(it is flat in 36 of the 78 recordings). Since version 1.0.1 it is marked `bad`\nin `channels.tsv` (the code in `code/` predates this). The Aim II oxygen\nsaturation, heart rate, temperature and trigger channels held constant values in\nnearly all recordings and no physiological signal in any, and the packet counter\nis a device counter; these channels are not included. The device labels every\nchannel in microvolts; the respiration, electrodermal and photoplethysmography\nchannels are left in the raw units of the device (`n/a` in `channels.tsv`).\n## Events\nEach `events.tsv` keeps one row per marker, with the original marker text in\n`value`, its category in `trial_type`, the block in `block`, and the depth and\nconfidence ratings, oddball response times, durations logged at the end of\nsub-blocks and blocks, and clicker keys in their own columns. All columns and\nlevels are described in `task-meditation_events.json`, which also carries the\nHED annotations (HED 8.4.0). Ratings are given as registered: values of 0 and\nabove 5 occur. In the earliest recordings (sub-005 and sub-006) the rating\nmarkers do not name the block; the block given is that of the preceding report or\nprompt window. A free-text note written by the experiment software in every file\nis omitted.\nA rating is entered by pressing the clicker once per level (each press is a\n`clicker_press` row) and is registered when its response window closes, not at a\npress. In the emerge variant the participant's first press opens the report window\n(`report_window_begin`) and the depth rating is registered 4 s later; in the probe\nvariant the prompt (`prompt_window_begin`) opens a 9 s window. The confidence rating\nis registered 10 s after the depth rating. The `depth_rating` and\n`confidence_rating` rows therefore fall a median 2.5 s after the last press of the\nrating, and the first press of a depth rating comes a median 4 s before its row\n(up to about 8 s). Analyses that take data before a rating should allow for this.\n## Questionnaires\nQuestionnaires were completed with Castor ePRO and are in `phenotype/`, in one\nfile per questionnaire and session (for example `maas_ses1.tsv` and\n`maas_ses2.tsv`) with one row per participant, each described by its JSON\nsidecar:\n- Before the session: Brief Profile of Mood States (`poms_pre`), Mindful\n  Attention Awareness Scale (`maas`), Cognitive and Affective Mindfulness\n  Scale-Revised (`camsr`), Five Facet Mindfulness Questionnaire (`ffmq`) and\n  Freiburg Mindfulness Inventory (`fmi`).\n- After the session: Brief Profile of Mood States (`poms_post`), Meditation Depth\n  Index (`medi`), Toronto Mindfulness Scale (`tms`) and task ratings\n  (`session_ratings`).\n- After the first and the second 35-minute meditation block: ratings in\n  `block1_ratings` and `block2_ratings`.\nEach file gives the scores followed by the item responses. Free-text answers are\nnot included, and the item wording of the Brief Profile of Mood States is not\nreproduced. sub-007 has no questionnaires for session 2, and a questionnaire\nmissing for a session has no row.\n## Known issues\n- sub-021, ses-1: the EEG amplifier stopped mid-recording. The file keeps the\n  31.8 minutes common to all streams.\n- sub-005, ses-2: the EEG amplifier stopped at about 87 minutes, during the SAPO\n  block. The file keeps the 86.6 minutes common to all streams.\n- sub-006, ses-1: the marker stream ends at the break after the SILENT block, so\n  the post-meditation block is not included. The file keeps the 103.7 minutes\n  common to all streams.\n- Gaps in the EEG acquisition. Where no EEG sample was recorded for more than\n  0.1 s, the samples on either side are stored contiguously, a `boundary` event\n  marks the gap, and markers registered during the gap are omitted. Times are\n  approximate, from the start of the recording:\n  - sub-004, ses-2: one 330.6 s gap at about 97 min (128 markers omitted,\n    including two depth and two confidence ratings of the SAPO block).\n  - sub-014, ses-2: one 330.6 s gap at about 77 min (38 markers omitted,\n    including two depth and two confidence ratings of the SILENT block).\n  - sub-009, ses-2: two gaps of 46.9 s and 421.1 s at about 58 and 59 min\n    (no markers).\n  - sub-002, ses-1: six gaps totalling 16.0 s at about 44 min (no markers);\n    ses-2: six gaps totalling 8.3 s at about 29 min (8 markers omitted), and about\n    500 interruptions of one or a few samples that are not marked.\n- sub-028, ses-2: a 43.7 s gap in the physiological stream at about 52 min. The\n  physiological channels are empty (NaN) during this gap.\n## References\nReggente, N., Kothe, C., Brandmeyer, T., Hanada, G., Simonian, N., Mullen, S.,\net al. (2024). Decoding Depth of Meditation: EEG Insights from Expert Vipassana\nPractitioners. Biological Psychiatry Global Open Science, 100402.\ndoi: 10.1016/j.bpsgos.2024.100402",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0",
+  "authors": [
+    "Cannard, C.",
+    "Nath, M.",
+    "Becattini, V.",
+    "Laukkonen, R.E.",
+    "Ganesan, S.",
+    "Hanley, A.",
+    "Holecek, A.",
+    "Simonian, N.",
+    "Lifshitz, M.",
+    "Schoeller, F.",
+    "Cahn, B.R.",
+    "Khalsa, S.",
+    "Sacchet, M.D.",
+    "Reggente, N."
+  ],
+  "funding": [
+    "Tiny Blue Dot Foundation grant to N.R."
+  ],
+  "dataset_doi": "10.82901/nemar.on008836",
+  "associated_paper_doi": null,
+  "tasks": [
+    "meditation"
+  ],
+  "sessions": [
+    "1",
+    "2"
+  ],
+  "total_files": 78,
+  "size_bytes": 72666159888,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 39,
+    "ages": [
+      34,
+      32,
+      49,
+      31,
+      42,
+      55,
+      48,
+      47,
+      57,
+      68,
+      50,
+      55,
+      60,
+      40,
+      55,
+      67,
+      55,
+      60,
+      46,
+      64,
+      59,
+      38,
+      47,
+      53,
+      27,
+      37,
+      60,
+      40,
+      41,
+      32,
+      56,
+      70,
+      35,
+      32,
+      32,
+      30,
+      29,
+      46,
+      31
+    ],
+    "age_min": 27,
+    "age_max": 70,
+    "age_mean": 46.41025641025641,
+    "species": null,
+    "sex_distribution": {
+      "m": 11,
+      "f": 28
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Reggente, N.",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-06T10:17:50.523904+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-05 21:47:38"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on008836",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "datacite.yml",
+      "participants.json",
+      "participants.tsv",
+      "task-meditation_eeg.json",
+      "task-meditation_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on008836",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "We gratefully acknowledge our study participants and the research team, including Geena Wang, Caitlin Lynch, Pollyanna Esaghoolian, and Amirvala Tavakoli. Valuable contributions came from University of California, Los Angeles interns: Mackenzie Drury, Gina Jackson, Elizabeth Gukasyan, Gianna Narula, Kelly Vu, Gwyneth Schoebaum, Inessa Sevantsian, Teresa Garcia, Charlotte Kehinde Adetoun, Asli Sara Bilgili, Montana James, and Aylah Karim. We also extend thanks to Intheon, Inc. (San Diego, CA) for their contributions to the overarching software infrastructure that permitted this data collection.",
+  "how_to_acknowledge": "Please cite the article associated with this dataset.",
+  "ethics_approvals": [
+    "Advarra Institutional Review Board, Columbia, MD (Protocol No. Pro00063946)"
+  ],
+  "references_and_links": [
+    "Reggente, N., Kothe, C., Brandmeyer, T., Hanada, G., Simonian, N., Mullen, S., et al. (2024). Decoding Depth of Meditation: EEG Insights from Expert Vipassana Practitioners. Biological Psychiatry Global Open Science, 100402. doi: 10.1016/j.bpsgos.2024.100402",
+    "https://github.com/Institute-for-Advanced-Consciousness"
+  ],
+  "generated_by": [
+    {
+      "Name": "step0_convert_to_bids.m",
+      "Description": "Conversion of the XDF recordings to BIDS (code/)",
+      "CodeURL": "https://github.com/Institute-for-Advanced-Consciousness"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds008836.v1.0.3",
+      "URL": "https://openneuro.org/datasets/ds008836/versions/1.0.3",
+      "Version": "1.0.3"
+    }
+  ],
+  "ingestion_fingerprint": "e4431ba4143aee33075bc8b4733bce4b7eeac4262bb190f4dafb231051c6e1d3"
+}

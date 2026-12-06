@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001164",
+  "name": "AASD: An Open Non-Invasive EEG Dataset for Spontaneous Auditory Attention Switch Decoding",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001164-blue)](https://doi.org/10.82901/nemar.nm001164)\n# AASD: An Open Non-Invasive EEG Dataset for Spontaneous Auditory Attention Switch Decoding\n## What this dataset is\nBIDS (raw) EEG dataset: AASD: An Open Non-Invasive EEG Dataset for Spontaneous Auditory Attention Switch Decoding. This deposit contains 18 participant(s); 18 EEG recording(s); task(s): attentionswitch. Source record: https://zenodo.org/doi/10.5281/zenodo.24460140.\nThe Auditory Attention Switching Dataset (AASD) provides a large-scale, open-access collection of electroencephalography (EEG) recordings designed to investigate spontaneous auditory attention switching in natural listening environments. This dataset fills a critical gap in auditory brain\u2013computer interface research by capturing neural dynamics during spontaneous attention switch rather than externally cued transitions. The AASD enables the study of natural auditory attention mechanisms and supports the development of robust neural decoding algorithms for real-world applications. Participants and Ethical Approval Eighteen healthy volunteers aged between 18 and 27 years participated in this study. All participants were native Mandarin speakers with normal hearing and no neurological or psychiatric history. The experimental procedures were reviewed and approved by the Ethical Review Board of the Southern University of Science and Technology (Approval No. 2022DZX003). Each participant provided written informed consent and explicitly agreed to the public sharing of their anonymized data. All personally identifiable information was removed to ensure complete data privacy. Experimental Design and Procedure Each participant completed 60 trials (60 s each) organized into six randomized attention-switching blocks of 10.\nThis BIDS dataset contains 18 recordings from 18 subject labels, 30.1 h of data in total (measured from the file headers).\n## Citation and contact\nWang, Xuefei, Ding, Yuting, Ban, Yueting, Wang, Lei, Chen, Fei. \"AASD: An Open Non-Invasive EEG Dataset for Spontaneous Auditory Attention Switch Decoding\". https://zenodo.org/doi/10.5281/zenodo.24460140. This deposit is a BIDS conversion of that release (recordings rewritten as BrainVision float32; see What was converted).\n## Source\nUpstream record: AASD: An Open Non-Invasive EEG Dataset for Spontaneous Auditory Attention Switch Decoding, https://doi.org/10.5281/zenodo.24460140 (CC-BY-4.0), retrieved 2026-12-05.\nAssociated publication: https://doi.org/10.1038/s41597-026-07244-w\nParticipant count: the upstream record states that eighteen healthy volunteers took part; the 18 subject labels in this release come from the upstream file and folder names (one recording file per label), and no mapping of labels to people beyond that was added or inferred.\n## What was converted\n- Every recording file of the type above found in the upstream record, one BIDS recording per upstream file. Subject, session and run labels come from the upstream file and folder names; the task label comes from the upstream record (see the bullet on the task label below).\n- The 18 upstream recording files (Neuroscan CNT) were read with `mne.io.read_raw_cnt` and rewritten as BrainVision files (`.vhdr/.vmrk/.eeg`, IEEE float32) with MNE-Python and mne-bids. Sampling rate, channel names and units come from the source files (calibrated \u00b5V stored in the CNT header); sampling rate(s) in this release: 500 Hz. Read back from the BrainVision files, the first and the last 30 000 samples of every recording agree with the source to float32 precision (largest relative difference 5.5e-08).\n- No filtering, resampling, re-referencing or channel removal was applied here. Channels typed other than EEG (from their names): EMG (EMG), HEO (EOG), Trigger (TRIG), VEO (EOG); all other channels are typed EEG.\n- Recording dates and subject fields were removed from the headers. Electrode coordinates that the file readers derive from default layouts are not included.\n- 9634 event markers stored in the source files are written to `events.tsv` and the `.vmrk` files.\n- The file names carry no task name; the task label `attentionswitch` was taken from the upstream record text (\"six randomized attention-switching blocks\"), because the file names carry no task name.\n## What was left out\nEverything in the upstream record that is not one of the recording files above (see the record for its file list). See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars; signal values were carried over to float32 as described in What was converted. Sidecar sampling frequency: 500.0 Hz.\n## Licence and ethics status (2026-12-05)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The experimental procedures were reviewed and approved by the Ethical Review Board of the Southern University of Science and Technology (Approval No. 2022DZX003).\n## At a glance\n- 18 participant(s); 18 EEG recording(s); task(s): attentionswitch; device (sidecar): Neuroscan; sampling 500.0 Hz (values carried over to float32; details in What was converted).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Wang, Xuefei",
+    "Ding, Yuting",
+    "Ban, Yueting",
+    "Wang, Lei",
+    "Chen, Fei"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001164",
+  "associated_paper_doi": null,
+  "tasks": [
+    "attentionswitch"
+  ],
+  "sessions": [],
+  "total_files": 18,
+  "size_bytes": 14754683272,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 18,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Chen, Fei",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-06T10:17:36.727822+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-05 22:13:41"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001164",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001164",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The experimental procedures were reviewed and approved by the Ethical Review Board of the Southern University of Science and Technology (Approval No. 2022DZX003)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-026-07244-w",
+    "https://zenodo.org/doi/10.5281/zenodo.24460140"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.24460140",
+      "URL": "https://zenodo.org/doi/10.5281/zenodo.24460140"
+    }
+  ],
+  "ingestion_fingerprint": "e7b0b23f536bce837fa98c2d2393cd9995bcc211768c13f0cc874c169fb7f697"
+}

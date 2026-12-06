@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nm000716",
+  "name": "Replication Data for: fNIRS RSFC in Tinnitus",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000716-blue)](https://doi.org/10.82901/nemar.nm000716)\n# Replication Data for: fNIRS RSFC in Tinnitus\nResting-state fNIRS functional connectivity in adults with and without tinnitus (San Juan et al. 2017).\n[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1371%2Fjournal.pone.0179150-blue)](https://doi.org/10.1371/journal.pone.0179150)\nNEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.\n## Original description (repository metadata, shortened)\nThis is the data for a manuscript titled \"Tinnitus Alters Resting State Functional Connectivity (RSFC) in Human Auditory and Non-Auditory Brain Regions as Measured by Functional Near-Infrared Spectroscopy (fNIRS)\" submitted to PLOS\n## Citation and contact\nSan Juan, Juan. \"Replication Data for: fNIRS RSFC in Tinnitus\". https://doi.org/10.7910/DVN/ZNZZBV. This deposit is a signal-identical BIDS conversion of that release.\n## Source\n- Repository: dataverse (dataverse:10.7910/dvn/znzzbv)\n- Dataset DOI: https://doi.org/10.7910/dvn/znzzbv\n- URL: https://doi.org/10.7910/DVN/ZNZZBV\n- Creators (repository metadata): San Juan, Juan\n- Publication year: 2017\n- Licence stated by the source: CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/legalcode)\n- Associated paper: doi:10.1371/journal.pone.0179150 (Tinnitus alters resting state functional connectivity (RSFC) in human auditory and non-auditory brain regions as measured by functional near-infrared spectroscopy (fNIRS)) [paper link (confirmed, repo;reverse)]\n## Licence and ethics status (2026-12-01)\n- Licence recorded for this deposit: CC0-1.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).\n- Ethics approvals recorded in dataset_description.json: The University of Michigan Institutional Review Board approved the study.\n## At a glance\n- 18 participant(s); 18 SNIRF recording(s); task(s): unknown; device (sidecar): TechEn CW6; sampling 20.0 Hz (conversion is signal-identical; details in Conversion below).\n## Contents of this copy\n- Recordings converted: 18 of 18 selected (nirs files in the release); subjects: 18; total duration: 5.303 h.\n- fNIRS recording files found by the census, by format: {'nirs': 18}. Only the nirs files were converted.\n- Tasks (BIDS task labels): unknown.\n- Wavelengths (census, nm): 690; 830.\n- Signal type (census): Hb concentration (Homer procResult/dc); raw CW intensity (Homer .nirs d).\n- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWAMPLITUDE': 1584}. channels.tsv units are n/a unless the SNIRF file states a dataUnit.\n## Participants\n- participants.tsv lists the 18 converted subjects. The release has no per-subject demographic table, so only participant_id is given.\n- Paper text on participants (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"Eight non-tinnitus controls (average age: 25.4\u00b17.3 years, 5 men) and ten adults with subjective, bilateral tinnitus (average age: 48.7\u00b116 years; 6 men) particip\"\n- Paper text on mean age (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"Eight non-tinnitus controls (average age: 25.4\u00b17.3 years, 5 men) and ten adults with subjective, bilateral tinnitus (average age: 48.7\u00b116 years; 6 men) particip\"\n- Paper text on sex split (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"Eight non-tinnitus controls (average age: 25.4\u00b17.3 years, 5 men) and ten adults with subjective, bilateral tinnitus (average age: 48.7\u00b116 years; 6 men) particip\"\n- Census value, population: clinical: tinnitus (source: metadata text).\n## Conversion\n- Homer .nirs files (MATLAB) were written to SNIRF 1.1: raw intensity `d` -> dataTimeSeries (dataType 1), `t` -> time, SD.MeasList -> measurementList, SD.Lambda -> wavelengths, SD.SrcPos/DetPos -> probe positions when non-zero, `s` onsets -> stim groups (CondNames when present). Durations are not stored in Homer `s`, so events.tsv duration is n/a.\n- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The mapping from source codes to BIDS labels is included as sourcedata/subject_map.tsv (columns source_code and bids_label; the source codes are the folder or file codes of the public release).\n- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.\n- 18 of 18 converted files open with mne.io.read_raw_snirf (MNE-Python).\n- Notes from the readers: Homer .nirs MATLAB v5; aux channels in the source (.nirs aux) are not converted; procResult (processed output) in the source is not converted.\n## Optode positions\n- The source files store a flat 2-D probe layout (z = 0 or 2-D arrays only). optodes.tsv gives x, y of that layout with z n/a; these are layout coordinates, not anatomical positions.\n- Census position class: (c) 2D layout only.\n## Events\n- 530 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.\n- Condition labels found by the census: 1; Rest; Hz750; BBN; Hz8000.\n## Source data, code and quality checks (version 1.0.1)\n- sourcedata/dataverse_10.7910_dvn_znzzbv/: the original release files exactly as downloaded (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).\n- code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.\n- code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.\n- code/qc/: unit check OK; channel layout CONSISTENT, 0 outlier recordings.\n- sourcedata/paper/10.1371_journal.pone.0179150.txt: plain text of the open-access paper (CC-BY; see sourcedata/paper/LICENSE.txt). The PDF is not included in this copy; the paper is cited by DOI.\n## Paper and verification\n- Paper: Juan San Juan (first author) (2017). Tinnitus alters resting state functional connectivity (RSFC) in human auditory and non-auditory brain regions as measured by functional near-infrared spectroscopy (fNIRS). PLoS ONE. https://doi.org/10.1371/journal.pone.0179150\n- Association with this dataset: confirmed (data statement: all .nirs files in Dataverse doi:10.7910/DVN/ZNZZBV / deposit ReferencesAndLinks https://doi.org/10.7910/dvn/znzzbv and https://doi.org/10.1371/ [...]; N: 8 controls + 10 tinnitus adults (18) / deposit 18 sub-* folders, 18 snirf; task: 60-s silent baselines before and after a passive auditory block paradigm (pure tones, broadband noise, silence) / deposit TaskName unknown; device: TechEn CW6, 690/830 nm, 20 Hz (one participant at 50 Hz), 22 channels per hemisphere / deposit atlas TechEn CW6; SamplingFrequency 20 (17 files), 50 (1) [...]; authors: Juan San Juan (first author), Basura lab, University of Michigan / deposit Authors: San Juan, Juan).\n- Checked against this deposit at commit cbbed010a190 (match in code/paper_match/match.json; every fact with deposit value, paper value, verdict, quote and source/page in code/paper_match/MATCH.md).\n- Copy in this deposit: sourcedata/paper/10.1371_journal.pone.0179150.txt (CC-BY; see sourcedata/paper/LICENSE.txt). The PDF is not included.\n- Agrees (5): device.wavelengths_nm (690, 830); device.sampling_rate_hz (20); placement.n_channels (44); placement.digitized (yes); participants.n (18).\n- Filled in from the paper (4): Manufacturer = TechEn in *_nirs.json (18 files) (doi:10.1371/journal.pone.0179150, page 4, paragraph 18); ManufacturersModelName = CW6 in *_nirs.json (18 files) (doi:10.1371/journal.pone.0179150, page 4, paragraph 18); NIRSPlacementScheme = montage relative to the 10-20 system, with reference to T3, T4, over frontal, temporal (primary auditory cortex ROI), pa [...] in *_nirs.json (18 files) (doi:10.1371/journal.pone.0179150, page 4, paragraph 19; rule: descriptive); EthicsApprovals = The University of Michigan Institutional Review Board approved the study in dataset_description.json (doi:10.1371/journal.pone.0179150, page 3, paragraph 15).\n- Stated by the paper, not in the BIDS metadata of this deposit (documented in MATCH.md, not written into data or participant files) (8): placement.holder (silicone band with 30 optodes wrapped around the head, secured with Velcro strap [...]); placement.sd_distance_mm (30); placement.regions (frontal, temporal (primary auditory cortex ROI), parietal, occipital); placement.digitizer (Polhemus Patriot); participants.age_mean (controls: 25.4; tinnitus: 48.7); participants.age_sd (controls: 7.3; tinnitus: 16); participants.age_unit (years); participants.population (patients: subjective bilateral tinnitus, adults (non-tinnitus controls)).\n- Disagrees (2): placement.n_sources: deposit 16, paper 14; placement.n_detectors: deposit 24, paper 16. The data were kept; see Known issues.\n- Ethics (paper): \"The University of Michigan Institutional Review Board approved the study\" (doi:10.1371/journal.pone.0179150, page 3, paragraph 15); consent: \"Written informed consent was obtained from each participant after an extensive explanation of the protocol\".\n## Known issues\n- Paper/report check, placement.n_sources: the paper states 14 (doi:10.1371/journal.pone.0179150, page 4, paragraph 18); the deposited data show 16 (match note: 7 emitters per hemisphere). The data were kept as released (raw data are the reference).\n- Paper/report check, placement.n_detectors: the paper states 16 (doi:10.1371/journal.pone.0179150, page 4, paragraph 18); the deposited data show 24 (match note: 8 detectors per hemisphere). The data were kept as released (raw data are the reference).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "San Juan, Juan"
+  ],
+  "funding": [
+    "National Institutes of Health, DC005658",
+    "University of Michigan Center for Human Growth and Development",
+    "Michigan Institute for Clinical and Health Research, UL1TR000433"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000716",
+  "associated_paper_doi": "10.1371/journal.pone.0179150",
+  "tasks": [
+    "unknown"
+  ],
+  "sessions": [],
+  "total_files": 18,
+  "size_bytes": 967382133,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 18,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "San Juan, Juan",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-06T10:17:18.872385+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 01:05:01"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000716",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-unknown_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000716",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1371/journal.pone.0179150).",
+  "ethics_approvals": [
+    "The University of Michigan Institutional Review Board approved the study"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.7910/dvn/znzzbv",
+    "https://doi.org/10.1371/journal.pone.0179150"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "4efc8a880f",
+      "CodeURL": "https://github.com/nemarDatasets/nm000716/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.7910/dvn/znzzbv",
+      "URL": "https://doi.org/10.7910/DVN/ZNZZBV"
+    }
+  ],
+  "ingestion_fingerprint": "28ef752c209904efd989cc6e5390d6c2f27b6d6a99e822cbc9f7052850a8174c"
+}

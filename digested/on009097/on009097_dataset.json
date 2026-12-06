@@ -1,0 +1,90 @@
+{
+  "dataset_id": "on009097",
+  "name": "Resting-state EEG of children with developmental dyslexia before and after 60 sessions of Auto Train Brain neurofeedback and multisensory learning",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on009097-blue)](https://doi.org/10.82901/nemar.on009097)\nResting-state EEG of children with developmental dyslexia before and after 60 sessions of Auto Train Brain neurofeedback\n=======================================================================================================================\nParticipants\n- 15 children with developmental dyslexia (DSM-5 criteria, diagnosis confirmed by psychologists/psychiatrists and\n  examined by a child neurologist), the experimental group of the Auto Train Brain clinical trial (n = 16; age 7-10 y,\n  mean 8.6 y; 15 boys, 1 girl). Individual age/sex are not released to protect anonymity.\n- 13 children have both sessions; sub-03 has only ses-pre, sub-10 has only ses-post.\nIntervention\n- Auto Train Brain: 14-channel theta-suppression neurofeedback (Broca, Wernicke and the left/right channels with the\n  highest absolute theta) followed by phoneme-grapheme multisensory learning; ~20 min per session, 3 sessions/week,\n  60 sessions in total, Ankara University Faculty of Medicine.\nRecording\n- Eyes-closed resting state, approx. 2 min, EMOTIV EPOC+ with EMOTIV PRO software.\n- 14 channels (AF3 F7 F3 FC5 T7 P7 O1 O2 P8 T8 FC6 F4 F8 AF4), 10-20 positions, CMS/DRL reference,\n  internal sampling 2048 Hz, down-sampled on device to 128 Hz.\n- ses-pre : before the first neurofeedback session\n- ses-post: after the 60th neurofeedback session\nIMPORTANT - differences between sessions in the raw files\n- ses-pre files were exported from the original software with the DC offset removed and artifacts already attenuated\n  (EDF export, 62-117 s).\n- ses-post files are the unprocessed EMOTIV PRO EDF files (approx. 4200 uV DC offset, 120-218 s).\n- For any pre/post comparison use derivatives/harmonized, where both sessions went through the identical pipeline\n  (see its dataset_description.json and qc_summary.tsv; every file retains >= 62 s of clean data, so the first\n  30 epochs = 60 s can be used for equal-length analyses).\nFiles\n- Raw EDF: original digital values unchanged; only the 14 EEG channels are kept (counter, gyroscope, contact-quality,\n  marker and absolute-timestamp channels were removed).\nDe-identification\n- Names, client numbers, recording dates/times and all free-text fields were removed from file names and EDF headers;\n  EDF start date set to 01.01.85 00.00.00. Subject IDs were assigned in random order; the key is held by the PI only.\nEthics\n- Approved by the Yeditepe University Clinical Research Ethics Committee (approval no. 71146310-511.06, 2 November 2018);\n  the trial was registered with the Turkish Medicines and Medical Devices Agency (TITCK). Written informed consent was\n  obtained from all legal guardians. Funding: TUBITAK (project no. 2170172).\nRelated publications\n- Eroglu G, et al. (2020). Changes in EEG complexity with neurofeedback and multi-sensory learning in children with\n  dyslexia: A multiscale entropy analysis. Applied Neuropsychology: Child. doi:10.1080/21622965.2020.1772794\n- Eroglu G, et al. (2021). A mobile app that uses neurofeedback and multisensory learning methods improves reading\n  abilities in dyslexia: A pilot study. Applied Neuropsychology: Child. doi:10.1080/21622965.2021.1908897\nContact: Gunet Eroglu, Bahcesehir University, gunet.eroglu@bau.edu.tr\nCode\n- code/01_deidentify_edf.py: EDF re-writer used for de-identification\n- code/02_harmonize_autoreject.py: harmonization pipeline (derivatives/harmonized)\n- code/03_technical_validation.py: technical validation analyses reported in the data paper",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0",
+  "authors": [
+    "G\u00fcnet Ero\u011flu"
+  ],
+  "funding": [
+    "TUBITAK, project no. 2170172"
+  ],
+  "dataset_doi": "10.82901/nemar.on009097",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rest"
+  ],
+  "sessions": [
+    "post",
+    "pre"
+  ],
+  "total_files": 28,
+  "size_bytes": 34741829,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 15,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "G\u00fcnet Ero\u011flu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-06T10:17:55.696805+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-05 22:17:14"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on009097",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "datacite.yml",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on009097",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the accompanying data paper.",
+  "ethics_approvals": [
+    "Yeditepe University Clinical Research Ethics Committee, approval no. 71146310-511.06, 2 November 2018; registered with the Turkish Medicines and Medical Devices Agency (TITCK)"
+  ],
+  "references_and_links": [
+    "Eroglu G. et al. (2020). Changes in EEG complexity with neurofeedback and multi-sensory learning in children with dyslexia: A multiscale entropy analysis. Applied Neuropsychology: Child. doi:10.1080/21622965.2020.1772794",
+    "Eroglu G. et al. (2021). A mobile app that uses neurofeedback and multisensory learning methods improves reading abilities in dyslexia: A pilot study. Applied Neuropsychology: Child. doi:10.1080/21622965.2021.1908897"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds009097.v1.0.0",
+      "URL": "https://openneuro.org/datasets/ds009097/versions/1.0.0",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "6743560490af42b18b50eea1bac1303e228cf1ede30ce6019f45ac48fb3661d3"
+}

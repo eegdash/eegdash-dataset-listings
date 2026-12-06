@@ -1,0 +1,93 @@
+{
+  "dataset_id": "on008851",
+  "name": "EEG Data for Emotion Recognition: Alcohol Cue-Reactivity Dataset (Alcohol Dependence vs Healthy Controls)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on008851-blue)](https://doi.org/10.82901/nemar.on008851)\nAlcohol cue-reactivity EEG: alcohol use disorder vs control (Neuphony FlexCap)\nOVERVIEW\nThis dataset contains EEG recorded while participants watched alcohol-related and neutral audiovisual\nstimuli. The main purpose of the dataset is the recognition of emotion from EEG: a happy alcoholic\nvideo (positive emotion) and a sad alcoholic video (negative emotion) were included to evoke different\nemotional states. The study compares Alcohol_Dependent participants (alcohol use disorder, AUD) with Healthy_Control participants.\nPARTICIPANTS\n60 participants: 30 Alcohol_Dependent (patients with AUD, recruited from the Kanoria Rehabilitation Center) and 30 Healthy_Control.\nAll participants are male.\nEach participant completed up to 3 trials (180 recordings in total).\nParticipant labels: sub-01 to sub-30 are Alcohol_Dependent (original codes P1-P30); sub-31 to sub-60 are Healthy_Control (original codes C1-C30).\nEach trial is stored as one BIDS session: ses-01 = trial 1, ses-02 = trial 2, ses-03 = trial 3.\nThe group of each participant is in participants.tsv.\nDATA FORMAT AND PROCESSING\n- The EEG data are provided as EDF files in BIDS format (sub-*/ses-*/eeg/*_eeg.edf), one file per trial (session).\n- The data were only trimmed and labelled according to the video stimulus cues. Each recording was\n  trimmed to the 116 s stimulus sequence (starting at the start of the video), and the stimulus segments\n  were labelled in the events files (segment onsets = video start timestamp plus fixed offsets).\n- No other processing was applied: no filtering, re-referencing or artifact removal.\n- Unit: microvolts (uV). The exported CSV files contain raw, unfiltered EEG in uV\n  (confirmed by Neuphony support).\nEEG RECORDING\n- Device: Neuphony FlexCap, 8-channel EEG, dry electrodes, portable\n- Channels: Fp1, Fp2, F3, F4, O1, O2, Fz, Pz (10-20 system)\n- Reference: A1/A2\n- Sampling rate: 250 Hz\n- Mains frequency: 50 Hz\n- Electrode positions were not digitized; the channel names follow the standard 10-20 system.\nTASK AND STIMULI (task-cuereactivity)\nOne trial lasts 116 s (29,000 samples). Segments (see *_events.tsv for the exact onsets and durations):\n  - baseline: Relaxing nature video at the start of the trial (baseline relaxation)\n  - alcohol_bottle_image: Alcohol bottle image (alcoholic cue)\n  - Relaxation: Relaxing music with a white screen (relaxation period between cues)\n  - happy_alcoholic_video: Happy alcoholic video (positive alcohol association)\n  - sad_alcoholic_video: Sad alcoholic video (negative alcohol association)\n  - control_beverage_video: Non-alcoholic beverages video (control cue)\nFILES\n- sub-*/ses-*/eeg/*_eeg.edf: EEG data (EDF), one file per trial (ses-01 to ses-03)\n- sub-*/ses-*/eeg/*_eeg.json: recording information (device, task, reference, sampling rate)\n- task-cuereactivity_channels.tsv: channel information (the same 8 channels for every recording)\n- sub-*/ses-*/eeg/*_events.tsv: stimulus segments (trial_type, onset, duration)\n- task-cuereactivity_events.json: description of the event columns (applies to all sessions)\n- participants.tsv / participants.json: group\nETHICS\nApproved by the Nirma University ethics committee\nConsent was obtained from all participants.\nCONTACT\n22ftphde70@nirmauni.ac.in, nhpatel269@gmail.com",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0",
+  "authors": [
+    "Nidhi Patel",
+    "Dr.Jaiprakash Verma",
+    "Dr.Swati Jain"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.on008851",
+  "associated_paper_doi": null,
+  "tasks": [
+    "cuereactivity"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03"
+  ],
+  "total_files": 180,
+  "size_bytes": 244841880,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 60,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Dr.Swati Jain",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-06T10:17:52.539169+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-05 22:04:18"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on008851",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-cuereactivity_channels.tsv",
+      "task-cuereactivity_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on008851",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite this dataset when using it.",
+  "ethics_approvals": [
+    "Approved by the Nirma University ethical committee"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.19.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds008851.v1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "b9e9f6403a190b59e4062a6e4f890a0a9ddccb70b9784f260656915d3e2c2050"
+}

@@ -1,0 +1,128 @@
+{
+  "dataset_id": "on008834",
+  "name": "PKUEEG",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on008834-blue)](https://doi.org/10.82901/nemar.on008834)\nPKUEEG directory index (2026-09-17)\n==================================\nData acquisition institution: SHRC, PKU.\nsub-XX/ses-dayY/eeg/                 Raw continuous BrainVision EEG and sidecars\nparticipants.tsv / participants.json Participant metadata\nstimuli/audio/                      Fifty shared story recordings\nstimuli/transcripts/                Story text\nstimuli/stimuli.tsv / stimuli.json   Shared stimulus index\nderivatives/preproc_40hz/            1-40 Hz EEG, sampled at 250 Hz\nderivatives/preproc_8hz/             1-8 Hz EEG, sampled at 128 Hz\nderivatives/preprocessing_reports/  Availability of ICA/template processing records\nderivatives/stimulus_features/      Envelope, Mel, wav2vec2 and BERT; static-vector status\nderivatives/stimulus_annotations/   MFA, Pinyin and legacy word boundaries\ncode/                              Processing, feature extraction and structural/BIDS checks\nRelease scope: behavioral comprehension accuracy and technical-validation\nanalyses/results are deferred to a future dataset update. Historical/internal\nvalidation reports are maintained outside this release. Anonymous participant\ndemographics and experimental event metadata remain included. The scope is also\nrecorded in code/config/release_scope.json.\nStories are allocated 17/16/17 across days (01-17, 18-33, 34-50).\nRaw recordings remain continuous by day; stories are not separate raw runs.\nFeature/annotation index paths are relative to the dataset root. Stimulus index\naudio/text paths remain relative to stimuli/. No eye-tracking data or measured\nindividual electrode coordinates are implied.\nThe directory reorganization on 2026-09-16 moved existing files in place, without\ncopying the EEG or feature payloads or changing scientific values. A later,\nmetadata-only correction on the same date changed channels.tsv unit labels from\nV to \u00b5V to match the BrainVision headers. It did not rescale any signal values.\nNo missing arrays were invented.\nEarlier reports/checksums are preserved outside the public release directory.\nPublication readiness is assessed separately; a directory scaffold is not evidence\nof completeness. GitHub should host code/documentation, not this full data payload.\nOriginal study description (paths updated)\n-----------------------------------------\nPKUEEG\nPKUEEG contains anonymized EEG from 25 healthy right-handed native Mandarin\nspeakers during continuous speech perception and eyes-open rest. All participants\ncompleted three recording sessions. Day 1 contains stories 1-17, Day 2 stories\n18-33, and Day 3 stories 34-50. Each session includes one approximately 300-s\neyes-open resting interval.\nEthics\n------\nThe protocol was approved by the Institutional Review Board of Peking University\n(IRB00001052-25045). All participants provided written informed consent before\ndata collection. The EEG data were anonymized before release.\nAcquisition\n-----------\nDays 1 and 2 were recorded at 1000 Hz with a NeuroScan SynAmps2 system using 62\nscalp EEG channels and two EOG channels. Day 3 was recorded at 1000 Hz with a\nNeuSen Wireless EEG/ERP system manufactured by Neuracle, with 59 scalp EEG\nchannels and five auxiliary channels. Recording system, session order, and story\nset are confounded and should not be interpreted as independent experimental\nfactors. Standard montage labels are provided, but no participant-specific\nelectrode coordinates were collected.\nEvents\n------\nEach events.tsv contains one selected interval per story and one rest interval.\nThe original hardware marker stream remains in the BrainVision marker file. When\nduplicate or accidental markers were present, the released interval used the last\nadjacent marker pair whose separation was at least 150 s, matching the segmenting\nrule used for the preprocessing derivatives.\nStimuli and behavior\n--------------------\nFifty Mandarin story audio files and matching transcripts are included. The\naudio was synthesized with the Guagua Audiobook platform. Stories 1-25 use the\nDapiaoliang female preset; stories 26-50 use the Huazai male preset.\nBehavioral comprehension accuracy is planned for a future update. Story-level\nstimulus derivatives include a 100-Hz speech envelope; uniform 50-Hz Mel, BERT\nand Wav2Vec 2.0 representations; 12-layer word-level BERT vectors; and MFA\nTextGrid, Pinyin-Hanzi and corrected word timing annotations. Detailed axes,\ndimensions and provenance are recorded under derivatives/stimulus_features and\nderivatives/stimulus_annotations.\nDerivatives\n-----------\nThe release includes NPZ derivatives at 1-40 Hz/250 Hz and 1-8 Hz/128 Hz. Signal\nvalues are stored in microvolts. The Day-3 raw BrainVision data and 40-Hz NPZ\nsegments were corrected by a factor of 1e-6 because the source BDF physical unit\nfield was empty even though its physical range was expressed in microvolts. The\n1-8-Hz derivative was regenerated uniformly from the corrected 40-Hz derivative.\nCurrent contents and reproducibility limits\n------------------------------------------\nThe EEG derivatives retain their existing provenance. The stimulus features\nwere updated separately as described below. The included EEG preprocessing entry point does not implement bad-segment\nrejection. Extreme amplitudes remain in some NPZ segments, and per-session ICA\nmodels, excluded-component lists and convergence records are not included.\nRaw Day-3 labels and derivative labels differ in capitalization; channel matching\nmust account for this. The existing preprocessing code still has known\ncase-sensitive montage and bad-channel matching limitations.\nThe release contains 100-Hz envelope, 50-Hz Mel/wav2vec2/time-aligned BERT, and\n12-layer word-level BERT arrays. word2vec_100hz is a status directory without\narrays; a complete 100-Hz Mel/wav2vec2/BERT feature set is not included.\nThe envelope, Chinese wav2vec2 layer 9, and both BERT representations were\nregenerated. Frame-level BERT uses acoustic times derived from the released\nPinyin syllable boundaries and the matching layer-12 word vectors. See\nderivatives/stimulus_features/README.md for feature provenance. The Mel\nderivative and the supplied alignment annotations were not changed.\ncode/model_downloads/ contains a status README, not pinned model-download\nworkflows. The dependency list is incomplete. Internal validation reports are\nkept outside the release and are not certification of scientific reproducibility. These limitations\nwere documented, not repaired, by the metadata/documentation correction.\nAcquisition reference and ground remain unavailable, and hardware filter settings\nare not documented; no unknown acquisition parameters have been inferred.\nPublishing and download links\n-----------------------------\nData and version history: https://openneuro.org/datasets/ds008834\nCompanion code: https://github.com/boda-xiao/PKUEEG\nAnonymous participant age and sex match the previously confirmed participant table; no names or initials are included.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.7.0",
+  "license": "CC0",
+  "authors": [
+    "Boda Xiao",
+    "Xiran Xu",
+    "Yujie Yan",
+    "Songyi Li",
+    "Zifeng Zhang",
+    "Linze Zheng",
+    "Jinghua Liang",
+    "Xihong Wu",
+    "Heping Cheng",
+    "Jing Chen"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.on008834",
+  "associated_paper_doi": null,
+  "tasks": [
+    "audio"
+  ],
+  "sessions": [
+    "day1",
+    "day2",
+    "day3"
+  ],
+  "total_files": 75,
+  "size_bytes": 169439527939,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 25,
+    "ages": [
+      24,
+      21,
+      22,
+      25,
+      22,
+      21,
+      21,
+      19,
+      22,
+      24,
+      26,
+      28,
+      20,
+      23,
+      23,
+      24,
+      22,
+      29,
+      23,
+      23,
+      24,
+      23,
+      22,
+      23,
+      24
+    ],
+    "age_min": 19,
+    "age_max": 29,
+    "age_mean": 23.12,
+    "species": null,
+    "sex_distribution": {
+      "m": 14,
+      "f": 11
+    },
+    "handedness_distribution": {
+      "r": 25
+    }
+  },
+  "senior_author": "Jing Chen",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-06T10:17:50.511430+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-05 22:17:16"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on008834",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "datacite.yml",
+      "participants.json",
+      "participants.tsv",
+      "task-audio_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on008834",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Institutional Review Board of Peking University, IRB00001052-25045"
+  ],
+  "references_and_links": [
+    "https://www.gstudios.com.cn/"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds008834.v1.0.4",
+      "URL": "https://openneuro.org/datasets/ds008834/versions/1.0.4",
+      "Version": "1.0.4"
+    }
+  ],
+  "ingestion_fingerprint": "d4ec70d1dad517b74a74ad95bf0c17c7f3a59d110416017658fb043a017464c6"
+}

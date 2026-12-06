@@ -1,0 +1,89 @@
+{
+  "dataset_id": "nm001157",
+  "name": "Data set of manuscript entiteld Sigma Oscillations Protect or Reinstate Motor Memory Depending on their Temporal Coordination with Slow Waves",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001157-blue)](https://doi.org/10.82901/nemar.nm001157)\n# Data set of manuscript entiteld Sigma Oscillations Protect or Reinstate Motor Memory Depending on their Temporal Coordination with Slow Waves\n## What this dataset is\nBIDS (raw) EEG dataset: Data set of manuscript entiteld Sigma Oscillations Protect or Reinstate Motor Memory Depending on their Temporal Coordination with Slow Waves. This deposit contains 18 participant(s); 18 EEG recording(s); task(s): nap. Source record: https://zenodo.org/records/6642860.\nUpstream record description (quoted, including the typo in the title; it names files of the upstream record, several of which are NOT in this deposit: the .edf copies, the *_Pauselog.txt marker logs, the sleep-score archive, the survey and behavioural files and ID_correspondance.txt): Data set of manuscript entiteld Sigma Oscillations Protect or Reinstate Motor Memory Depending on their Temporal Coordination with Slow Waves EEG files : Brainvision *.dat; *.edf : eeg files of the experimental nap *.vhdr: corresponding header files *.vmrk: corresponding marker files time starting from recording sample *._Pauselog.txt: markers with condition in the stimulation computer time Sleep Scores: Scores by the sleep technician (one file per participants). Surveys: General survey (first screening) and complete survey (for inclusion). Code correspondance is provided in ID_correspondance.txt BehavData: For each participant, a text file with all the cues and responses logged for each tasks. *_raw.txt are present when an issue arised during experiment and a task needed to be re-started.\nThis BIDS dataset contains 18 recordings (18 BrainVision) from 18 subject labels, 28.2 h of data in total (measured from the file headers).\n## Citation and contact\nJudith Nicolas, Genevi\u00e8ve Albouy, Brad R. King. \"Data set of manuscript entiteld Sigma Oscillations Protect or Reinstate Motor Memory Depending on their Temporal Coordination with Slow Waves\". https://zenodo.org/records/6642860. This deposit is a signal-identical BIDS conversion of that release.\n## Source\nUpstream record: Data set of manuscript entiteld Sigma Oscillations Protect or Reinstate Motor Memory Depending on their Temporal Coordination with Slow Waves, https://doi.org/10.5281/zenodo.6642860 (CC-BY-4.0), retrieved 2026-12-05.\nAssociated publication: https://doi.org/10.1101/2021.09.02.458683\nParticipant count: the upstream record's description states no participant count (its other files or its paper may); the 18 subject labels come from the upstream file and folder names, and no mapping of labels to participants was added or inferred.\n## What was converted\n- Every BrainVision recording of the upstream record that has its three files (header .vhdr, marker .vmrk, data file) is one BIDS recording (18). The subject label is the number in the upstream file name OL_<number>; the task label is explained below. The record holds data files for 19 recording numbers: OL_05 has only a data file (OL_05.dat, no header and no marker file), so it could not be converted and is not in this deposit.\n- BrainVision files (header, marker and data file) are copied apart from file renaming and the references between the three files (anonymisation edits, if any were made, are listed below); the markers are also listed in `events.tsv`.\n- The upstream record holds each nap recording twice, as EDF and as BrainVision (`.vhdr`, `.vmrk`, `.dat`); only the BrainVision files are deposited, so every recording appears once.\n- The upstream BrainVision data files carry the extension `.dat`; they are renamed to `.eeg` and the DataFile entries of the header and marker files are changed to match (no signal byte is touched).\n- Anonymisation edit in BrainVision marker files: the acquisition date/time field of the `New Segment` marker is set to `19000101000000000000` in 18 of the 18 .vmrk files (the NEMAR identifier sanitiser replaces the recording date); marker positions, types and descriptions are unchanged.\n- The task label `nap` was taken from the associated paper (eLife 10.7554/eLife.73930: participants were offered a 90-min nap monitored with polysomnography during which sounds were played); the upstream file names read OL_<number>, the prefix OL occurs in every file name and the analysis repository named in the paper is MotorMemory_OpenLoop_TMR, so OL is treated as a study prefix and not as a task name. The paper reports 34 participants recruited and 24 analysed; the tree holds 18 recordings, one per subject label (see above for OL_05).\n- The converter wrote template electrode positions (CapTrak labelled) for every recording; they are not digitised positions of this study, so the electrodes and coordinate-system files were removed (kept in the lane quarantine) and the deposit has no electrode positions.\n## What was left out\nFiles of the upstream record that are not recordings are not part of this deposit: 28 .txt file(s); 2 .csv file(s); everything in the 2 upstream archive(s) other than the recording files. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars without altering the underlying signal values. Sampling frequency: 1000 Hz in 17 recordings and 500 Hz in sub-01 (the paper states one participant was recorded at 500 Hz); each recording sidecar carries its own value.\n## Licence and ethics status (2026-12-05)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: Participants gave written informed consent before participating in this research protocol, approved by the local Ethics Committee (B322201525025) and conducted according to the declaration of World Medical Association, 2013. (sentence of the associated paper, https://doi.org/10.1101/2021.09.02.458683).\n## At a glance\n- 18 participant(s); 18 EEG recording(s); task(s): nap; device (sidecar): Brain Products; sampling 1000 Hz (17 recordings) and 500 Hz (sub-01) (conversion is signal-identical; details in Conversion above).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Judith Nicolas",
+    "Genevi\u00e8ve Albouy",
+    "Brad R. King"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001157",
+  "associated_paper_doi": null,
+  "tasks": [
+    "nap"
+  ],
+  "sessions": [],
+  "total_files": 18,
+  "size_bytes": 5130141687,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 18,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Brad R. King",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-06T10:17:36.701803+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-05 22:14:28"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001157",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001157",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Participants gave written informed consent before participating in this research protocol, approved by the local Ethics Committee (B322201525025) and conducted according to the declaration of World Medical Association, 2013."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1101/2021.09.02.458683",
+    "https://zenodo.org/records/6642860",
+    "https://doi.org/10.7554/elife.73930",
+    "https://doi.org/10.7554/elife.73930.sa0",
+    "https://doi.org/10.7554/elife.73930.sa1",
+    "https://doi.org/10.7554/elife.73930.sa2"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.6642860",
+      "URL": "https://zenodo.org/records/6642860"
+    }
+  ],
+  "ingestion_fingerprint": "20890e3d9c5889eca28a803c63a3e4713af3216bab63937233f12a5349db4635"
+}

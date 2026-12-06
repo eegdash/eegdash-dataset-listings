@@ -1,0 +1,146 @@
+{
+  "dataset_id": "on008894",
+  "name": "Attentional bias to death-related stimuli: Modeling cortical dynamics underlying suicide risk",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on008894-blue)](https://doi.org/10.82901/nemar.on008894)\n# Attentional bias to death-related stimuli: Modeling cortical dynamics underlying suicide risk\n## Overview\nThis dataset contains magnetoencephalography (MEG) data acquired while participants completed a suicide dot-probe task. It was used to investigate whether suicide risk is associated with altered selective attention to mortality-related information and with changes in the cortical dynamics that support sensory processing and attentional control as described in the paper: Lee Y, Gilbert JR, Lamontagne SJ, et al. Attentional bias to death-related stimuli: Modeling cortical dynamics underlying suicide risk. Psychiatry Res Neuroimaging. 2026;359:112205. doi:10.1016/j.pscychresns.2026.112205.\n## Participants and recruitment\nThe dataset includes 43 participants of the 53 adults in the manuscript who consented to data sharing, aged 19-67 years (mean 37.1, SD 14.3), 27 females and 16 males.\nPsychiatric diagnoses were confirmed with the Structured Clinical Interview\nfor DSM Psychiatric Disorders (SCID). The participants were assigned to one of three groups:\n- `suicide risk` (n = 12): individuals with a lifetime history of suicidal ideation or a suicide attempt;\n- `clinical control` (n = 13): individuals with depression and no history of suicide risk; and\n- `healthy volunteer` (n = 18): individuals without the clinical characteristics defining the other groups.\nThe group counts above describe this dataset sample (43 participants).\nParticipants were recruited through the Neurobiology of Suicide protocol (NCT02543983) and the Development of Imaging Techniques for Studying Mood and Anxiety Disorders protocol (NCT00397111). Participants were excluded for current drug or alcohol dependence, severe or unstable medical conditions, a positive human immunodeficiency virus test, pregnancy, neurological conditions, schizophrenia, or inability to speak English. Participants were either medication-free or continued clinically indicated prescribed medications. Study procedures were conducted under the applicable institutional review and informed-consent requirements. Each patient was assigned a Clinical Research Advocate from the Human Subjects Protection Unit who served as an independent advocate from consent through study completion.\n## MEG acquisition\nMEG was collected with a 275-channel CTF system equipped with superconducting quantum interference device-based axial gradiometers (VSM MedTech Ltd., Coquitlam, British Columbia, Canada). Data were recorded in a magnetically shielded room at 1200 Hz with a bandwidth of 0\u2013300 Hz. Synthetic third-order balancing was used for active noise cancellation.\n### Anatomical MRI acquisition and MEG coregistration\nT1-weighted structural MRI was acquired with a 3 T GE Signa scanner (GE,\nMilwaukee, Wisconsin, USA) and are available for 23 subjects. The MEG data were coregistered to each\nparticipant's T1-weighted image using fiducial coils at the nasion and the left and right preauricular points.\n## Suicide dot probe task\nDuring MEG recording, participants performed a modified dot-probe task using life-related, death-related, and neutral words. Each trial presented a vertical pair of words followed by a probe in the former location of one of the words. Participants used a button box to indicate whether the probe appeared in the top or bottom location. Participants indicated the location of the probe as quickly and accurately as possible. A trial was congruent when the probe replaced the target word and incongruent when it replaced the neutral word.\nThe task included five conditions:\n- death congruent\n- death incongruent\n- life congruent\n- life incongruent\n- neutral: stimulus 2 neutral words\nMEG runs consisted of 336 trials, 112 death related trials, 112 life related trials, and 112 neutral trials. The `*_events.tsv` files give the onset times for the MEG trigger stimulus and response events.\n## Clinical assessments\nThe `participants.tsv` file contains the summary totals for the following clinician rated assessments:\n- `cmars_madrs_tot`: Montgomery-\u00c5sberg Depression Rating Scale (MADRS)\n- `cmars_hamd_24_tot`: 24-item Hamilton Depression Rating Scale (HAMD-24)\n- `cmars_hama_tot`: Hamilton Anxiety Rating Scale (HAM-A)\n- `ssi_total_curr` and `ssi_total_past`: Scale for Suicide Ideation (SSI), including past and current ideation.\nClinical scales were unavailable for the nine healthy volunteers recruited\nthrough NCT00397111.\n## Dataset contents and structure\nExample subject layout:\n```text\nsub-{label}/\n\u2514\u2500\u2500 ses-1/\n    \u251c\u2500\u2500 anat/\n    \u2502   \u251c\u2500\u2500 sub-{label}_ses-1_T1w.json\n    \u2502   \u2514\u2500\u2500 sub-{label}_ses-1_T1w.nii.gz\n    \u2514\u2500\u2500 meg/\n        \u251c\u2500\u2500 sub-{label}_ses-1_coordsystem.json\n        \u251c\u2500\u2500 sub-{label}_ses-1_task-sprobe_channels.tsv\n        \u251c\u2500\u2500 sub-{label}_ses-1_task-sprobe_events.tsv\n        \u251c\u2500\u2500 sub-{label}_ses-1_task-sprobe_meg.json\n        \u2514\u2500\u2500 sub-{label}_ses-1_task-sprobe_meg.ds/\n```\nThe `*_meg.ds/` directory contains the native CTF MEG recording. Its vendor\nfiles are retained as components of the raw recording.\n## Known issues\n- Partial MEG runs: sub-239 (285 trials), sub-319 (182 trials), sub-432 (321 trials), and sub-509 (335 trials).\n- 5 participants MEG data were excluded from this release.\n- Anatomical MRI scans are available for only 23 subjects.\n- For defacing purposes 2 subjects anatomical scans are skull stripped (sub-112 and sub-226)\n- Clinical scales are unavailable for some healthy volunteers.",
+  "recording_modality": [
+    "meg"
+  ],
+  "datatypes": [
+    "meg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.11.1",
+  "license": "CC0",
+  "authors": [
+    "Yoojin Lee",
+    "Jessica Gilbert",
+    "Carlos Zarate",
+    "Elizabeth Ballard"
+  ],
+  "funding": [
+    "Intramural Research Program of the National Institutes of Health (NIH) ZIAMH002927"
+  ],
+  "dataset_doi": "10.82901/nemar.on008894",
+  "associated_paper_doi": null,
+  "tasks": [
+    "sdotprobe"
+  ],
+  "sessions": [
+    "1"
+  ],
+  "total_files": 43,
+  "size_bytes": 53920662234,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 43,
+    "ages": [
+      29.2,
+      21.7,
+      23.6,
+      60.7,
+      42,
+      50.6,
+      25,
+      28.3,
+      34.3,
+      24,
+      22.4,
+      63.3,
+      60.1,
+      59.4,
+      19.6,
+      48.5,
+      48.4,
+      53.3,
+      67.2,
+      57.5,
+      65.7,
+      51.4,
+      36.5,
+      24.2,
+      30.8,
+      49.5,
+      33,
+      25.7,
+      32.1,
+      27.6,
+      21,
+      23,
+      30,
+      24,
+      27,
+      23,
+      35,
+      26,
+      30,
+      30,
+      39.3,
+      40.1,
+      32.5
+    ],
+    "age_min": 19.6,
+    "age_max": 67.2,
+    "age_mean": 37.12790697674418,
+    "species": null,
+    "sex_distribution": {
+      "f": 27,
+      "m": 16
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Elizabeth Ballard",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-06T10:17:53.581000+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-05 22:17:10"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on008894",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-sdotprobe_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on008894",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Special thanks to NIMH Data Science and Sharing Team for help in curating this dataset.",
+  "ethics_approvals": [
+    "Combined Neuroscience Institutional Review Board, National Institutes of Health (NIH): Protocol 15-M-0188 (NCT02543983)",
+    "Combined Neuroscience Institutional Review Board, National Institutes of Health (NIH): Protocol 07-M-0021 (NCT00397111)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.pscychresns.2026.112205"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.17.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds008894.v1.0.0",
+      "URL": "https://openneuro.org/datasets/ds008894/versions/1.0.0",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "6166ae25cb3b8141c2d6fb568cc21f346f08f815a94a24f72356411c2cc57311"
+}
