@@ -1,0 +1,94 @@
+{
+  "dataset_id": "nm001187",
+  "name": "More than meets the eye? Differential neural offset encoding of occluded objects. Experiment 2",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001187-blue)](https://doi.org/10.82901/nemar.nm001187)\n# More than meets the eye? Differential neural offset encoding of occluded objects. Experiment 2\n## Overview\nCurated BIDS-EEG (`BIDS 1.10.0`, `DatasetType: raw`) release of Harvard Dataverse `https://doi.org/10.7910/DVN/5J1FB5` (`Version 1.0`, `CC-BY-4.0`), containing the Experiment 2 recordings accompanying Patel, Turner, Nagel, Jarvis, Robinson, & Hogendoorn (2026, *The Journal of Neuroscience*, `https://doi.org/10.1523/jneurosci.1325-26.2026`; full-text PsyArXiv preprint: `https://osf.io/preprints/psyarxiv/v84z5_v1`).\n- **Participant & session reconciliation (`12` of `12` Harvard Dataverse subjects, `42` of `42` BDF recordings, `70.654155` hours total):**\n  - Upstream Harvard Dataverse `10.7910/DVN/5J1FB5` distributes `22` ZIP archives spanning `12` participant IDs (`sub-01` through `sub-12`): `10` full four-session participants (`sub-01`\u2013`sub-08`, `sub-11`, `sub-12` = `40` BDFs; the `N = 10` final Experiment 2 sample analyzed in Patel et al., 2026) plus `2` single-session screening-excluded participants (`sub-09` and `sub-10`, `ses-01` only = `2` BDFs, documented in the Dataverse release note as screened out after `ses-01` localiser decoding and excluded from manuscript MVPA analyses; recorded in `participants.tsv` `analysis_status`). A 13th recruited participant mentioned in Section *Participants* of Patel et al. (2026) who did not attend session 4 is not part of the upstream Harvard Dataverse release. Per-subject age and sex are not released upstream (`age/gender unknown`). No cross-experiment participant linkage is present or inferred.\n- **Experimental paradigm (`task-occlusion2`):**\n  - Participants maintained central bullseye-crosshair fixation on a `120 Hz` `1920x1080` monitor (`60 cm` viewing distance) across two interleaved subblock types: (1) **static localiser subblocks** (`2,000` flashes in `ses-01` screening, `1,000` flashes in `ses-02`\u2013`ses-04`; white wedge flashed for `100 ms` with `100 ms` ISI across `40` polar locations at `~8.6\u00b0` eccentricity) and (2) **smoothly rotating motion/occlusion subblocks** (`720` trials per session = `240` per occluder size; wedge rotating at `360\u00b0/s` disappearing behind a small `108\u00b0`, medium `180\u00b0`, or large `252\u00b0` isoluminant greyscale occluder for `3` full rotations, or disappearing unoccluded), with occasional `100 ms` white-to-purple target colour changes requiring a speeded spacebar press.\n- **EEG acquisition & channel layout (`1024.0 Hz` BioSemi ActiveTwo, Brisbane `50 Hz` mains):**\n  - Recorded at Queensland University of Technology with a **BioSemi ActiveTwo** system (`CMS/DRL` active common-mode reference/ground, `208.0 Hz` 5th-order sinc anti-aliasing low-pass, DC-coupled `low_cutoff = n/a`). Each `.bdf` file contains `64` `10-20` scalp `EEG` channels (`Fp1`\u2013`O2`, `uV`), `8` BioSemi `EXG1`\u2013`EXG8` external input channels (typed `MISC` in `*_channels.tsv`; four external EOG electrodes at the outer canthi and above/below the left eye plus two mastoid electrodes were connected across `EXG1`\u2013`EXG8` without per-port labels in the upstream BDF headers, and `EXG1`\u2013`EXG8` were dropped prior to scalp average re-referencing in `1_hpc_pre.py`), and `1` digital `Status` trigger channel (`TRIG`).\n- **Trigger events (`task-occlusion2_events.json`):** All `42/42` BDF recordings carry `*_events.tsv` trigger tables extracted from bits `1`\u2013`8` of `Status` (`1`\u2013`40` localiser wedge positions paired with `41`/`42` non-target/target markers; `51`\u2013`90` non-target and `91`\u2013`130` target moving wedge positions paired with `131+` condition/direction/occluder-size bitmask codes; `252` button response; `254`/`255` experiment start/end; full task & analysis scripts at `https://github.com/JasminPatelSci/Occlusion`).\n- **BIDS conversion & de-identification:** All `24`-bit BDF sample integers match the upstream Harvard Dataverse files byte-for-byte; only the 256-byte BDF ASCII header acquisition date/time and patient/recording strings were anonymised.\n## Citation, authorship reconciliation, licence, and ethics (`2026-12-06`)\n- **Dataset citation (`SourceDatasets` / `Authors`):** Jasmin Patel, Madeline Jarvis, & Harrison Nagel (2026). *More than meets the eye? Differential neural offset encoding of occluded objects. Experiment 2* (`Version 1.0`). Harvard Dataverse, `https://doi.org/10.7910/DVN/5J1FB5`.\n- **Authorship reconciliation:** `dataset_description.json` `Authors` lists the three DataCite dataset creators of `10.7910/DVN/5J1FB5` (`Jasmin Patel`, `Madeline Jarvis`, `Harrison Nagel`); the associated *Journal of Neuroscience* article (`https://doi.org/10.1523/jneurosci.1325-26.2026`; PsyArXiv full text `https://osf.io/preprints/psyarxiv/v84z5_v1`) is co-authored by Jasmin Patel, William Turner, Harrison Nagel, Madeline Jarvis, Amanda K. Robinson, and Hinze Hogendoorn.\n- **Licence:** `CC-BY-4.0` (Creative Commons Attribution 4.0 International; see `LICENSE`).\n- **Ethics approvals (`EthicsApprovals`):** `\"All data collection was conducted at Queensland University of Technology (ethical approval no.: 6989). All participants had normal or corrected-to-normal vision and provided informed consent.\"` (verbatim from *Materials & Methods \u2014 Participants* of Patel et al., 2026, full-text manuscript `https://osf.io/preprints/psyarxiv/v84z5_v1` / `https://doi.org/10.1523/jneurosci.1325-26.2026`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Jasmin Patel",
+    "Madeline Jarvis",
+    "Harrison Nagel"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001187",
+  "associated_paper_doi": null,
+  "tasks": [
+    "occlusion2"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04"
+  ],
+  "total_files": 42,
+  "size_bytes": 57361128868,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 12,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Harrison Nagel",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:39.370977+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 19:11:44"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001187",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-occlusion2_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001187",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Harvard Dataverse Experiment 2 dataset (Patel, Jarvis, & Nagel, 2026, https://doi.org/10.7910/DVN/5J1FB5) and the associated Journal of Neuroscience article (Patel, Turner, Nagel, Jarvis, Robinson, & Hogendoorn, 2026, https://doi.org/10.1523/jneurosci.1325-26.2026).",
+  "ethics_approvals": [
+    "All data collection was conducted at Queensland University of Technology (ethical approval no.: 6989). All participants had normal or corrected-to-normal vision and provided informed consent."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1523/jneurosci.1325-26.2026",
+    "https://osf.io/preprints/psyarxiv/v84z5_v1",
+    "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/5J1FB5",
+    "https://github.com/JasminPatelSci/Occlusion"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.7910/DVN/5J1FB5",
+      "URL": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/5J1FB5",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "b26e0a0930e2a747144c49c1bfafb3cb40771c129010aa30a3c2df24156393c0"
+}

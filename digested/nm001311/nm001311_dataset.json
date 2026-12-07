@@ -1,0 +1,138 @@
+{
+  "dataset_id": "nm001311",
+  "name": "Distinct Frontal Lobe Subregions Mediate the Emergence and Reporting of Visual Consciousness",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001311-blue)](https://doi.org/10.82901/nemar.nm001311)\n# Distinct Frontal Lobe Subregions Mediate the Emergence and Reporting of Visual Consciousness\n## Overview\nRaw 2,000 Hz 64-channel scalp electroencephalography (`63` `EEG` + `1` `EOG`, ANT Neuro `eego mylab` amplifier with `waveguard 64` cap, online `Cz` reference, `GND` ground, `50 Hz` line frequency) recorded from all `30` enrolled healthy adults (`15` female, `15` male; ages `19\u201326` years) across five sequential visual consciousness sessions comparing **no-report** and **report** peripheral fearful-face detection paradigms (`262` continuous recording runs, `23.1282` hours total), unified and curated into completely de-identified BIDS-EEG BrainVision (`IEEE_FLOAT_32`) format from the two companion Mendeley Data V1 releases (`doi:10.17632/5wc7rpzjby.1` [`eeg1.zip`, `behavior.zip`, `Subjects_information.xlsx`, `Description.txt`] and `doi:10.17632/n4cbpv9g69.1` [`eeg2.zip`]; Yan Zhang, Xiarong Li, Zhenlan Jin, Junjun Zhang, and Ling Li, *NeuroImage*, 2026, `10.1016/j.neuroimage.2026.121964`).\n## Cohort, Five-Session Paradigm, and Upstream Two-Part Inventory (`Mendeley Data V1`)\n- **Unified 30-participant cohort (`sub-01`\u2013`sub-30`) & strict de-identification**: Upstream split the `30` raw ANT Neuro `.cnt`/`.evt` recordings across two linked Mendeley Data V1 repositories (`10.17632/5wc7rpzjby.1` `eeg1.zip` [`16` participants] and `10.17632/n4cbpv9g69.1` `eeg2.zip` [`14` participants]) due to per-archive size limits. All `30` participants are combined here in exact enrollment order (`1..30` -> `sub-01..sub-30`), stripping participant names/initials and acquisition dates from filenames, binary headers, and metadata tables. (In *NeuroImage* 2026 Sec. 2.4, `30` adults were recorded and `27` entered final ERP/searchlight analyses after excluding `2` for unbalanced conscious/unconscious trial counts and `1` [`sub-03`] for incomplete/malfunctioned EEG acquisition; all `30` raw participant recordings deposited upstream are preserved here.)\n- **Five-session structure (`262` runs)**:\n  1. `ses-threshold` (`task-threshold`, `1` block): QUEST adaptive staircase calibration (`10` red-fixation + `40` fearful face trials in a participant-specific counterbalanced quadrant recorded in `participants.tsv` `threshold_face_quadrant`) estimating each participant's `50%` conscious face-detection contrast threshold.\n  2. `ses-noreportpractice` (`task-noreport`, `1` block): Practice block (`10` red-fixation, `12` high-contrast [`0.8`] face, `3` null trials).\n  3. `ses-noreport` (`task-noreport`, `3` blocks [`run-01..03`] of `20` red-fixation, `24` near-threshold [`threshold + 0.075`] face, and `6` null trials each): Main no-report session in which participants responded via spacebar only to `100 ms` red-fixation targets and made no behavioral report to `50 ms` face stimuli.\n  4. `ses-reportpractice` (`task-report`, `1` block): Report practice block (`5` red-fixation, `12` face, `3` null trials).\n  5. `ses-report` (`task-report`, `3` blocks [`run-01..03`] of `10` red-fixation, `20` adaptively thresholded face, and `10` null trials each): Main report session in which participants responded via spacebar to red-fixation targets and pressed `F` (left visual hemifield) or `J` (right visual hemifield) upon consciously perceiving a face stimulus.\n- **Documented participant-specific acquisition notes (`Description.txt`)**:\n  - `sub-01` and `sub-02` (`5` runs each): Per `Description.txt` Note (1), EEG for both `ses-noreport` and `ses-report` was recorded continuously as a single file per session rather than 3 separate block files, and `ses-report` included `20` red-fixation trials per block.\n  - `sub-03` (`9` runs): Per `Description.txt` Note (2), an EEG equipment malfunction affected recording during `ses-threshold`, `ses-noreportpractice`, and `ses-noreport`. Short/truncated block files in upstream `.cnt` archives: `sub-11_ses-noreport_task-noreport_run-03 (9.84s)`.\n- **Non-EEG companion files**: Proprietary SR Research EyeLink `.edf` eye-tracking files (`Eyelink.zip`) and separate MATLAB Psychtoolbox behavioral logs (`behavior.zip`, whose stimulus/response events are already embedded synchronously as hardware triggers in `*_events.tsv`) are omitted from the BIDS-EEG tree and remain accessible at `10.17632/5wc7rpzjby.1`.\n- **Authors note**: Mendeley Data V1 lists depositor `Yan Zhang` under `contributors`, while the companion *NeuroImage* (2026) study is authored by Yan Zhang, Xiarong Li, Zhenlan Jin, Junjun Zhang, and Ling Li (`10.1016/j.neuroimage.2026.121964`).\n## Channels and Event Trigger Key (`Description.txt`)\n- **Channels (`63` `EEG` + `1` `EOG` = `64` channels at `2000 Hz`)**: International 10-10 `waveguard 64` scalp montage (`Fp1`\u2013`Oz`, including `M1`, `M2`, `Cz` online reference) plus `EOG`, converted from raw ANT Neuro `.cnt` into date-scrubbed `IEEE_FLOAT_32` BrainVision (`.vhdr`/`.eeg`/`.vmrk`) in `\u00b5V`.\n- **Events (`262` of `262` runs contain annotations; `16785` total markers: `0006` (`10`), `0008` (`20`), `0009` (`10`), `0016` (`11`), `0018` (`3`), `0019` (`6`), `16` (`3345`), `18` (`991`), `19` (`999`), `255` (`2`), `6` (`3469`), `8` (`5808`), `9` (`1599`), `impedance` (`512`))**:\n  - `6` / `0006`: Red-fixation target stimulus onset (`100 ms` duration; `markred-fixation`; one report block recorded 4-digit zero-padded trigger strings `0006`\u2013`0019`)\n  - `8` / `0008`: Peripheral CFAPS fearful face stimulus onset (`50 ms` duration in `10 Hz` dynamic random-dot noise; `markface`)\n  - `9` / `0009`: Null/baseline stimulus trial onset (`markbaseline`)\n  - `16` / `0016`: Spacebar keypress response to red-fixation target (`contentToKeep_res_space`)\n  - `18` / `0018`: `F` keypress response indicating conscious face perception in left visual hemifield (`contentToKeep_res_F`)\n  - `19` / `0019`: `J` keypress response indicating conscious face perception in right visual hemifield (`contentToKeep_res_J`)\n  - `impedance`: ANT Neuro `eego mylab` amplifier impedance check marker\n  - `255`: Raw trigger code `255` (`2` occurrences; not documented upstream)\n## Ethics and Provenance\n- **Ethics Approval** (`10.1016/j.neuroimage.2026.121964`, Human ethics statements): \"All procedures were conducted in accordance with the Declaration of Helsinki and were approved by the Ethics Committee of the University of Electronic Science and Technology of China (Approval Number: (February 23, 2024) 106,142,024,022,328,012). All participants provided written informed consent after the nature and possible consequences of the study had been fully explained to them.\"\n- **Source Datasets (version-pinned Mendeley Data V1)**:\n  - Part 1 (`eeg1`, metadata, behavior): https://data.mendeley.com/datasets/5wc7rpzjby/1 (`10.17632/5wc7rpzjby.1`, Version `1`, `CC-BY-4.0`)\n  - Part 2 (`eeg2`): https://data.mendeley.com/datasets/n4cbpv9g69/1 (`10.17632/n4cbpv9g69.1`, Version `1`, `CC-BY-4.0`)\n- **Companion Publication**: https://doi.org/10.1016/j.neuroimage.2026.121964\n## Derivatives\n- `derivatives/neuralreport/`: Automated quality-control summary (`report.html` self-contained inline SVG, `summary.json`, `dataset_description.json`, `README.md`; 0 external image assets) generated by `nemar-digest neural-report` (`NeuralReport`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Yan Zhang"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001311",
+  "associated_paper_doi": null,
+  "tasks": [
+    "noreport",
+    "report",
+    "threshold"
+  ],
+  "sessions": [
+    "noreport",
+    "noreportpractice",
+    "report",
+    "reportpractice",
+    "threshold"
+  ],
+  "total_files": 262,
+  "size_bytes": 42633071630,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [
+      23,
+      25,
+      25,
+      22,
+      23,
+      23,
+      25,
+      19,
+      22,
+      24,
+      20,
+      23,
+      19,
+      24,
+      25,
+      20,
+      25,
+      22,
+      20,
+      23,
+      23,
+      23,
+      25,
+      26,
+      23,
+      24,
+      21,
+      23,
+      23,
+      24
+    ],
+    "age_min": 19,
+    "age_max": 26,
+    "age_mean": 22.9,
+    "species": null,
+    "sex_distribution": {
+      "f": 15,
+      "m": 15
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Yan Zhang",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:52.870756+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 20:30:40"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001311",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv",
+      "scans.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001311",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "All procedures were conducted in accordance with the Declaration of Helsinki and were approved by the Ethics Committee of the University of Electronic Science and Technology of China (Approval Number: (February 23, 2024) 106,142,024,022,328,012). All participants provided written informed consent after the nature and possible consequences of the study had been fully explained to them."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.neuroimage.2026.121964"
+  ],
+  "generated_by": [
+    {
+      "Name": "nemar-digestion-framework ANT Neuro CNT to BrainVision BIDS curator",
+      "Description": "Unified Mendeley V1 eeg1 and eeg2 raw 2000 Hz 64-ch ANT Neuro eego mylab .cnt/.evt recordings into de-identified IEEE_FLOAT_32 BrainVision BIDS-EEG with verbatim Description.txt event semantics."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://data.mendeley.com/datasets/5wc7rpzjby/1",
+      "DOI": "10.17632/5wc7rpzjby.1",
+      "Version": "1"
+    },
+    {
+      "URL": "https://data.mendeley.com/datasets/n4cbpv9g69/1",
+      "DOI": "10.17632/n4cbpv9g69.1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "ab00fce94a97e83eceb352151c683ae04f4cfd4c3838eef67fccee60b6f984cd"
+}

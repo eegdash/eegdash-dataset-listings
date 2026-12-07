@@ -1,0 +1,95 @@
+{
+  "dataset_id": "nm001232",
+  "name": "Data for: \"Wild lab: A naturalistic free viewing experiment reveals previously unknown EEG signatures of face processing\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001232-blue)](https://doi.org/10.82901/nemar.nm001232)\n# Data for: \"Wild lab: A naturalistic free viewing experiment reveals previously unknown EEG signatures of face processing\"\n## What this dataset is\nBIDS (derivative) EEG dataset: Data for: \"Wild lab: A naturalistic free viewing experiment reveals previously unknown EEG signatures of face processing\". This deposit contains 20 participant(s); 40 EEG recording(s) across tasks `classiclab` and `wildlab`. Source record: https://doi.gin.g-node.org/10.12751/g-node.ve847p (doi:10.12751/g-node.ve847p, version 1.0; note that DataCite omits a trailing period inside the quote whereas `datacite.yml` in the GIN repository ends with a period).\n## Task and Label Key\n- **`classiclab` (`WildLab_setsLab`)**: Passive central fixation presentation of faces, objects, and cars (1,280 trials across 8 blocks; stimulus triggers `1`-`5` per `code/unfold/unfold_lab.m` on `https://gin.g-node.org/agert/WildLab`).\n- **`wildlab` (`WildLab_setsWildLab`)**: Naturalistic free viewing of 171 natural shopping-centre scenes synchronized with 500 Hz EyeLink 1000 eye tracking (`WildLab`; scene stimulus triggers `1`-`171` and 36 ROI fixation transitions `<prev>to<curr>` across `HF`, `HH`, `NH`, `OL`, `OS`, `None` per `code/unfold/unfold_freeviewing.m`).\n- **Control & Eye Markers**: `180` = stimulus offset, `200` = experiment start, `255` = experiment stop (per `unfold_lab.m` / `unfold_freeviewing.m`); `L_*` / `R_*` = merged left/right-eye EyeLink events; `notintrial` = eye event outside active trial; `__` / `boundary` = EEGLAB recording/discontinuity markers; codes `212`, `213`, and `214` appear in the upstream event stream without documentation in `unfold_*.m` and are labelled `not documented upstream` in `events.json`.\n## Scope and conversion\nConverted all 40 continuous preprocessed EEGLAB recordings (`3_ITW_*_channelrejTriggersXensor.set/.fdt`) across all 20 participants (`sub-08`, `sub-09`, `sub-29..36`, `sub-38..41`, `sub-44`, `sub-45`, `sub-48`, `sub-51..53`) from https://doi.gin.g-node.org/10.12751/g-node.ve847p (doi:10.12751/g-node.ve847p, version 1.0) to BIDS BrainVision (`binary_float32`) using MNE-BIDS (`DatasetType`: `derivative`). Per doi:10.1111/ejn.15824, raw 1024 Hz EEG (ANT WaveGuard 128 + TMSi Refa8, reference Cz) was synchronized with 500 Hz EyeLink 1000 eye tracking via EYE-EEG v0.8, downsampled to 512.0 Hz, high-pass filtered at 0.1 Hz (recorded in `SoftwareFilters`), channel-rejected, and annotated with Xensor digitized electrode locations. Converting to BIDS BrainVision omits embedded MATLAB workstation filepath strings in upstream `.set` headers, and acquisition timestamps were cleared (`acq_time = n/a`). Upstream `WildLab_unfold.zip` deconvolution outputs and MATLAB scripts were excluded.\n## Citation and contact\nAnna L. Gert, Benedikt V. Ehinger, Silja Timm, Tim C. Kietzmann, Peter K\u00f6nig. \"Data for: \"Wild lab: A naturalistic free viewing experiment reveals previously unknown EEG signatures of face processing\"\". https://doi.gin.g-node.org/10.12751/g-node.ve847p (doi:10.12751/g-node.ve847p). Associated publication: https://doi.org/10.1111/ejn.15824.\n## Licence and ethics\n- Licence: `CC-BY-NC-SA-4.0` (matching the upstream GIN repository).\n- Ethics (from doi:10.1111/ejn.15824, Participants; 23 participants recruited, 3 excluded for synchronization/ET hardware failures, 20 released: \"All 20 participants (15 females and 5 males; age: 19 to 31) reported normal or corrected to normal visual acuity. Participants gave written consent and were unaware of the purpose of the study. They received an hourly reward of either \u20ac8.84 or course credits. The study was approved by the local ethics committee (Osnabr\u00fcck University, 55/10).\").\n## At a glance\n- 20 participant(s); 40 EEG recording(s); tasks: `classiclab`, `wildlab`; sampling 512.0 Hz; total measured duration 34.73 hours.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-NC-SA-4.0",
+  "authors": [
+    "Anna L. Gert",
+    "Benedikt V. Ehinger",
+    "Silja Timm",
+    "Tim C. Kietzmann",
+    "Peter K\u00f6nig"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001232",
+  "associated_paper_doi": null,
+  "tasks": [
+    "classiclab",
+    "wildlab"
+  ],
+  "sessions": [],
+  "total_files": 40,
+  "size_bytes": 31296514163,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Peter K\u00f6nig",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:46.531015+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 12:13:13"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001232",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001232",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original WildLab GIN deposit and European Journal of Neuroscience publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study was approved by the local ethics committee (Osnabr\u00fcck University, 55/10)."
+  ],
+  "references_and_links": [
+    "https://doi.gin.g-node.org/10.12751/g-node.ve847p",
+    "https://doi.org/10.1111/ejn.15824"
+  ],
+  "generated_by": [
+    {
+      "Name": "WildLab EYE-EEG + EEGLAB preprocessing pipeline (Gert et al., 2022)",
+      "Description": "Acquired at 1024 Hz (128-ch ANT WaveGuard / TMSi Refa8 + 500 Hz EyeLink 1000), synchronized via EYE-EEG v0.8, downsampled to 512 Hz, high-pass filtered at 0.1 Hz, bad channels/segments marked, Xensor electrode coordinates attached (3_ITW_*_channelrejTriggersXensor.set); converted to clean BrainVision float32 via MNE-BIDS."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.12751/g-node.ve847p",
+      "URL": "https://doi.gin.g-node.org/10.12751/g-node.ve847p",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "cf1f1133afaa66767824c1e4da24435cc21a38aa21e59d8bf53dae028d2e2e2a"
+}

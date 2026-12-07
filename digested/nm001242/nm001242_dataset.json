@@ -1,0 +1,121 @@
+{
+  "dataset_id": "nm001242",
+  "name": "Raw data of the antisaccade task in healthy volunteers (EEG, eyetracking, vegetatics)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001242-blue)](https://doi.org/10.82901/nemar.nm001242)\n# Raw data of the antisaccade task in healthy volunteers (EEG, eyetracking, vegetatics)\n## Overview\nContinuous 500 Hz 63-channel scalp electroencephalography (EEG) and two peripheral autonomic (\"vegetatics\") channels (`blood_pressure` finger pulse photoplethysmography and `GSR` electrodermal conductance) recorded from 30 right-handed healthy adult/late-adolescent volunteers (`sub-CTRL01` through `sub-CTRL30`; upstream participant table age range `17\u201339` years, mean `22.47` years, `13 M / 17 F`, where one participant is recorded at age `17` vs `18\u201339`, mean `22.5` summarized in Liaukovich et al., 2025 Section 2.1) performing an affective overlap antisaccade paradigm, converted from BrainVision ASCII export to binary `IEEE_FLOAT_32` BrainVision BIDS-EEG format from version-pinned Mendeley Data v1 (`10.17632/h8xrwrmttj.1`; Khayrullina et al., 2024; Liaukovich et al., 2025).\n## Scope and Repository Provenance\nAll 30 healthy volunteer participants in Mendeley Data v1 (`sub-CTRL01` through `sub-CTRL30`) are present in this BIDS dataset.\nUpstream participant codes combined Cyrillic-transliterated initials with birth day/month digits and were replaced 1-to-1 by sequential pseudonymous BIDS labels (`sub-CTRL01` through `sub-CTRL30`), reconciling one single-character sheet-2 code-suffix typo in `General_info_control.xlsx` while omitting all raw upstream participant codes. Only the raw BrainVision EEG + vegetatics recordings (`EEG_vegetatics_control.rar`) were converted here; the separate EyeLink Data Viewer tabular report (`EYE1_control.xlsx`, analyzed separately in Khayrullina et al., 2023 and Liaukovich et al., 2025) is not an electrophysiological time-series modality and was not converted. Related companion deposits on Mendeley Data cover the clinical OCD raw cohort (`https://doi.org/10.17632/mvyd3bgjv7.1`) and a separate upstream-preprocessed EEG deposit (`https://doi.org/10.17632/fttr63xt5k.1`).\n## Acquisition and Task Design\n- **Amplifier and Cap** (`Methods_control.docx` and Liaukovich et al., 2025 Section 2.5): 64-channel `Brain Products actiCHamp Plus` amplifier with `Easycap actiCAP snap` Ag/AgCl electrodes arranged according to the extended international 10-10 system (`SamplingFrequency = 500 Hz`, `PowerLineFrequency = 50 Hz`, online monopolar `EEGReference = \"FCz\"`, hardware bandpass filter `0.05\u201370 Hz`, electrode impedance kept `< 10 kOhm`). Because `FCz` served as the online reference electrode, 63 scalp EEG channels (`Fp1`..`F2`, in `\u00b5V`) are stored alongside two vegetative channels (`blood_pressure` typed `PPG` from a `BP-BM-50` finger sensor on the right index finger, and `GSR` typed `GSR` from `BP-BM-50` sensors on the right middle and ring fingers, both stored in `\u00b5V`; `65` total channels).\n- **Task Structure** (`Methods_control.docx` and Liaukovich et al., 2025 Section 2.3): Each participant performed affective overlap antisaccade blocks of 100 trials per block (60 neutral white-circle fixation trials, 20 positive IAPS picture trials, and 20 negative IAPS picture trials per block; `54436` total BrainVision markers across the 30 recordings), merged into one continuous file per participant upstream in BrainVision Analyzer 2.0. During the preceding `\"open-close eyes\"` task documented in `Methods_control.docx`, participants were asked two times to close and open eyes for two minutes (`S 6` for open eyes, `S 7` for close eyes, `S 15` for end of task). In `19` of the 30 participants (`includes_eyes_open_closed_baseline = \"yes\"` in `participants.tsv`), `S 6` and `S 7` markers are present prior to the antisaccade blocks (note `20` upstream filenames carried the `_opened_closed_eyes` suffix, one of which contained only antisaccade markers); `11` participants (`includes_eyes_open_closed_baseline = \"no\"`) contain only antisaccade task markers.\n## Observed Trigger Codes in `*_events.tsv`\nOnly marker codes explicitly defined in upstream `Methods_control.docx` carry decoded `trial_type` labels (`S 32` is listed in `Methods_control.docx` for the 200 ms negative-stimulus overlap period with `0` occurrences in the 30 control `.vmrk` files); all other marker codes present in the upstream `.vmrk` files retain their raw marker string as `trial_type` (`not documented upstream`):\n- `S 1` -> `S 1` (`n = 9000`): not documented upstream\n- `S 3` -> `S 3` (`n = 3`): not documented upstream\n- `S 6` -> `open_eyes` (`n = 38`): Open-eyes task marker (\"S6 is for the \u201copen eyes\u201d task\"; participants were asked two times to close and open eyes for two minutes, per Methods_control.docx)\n- `S 7` -> `close_eyes` (`n = 38`): Close-eyes task marker (\"S7 is for the \u201cclose eyes\u201d task\"; participants were asked two times to close and open eyes for two minutes, per Methods_control.docx)\n- `S 10` -> `antisaccade_neutral` (`n = 5105`): Beginning of the antisaccade task period for neutral stimuli (duration 800 ms, per Methods_control.docx)\n- `S 11` -> `fixation_neutral` (`n = 5400`): Beginning of the fixation period for neutral stimuli (duration from 700 ms up to 1500 ms, step 100 ms, per Methods_control.docx)\n- `S 12` -> `overlap_neutral` (`n = 5400`): Beginning of the overlap period for neutral stimuli (duration 200 ms, per Methods_control.docx)\n- `S 13` -> `S 13` (`n = 127`): not documented upstream\n- `S 14` -> `feedback_window_neutral` (`n = 5400`): Beginning of the feedback question window for neutral stimuli (duration 1 minute or until a participant's button response, per Methods_control.docx)\n- `S 15` -> `black_screen_neutral_or_eyes_task_end` (`n = 5478`): Beginning of the black screen period for neutral stimuli (duration 1000 ms) or end of the open-close eyes task (\"S15 is for the end of the task\", per Methods_control.docx)\n- `S 16` -> `S 16` (`n = 40`): not documented upstream\n- `S 17` -> `S 17` (`n = 169`): not documented upstream\n- `S 20` -> `antisaccade_positive` (`n = 1700`): Beginning of the antisaccade task period for positive stimuli (duration 800 ms, per Methods_control.docx)\n- `S 21` -> `fixation_positive` (`n = 1800`): Beginning of the fixation period for positive stimuli (duration from 700 ms up to 1500 ms, step 100 ms, per Methods_control.docx)\n- `S 22` -> `overlap_positive` (`n = 1800`): Beginning of the overlap period for positive stimuli (duration 200 ms, per Methods_control.docx)\n- `S 23` -> `S 23` (`n = 20`): not documented upstream\n- `S 24` -> `feedback_window_positive` (`n = 1800`): Beginning of the feedback question window for positive stimuli (duration 1 minute or until a participant's button response, per Methods_control.docx)\n- `S 25` -> `black_screen_positive` (`n = 1800`): Beginning of the black screen period for positive stimuli (duration 1000 ms, per Methods_control.docx)\n- `S 26` -> `S 26` (`n = 1`): not documented upstream\n- `S 27` -> `S 27` (`n = 80`): not documented upstream\n- `S 30` -> `antisaccade_negative` (`n = 1672`): Beginning of the antisaccade task period for negative stimuli (duration 800 ms, per Methods_control.docx)\n- `S 31` -> `fixation_negative` (`n = 1836`): Beginning of the fixation period for negative stimuli (duration from 700 ms up to 1500 ms, step 100 ms, per Methods_control.docx)\n- `S 33` -> `S 33` (`n = 35`): not documented upstream\n- `S 34` -> `feedback_window_negative` (`n = 1800`): Beginning of the feedback question window for negative stimuli (duration 1 minute or until a participant's button response, per Methods_control.docx)\n- `S 35` -> `black_screen_negative` (`n = 1797`): Beginning of the black screen period for negative stimuli (duration 1000 ms, per Methods_control.docx)\n- `S 37` -> `S 37` (`n = 93`): not documented upstream\n- `R 1` -> `R 1` (`n = 1800`): not documented upstream\n- `R 3` -> `R 3` (`n = 109`): not documented upstream\n- `R 4` -> `R 4` (`n = 90`): not documented upstream\n- `R 7` -> `R 7` (`n = 5`): not documented upstream\n## Ethics and Source Provenance\n- **Ethics Approval** (`10.1016/j.ijpsycho.2024.112475`, Section 2.1): \"The study was carried out in accordance with The Code of Ethics of the World Medical Association (Declaration of Helsinki) for experiments involving humans, and the Ethical committee of the Institute of Higher Nervous Activity and Neurophysiology of the Russian Academy of Sciences (IHNA & NPh RAS) approved the research protocols (\u21161 from 25.02.2021). Before the study, all participants provided written informed consent.\"\n- **Source Dataset (version-pinned)**: https://data.mendeley.com/datasets/h8xrwrmttj/1 (`10.17632/h8xrwrmttj.1`, `CC-BY-4.0`)\n- **Companion Publications**: https://doi.org/10.1016/j.ijpsycho.2024.112475 and https://doi.org/10.1016/j.ijpsycho.2023.08.009\n## Derivatives\n- `derivatives/neuralreport/`: Automated quality-control summary (`report.html` self-contained inline SVG, `summary.json`, `dataset_description.json`, `README.md`; 0 external image assets) generated by `nemar-digest neural-report` (`NeuralReport`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Guzal Khayrullina",
+    "Krystsina Liaukovich",
+    "Galina Portnova",
+    "Olga Martynova"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001242",
+  "associated_paper_doi": null,
+  "tasks": [
+    "antisaccade"
+  ],
+  "sessions": [],
+  "total_files": 30,
+  "size_bytes": 7090828779,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [
+      21,
+      21,
+      24,
+      20,
+      24,
+      20,
+      20,
+      20,
+      20,
+      21,
+      20,
+      20,
+      26,
+      20,
+      21,
+      20,
+      22,
+      22,
+      21,
+      17,
+      21,
+      35,
+      20,
+      30,
+      33,
+      39,
+      20,
+      18,
+      19,
+      19
+    ],
+    "age_min": 17,
+    "age_max": 39,
+    "age_mean": 22.466666666666665,
+    "species": null,
+    "sex_distribution": {
+      "m": 13,
+      "f": 17
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Olga Martynova",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:46.553221+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 12:14:20"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001242",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001242",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study was carried out in accordance with The Code of Ethics of the World Medical Association (Declaration of Helsinki) for experiments involving humans, and the Ethical committee of the Institute of Higher Nervous Activity and Neurophysiology of the Russian Academy of Sciences (IHNA & NPh RAS) approved the research protocols (\u21161 from 25.02.2021). Before the study, all participants provided written informed consent."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.ijpsycho.2024.112475",
+    "https://doi.org/10.1016/j.ijpsycho.2023.08.009"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://data.mendeley.com/datasets/h8xrwrmttj/1",
+      "DOI": "10.17632/h8xrwrmttj.1"
+    }
+  ],
+  "ingestion_fingerprint": "a94756a02afaf5f6c584dd82a3d19992102d026d6b326e5640b1fb74504e8017"
+}

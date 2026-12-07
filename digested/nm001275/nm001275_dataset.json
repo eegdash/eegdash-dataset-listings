@@ -1,0 +1,130 @@
+{
+  "dataset_id": "nm001275",
+  "name": "Mobile Brain-Body Imaging (MoBI) dual-tasking datasets (response inhibition while walking): Young adults",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001275-blue)](https://doi.org/10.82901/nemar.nm001275)\n# Mobile Brain-Body Imaging (MoBI) dual-tasking datasets (response inhibition while walking): Young adults\nRaw 64-channel BioSemi ActiveTwo (`2048 Hz`) Mobile Brain-Body Imaging (MoBI) EEG dataset from 34 young adults performing a 1-back visual Go/NoGo response inhibition task while sitting and walking on a treadmill (Patelaki et al., 2023, *NeuroImage*, doi:10.1016/j.neuroimage.2023.120098), curated from Dryad doi:10.5061/dryad.mgqnk9947 (`CC0-1.0`).\n## Scope & Provenance\n- **34 participants** (`sub-010705001`..`sub-010705102`, **31.7434 hours** total across 34 continuous `.set`/`.fdt` EEGLAB recordings).\n- Raw `.fdt` sample binaries (`EEGstruct_Raw/*.fdt`) are preserved bit-identically (`64` BioSemi A1-A32 / B1-B32 channels, `2048 Hz`, `60 Hz` US mains, `CMS/DRL` common-mode reference).\n- Associated older-adult cohort is deposited upstream at Dryad `doi:10.5061/dryad.xsj3tx9nb`; 7 of the 34 young adults (`sub-010705001`, `sub-010705002`, `sub-010705004`, `sub-010705005`, `sub-010705020`, `sub-010705039`, `sub-010705041`) also completed the companion 2-back record (`doi:10.5061/dryad.n2z34tn3d`), and 26 of the 34 are analyzed in Patelaki et al. (`doi:10.1093/cercor/bhac227`). Synchronized motion capture (`LSLData/*.mat`) and raw Presentation text logs remain upstream at `doi:10.5061/dryad.mgqnk9947`.\n- Automated signal/header QC summary and sanitized SVG report are included under `derivatives/neuralreport/`.\n## De-identification\n- Scrubbed local Windows workstation paths (`EEG.filepath`, `EEG.etc.desc.location_measurement.locationfile`) and acquisition host/network identifiers (`EEG.etc.info.{hostname,source_id,uid,v4address,v6address}`) from `.set` MAT headers while leaving raw `.fdt` sample data untouched.\n- Set `acq_time='n/a'` in all `*_scans.tsv` files.\n## Ethics\nFrom doi:10.1016/j.neuroimage.2023.120098 (Sec. 2.1 Participants): \"All participants provided written informed consent, reported no diagnosed neurological disorders, no recent head injuries, and normal or corrected-to-normal vision. The Institutional Review Board of the University of Rochester approved the experimental procedures (STUDY00001952). All procedures were compliant with the principles laid out in the Declaration of Helsinki for the responsible conduct of research. Participants were paid the lab-standard hourly rate for time spent in the lab.\"",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Eleni Patelaki",
+    "John J. Foxe",
+    "Emma P. Mantel",
+    "George Kassis",
+    "Edward G. Freedman"
+  ],
+  "funding": [
+    "NICHD 3P50HD103536-05S1"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001275",
+  "associated_paper_doi": null,
+  "tasks": [
+    "gonogo"
+  ],
+  "sessions": [],
+  "total_files": 34,
+  "size_bytes": 62027498132,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 34,
+    "ages": [
+      19,
+      21,
+      20,
+      19,
+      20,
+      21,
+      30,
+      23,
+      20,
+      23,
+      25,
+      20,
+      19,
+      26,
+      25,
+      25,
+      28,
+      24,
+      29,
+      23,
+      18,
+      20,
+      21,
+      21,
+      21,
+      20,
+      23,
+      26,
+      19,
+      19,
+      21,
+      23,
+      19,
+      20
+    ],
+    "age_min": 18,
+    "age_max": 30,
+    "age_mean": 22.08823529411765,
+    "species": null,
+    "sex_distribution": {
+      "m": 17,
+      "f": 17
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Edward G. Freedman",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:49.739299+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 17:02:03"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001275",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-gonogo_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001275",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "All participants provided written informed consent, reported no diagnosed neurological disorders, no recent head injuries, and normal or corrected-to-normal vision. The Institutional Review Board of the University of Rochester approved the experimental procedures (STUDY00001952). All procedures were compliant with the principles laid out in the Declaration of Helsinki for the responsible conduct of research. Participants were paid the lab-standard hourly rate for time spent in the lab."
+  ],
+  "references_and_links": [
+    "https://datadryad.org/dataset/doi:10.5061/dryad.mgqnk9947",
+    "https://doi.org/10.1016/j.neuroimage.2023.120098",
+    "https://doi.org/10.5061/dryad.xsj3tx9nb",
+    "https://github.com/CNL-R"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5061/dryad.mgqnk9947",
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.mgqnk9947",
+      "Version": "6"
+    }
+  ],
+  "ingestion_fingerprint": "f59bb2878e3544c17d6af38f44d4a225d27eb00ac294bd0fca0ca9cbae8c14d7"
+}

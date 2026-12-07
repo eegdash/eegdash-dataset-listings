@@ -1,0 +1,136 @@
+{
+  "dataset_id": "nm001117",
+  "name": "MOVMUS-UJI Dataset & ERGOMOVMUS: EMG and kinematics data of the hand in activities of daily living with special interest for ergonomics",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001117-blue)](https://doi.org/10.82901/nemar.nm001117)\n# MOVMUS-UJI Dataset & ERGOMOVMUS: EMG and kinematics data of the hand in activities of daily living with special interest for ergonomics\nProcessed forearm surface EMG (muscle activation normalised to each participant's maximum) recorded while healthy adults performed activities of daily living, converted to BIDS from the MOVMUS-UJI Zenodo record. Only the EMG is included; the hand kinematics of the record are not.\n## Source\n- Zenodo record 14227751 (v3.0 of the MOVMUS-UJI record, published 2024-11-27), https://doi.org/10.5281/zenodo.14227751. Creators: Alba Roda-Sales, N\u00e9stor J. Jarque-Bou, Vicent Bayarri-Porcar, Ver\u00f3nica Gracia-Ib\u00e1\u00f1ez, Joaqu\u00edn L. Sancho-Bru, Margarita Vergara. Licence CC BY 4.0, as stated on the record; this copy uses the same licence.\n- Article: Roda-Sales, A. et al. (2023). *Scientific Data*, https://doi.org/10.1038/s41597-023-02723-w.\n- The record holds `MOVMUS-UJI_DATASET.zip` (MATLAB structures `KIN_EMG_DATA.mat`, `PARTICIPANT_DATA.mat`, `TASK_DATA.mat`, `PRODUCT_DATA.mat`; the ERGOMOVMUS application and spreadsheet summaries) and a PDF guide. Only the EMG arrays of `KIN_EMG_DATA.mat`, the participant table and the task labels were used here.\n## Phases and participants\nThe study had three phases, A, B and C, with 26 participants in each phase; 22 took part in all three, so 30 people were recruited in total (article and guide). This deposit has the same 30 participants (`sub-01` to `sub-30` = source participant numbers 1 to 30):\n- 22 participants have recordings of all three phases (`both_experiments` = 1 in `participants.tsv`);\n- 4 participants have only phase A, and 4 have only phases B and C (`both_experiments` = 0).\nEach phase therefore has 26 participants, matching the record's description of 26 participants. `participants.tsv` gives sex, age, hand length, forearm length and height from the source participant table; sex is decoded from that table's GENDER code (0 = Male, 1 = Female, as in the table's own legend), which gives 13 males and 13 females in each phase, as the article states.\n| BIDS task | Source phase | Tasks (source task numbers) | EMG channels |\n|---|---|---|---|\n| `phase1` | A: right-hand tasks with cylindrical, lateral pinch and lumbrical grasps | 79 tasks (T102-T180), 342 elementary tasks | 7, right forearm (`SPOT_R1`-`SPOT_R7`) |\n| `phase2` | B: right-hand tasks with oblique, special pinch, hook, intermediate and five-finger pinch grasps | 33 tasks (T202-T234), 128 elementary tasks | 7, right forearm |\n| `phase3` | C: bimanual tasks | 49 tasks (T302-T350), 142 of the 144 elementary tasks listed in the article | 14, right and left forearm (`SPOT_R1`-`SPOT_R7`, `SPOT_L1`-`SPOT_L7`) |\n78 recordings (26 per phase), 15,823 elementary tasks in all (the article's count after removing tasks with missing signal), 12.38 h in total.\n## What the signals are\nThe source EMG is not raw EMG. According to the guide and the article, the authors recorded surface EMG with a Biometrics DataLITE system at 1000 Hz (seven LE230 electrodes per forearm, at seven spot areas defined with a gridded sleeve), filtered it with a 4th-order 25-500 Hz band-pass, rectified it, low-pass filtered it at 8 Hz, smoothed it with a Gaussian window, and divided it by each participant's maximal value over seven maximum voluntary contraction (MVC) records and all tasks. The values are therefore an activation envelope expressed as a fraction of that maximum (0 to 1.23 in the files). The guide gives 1000 Hz as the sEMG rate; the arrays have ten EMG samples per kinematic sample (15,816 of the 15,823 elementary tasks; the rest differ by rounding) (kinematics at 100 Hz), so they are taken as 1000 Hz here. (The article also mentions resampling to 100 Hz to match the kinematics; the EMG arrays in the record are not at 100 Hz.)\n## Conversion\n- For each participant and phase, the EMG arrays of all elementary tasks were concatenated in the order of the source structure into one BDF recording, so each recording is a sequence of separate segments (`RecordingType` `discontinuous`), not a continuous session.\n- Each elementary task is an event in `*_events.tsv`, with onset and duration in the concatenated recording. `trial_type` is `T<task>_ET<elementary task>_<grasp>_<action>`, from the task and elementary-task numbers of the source. The grasp and action codes of the source task table (`TASK_DATA`) were filled in for only 260 of the 15,823 elementary tasks; for the others the conversion wrote `n/a`, so look the codes up in `TASK_DATA` of the record by task and elementary-task number (the guide explains them).\n- Values were multiplied by 0.001 so that BDF readers, which treat EMG as volts, keep them in range. Read back, every stored value equals the source value x 0.001 to within 4e-8 of the source's own units (all 78 recordings compared on 2026-12-05). The source has no unit (a fraction of the participant's maximum), so `units` in `*_channels.tsv` is `n/a`; multiply the values MNE returns by 1000 to recover the source fractions. The source arrays contain no missing values.\n- BDF stores whole seconds, so each file ends with up to 1 s of padding marked with a `BAD_ACQ_SKIP` annotation; `RecordingDuration` gives the source length.\n- No acquisition dates are in the source; the BDF start date is a placeholder and `acq_time` is `n/a`.\n## Not included\nThe hand kinematics (CyberGlove joint angles of both hands, `KIN_EMG_DATA.mat`), the product table, the ERGOMOVMUS application, the spreadsheet summaries and the PDF guide. They remain available from the Zenodo record.\n## Ethics\nThe article states: \"All participants gave written informed consent before the experiments, which were performed in accordance with the principles of the Declaration of Helsinki. Approval was granted by the Research Ethics Committee with Human Beings (formerly Deontology Committee) of Universitat Jaume I (Spain), reference number CD/31/2019.\" The same text is recorded in `EthicsApprovals`.",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Alba Roda-Sales",
+    "N\u00e9stor J. Jarque-Bou",
+    "Vicent Bayarri-Porcar",
+    "Ver\u00f3nica Gracia-Ib\u00e1\u00f1ez",
+    "Joaqu\u00edn L. Sancho-Bru",
+    "Margarita Vergara"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001117",
+  "associated_paper_doi": null,
+  "tasks": [
+    "phase1",
+    "phase2",
+    "phase3"
+  ],
+  "sessions": [],
+  "total_files": 78,
+  "size_bytes": 1245436923,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [
+      53,
+      52,
+      20,
+      39,
+      30,
+      21,
+      23,
+      31,
+      21,
+      29,
+      23,
+      22,
+      20,
+      22,
+      47,
+      22,
+      50,
+      30,
+      24,
+      22,
+      28,
+      28,
+      25,
+      45,
+      48,
+      26,
+      21,
+      23,
+      21,
+      37
+    ],
+    "age_min": 20,
+    "age_max": 53,
+    "age_mean": 30.1,
+    "species": null,
+    "sex_distribution": {
+      "f": 14,
+      "m": 16
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Margarita Vergara",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:27.941958+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 10:10:49"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001117",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001117",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the dataset (Roda-Sales et al., Zenodo, https://doi.org/10.5281/zenodo.14227751) and the article (Roda-Sales et al., 2023, Scientific Data, https://doi.org/10.1038/s41597-023-02723-w).",
+  "ethics_approvals": [
+    "All participants gave written informed consent before the experiments, which were performed in accordance with the principles of the Declaration of Helsinki. Approval was granted by the Research Ethics Committee with Human Beings (formerly Deontology Committee) of Universitat Jaume I (Spain), reference number CD/31/2019."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.14227751",
+    "https://doi.org/10.1038/s41597-023-02723-w"
+  ],
+  "generated_by": [
+    {
+      "Name": "Data authors' sEMG processing (Roda-Sales et al.)",
+      "Description": "Band-pass 25-500 Hz, rectification, 8 Hz low-pass, Gaussian smoothing, normalisation to each participant's maximum; split into elementary tasks (source guide and article)."
+    },
+    {
+      "Name": "build_movmus_uji_bids.py with MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/",
+      "Description": "Elementary-task EMG segments of each participant and phase concatenated in source order, multiplied by 0.001 and written to BDF; one annotation per elementary task."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/14227751",
+      "DOI": "10.5281/zenodo.14227751"
+    }
+  ],
+  "ingestion_fingerprint": "349d90875e8742047b7054be3e562db577c7f79e8338628cd78d0b5b93dc20d2"
+}

@@ -1,0 +1,95 @@
+{
+  "dataset_id": "nm000997",
+  "name": "Replication Data for: Parenting Stress Undermines Mother-Child Brain-to-Brain Synchrony: A Hyperscanning Study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000997-blue)](https://doi.org/10.82901/nemar.nm000997)\n# Replication Data for: Parenting Stress Undermines Mother-Child Brain-to-Brain Synchrony: A Hyperscanning Study\nNEMAR BIDS release of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.\n## Original description (repository metadata, shortened)\nSynchrony refers to the coordinated interplay of behavioural and physiolog- ical signals that reflect the bi-directional attunement of each partner to the other\u2019s emotional state. In mother-child relationships, a synchronous pattern of interaction indicates parental sensitivity. Parenting stress [...]\n## Citation and contact\nEsposito, Gianluca, Gabrieli, Giulio, Azhari, Atiqah, Bizzego, Andrea. \"Replication Data for: Parenting Stress Undermines Mother-Child Brain-to-Brain Synchrony: A Hyperscanning Study\". https://doi.org/10.21979/N9/CTR0YX. This deposit is a signal-identical BIDS conversion of that release.\n## Source\n- Repository: dataverse (dataverse:10.21979/n9/ctr0yx)\n- Dataset DOI: https://doi.org/10.21979/n9/ctr0yx\n- URL: https://doi.org/10.21979/N9/CTR0YX\n- Creators (repository metadata): Esposito, Gianluca; Gabrieli, Giulio; Azhari, Atiqah; Bizzego, Andrea\n- Publication year: 2019\n- Licence stated by the source: CC-BY-NC-4.0 (https://creativecommons.org/licenses/by-nc/4.0/legalcode)\n- Associated paper: doi:10.1038/s41598-019-47810-4 (Parenting Stress Undermines Mother-Child Brain-to-Brain Synchrony: A Hyperscanning Study) [paper link (confirmed, repo;reverse;title)]\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-NC-4.0, matching the CC-BY-NC-4.0 license declared on DR-NTU record 10.21979/n9/ctr0yx.\n- Ethics approvals recorded in dataset_description.json: All methods were performed in accordance with the relevant guidelines and regulations and the study was approved by the Institutional Review Board of Nanyang Technological University. (europepmc:PMC6684640 (doi:10.1038/s41598-019-47810-4)).\n## At a glance\n- 57 participant(s); 57 SNIRF recording(s); task(s): unknown; sampling 7.8125 Hz (conversion is signal-identical; details in Conversion below).\n## Contents of this copy\n- Recordings converted: 57 of 57 selected (nirs files in the release); subjects: 57; total duration: 3.458 h.\n- fNIRS recording files found by the census, by format: {'nirs': 57, 'nirx': 44}. Only the nirs files were converted.\n- Other files in the release, not converted (file type: count, from the census inventory): {'mat': 733, 'dat': 468, 'jpg': 204, 'evt': 132, 'avg': 66, 'hdr': 66, 'inf': 66, 'set': 66, 'tpl': 66, 'wl1': 66, 'wl2': 66, 'nosatflags_wl1': 20, 'nosatflags_wl2': 20, 'csv': 4, 'mp4': 3, 'r': 1, 'png': 1}. They stay available from the source repository.\n- Tasks (BIDS task labels): unknown.\n- Device (census): NIRx.\n- Wavelengths (census, nm): 760; 850.\n- Signal type (census): raw CW intensity (Homer .nirs d); raw CW intensity (NIRx .wl1/.wl2).\n- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWAMPLITUDE': 2280}. channels.tsv units are n/a unless the SNIRF file states a dataUnit.\n## Participants\n- participants.tsv lists the 57 converted subjects. The release has no per-subject demographic table, so only participant_id is given.\n- Labels join the dyad folder number and the member number (Subject1/Subject2) of the release; each label is one person.\n## Conversion\n- Homer .nirs files (MATLAB) were written to SNIRF 1.1: raw intensity `d` -> dataTimeSeries (dataType 1), `t` -> time, SD.MeasList -> measurementList, SD.Lambda -> wavelengths, SD.SrcPos/DetPos -> probe positions when non-zero, `s` onsets -> stim groups (CondNames when present). Durations are not stored in Homer `s`, so events.tsv duration is n/a.\n- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.\n- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.\n- 57 of 57 converted files open with mne.io.read_raw_snirf (MNE-Python).\n- Original files are not included under sourcedata/ in this copy (they keep acquisition dates and source folder names that this copy removes); they remain available from the source repository.\n- Notes from the readers: Homer .nirs MATLAB v5; aux channels in the source (.nirs aux) are not converted.\n## Optode positions\n- Positions stored in the source files were kept as they are (dimensions seen: [3]). The coordinate frame is not stated in the files, so coordsystem.json says Other.\n- Census position class: (e) none.\n## Events\n- 0 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.\n- The fNIRS files of this release carry no event markers.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-NC-4.0",
+  "authors": [
+    "Esposito, Gianluca",
+    "Gabrieli, Giulio",
+    "Azhari, Atiqah",
+    "Bizzego, Andrea"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000997",
+  "associated_paper_doi": null,
+  "tasks": [
+    "unknown"
+  ],
+  "sessions": [],
+  "total_files": 57,
+  "size_bytes": 38632579,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 57,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Bizzego, Andrea",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:27.047695+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 19:47:31"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000997",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000997",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1038/s41598-019-47810-4).",
+  "ethics_approvals": [
+    "All methods were performed in accordance with the relevant guidelines and regulations and the study was approved by the Institutional Review Board of Nanyang Technological University. (europepmc:PMC6684640 (doi:10.1038/s41598-019-47810-4))"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.21979/n9/ctr0yx",
+    "https://doi.org/10.1038/s41598-019-47810-4",
+    "https://doi.org/10.21979/N9/CTR0YX"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "1aa2bc08a5",
+      "CodeURL": "https://github.com/bruAristimunha/ieeg-discovery-agent/tree/fnirs-bids/scripts/fnirs_bids",
+      "Description": "Conversion of the public release to BIDS-NIRS for a NEMAR BIDS release"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.21979/n9/ctr0yx",
+      "URL": "https://doi.org/10.21979/N9/CTR0YX"
+    }
+  ],
+  "ingestion_fingerprint": "8290863738cd9474265cdcb28fc4ac186eb847e68932ac85fc34d39ceb6a67d5"
+}

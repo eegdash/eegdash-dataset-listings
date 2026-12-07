@@ -1,0 +1,86 @@
+{
+  "dataset_id": "nm001265",
+  "name": "Data for \"The error-related negativity and error-related temporal binding: Different predictors of task performance?\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001265-blue)](https://doi.org/10.82901/nemar.nm001265)\n# Data for \"The error-related negativity and error-related temporal binding: Different predictors of task performance?\"\n## Overview\nThis BIDS dataset contains raw continuous scalp EEG recordings from 37 human participants (19.56 hours total, 37 recordings) collected at McMaster University for Jenkins & Obhi (2026), *The error-related negativity and error-related temporal binding: Different predictors of task performance?* (*Neuropsychologia*, 221, 109334, https://doi.org/10.1016/j.neuropsychologia.2025.109334).\n## Source and Scope\n- **Upstream record:** Harvard Dataverse `doi:10.7910/DVN/EG2KJJ` (Version 1.0, https://doi.org/10.7910/DVN/EG2KJJ), deposited by Michael Jenkins under CC0-1.0.\n- **Scope:** All 37 raw Neuroscan Curry `.cnt` recordings in Version 1.0 of the Dataverse deposit were converted to lossless float32 BrainVision format (`.vhdr`/`.vmrk`/`.eeg`). As stated on Dataverse and in Section 2.1 of the article, the 37 recruited undergraduate participants include 7 who were excluded during later data processing (30 retained in final published analyses). Original `.cnt`/`.dap`/`.rs3` files and 37 standalone behavioral `.csv`/`.tab` files are omitted from this BIDS release tree and remain linked via the upstream DOI.\n## Experimental Design and Recording\n- **Task (`task-flanker`):** Modified Eriksen Flanker task (vertical array of seven white angle brackets `<` or `>`, 360 trials in 10 blocks of 36 trials, half congruent and half incongruent) paired with action-outcome temporal interval estimation (200, 500, or 800 ms delays before colored feedback circle).\n- **Hardware and Channels:** Recorded continuously at 1000 Hz using a 64-channel Neuroscan Quik-Cap with 36 EEG channels (34 scalp channels `FP1`\u2013`O2` plus `M1` and `M2` mastoids), 1 horizontal EOG channel (`HEO`), and 1 hardware `Trigger` channel (38 channels total), online reference near `Cz`, impedances `< 15 k\u03a9`, and no online filters applied (Jenkins & Obhi, 2026, Section 2.2.2).\n- **Events:** Trigger markers were extracted directly from each Neuroscan `.cnt` event table (32 distinct numeric codes across the dataset) and stored in `*_events.tsv` with `trial_type` formatted as `trigger_<code>`. Raw numeric codes are preserved unchanged without invented condition mappings.\n## Conversion and Privacy\n- Converted from Neuroscan Version 3.0 32-bit `.cnt` files to BIDS 1.10.0 BrainVision float32 format without filtering, downsampling, or re-referencing, applying per-channel Neuroscan calibration (`(raw - baseline) * sensitivity * calib / 204.8` in microvolts, converted to Volts).\n- Recording dates and times were cleared (`meas_date` omitted, BrainVision `New Segment` timestamps cleared) for privacy compliance.\n## Ethics\nAll participants provided written informed consent prior to participation, and the study was approved by the McMaster Research Ethics Board.\n## License\nCC0-1.0 (Public Domain Dedication), matching Harvard Dataverse `doi:10.7910/DVN/EG2KJJ` Version 1.0.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Jenkins, Michael"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001265",
+  "associated_paper_doi": null,
+  "tasks": [
+    "flanker"
+  ],
+  "sessions": [],
+  "total_files": 37,
+  "size_bytes": 10708809655,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 37,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Jenkins, Michael",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:48.666556+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 16:16:01"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001265",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001265",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Original raw Neuroscan Curry EEG recordings deposited by Michael Jenkins on Harvard Dataverse (doi:10.7910/DVN/EG2KJJ, Version 1.0) for Jenkins & Obhi (2026), Neuropsychologia (doi:10.1016/j.neuropsychologia.2025.109334). Converted to BIDS BrainVision format for NEMAR archiving.",
+  "how_to_acknowledge": "Please cite the Harvard Dataverse dataset (Jenkins, Michael, doi:10.7910/DVN/EG2KJJ, Version 1.0) and the associated article: Jenkins, M., & Obhi, S. S. (2026). The error-related negativity and error-related temporal binding: Different predictors of task performance? Neuropsychologia, 221, 109334. https://doi.org/10.1016/j.neuropsychologia.2025.109334.",
+  "ethics_approvals": [
+    "All participants provided written informed consent prior to participation, and the study was approved by the McMaster Research Ethics Board."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.7910/DVN/EG2KJJ",
+    "https://doi.org/10.1016/j.neuropsychologia.2025.109334"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.7910/DVN/EG2KJJ",
+      "URL": "https://doi.org/10.7910/DVN/EG2KJJ",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "72dc28efa80ce7df56281067f977352672630b937dd7dcc4a54472eec066ddf4"
+}

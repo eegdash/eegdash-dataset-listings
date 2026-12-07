@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001321",
+  "name": "EEG dataset for the paper \"Inharmonicity enhances brain signals of attentional capture and auditory stream segregation\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001321-blue)](https://doi.org/10.82901/nemar.nm001321)\n# EEG dataset for the paper \"Inharmonicity enhances brain signals of attentional capture and auditory stream segregation\"\n## Dataset overview\nRaw continuous 33-channel BrainVision recordings (`DatasetType: \"raw\"`, `30` scalp/mastoid EEG + `2` EOG + `1` ECG channels, native 16-bit integer `.vhdr/.vmrk/.eeg`) from all `37` recruited human participants (`38` recordings) performing a passive auditory roving oddball paradigm (`task-rovingoddball`) with harmonic, constant-jitter inharmonic, and changing-jitter inharmonic complex tones while watching a silent movie at the Center for Functionally Integrative Neuroscience, Aarhus University:\n- Upstream Zenodo release: Krzysztof Basi\u0144ski, https://doi.org/10.5281/zenodo.17086849 (`CC-BY-4.0`)\n- Companion article: Basi\u0144ski, Celma-Miralles, Quiroga-Martinez, & Vuust (2025), *Communications Biology* 8:1584, https://doi.org/10.1038/s42003-025-08999-5\nTotal duration across all 38 BrainVision recordings is `25.03 hours` (`25.028128 h`) measured directly from the headers.\n## Task label and `XYZ` stimulus trigger key\n- `task-rovingoddball`: Passive roving oddball sequences of harmonic (`Y=1`), constant-jitter inharmonic (`Y=2`), and changing-jitter inharmonic (`Y=3`) complex tones (`sub-0020` has two split recording files `run-01` and `run-02`).\n- Stimulus markers `S XYZ` in `*_events.tsv` and root `events.json` follow the three-digit upstream code `XYZ`: `X` = deviance (`0` standard, `1` deviant F0 change), `Y` = condition (`1` harmonic, `2` inharmonic, `3` changing), and `Z` = fundamental frequency index (`F0 = 50 * Z Hz`).\n## Participant count and omitted derived file (`sourcedata/README`)\nAll 37 recruited EEG participants in Basi\u0144ski et al. (2025) and Zenodo 17086849 are present as sub-0001..sub-0037 (38 recordings total because sub-0020 has run-01 and run-02; the paper excluded 2 of the 37 from final group ERP statistics due to audio equipment failure and >60% autoreject epoch rejection, yielding N=35 analyzed). Companion file `all.p` (`228.8 MB` Python pickle of averaged MNE `Evoked` objects) and macOS `.DS_Store` / `._*` resource-fork files are omitted.\n## Acquisition and channel configuration\nSignals were recorded in BrainVision Recorder (`V. 1.24.0001`, `50 Hz` Denmark mains, `10 s` hardware time constant = `0.016 Hz` high-pass, `SoftwareFilters: \"n/a\"`; `sub-0001` pilot recorded at `5000.0 Hz` with `1000.0 Hz` hardware low-pass, and `sub-0002`..`sub-0037` recorded at `1000.0 Hz` where `high_cutoff` is set to `'n/a'` in `*_channels.tsv` because the amplifier's `1000 Hz` analog bound exceeds `500 Hz` Nyquist). Channels comprise `30` EEG (`Fp1..O3` including mastoids `M1`/`M2` in `sub-0001` and `MastL`/`MastR` in `sub-0002`..`sub-0037`), `2` EOG (`CanEye`, `LowEye`), and `1` ECG (`Heart`). All `.eeg` binaries are preserved bit-for-bit, with `New Segment` calendar timestamps removed from `.vmrk`.\n## Quality-control derivatives\n- `derivatives/neuralreport/` contains the 4-file automated BIDS quality-control report (`summary.json`, `report.html`, `dataset_description.json`, and `README.md`) generated during NEMAR curation; it is not upstream data.\n## Licence and ethics approvals\n- Licence: `CC-BY-4.0` (matching Zenodo `10.5281/zenodo.17086849`).\n- Ethics approval (from Basi\u0144ski et al., 2025, https://doi.org/10.1038/s42003-025-08999-5, Methods -> Participants, recorded verbatim in `dataset_description.json` `EthicsApprovals`): \"All participants received monetary compensation for their participation and signed an informed consent form. The study was approved by the department's Institutional Review Board at Aarhus University (reference number DNC-IRB-2022-009) and followed the Declaration of Helsinki.\"",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Krzysztof Basi\u0144ski",
+    "Alexandre Celma-Miralles",
+    "David R. Quiroga-Martinez",
+    "Peter Vuust"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001321",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rovingoddball"
+  ],
+  "sessions": [],
+  "total_files": 38,
+  "size_bytes": 6592600770,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 37,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Peter Vuust",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:52.913536+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 19:07:21"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001321",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001321",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Basi\u0144ski et al. (2025, Communications Biology, https://doi.org/10.1038/s42003-025-08999-5) and the Zenodo data release (https://doi.org/10.5281/zenodo.17086849).",
+  "ethics_approvals": [
+    "All participants received monetary compensation for their participation and signed an informed consent form. The study was approved by the department's Institutional Review Board at Aarhus University (reference number DNC-IRB-2022-009) and followed the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s42003-025-08999-5",
+    "https://doi.org/10.5281/zenodo.17086849"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.17086849",
+      "URL": "https://doi.org/10.5281/zenodo.17086849"
+    }
+  ],
+  "ingestion_fingerprint": "689b7d6daeb5036c3a0ef2639def9cd6ee5e7cf90167eb872e99710cf37068cd"
+}

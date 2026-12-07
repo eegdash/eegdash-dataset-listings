@@ -1,0 +1,112 @@
+{
+  "dataset_id": "nm001244",
+  "name": "Forster et al., 2025, Pre-stimulus beta power mediates explicit and implicit perceptual biases in distinct cortical areas",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001244-blue)](https://doi.org/10.82901/nemar.nm001244)\n# Forster et al., 2025, Pre-stimulus beta power mediates explicit and implicit perceptual biases in distinct cortical areas\nSource repository: https://edmond.mpg.de/dataset.xhtml?persistentId=doi:10.17617/3.ENMTDJ (DOI: 10.17617/3.ENMTDJ). Licence: CC0-1.0.\nAssociated publication: Forster et al. (2025), Communications Psychology, DOI: 10.1038/s44271-025-00265-y (PMC12182587).\nThis derivative BIDS EEG dataset contains 1000 Hz BrainVision recordings from 83 healthy adult participants (43 in Study 1 `ses-expecon1` and 40 in Study 2 `ses-expecon2`; 68.5194 hours total) performing a near-threshold somatosensory detection and confidence rating task. Per the upstream Edmond deposit (`ReadMe_EEG.txt`), the original BrainVision actiCAP recordings (acquired at 2500 Hz in Study 1 and 1000 Hz in Study 2) were concatenated across 5 experimental blocks via MNE `raw_concatenate()` with Study 1 downsampled to 1000 Hz and Study 2 recorded at 1000 Hz (online bandpass filter 0.015\u20131000 Hz, electrode impedances <= 10 k\u03a9 per PMC12182587, correcting the '10 kHz' typo in `ReadMe_EEG.txt`; ground on forehead between Fp1 and Fp2).\n## Scope\nAll 43 Study 1 participants (`raw_concatenated_expecon1_anon`) and 40 Study 2 participants (`raw_concatenated_expecon2_anon`) with intact `.fif` recordings are converted to BrainVision BIDS (62 scalp EEG channels, `ECG`, `VEOG`, plus respiration belt `Resp` in Study 2). Participant `sub-078` (upstream `T875UW`) in Study 2 is retained because its recording is in the deposited raw archive; upstream `prepro.py` documents a stimulation device issue for this participant. The paper reports analyses of 43 (Study 1) and 39 (Study 2) participants, so this dataset holds one more Study 2 recording than the paper analysed.\n## Label Key\n- `ses-expecon1`: Study 1 mini-block cued stimulus probability design (720 target trials across 5 blocks).\n- `ses-expecon2`: Study 2 trial-by-trial cued stimulus probability design (600 target trials across 5 blocks).\n- `task-somatosensory`: Near-threshold electrical finger stimulation detection + confidence rating.\n## Derivatives (NeuralReport QC)\n- `derivatives/neuralreport/`: automated EEG quality control and feasibility summary (`README.md`, `dataset_description.json`, sanitized inline-SVG `report.html`, and `summary.json`) generated during curation by `nemar-digestion-framework` (`NeuralReport` light tier). This directory is not part of the upstream Edmond deposit.\n## Ethics\nBoth studies were approved by the Ethics Committee of the University of Leipzig\u2019s Medical Faculty (462/15-ek).\n## Conversion Notes\n- Subjects were relabelled from the upstream 6-character pseudonyms to sequential codes `sub-001`..`sub-083` (order: Study 1 then Study 2, sorted by upstream pseudonym); the upstream pseudonym is kept in `participants.tsv` (`upstream_id`) so rows can be matched to the upstream behavioral CSV files.\n- Converted concatenated MNE `.fif` files to BrainVision (`.vhdr`, `.vmrk`, `.eeg`) with `CACS-64_REF.bvef` channel locations, typed `ECG`/`VEOG`/`Resp` channels, scrubbed `meas_date`/`acq_time`, and aligned cleaned behavioral CSV columns onto matching `Stimulus/S  2` events.\n- Removed MNE `BAD boundary` / `EDGE boundary` markers and `ControlBox is not connected via USB` comment annotations; retained `NewSegment` block boundaries.\n## Behavioral & Trigger Edge Cases\n- `sub-078` (`T875UW`): upstream `prepro.py` documents a stimulation device issue; all 599 `Stimulus/S  2` rows have `'n/a'` behavioral columns.\n- `sub-020` (`ses-expecon1`): contains 576 `Stimulus/S  2` triggers (one 144-trial block absent upstream), plus 35 Study-1 and 12 Study-2 missing-trigger trials across the cohort.\n- `stimulus_intensity_mv`: follows `ReadMe_behavioraldata.txt` unit `'mV'`; note `PMC12182587` describes stimulation intensity in `'mA'` (`1.0-3.0 mA`).\n- See `sourcedata/README` for the Edmond v3.0 file inventory.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Carina Forster",
+    "Martin Grund",
+    "Till Nierhaus",
+    "Jona Sassenhagen",
+    "Norman Forschack",
+    "Mina Jamshidi Idaji",
+    "Nikolai Axmacher",
+    "Arno Villringer",
+    "Bernhard Sehm",
+    "Vadim V. Nikulin",
+    "Michael Gaebler"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001244",
+  "associated_paper_doi": null,
+  "tasks": [
+    "somatosensory"
+  ],
+  "sessions": [
+    "expecon1",
+    "expecon2"
+  ],
+  "total_files": 83,
+  "size_bytes": 63622801950,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 83,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "m": 38,
+      "f": 45
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Michael Gaebler",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:48.620588+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 14:09:59"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001244",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001244",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Forster et al. (2025), Communications Psychology (doi:10.1038/s44271-025-00265-y), and the Edmond repository doi:10.17617/3.ENMTDJ.",
+  "ethics_approvals": [
+    "Both studies were approved by the Ethics Committee of the University of Leipzig\u2019s Medical Faculty (462/15-ek)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s44271-025-00265-y",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12182587/"
+  ],
+  "generated_by": [
+    {
+      "Name": "ExPeCoN upstream preprocessing (MNE-Python)",
+      "Description": "Upstream authors concatenated experimental blocks with MNE raw_concatenate(); Study 1 recordings (acquired at 2500 Hz) were downsampled to 1000 Hz, while Study 2 recordings were acquired at 1000 Hz.",
+      "CodeURL": "https://github.com/CarinaFo/ExPeCoN_ms"
+    },
+    {
+      "Name": "nemar-digestion-framework (build_enmtdj.py)",
+      "Description": "Converted concatenated FIF recordings to BrainVision BIDS, attached CACS-64_REF.bvef montage, typed ECG/VEOG/Resp channels, scrubbed meas_date/acq_time, and aligned cleaned behavioral CSV columns to Stimulus/S  2 events."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17617/3.ENMTDJ",
+      "URL": "https://edmond.mpg.de/dataset.xhtml?persistentId=doi:10.17617/3.ENMTDJ",
+      "Version": "3.0"
+    }
+  ],
+  "ingestion_fingerprint": "76ce5b536a627560c0314d0584f373111a2f98286c24f52bce7d316a98598c29"
+}

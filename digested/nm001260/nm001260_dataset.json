@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nm001260",
+  "name": "EEG Anesthesia Dataset (Yousefi et al., 2025)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001260-blue)](https://doi.org/10.82901/nemar.nm001260)\n# EEG Anesthesia Dataset (Yousefi et al., 2025)\nBIDS derivative EEG conversion of DANDI:001285 (version `0.250110.2125`, `doi:10.48324/dandi.001285/0.250110.2125`, `CC-BY-4.0`).\n## At a glance\n- Participants: 1 subject (`sub-Subject001`, female) provided in DANDI:001285 (example session from the 10-volunteer study in Purdon et al., 2013, `doi:10.1073/pnas.1221180110`).\n- Recordings: 1 BrainVision EEG recording (`task-propofol`, 64 channels at 250 Hz, 2.574 hours / 2,316,950 samples).\n- Acquisition & preprocessing provenance: Per Purdon et al. (2013), EEGs were originally acquired at 5,000 Hz (bandwidth 0.016\u20131000 Hz, resolution 0.5 uV) on a 64-channel BrainVision MRI Plus system (Brain Products), then anti-alias filtered and downsampled upstream to 250 Hz, and deposited as the 250 Hz NWB `example_timeseries` series on DANDI:001285. Converted from `sub-Subject001/sub-Subject001.nwb` (`unit=microvolts` scaled by `1e-6` to Volts) using `mne-bids 0.20.0`. Channel names `EEG001`\u2013`EEG064` reflect the unlabeled 64-channel matrix in the source NWB file; no event markers are present in the source NWB file.\n## Task label key\n- `task-propofol`: Propofol anesthesia induction and emergence protocol described in the DANDI:001285 record and Purdon et al. (2013) \u2014 20-minute baseline EEG, stepwise increasing then decreasing propofol effect-site concentrations (each held for 14 minutes) while performing a yes-no behavioral task every 4 seconds, and a 20-minute post-infusion baseline (eyes closed). The DANDI:001285 record does not specify which exact portion of the protocol the 2.574 h (9,267.8 s) `example_timeseries` recording spans.\n## Ethics\nFrom the DANDI:001285 record description: \"ten healthy, consenting volunteers aged 18\u201336 years participated in a study approved by the MGH Human Research Committee.\"",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Ali Yousefi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001260",
+  "associated_paper_doi": null,
+  "tasks": [
+    "propofol"
+  ],
+  "sessions": [],
+  "total_files": 1,
+  "size_bytes": 593296436,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "f": 1
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Ali Yousefi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:48.640087+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 13:03:42"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001260",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001260",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite DANDI:001285 (doi:10.48324/dandi.001285/0.250110.2125) and Purdon et al. (2013) PNAS 110(12):E1142-E1151 (doi:10.1073/pnas.1221180110).",
+  "ethics_approvals": [
+    "ten healthy, consenting volunteers aged 18\u201336 years participated in a study approved by the MGH Human Research Committee."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1073/pnas.1221180110"
+  ],
+  "generated_by": [
+    {
+      "Name": "Purdon et al. (2013) / DANDI:001285 preprocessing",
+      "Description": "64-channel BrainVision MRI Plus EEG acquired at 5,000 Hz (0.016-1000 Hz bandwidth), anti-alias filtered and downsampled upstream to 250 Hz before deposition on DANDI:001285."
+    },
+    {
+      "Name": "mne_bids",
+      "Version": "0.20.0",
+      "Description": "Converted NWB TimeSeries (example_timeseries, 64 channels at 250 Hz in microvolts) from DANDI:001285 v0.250110.2125 to BIDS BrainVision."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://dandiarchive.org/dandiset/001285/0.250110.2125",
+      "DOI": "10.48324/dandi.001285/0.250110.2125",
+      "Version": "0.250110.2125"
+    }
+  ],
+  "ingestion_fingerprint": "938834364b6bc4f0d467b0557a5188259bd547a7ca71cabe601cf86cc90dcf1c"
+}

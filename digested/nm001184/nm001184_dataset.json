@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm001184",
+  "name": "Influence of Stimulus Reliability on Audiovisual Integration (AVOAE)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001184-blue)](https://doi.org/10.82901/nemar.nm001184)\n# Influence of Stimulus Reliability on Audiovisual Integration (AVOAE)\n## What this dataset is\nThis dataset holds continuous scalp EEG recorded with a BioSemi ActiveTwo system from 17 participants while they judged whether the mouth movements and the speech sound of short silent-video and noise-vocoded-audio nonword stimuli were in sync. The recordings accompany the paper \"Neurophysiology underlying influence of stimulus reliability on audiovisual integration\" by Shatzer, Shen, Kerlin, Pitt and Shahin (Eur J Neurosci 2018, https://doi.org/10.1111/ejn.13843).\nThe upstream record is \"Influence of Stimulus Reliability on Audiovisual Integration (AVOAE)\", Mendeley Data, version 1 (published 2017-10-27), DOI 10.17632/bt8mngzd35.1, https://data.mendeley.com/datasets/bt8mngzd35/1, licence CC BY 4.0. Its own description reads: \"Data from the manuscript, \"Neurophysiology underlying influence of stimulus reliability on audiovisual integration,\" by H. Shatzer, S. Shen, J.R. Kerlin, M.A. Pitt, and A.J. Shahin. \"NH_##-Deci.bdf\" files are Biosemi EEG files for each subject, decimated to 512 Hz. An explanation of the triggers is included in the readme file. \"NH##_behav.zip\" files contain individual Presentation logs of the behavioral data for each of the 12 blocks (plus a practice session) per subject. Note that a mistake was made when assigning subject numbers and '16' was not used.\" The record lists the two contributors Hannah Shatzer and Antoine Shahin, who are the Authors of this dataset; the paper has five authors.\n## These recordings are the data providers' decimated files, not raw acquisition files\nThe paper states that the EEG was acquired with a 64-channel BioSemi ActiveTwo cap at an A/D rate of 1024 Hz. The upstream files are the files the data providers deposited after decimation (\"Deci\"). The record text says they were decimated to 512 Hz, but the headers of all 17 BDF files declare 256 samples in each one-second data record, so the files are sampled at 256 Hz, and the recordings last 90 to 112 minutes (5388 s to 6695 s), which is consistent with 12 blocks of about 7.5 minutes plus breaks when the files are read at 256 Hz as the headers say (read at 512 Hz they would last half as long). The 512 Hz in the record text matches neither the headers nor the file lengths, so this dataset follows the headers. The header of every EEG channel carries the prefilter text \"HP: DC; LP: 52 Hz\", and the Status channel carries \"No filtering\". The dataset is therefore typed as a derivative (`DatasetType` \"derivative\") and `GeneratedBy` names the providers' decimation. The analysis steps the paper describes (down-sampling to 512 Hz, epoching, ICA, interpolation, average reference, filtering) are not part of these files: the files contain no epochs or components, and the 64 scalp channels carry DC offsets of up to about 27 mV and a channel average that is not zero (checked in 60 s windows of sub-01 and sub-09), so no average reference was applied to them. This conversion made no change to the sample values.\n## Participants and recordings\nThe paper reports 17 participants (10 female, 16 right handed, 1 ambidextrous, mean age 22.1 years) and the tree has 17 participants: `sub-01` to `sub-15`, `sub-17` and `sub-18`. Each label is the number in the upstream file name `NH_<number>-Deci.bdf`; the record says a mistake was made when assigning subject numbers and the number 16 was never used. There is one continuous recording per participant (the paper says each file includes all sessions), 17 recordings in total, 101,250 s or 28.125 h, from 5388 s (sub-01) to 6695 s (sub-04) per recording. `participants.tsv` lists the participant labels only; the paper reports demographics for the group but not per participant, so none were added.\n## Task\nThere is one task label, `audiovisualsynchronyjudgement`. In each trial a silent video of a female speaker uttering a tri-syllabic English nonword was combined with the same nonword as noise-vocoded speech that lagged the video by 250, 375 or 500 ms (there were no synchronous trials), and the participant pressed the '1' key for in-sync or the '2' key for out-of-sync. The design crossed three asynchrony levels, two visual reliability levels (non-blurred or blurred video) and two acoustic reliability levels (32-channel or 4-channel noise vocoding), giving 12 conditions. The experiment had 12 blocks of 80 trials, with a few minutes break between blocks (paper, Methods). The label is a plain-language name for this task chosen for this dataset; the upstream file names contain only the word \"Deci\" for the decimation, which does not name a task.\n## Channels and events\nEach recording has 73 channels: 64 scalp EEG channels labelled A1 to A32 and B1 to B32, eight EXG channels and the BioSemi Status channel (type TRIG). The paper reports four ocular channels placed around the eyes in addition to the 64-channel cap, and the paper's ICA used 68 channels; EXG1 to EXG4 carry active signals and are typed EOG (four active EXG channels match the paper's four ocular channels), but the paper does not say which EXG input sits at which position. EXG5 to EXG8 are typed MISC and marked bad because they are not connected: in a 60 s window of every recording they hold a flat signal near -259 mV with a standard deviation of at most 1.1 uV. All amplitudes are in microvolts as declared in the BDF headers.\n`events.tsv` was written from the Status channel of each file (lower 16 bits, a new event wherever the code changes to a non-zero value) with the trigger codes exactly as recorded, `onset` being the sample index divided by 256 Hz and `sample` the 0-based sample index. `task-audiovisualsynchronyjudgement_events.json` describes the codes listed in the upstream EEG_readme.txt: 1 and 2 are the in-sync and out-of-sync responses; 180, 188, 199 and 190 are the onset of the visual mouth movements, the onset of the acoustic stimulus, the offset of the acoustic stimulus and the offset of the visual mouth movements; 111 to 223 mark the trial onset of the 12 conditions (first digit 1 or 2 for 32-channel or 4-channel vocoding, second digit 1 or 2 for non-blurred or blurred video, third digit 1 to 3 for 250, 375 or 500 ms asynchrony). One undocumented code, 191, occurs once (sub-08, directly between a 190 and a 1); it is kept as recorded and described as not documented upstream. Sixteen recordings have 960 trial-onset codes (12 blocks of 80 trials); sub-03 has 884 trial-onset codes and its last event is about 10 s before the end of the file, and sub-18 lacks one 199 and one 190 code. The number of response codes per recording differs from the number of trials (for example sub-01 has 959 for 960 trials and sub-02 has 969) because the upstream triggers were used as they are and nothing was filled in or removed.\n## What was converted, changed and left out\nThe 17 `NH_<number>-Deci.bdf` files were converted to BIDS by renaming and by writing the sidecars; every byte after the 256 x 74-byte header is identical to the upstream file (checked file by file against the upstream download). In the headers only the patient identification, the recording identification and the start date and time were replaced with placeholders (patient field \"X X X X\", recording field \"Startdate X X X X\", start date and time 01.01.85 00.00.00), so the acquisition dates are not retained. The BDF files have no annotation channel; their only marker channel is Status.\nNot included are the 17 `NH<number>_behav.zip` upstream archives, which, according to the record, hold the Presentation logs of the behavioural responses for the 12 blocks and the practice session of each participant (the record describes them as logs, and the one archive that was opened, NH1_behav.zip, holds 13 Presentation .log files: a practice log and 12 session logs), and the upstream `EEG_readme.txt`, whose trigger descriptions were copied into the events description. The behavioural logs can be obtained from the upstream record above.\n## Ethics\nThe paper's Methods (Subjects) state: \"The study was conducted at the Center for Mind and Brain at the University of California, Davis and was approved by the university\u2019s Ethics Review Board as compliant with the World Medical Association Declaration of Helsinki. Subjects signed an informed consent form per the ethical guidelines of the Ethics Review Board and were compensated monetarily for participation.\" The upstream record states that its data come from this paper, and the paper's Data Accessibility statement points to the upstream record.\n## Licence\nThe data are shared under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), the licence stated on the upstream Mendeley Data record; please cite the upstream record (DOI 10.17632/bt8mngzd35.1) and the paper (DOI 10.1111/ejn.13843) when using the data.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Hannah Shatzer",
+    "Antoine Shahin"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001184",
+  "associated_paper_doi": null,
+  "tasks": [
+    "audiovisualsynchronyjudgement"
+  ],
+  "sessions": [],
+  "total_files": 17,
+  "size_bytes": 5681929326,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 17,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Antoine Shahin",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:38.348094+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-07 06:59:38"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001184",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-audiovisualsynchronyjudgement_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001184",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the upstream data record (doi:10.17632/bt8mngzd35.1) and the associated publication (doi:10.1111/ejn.13843).",
+  "ethics_approvals": [
+    "The study was conducted at the Center for Mind and Brain at the University of California, Davis and was approved by the university\u2019s Ethics Review Board as compliant with the World Medical Association Declaration of Helsinki. Subjects signed an informed consent form per the ethical guidelines of the Ethics Review Board and were compensated monetarily for participation."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1111/ejn.13843",
+    "https://data.mendeley.com/datasets/bt8mngzd35/1"
+  ],
+  "generated_by": [
+    {
+      "Name": "Decimation of the BioSemi recordings by the upstream data providers",
+      "Description": "The upstream record states that its Biosemi BDF files were decimated before deposit (record text: to 512 Hz; the BDF headers declare 256 Hz, prefilter HP: DC; LP: 52 Hz). The decimation was done upstream; this dataset only renames the files, rewrites the sidecars, anonymises the header date and identification fields and adds events from the Status channel."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/bt8mngzd35.1",
+      "URL": "https://data.mendeley.com/datasets/bt8mngzd35/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "4208d34df084a05834de4671ddbb7702d264b11a0a34da2f7b5abf65cd7a56da"
+}

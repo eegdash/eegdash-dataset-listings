@@ -1,0 +1,91 @@
+{
+  "dataset_id": "nm001192",
+  "name": "Replication Data for: The ASME-speller: 30-class Auditory Brain-Computer Interface Speller Using Stream Segregation and the QWERTY Layout",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001192-blue)](https://doi.org/10.82901/nemar.nm001192)\n# Replication Data for: The ASME-speller: 30-class Auditory Brain-Computer Interface Speller Using Stream Segregation and the QWERTY Layout\n## Overview\nRaw `66`-channel BIDS-EEG dataset (`BIDS 1.10.0`, `DatasetType: raw`, European Data Format `.edf` at `1000.0 Hz`) mirroring the Harvard Dataverse release (`https://doi.org/10.7910/DVN/TYRCWL`, `Version 1.0`, `CC0-1.0`) accompanying Kojima & Kanoh (2026, *Frontiers in Human Neuroscience*, `20`:`1807535`, `https://doi.org/10.3389/fnhum.2026.1807535`).\n- **Participants (`10` of `10` study & Dataverse subjects):** `10` healthy native Japanese-speaking adults (`sub-01` through `sub-10`; aged `21`\u2013`28` years, mean `23.4` years, `4` female; upstream `participants.tsv` withholds per-subject demographics for anonymization). Note that `sub-10` is included in this repository and in all online/offline BCI classification analyses in Kojima & Kanoh (2026), and was excluded only from the grand-average ERP plot (Section 2.6 / Figure 3) due to noise.\n- **Session & run breakdown (`150` EDF recordings, `15.400236` hours total):** Each participant completed `1` session (`ses-1`) comprising `15` recordings:\n  - `task-oddball` (`run-1`, `run-2` = `20` EDFs): Two-stimulus auditory oddball (`250` standard `500 Hz` non-targets [`trial_type=1`] and `50` deviant `1000 Hz` targets [`trial_type=11`] per run).\n  - `task-offline` (`run-1`..`run-6` = `60` EDFs): `30`-class ASME-speller offline calibration (`5` trials/run, `15` sequences x `30` spoken QWERTY-row letter/symbol stimuli at `0.2 s` SOA = `450` stimuli/trial).\n  - `task-online` (`run-1`..`run-3` = `30` EDFs): `30`-class ASME-speller real-time online BCI spelling (`5` trials/run, shrinkage-LDA letter feedback).\n  - `task-restingstateeyesopen` (`run-1` pre-task, `run-2` post-task = `20` EDFs) and `task-restingstateeyesclosed` (`run-1` pre-task, `run-2` post-task = `20` EDFs): `1`-minute resting-state recordings.\n- **Event files (`128` of `150` recordings carry `*_events.tsv`):** All `110` active task recordings (`20` `oddball`, `60` `offline`, `30` `online`) contain full stimulus and trial-onset markers (`1`\u2013`30` non-target `A`\u2013`Z`/`SPACE`/`PERIOD`/`COMMA`/`DELETE`, `101`\u2013`130` target stimuli, `201`\u2013`230` trial-start target indicators; `1` and `11` in `oddball`, documented in `*_events.json`). During resting-state runs no experimental stimuli were presented; `18` of the `40` resting-state runs carry a single LSL/MNE `BAD_ACQ_SKIP` boundary annotation in `*_events.tsv`, while the remaining `22` resting-state runs contain `0` annotations and therefore have no `*_events.tsv` file.\n## EEG acquisition and repository scope\n- **Hardware & recording (`1000.0 Hz`, Shibaura Institute of Technology, Tokyo, `50 Hz` mains):** `64` passive `Ag/AgCl` scalp EEG channels (`Fp1`..`O2`, extended `10-20` layout, **EasyCap**) plus `2` EOG channels (`vEOG`, `hEOG`) amplified by a **Brain Products BrainAmp** system (`right mastoid` reference, `left mastoid` ground, streamed via Lab Streaming Layer and exported upstream to anonymized `.edf` without altering signal values).\n- **Upstream non-EEG files:** The `30` Amazon Polly `.wav` voice stimulus files (`derivatives/stimuli/`) and `derivatives/online_classification_results.tsv` remain available at `https://doi.org/10.7910/DVN/TYRCWL`.\n## Citation, licence, and ethics (`2026-12-06`)\n- **Source dataset (`SourceDatasets`):** Simon Kojima (2026). *Replication Data for: The ASME-speller: 30-class Auditory Brain-Computer Interface Speller Using Stream Segregation and the QWERTY Layout* (`Version 1.0`). Harvard Dataverse, `https://doi.org/10.7910/DVN/TYRCWL`.\n- **Associated publication:** Kojima, S., & Kanoh, S. (2026). *Frontiers in Human Neuroscience*, `20`:`1807535`, `https://doi.org/10.3389/fnhum.2026.1807535`.\n- **Licence:** `CC0-1.0` (CC0 1.0 Universal Public Domain Dedication; see `LICENSE`).\n- **Ethics approvals (`EthicsApprovals`):** `\"The study protocol was approved by the Review Board on Bioengineering Research Ethics of the Shibaura Institute of Technology and conducted in accordance with the Declaration of Helsinki.\"` (verbatim from Section 2.1 of Kojima & Kanoh, 2026, `https://doi.org/10.3389/fnhum.2026.1807535`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Simon Kojima",
+    "Shin'ichiro Kanoh"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001192",
+  "associated_paper_doi": null,
+  "tasks": [
+    "oddball",
+    "offline",
+    "online",
+    "restingstateeyesclosed",
+    "restingstateeyesopen"
+  ],
+  "sessions": [
+    "1"
+  ],
+  "total_files": 150,
+  "size_bytes": 7331417568,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 10,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Shin'ichiro Kanoh",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:40.386803+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 18:20:03"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001192",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001192",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Kojima & Kanoh (2026, Frontiers in Human Neuroscience, https://doi.org/10.3389/fnhum.2026.1807535) and the Harvard Dataverse dataset (https://doi.org/10.7910/DVN/TYRCWL, V1).",
+  "ethics_approvals": [
+    "The study protocol was approved by the Review Board on Bioengineering Research Ethics of the Shibaura Institute of Technology and conducted in accordance with the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3389/fnhum.2026.1807535",
+    "https://doi.org/10.7910/DVN/TYRCWL"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.7910/DVN/TYRCWL",
+      "URL": "https://doi.org/10.7910/DVN/TYRCWL",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "823a20d2bb64f6d8219ecf1c19dd159c3bfdf96c38e9302ba472bc785f4de4e4"
+}

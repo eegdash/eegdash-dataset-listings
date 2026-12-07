@@ -1,0 +1,89 @@
+{
+  "dataset_id": "nm001180",
+  "name": "Mobile Brain/Body Imaging dataset of Active Navigation tasks",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001180-blue)](https://doi.org/10.82901/nemar.nm001180)\n# Mobile Brain/Body Imaging dataset of Active Navigation tasks\n## Overview\nBIDS-EEG (`BIDS 1.10.0`, `DatasetType: raw`) conversion of the raw Lab Streaming Layer (`LSL`) `.xdf` recordings in Harvard Dataverse `https://dataverse.harvard.edu/citation?persistentId=doi:10.7910/DVN/P7LMZH` (`DOI: 10.7910/DVN/P7LMZH`, `Version 1.0`, `CC0-1.0`), accompanying Do, Lin, & Gramann (2021, *Scientific Reports*, `https://doi.org/10.1038/s41598-021-92246-4`) and Do, Singh, Cortes, & Lin (2020, *IEEE SSCI*, `https://doi.org/10.1109/SSCI47803.2020.9308389`).\n- **Participant reconciliation (`14` raw XDF subjects out of `18` study participants, `15.886404` hours total):** The upstream `Participants.tab`, `processedData/` EEGLAB files, and companion papers report `18` healthy adult participants (`S08`\u2013`S25`; age `27.8 \u00b1 4.2` years, `2` females, `16` males). Upstream `rawData/*.xdf` files exist for **`14`** of those `18` participants (`sub-08`\u2013`sub-13` and `sub-18`\u2013`sub-25`; no raw `.xdf` files are deposited upstream for `S14`\u2013`S17`), and only raw `.xdf` recordings are converted in this `DatasetType: raw` deposit (upstream `processedData/*.set/*.fdt` and trial-wise derivatives were not added). Reference-frame proclivity scores from `Participants.tab` are included in `participants.tsv`.\n- **Run label mapping (`34` BrainVision recordings, `task-mobilebodyimagingactivenavigation`):** Every recording carries an explicit `run-<k>` entity equal to the number `<k>` after the underscore in upstream `rawData/S<NN>_<k>.xdf` (missing run numbers reflect files absent from the upstream record: `sub-08`, `sub-09`, `sub-11`, `sub-12`, `sub-19`, `sub-20`, `sub-23`, `sub-25` have `run-1`..`run-3`; `sub-10` has `run-1` [`S10_1.xdf`] and `run-3` [`S10_3.xdf`]; `sub-13` has `run-2` [`S13_2.xdf`]; `sub-18` has `run-1` [`S18_1.xdf`]; and `sub-21`, `sub-22`, `sub-24` have `run-1` and `run-2`).\n- **EEG acquisition & XDF conversion (`500.0 Hz` Brain Products LiveAmp, Sydney `50 Hz` mains):** Recorded at the University of Technology Sydney using a `64`-channel equidistant **EASYCAP** and wireless **Brain Products LiveAmp** amplifier (referenced online to the electrode closest to `FCz`). Each XDF EEG stream (`64` EEG channels labeled `'1'`\u2013`'64'` in `uV`; `3` auxiliary accelerometer channels `ACC_X/Y/Z` in milliGs excluded) was written losslessly to `IEEE_FLOAT_32` BrainVision (`.vhdr`/`.vmrk`/`.eeg`) at its nominal `500.0 Hz` sampling rate.\n- **Task events (`34/34` `*_events.tsv`):** Synchronized Unity VR navigation & workload markers (`1595`\u2013`1783` markers per run, e.g. `Landmark_*_Disappeared`, `UserStartWalking`, `CollideWithSphere1..20`, `Landmark*Recalled`, `UserAnsweredQuestion`, `AttentionMessageDisplayed`) were extracted from each XDF file's `'Workload Experiment'` (`type='Markers'`) LSL stream relative to the first EEG sample timestamp. Pupil Capture eye-tracking streams remain in the upstream `.xdf` files.\n## Citation, licence, and ethics (`2026-12-06`)\n- **Dataset citation (`SourceDatasets` / `Authors`):** Jia Liu, Tien-Thong Nguyen Do, & Chin-Teng Lin (2023). *Mobile Brain/Body Imaging dataset of Active Navigation tasks* (`Version 1.0`). Harvard Dataverse, `https://doi.org/10.7910/DVN/P7LMZH`.\n- **Licence:** `CC0-1.0` (Creative Commons CC0 1.0 Universal Public Domain Dedication; see `LICENSE`).\n- **Ethics approvals (`EthicsApprovals`):** `\"The protocol was approved by the University of Technology Sydney (UTS) (grant number: UTS HREC REF NO. ETH17-2095).\"` (verbatim from *Methods \u2014 Participants* of Do, Lin, & Gramann, 2021, *Sci. Rep.*, `https://doi.org/10.1038/s41598-021-92246-4`) and `\"The local university ethics committee approved the protocol.\"` (verbatim from Do et al., 2020, *IEEE SSCI*, `https://doi.org/10.1109/SSCI47803.2020.9308389`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Liu, Jia",
+    "Do, Tien\u2011Thong Nguyen",
+    "Lin, Chin-Teng"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001180",
+  "associated_paper_doi": null,
+  "tasks": [
+    "mobilebodyimagingactivenavigation"
+  ],
+  "sessions": [],
+  "total_files": 34,
+  "size_bytes": 7322994897,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 14,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Lin, Chin-Teng",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:38.306233+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 19:12:31"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001180",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-mobilebodyimagingactivenavigation_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001180",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Liu, Do, & Lin (2023, Harvard Dataverse, https://doi.org/10.7910/DVN/P7LMZH), Do, Lin, & Gramann (2021, Scientific Reports, https://doi.org/10.1038/s41598-021-92246-4), and Do et al. (2020, IEEE SSCI, https://doi.org/10.1109/SSCI47803.2020.9308389).",
+  "ethics_approvals": [
+    "The protocol was approved by the University of Technology Sydney (UTS) (grant number: UTS HREC REF NO. ETH17-2095).",
+    "The local university ethics committee approved the protocol."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41598-021-92246-4",
+    "https://doi.org/10.1109/SSCI47803.2020.9308389",
+    "https://dataverse.harvard.edu/citation?persistentId=doi:10.7910/DVN/P7LMZH"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.7910/DVN/P7LMZH",
+      "URL": "https://dataverse.harvard.edu/citation?persistentId=doi:10.7910/DVN/P7LMZH",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "6c205444e6515e0b1981125d205a03d25a1bed0b6282fdcc665762dee315605b"
+}

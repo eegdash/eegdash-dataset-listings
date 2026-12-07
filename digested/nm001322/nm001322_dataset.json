@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001322",
+  "name": "Data from \"Spontaneous alpha power lateralization predicts detection performance in an un-cued signal detection task\", PlosOne2016",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001322-blue)](https://doi.org/10.82901/nemar.nm001322)\n# Data from \"Spontaneous alpha power lateralization predicts detection performance in an un-cued signal detection task\", PlosOne2016\n## Dataset overview\nUnfiltered continuous 24-bit BioSemi ActiveTwo EEG recordings (`DatasetType: \"raw\"`, `2048.0 Hz`, `32` scalp EEG channels + `8` `EXG` channels + `Status` trigger channel in native `.bdf` format) from `23` healthy young-adult participants performing an uncued visuospatial signal detection task (`task-signaldetection`) at Pontificia Universidad Cat\u00f3lica de Chile:\n- Upstream Zenodo release: Gonzalo Boncompte, Mario Villena-Gonzalez, Vladimir L\u00f3pez, and Diego Cosmelli, https://doi.org/10.5281/zenodo.58525 (`CC-BY-4.0`)\n- Companion article: Boncompte, Villena-Gonzalez, Cosmelli, & L\u00f3pez (2016), *PLOS ONE* 11(8):e0160347, https://doi.org/10.1371/journal.pone.0160347\nTotal duration across all 23 BDF recordings is `18.72 hours` (`18.721111 h`) measured directly from the BDF headers.\n## Task label and BioSemi `Status` triggers\n- `task-signaldetection`: Continuous uncued visuospatial signal detection task with peripheral visual targets embedded in 60 Hz dynamic gray-disk distractors (`S1.bdf`..`S24.bdf` -> `sub-<ID>_task-signaldetection_eeg.bdf`).\n- Hardware trigger transitions extracted from the 24-bit BioSemi `Status` channel (`status_<code>`) are stored in per-recording `*_events.tsv`. Because numeric trigger code assignments are not tabulated in Zenodo `58525` or the article text, their `Levels` entries in root `events.json` are marked `'not documented upstream'` (`value` preserves the exact integer `Status` code).\n## Participant count and upstream archive inventory (`sourcedata/README`)\nBoncompte et al. (2016) recruited 24 healthy adults (11 females, mean age 23 years; 3 discarded from final behavioral/EEG analyses due to high false-positive rates); Zenodo 10.5281/zenodo.58525 distributes 23 raw BDF files (S1..S15 and S17..S24; S16 is not present in the upstream archives), all 23 of which are included as sub-01..sub-15 and sub-17..sub-24. All 16 `.rar` archives in Zenodo `58525` were unpacked and converted with zero omitted files.\n## Acquisition and channel configuration\nEEG was acquired at `2048.0 Hz` (`50 Hz` Chile mains, online `CMS/DRL` common-mode loop, hardware 5th-order sinc anti-aliasing decimation filter at `417.0 Hz`, `SoftwareFilters: \"n/a\"`) using a 32-channel 10-20 `BioSemi ActiveTwo` system plus 6 external electrodes (`2` mastoid references and `4` EOG electrodes above/below right eye and outer canthi). Because per-pin `EXG1..EXG6` assignments are not tabulated upstream, `EXG1..EXG6` (active) and `EXG7..EXG8` (unconnected) are typed `MISC` in `*_channels.tsv`. Only the 256-byte ASCII BDF header date/subject fields were scrubbed (`01.01.85` / `X X X X`), leaving all 24-bit samples unchanged.\n## Quality-control derivatives\n- `derivatives/neuralreport/` contains the 4-file automated BIDS quality-control report (`summary.json`, `report.html`, `dataset_description.json`, and `README.md`) generated during NEMAR curation; it is not upstream data.\n## Licence and ethics approvals\n- Licence: `CC-BY-4.0` (matching Zenodo `10.5281/zenodo.58525`).\n- Ethics approval (from Boncompte et al., 2016, https://doi.org/10.1371/journal.pone.0160347, Methods -> Participants, recorded verbatim in `dataset_description.json` `EthicsApprovals`): \"All of them provided written consent to participate, in accordance with Pontificia Universidad Cat\u00f3lica de Chile\u2019s and Helsinsky\u2019s declaration standards. This experiment was approved by the ethics committee of the psychology school of this university and was done accordingly.\"",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Gonzalo Boncompte",
+    "Mario Villena-Gonzalez",
+    "Vladimir L\u00f3pez",
+    "Diego Cosmelli"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001322",
+  "associated_paper_doi": null,
+  "tasks": [
+    "signaldetection"
+  ],
+  "sessions": [],
+  "total_files": 23,
+  "size_bytes": 16979650353,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 23,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Diego Cosmelli",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:54.942033+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 19:05:16"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001322",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001322",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Boncompte et al. (2016, PLOS ONE, https://doi.org/10.1371/journal.pone.0160347) and the Zenodo data release (https://doi.org/10.5281/zenodo.58525).",
+  "ethics_approvals": [
+    "All of them provided written consent to participate, in accordance with Pontificia Universidad Cat\u00f3lica de Chile\u2019s and Helsinsky\u2019s declaration standards. This experiment was approved by the ethics committee of the psychology school of this university and was done accordingly."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0160347",
+    "https://doi.org/10.5281/zenodo.58525"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.58525",
+      "URL": "https://doi.org/10.5281/zenodo.58525"
+    }
+  ],
+  "ingestion_fingerprint": "f1e1098967f97fdfbf354450678b963344b32921898daad74d6241eaaab07f84"
+}

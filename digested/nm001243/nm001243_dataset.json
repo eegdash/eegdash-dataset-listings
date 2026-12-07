@@ -1,0 +1,138 @@
+{
+  "dataset_id": "nm001243",
+  "name": "Dataset of Electrophysiological signatures of temporal context in the bisection task",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001243-blue)](https://doi.org/10.82901/nemar.nm001243)\n# Dataset of Electrophysiological signatures of temporal context in the bisection task\n## Overview\nRaw 64-channel BrainVision EEG dataset from Baykan et al. (2023, Experimental Brain Research, doi:10.1007/s00221-023-06670-1) investigating contextual modulation of interval timing in auditory temporal bisection tasks across two distinct participant cohorts (total 39 valid EEG recordings / 55.17 hours from 40 recruited adults at LMU Munich). Curated from GIN archive https://doi.gin.g-node.org/10.12751/g-node.7snfwg (doi:10.12751/g-node.7snfwg).\n## Experiment Layout & Subject Mapping\nUpstream stores `Experiment 1` and `Experiment 2` with overlapping `sub-001`..`sub-020` folder names for two independent 20-participant groups. To avoid merging distinct humans under one `participant_id`, this deposit assigns unique identifiers:\n- **Experiment 1 (`sub-e101`..`sub-e120` excluding `sub-e115`, `task-bisectionexp1`)**: 19 valid recordings; stimulus spacing modulation (positively skewed PS vs negatively skewed NS). Note: upstream `Experiment 1/sub-015` lacks an `.eeg` binary waveform file (only `.vhdr`/`.vmrk` sidecars exist upstream), matching the Experiment 1 README exclusion (`Participant 15 was excluded from the analyses due to excessive head movements`), so 39 of 40 recruited participants have EEG recordings in the tree.\n- **Experiment 2 (`sub-e201`..`sub-e220`, `task-bisectionexp2`)**: 20 valid recordings; sample frequency modulation (descending frequency DF vs ascending frequency AF, with a 300 ms pre-response buffer).\n## Hardware, Channels, and Pre-upload BIDS Hygiene\n- **Acquisition**: Brain Products BrainAmp amplifier (`DC` to `250 Hz` stated in paper; `.vhdr` hardware table records `Low Cutoff [s]=10`, i.e., `0.015915 Hz`, `High Cutoff [Hz]=1000`, `Software Filters: Disabled`), `1000 Hz` sampling rate, actiCAP 64 electrodes, online reference `FCz` (`EEGReference='FCz'`, `PowerLineFrequency=50`). Preserved original raw signal values (`DatasetType: raw`).\n- **Channel remediation**: Retyped channel 32 (`VEOG`) from `EEG` to `EOG` (`63` EEG + `1` EOG) across all 39 `*_channels.tsv` and `*_eeg.json` files.\n- **De-identification & encoding**: Stripped acquisition timestamps from `.vmrk` `New Segment` markers, `.vhdr` impedance notes, and `*_scans.tsv` (`acq_time='n/a'`); removed UTF-8 BOMs and normalized LF line endings; updated `DataFile`/`MarkerFile` references; split task metadata into `task-bisectionexp1_events.json` and `task-bisectionexp2_events.json` with `Units: 's'`; excluded non-BIDS upstream Rmd/CSV/PNG `derivates/` directory.\n## Ethics & License\n- **License**: CC0-1.0 (matching GIN `LICENSE` and DataCite metadata).\n- **Ethics (doi:10.1007/s00221-023-06670-1, Methods)**: The study was approved by the Ethics Board of the Department of Psychology at LMU Munich.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Cemre Baykan",
+    "Xiuna Zhu",
+    "Artyom Zinchenko",
+    "Hermann J. M\u00fcller",
+    "Zhuanghua Shi"
+  ],
+  "funding": [
+    "DFG, SH166/3-2",
+    "DAAD, 57440921"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001243",
+  "associated_paper_doi": null,
+  "tasks": [
+    "bisectionexp1",
+    "bisectionexp2"
+  ],
+  "sessions": [],
+  "total_files": 39,
+  "size_bytes": 25443821730,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 39,
+    "ages": [
+      29,
+      26,
+      27,
+      27,
+      29,
+      24,
+      23,
+      28,
+      22,
+      25,
+      29,
+      23,
+      36,
+      37,
+      30,
+      21,
+      28,
+      25,
+      28,
+      28,
+      35,
+      26,
+      27,
+      26,
+      30,
+      32,
+      36,
+      24,
+      28,
+      27,
+      25,
+      24,
+      27,
+      24,
+      24,
+      25,
+      27,
+      26,
+      26
+    ],
+    "age_min": 21,
+    "age_max": 37,
+    "age_mean": 27.28205128205128,
+    "species": null,
+    "sex_distribution": {
+      "m": 21,
+      "f": 18
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Zhuanghua Shi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:46.601386+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 13:02:57"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001243",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-bisectionexp1_events.json",
+      "task-bisectionexp2_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001243",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "This study was supported by German Science Foundation (DFG) research grants SH 166/ 3-2 to Z.S. and DAAD scholarship 57440921 to C.B.",
+  "ethics_approvals": [
+    "The study was approved by the Ethics Board of the Department of Psychology at LMU Munich.",
+    "All participants provided written informed consent before their participation.",
+    "All participants were naive to the purpose of the study and gave written informed consent before the formal experiment."
+  ],
+  "references_and_links": [
+    "https://doi.gin.g-node.org/10.12751/g-node.7snfwg",
+    "https://doi.org/10.1007/s00221-023-06670-1"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.12751/g-node.7snfwg",
+      "URL": "https://doi.gin.g-node.org/10.12751/g-node.7snfwg"
+    }
+  ],
+  "ingestion_fingerprint": "0eeae413bd891bcec8cd8c932f7d40522128baedd612b99f164aef47525fc914"
+}

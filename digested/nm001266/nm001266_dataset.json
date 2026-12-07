@@ -1,0 +1,86 @@
+{
+  "dataset_id": "nm001266",
+  "name": "EEG files - Mu Suppression experiment",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001266-blue)](https://doi.org/10.82901/nemar.nm001266)\n# EEG files - Mu Suppression experiment\n## Overview\nThis BIDS dataset contains raw continuous scalp EEG, EOG, and EMG recordings from 65 human adult participants (38.51 hours total, 65 recordings) collected for the Registered Report by Hobson & Bishop (2016), *Mu suppression - A good measure of the human mirror neuron system?* (*Cortex*, 82, 290-310, https://doi.org/10.1016/j.cortex.2016.03.019).\n## Source and Scope\n- **Upstream record:** Harvard Dataverse `doi:10.7910/DVN/HMPGYN` (Version 3.0, https://doi.org/10.7910/DVN/HMPGYN), deposited by Hannah Hobson under CC0-1.0.\n- **Scope:** All 65 raw Neuroscan `.cnt` files in Version 3.0 of the Dataverse record were converted to lossless float32 BrainVision format (`.vhdr`/`.vmrk`/`.eeg`). As documented by the author on Dataverse, these 65 files include the 61 participants retained in the published Cortex analyses plus 4 participants who did not retain over 16 trials per condition. Original `.cnt` files are omitted from this release tree and remain linked via the upstream DOI. Analysis scripts and video stimuli are hosted separately by the authors on OSF.\n## Experimental Design and Recording\n- **Task (`task-musuppression`):** Participants viewed videos of hand movements (hand manipulating a pencil, hand performing the same movements without an object) and non-biological kaleidoscope control videos, plus resting and own hand movement conditions.\n- **Hardware and Channels:** Recorded continuously at 1000 Hz using a Compumedics Neuroscan NuAmps system with no online filters applied at the recording stage (per Hobson & Bishop, 2016, Section 2.4). Each recording contains 40 channels: 32 EEG channels (10-20 scalp sites plus `A1`/`A2` mastoids), 4 EOG channels (`HEOL`, `HEOR`, `VEOU`, `VEOL`), and 4 forearm EMG channels (`EMG UL`, `EMG LL`, `EMG UR`, `EMG LR`).\n- **Events:** Trigger markers were extracted directly from each Neuroscan `.cnt` event table (61 distinct numeric codes across the dataset) and stored in `*_events.tsv` with `trial_type` formatted as `trigger_<code>`. The Dataverse deposit does not include a trigger-code lookup table; raw numeric codes are preserved unchanged without invented condition labels.\n## Conversion and Privacy\n- Converted from Neuroscan Version 3.0 32-bit `.cnt` files to BIDS 1.10.0 BrainVision float32 format without filtering, downsampling, or re-referencing, applying exact per-channel Neuroscan calibration (`(raw - baseline) * sensitivity * calib / 204.8` in microvolts, converted to Volts).\n- Recording dates and times were cleared (`meas_date` omitted, BrainVision `New Segment` timestamps cleared) for privacy compliance.\n## Ethics\nThe study received approval from the ethics committee at the University of Oxford (Medical Sciences Interdisciplinary Research Ethics Committee Code: C1-2013-190).\n## License\nCC0-1.0 (Public Domain Dedication), matching Harvard Dataverse `doi:10.7910/DVN/HMPGYN` Version 3.0.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Hobson, Hannah"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001266",
+  "associated_paper_doi": null,
+  "tasks": [
+    "musuppression"
+  ],
+  "sessions": [],
+  "total_files": 65,
+  "size_bytes": 22184847934,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 65,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Hobson, Hannah",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-07T11:26:48.708309+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-06 16:16:48"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001266",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001266",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Original raw Neuroscan NuAmps EEG recordings deposited by Hannah Hobson on Harvard Dataverse (doi:10.7910/DVN/HMPGYN, Version 3.0) for Hobson & Bishop (2016), Cortex (doi:10.1016/j.cortex.2016.03.019). Converted to BIDS BrainVision format for NEMAR archiving.",
+  "how_to_acknowledge": "Please cite the Harvard Dataverse dataset (Hobson, Hannah, doi:10.7910/DVN/HMPGYN, Version 3.0) and the associated Registered Report: Hobson, H. M., & Bishop, D. V. M. (2016). Mu suppression - A good measure of the human mirror neuron system? Cortex, 82, 290-310. https://doi.org/10.1016/j.cortex.2016.03.019.",
+  "ethics_approvals": [
+    "The study received approval from the ethics committee at the University of Oxford (Medical Sciences Interdisciplinary Research Ethics Committee Code: C1-2013-190)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.7910/DVN/HMPGYN",
+    "https://doi.org/10.1016/j.cortex.2016.03.019"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.7910/DVN/HMPGYN",
+      "URL": "https://doi.org/10.7910/DVN/HMPGYN",
+      "Version": "3.0"
+    }
+  ],
+  "ingestion_fingerprint": "1478608a9a144ba42ab3e5b5a46f4d1db7cd0b12081e69c4de9af728515bd238"
+}
