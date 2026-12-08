@@ -1,0 +1,103 @@
+{
+  "dataset_id": "on008859",
+  "name": "EEG MI-BCI Multidirectional Mouse Cursor Dataset - OpenBCI recordings",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on008859-blue)](https://doi.org/10.82901/nemar.on008859)\nThis dataset contains electroencephalography (EEG) recordings collected for the development and evaluation of a multidirectional motor imagery-based brain-computer interface (MI-BCI) for mouse cursor control. The recordings were acquired using an OpenBCI Ultracortex Mark IV 8-channel wireless EEG system and include neural activity associated with different motor imagery and control conditions.Participants performed trials under six experimental conditions:\nRight-hand motor imagery (RH) \u2014 imagining movement of the right hand.\nRight-leg motor imagery (RL) \u2014 imagining movement of the right leg.\nLeft-hand motor imagery (LH) \u2014 imagining movement of the left hand.\nLeft-leg motor imagery (LL) \u2014 imagining movement of the left leg.\nEye blinking (EB) \u2014 voluntary eye-blinking activity.\nRest/Break (Break) \u2014 resting periods without an instructed motor imagery task.\nThe dataset is intended to support research in brain-computer interfaces, motor imagery decoding, EEG signal processing, machine learning, and neural engineering, including the development and evaluation of algorithms for multidirectional cursor-control applications.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.11.1",
+  "license": "CC0",
+  "authors": [
+    "Sayem Rafique",
+    "Zawwad Bin Saif",
+    "Saima Tasfia Roja",
+    "Shantanu Rahman",
+    "Nazmus Sakib",
+    "Rafia Akhter",
+    "Md. Kafiul Islam"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.on008859",
+  "associated_paper_doi": null,
+  "tasks": [
+    "motorimagery"
+  ],
+  "sessions": [],
+  "total_files": 7,
+  "size_bytes": 24275118,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 7,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "m": 7
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Md. Kafiul Islam",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-08T13:14:42.460397+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-08 03:04:19"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on008859",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-motorimagery_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on008859",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "The authors acknowledge the Biomedical Instrumentation and Signal Processing Laboratory, Department of Electrical and Electronic Engineering, Independent University, Bangladesh, for hosting and supporting the recordings.",
+  "how_to_acknowledge": "Cite the OpenBCI source dataset: https://doi.org/10.17632/rz2jhpvhp3.2.",
+  "ethics_approvals": [
+    "Independent University, Bangladesh IRB Exempt Review, protocol 2024-SETS-05"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17632/rz2jhpvhp3.2"
+  ],
+  "generated_by": [
+    {
+      "Name": "CSV-to-EEG-BIDS conversion script",
+      "Version": "2.0.0",
+      "Description": "Converted source CSV EEG columns to BrainVision float32 without filtering or resampling."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://data.mendeley.com/datasets/rz2jhpvhp3/2",
+      "DOI": "https://doi.org/10.17632/rz2jhpvhp3.2",
+      "Version": "2"
+    },
+    {
+      "DOI": "doi:10.18112/openneuro.ds008859.v1.0.1"
+    }
+  ],
+  "ingestion_fingerprint": "5d0d69ad67550b60a45b5e93a2e7c3e540e9ef22b99cc79ea6c61966b3b441fa"
+}

@@ -1,0 +1,91 @@
+{
+  "dataset_id": "on008896",
+  "name": "Preprocessed EEG data in CLN3 disease and NIH healthy volunteers",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on008896-blue)](https://doi.org/10.82901/nemar.on008896)\nPreprocessed EEG data in CLN3 disease and NIH healthy volunteers\nThis dataset contains preprocessed resting-state EEG recordings from individuals with genetically confirmed CLN3 disease and NIH healthy volunteers.\nThe EEG data are provided as EEGLAB .set files in BIDS Derivatives format.\nOnly NIH healthy-volunteer recordings included in the normative EEG analysis are shared here. Collaborating European healthy-volunteer recordings are not included.\nFive-minute quiet-wakefulness segments were selected for preprocessing. Segments containing sleep, photic stimulation, or hyperventilation were excluded.\nProcessing included 1-45 Hz band-pass filtering, 60-Hz notch filtering for NIH recordings, segmentation into 4-second epochs, artifact rejection, and ICA-based removal of ocular, muscular, and electrocardiographic artifacts.\nThe archived CLN3 preprocessed datasets are stored using a common-average reference. Healthy-volunteer reference information is retained from the corresponding processed EEGLAB datasets.\nFor the spectral analyses reported in the associated manuscript, posterior channels P3, P4, O1, and O2 were subsequently re-referenced to Fz.\nCLN3 public identifiers were reassigned for the combined dataset. NIH healthy-volunteer identifiers correspond to the anonymized HV identifiers used in the normative analysis.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.11.0",
+  "license": "CC0",
+  "authors": [
+    "Taylor M. Harris",
+    "A. Ivano Triggiani",
+    "Audrey Thurm",
+    "Birgit Mathes",
+    "Canan Basar-Eroglu",
+    "Ashura Buckley",
+    "Ariane Soldatos",
+    "Eva H. Baker",
+    "An Dang Do",
+    "Sara K. Inati"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.on008896",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rest"
+  ],
+  "sessions": [],
+  "total_files": 95,
+  "size_bytes": 387732075,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 95,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Sara K. Inati",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-08T13:14:44.579019+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-08 03:04:45"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on008896",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "datacite.yml",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on008896",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "generated_by": [
+    {
+      "Name": "EEGLAB",
+      "Version": "2024.2.1",
+      "Description": "EEG preprocessing performed in EEGLAB, including filtering, epoching, artifact rejection, and ICA-based artifact removal."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds008896.v1.0.1"
+    }
+  ],
+  "ingestion_fingerprint": "57b10ed50e8b0c53c914f801f48d2f0bb8eea24a650590587b872b966d5d3ff6"
+}

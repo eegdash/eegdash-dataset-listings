@@ -1,0 +1,122 @@
+{
+  "dataset_id": "on008861",
+  "name": "MEG and Structural MRI Dataset: Attended and Ignored Speech-Like Sounds",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on008861-blue)](https://doi.org/10.82901/nemar.on008861)\n# Project name:\n**MEG and Structural MRI Dataset: Attended and Ignored Speech-Like Sounds**\n## Overview\nThis dataset contains magnetoencephalography (MEG) and structural magnetic resonance imaging (MRI) data collected to investigate the neural processing of vowel-like acoustic features in children.\nThe experiment included two listening conditions:\n- **Attended:** participants actively listened to the sounds and detected a brief silent gap embedded in the stimulus.\n- **Ignored:** participants listened passively to the sounds while their attention was directed to a silent visual stimulus.\nThe dataset is intended for studying auditory processing, attention, speech-related acoustic features, and their neural correlates using MEG and source reconstruction methods.\n## Study Design\nThe experiment used synthetic vowel-like sounds that varied in their spectral and temporal characteristics. The stimuli were organized into four categories:\n- `pv` \u2014 periodic vowels\n- `nv` \u2014 non-periodic vowels\n- `pn` \u2014 periodic non-vowels\n- `nn` \u2014 non-periodic non-vowels\nThe stimuli were approximately 600 ms long and included different combinations of formant structure and periodicity.\nIn the attended condition, a 50-ms silent gap was embedded within the stimulus. Participants were instructed to detect the gap and respond by pressing a button. The gap could occur at different positions within the stimulus.\nIn the ignored condition, participants listened passively and were instructed to ignore the auditory stimuli while watching a silent video.\n## Participants\nThe dataset includes anonymized participants identified using labels such as `G002`, `G003`, and so on.\nParticipant information and demographic characteristics are provided in the corresponding participants files.\n- Population: children\n- Groups: `[TO BE COMPLETED]`\n- Age range: `[TO BE COMPLETED]`\n- Number of participants: `[TO BE COMPLETED]`\n## Data Acquisition\nMEG data were recorded using an Elekta Neuromag VectorView system with 306 sensors, including magnetometers and planar gradiometers.\nThe data were sampled at 1000 Hz. Structural MRI data were acquired for individual anatomical reconstruction and source localization.\nThe original MEG recordings contained information about head position obtained using continuous head-position indicator (cHPI) signals.\n## Dataset Organization\nThe dataset follows the Brain Imaging Data Structure (BIDS) specification.\nThe main data types include:\n- MEG recordings\n- Structural MRI data\n- Anatomical derivatives generated using FreeSurfer\n- Preprocessed MEG data\n- Processing scripts\nThe MEG data contain two experimental tasks:\n- `task-attended`\n- `task-ignored`\nThe exact directory structure and file naming conventions follow the BIDS specification.\n## MEG Preprocessing\nMEG preprocessing was performed using Elekta MaxFilter and MNE-Python.\nThe preprocessing pipeline included:\n1. Temporal signal-space separation (tSSS).\n2. Movement compensation and transformation to an optimal head position.\n3. Filtering and removal of power-line noise.\n4. Signal-space projection (SSP) for cardiac and ocular artifacts.\n5. Identification and annotation of movement-related artifacts.\n6. Segmentation of continuous recordings into stimulus-locked epochs.\nSSP projectors were estimated using data from both experimental conditions and subsequently applied separately to the attended and ignored recordings.\nEpochs were extracted from \u2212200 ms to 800 ms relative to stimulus onset. The prestimulus interval was used for baseline correction in subsequent analyses.\n## Event Information\nThe experiment included 20 standard stimulus event codes. These codes represented combinations of vowel-like stimulus type and acoustic features.\nThe event codes were organized as follows:\n| Event codes | Stimulus category |\n|-------------|-------------------|\n| 10\u201350 | Periodic vowels (`pv`) |\n| 60\u2013100 | Non-periodic vowels (`nv`) |\n| 110\u2013150 | Periodic non-vowels (`pn`) |\n| 160\u2013200 | Non-periodic non-vowels (`nn`) |\nThe attended condition also included events related to gap presentation and participant responses. These events are used in analyses of behavioral performance and response timing.\n## Structural MRI and Anatomical Processing\nIndividual structural MRI data were processed using FreeSurfer.\nThe anatomical processing included cortical reconstruction and the generation of subject-specific anatomical surfaces. These surfaces were used to construct the source space and forward model for MEG source reconstruction.\nBEM models and source spaces were generated using MNE-Python.\n## Source Reconstruction\nSource reconstruction was performed using an anatomically constrained MEG forward model and an inverse operator.\nThe analysis pipeline used:\n- A single-layer BEM model.\n- An `oct6` cortical source space.\n- sLORETA inverse estimation.\n- Noise covariance estimated from the prestimulus period.\n- A common inverse operator for the attended and ignored conditions.\nSource estimates were subsequently analyzed within anatomically or functionally defined cortical regions of interest.\n## Software\nThe main software packages used in the processing pipeline were:\n- FreeSurfer 8.1.0\n- MNE-Python 1.9\n- MNE-BIDS\n- Elekta MaxFilter 2.2\nAdditional Python and R dependencies are specified in the corresponding processing scripts.\n## Processing Scripts\nThe processing scripts are organized according to the main stages of the analysis pipeline.\nThe scripts include procedures for:\n- Estimating head position and transforming recordings to an optimal head position.\n- Filtering MEG data.\n- Computing and applying SSP projectors.\n- Creating stimulus-locked epochs.\n- Building forward models.\n- Computing inverse operators and source estimates.\n- Extracting data from regions of interest.\nThe scripts may require modification of input and output paths before execution.\n## Data Usage\nThe dataset may be used for research on:\n- Auditory perception\n- Neural processing of vowel-like acoustic features\n- Attention and auditory processing\n- Speech-related neural responses\n- MEG source reconstruction\n- Neurodevelopmental differences in auditory processing\nUsers should consult the associated publication and the dataset documentation before interpreting the data.\n## Associated Publications\n[TO BE COMPLETED]\n## Ethical Considerations\nThe study was conducted in accordance with the applicable ethical standards.\nAll participants or their legal representatives provided informed consent, as applicable.\n## Funding:\nThe study was supported by the Russian Science Foundation (project N 25-18-00739).\n## Acknowledgements\nWe sincerely thank all of volunteers who participated in this study.\n## Citation\nIf you use this dataset, please cite the associated publication:\n[TO BE COMPLETED]",
+  "recording_modality": [
+    "meg"
+  ],
+  "datatypes": [
+    "meg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.7.0",
+  "license": "CC0",
+  "authors": [
+    "[Unspecified1]",
+    "[Unspecified2]"
+  ],
+  "funding": [
+    "The study was supported by the Russian Science Foundation (project N 25-18-00739)."
+  ],
+  "dataset_doi": "10.82901/nemar.on008861",
+  "associated_paper_doi": null,
+  "tasks": [
+    "attended",
+    "ignored"
+  ],
+  "sessions": [
+    "vowels"
+  ],
+  "total_files": 68,
+  "size_bytes": 78134189816,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [
+      21,
+      24,
+      40,
+      22,
+      24,
+      26,
+      34,
+      25,
+      23,
+      22,
+      26,
+      24,
+      25,
+      35,
+      24,
+      26,
+      22,
+      30,
+      24,
+      25,
+      33,
+      40,
+      30,
+      27,
+      25,
+      25,
+      22,
+      22,
+      20,
+      22
+    ],
+    "age_min": 20,
+    "age_max": 40,
+    "age_mean": 26.266666666666666,
+    "species": null,
+    "sex_distribution": {
+      "m": 16,
+      "f": 14
+    },
+    "handedness_distribution": {
+      "r": 29,
+      "l": 1
+    }
+  },
+  "senior_author": "[Unspecified2]",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-08T13:14:42.492246+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-08 03:05:22"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on008861",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "datacite.yml",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on008861",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "We sincerely thank all of volunteers who participated in this study.",
+  "ethics_approvals": [
+    "The study was conducted in accordance with the applicable ethical standards.  All participants or their legal representatives provided informed consent, as applicable."
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds008861.v1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "0ff1a97ae617403e0e4a69c16d20b64f0812b5543de23f1dd0c9c9ae69ee81f4"
+}
