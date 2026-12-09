@@ -1,0 +1,85 @@
+{
+  "dataset_id": "nm001142",
+  "name": "Open data: Frequency mismatch negativity and visual load",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001142-blue)](https://doi.org/10.82901/nemar.nm001142)\n# Open data: Frequency mismatch negativity and visual load\n## Overview\nRaw BioSemi ActiveTwo BIDS-EEG dataset (`BIDS 1.10.0`, `DatasetType: raw`, `.bdf` at `1024.0 Hz`) mirroring the Stockholm University Figshare open data release (`https://doi.org/10.17045/sthlmuni.7016369.v2`, `Version 2`, `CC-BY-4.0`) accompanying Wiens, van Berlekom, Szychowska, & Eklund (2019, *Frontiers in Psychology*, `10`:`1970`, `https://doi.org/10.3389/fpsyg.2019.01970`).\n- **Participants (`49` of `49` study & Figshare subjects):** `49` healthy adults (`sub-fp01` through `sub-fp50`, with `fp16` absent upstream because equipment malfunction prevented EEG recording in `1` recruited participant; `22` male, `27` female, aged `19`\u2013`40` years, `M = 27.7`, `SD = 5.67`). Upstream files `fp01.bdf`..`fp50.bdf` (`fp` = Swedish *f\u00f6rs\u00f6ksperson*, participant) are organized one participant per BIDS folder (`sub-fp01`..`sub-fp50`) under `task-mmnvisualload`, with per-subject Operation Span working-memory capacity scores (`wmc_score`, `ospan_pcu`, `ospan_math_accuracy`) populated in `participants.tsv` from upstream `results_wmc.csv`.\n- **Recordings and events (`49` BDFs, `23.514987` hours total):** `1` continuous `.bdf` recording per participant (`8` blocks x `367` simultaneous visual-cross / auditory-tone trials at `500 ms` SOA, combining low vs. high visual perceptual load with auditory oddball `500 Hz` deviant / `550 Hz` standard vs. `8`-tone random control `500`\u2013`974 Hz`). All `49` of `49` recordings carry `*_events.tsv` files (`task-mmnvisualload_events.json`) extracted from the BioSemi `Status` trigger channel using the exact parallel-port trigger table in upstream `MMN4_crosses.py`.\n## EEG acquisition and repository scope\n- **Hardware & channels (`1024.0 Hz`, Stockholm University, `50 Hz` mains):** Recorded on a **BioSemi ActiveTwo** system (`CMS/DRL` internal reference/ground loop, `104 Hz` hardware low-pass filter) with `7` active EEG electrodes (`Fpz`, `Fz`, `Cz`, `Pz`, nose-tip `Nz` for offline re-referencing, and `M1`/`M2` corresponding to `64`-cap positions `P9`/`P10` approximating the left/right mastoids), `1` `Cheek` electrode (`EOG`), and `1` `Status` trigger channel (`TRIG`).\n- **Upstream derivatives & scripts:** Preprocessed FieldTrip `.mat` archives (`ERP_2019_fieldtrip_mat_*.zip`) and MATLAB/Python/R scripts remain available at `https://doi.org/10.17045/sthlmuni.7016369.v2`.\n## Citation, licence, and ethics (`2026-12-06`)\n- **Source dataset (`SourceDatasets`):** Stefan Wiens, Erik van Berlekom, Malina Szychowska, & Rasmus Eklund (2019). *Open data: Frequency mismatch negativity and visual load* (`Version 2`). Stockholm University Figshare, `https://doi.org/10.17045/sthlmuni.7016369.v2`.\n- **Associated publication:** Wiens, S., van Berlekom, E., Szychowska, M., & Eklund, R. (2019). *Frontiers in Psychology*, `10`:`1970`, `https://doi.org/10.3389/fpsyg.2019.01970` (hypotheses and methods preregistered on OSF prior to data collection).\n- **Licence:** `CC-BY-4.0` (Creative Commons Attribution 4.0 International; see `LICENSE`).\n- **Ethics exemption (Swedish Ethical Review Act & Stockholm University regulations):** `EthicsApprovals` is omitted in `dataset_description.json` because formal ethics board approval was statutorily not required; as stated verbatim in Section *Materials and Methods \u2014 Participants* of Wiens et al. (2019, `https://doi.org/10.3389/fpsyg.2019.01970`): *\"The study was carried out in agreement with Swedish legislation. The Ethical Review Act regulates research involving humans. It does not require explicit ethical approvals unless the law applies to a study. In this study, participants performed a visual task with background sounds while electroencephalography was recorded. No sensitive personal information was collected. Thus, no ethics approval was required as per national regulations and university regulations. All subjects gave written informed consent in accordance with the Declaration of Helsinki.\"*",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Stefan Wiens",
+    "Erik van Berlekom",
+    "Malina Szychowska",
+    "Rasmus Eklund"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001142",
+  "associated_paper_doi": null,
+  "tasks": [
+    "mmnvisualload"
+  ],
+  "sessions": [],
+  "total_files": 49,
+  "size_bytes": 2357127451,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 49,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Rasmus Eklund",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-09T14:44:35.440833+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-09 07:10:21"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001142",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-mmnvisualload_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001142",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Wiens, van Berlekom, Szychowska, & Eklund (2019, Frontiers in Psychology, https://doi.org/10.3389/fpsyg.2019.01970) and the Stockholm University Figshare data release (https://doi.org/10.17045/sthlmuni.7016369.v2).",
+  "references_and_links": [
+    "https://doi.org/10.3389/fpsyg.2019.01970",
+    "https://doi.org/10.17045/sthlmuni.7016369.v2"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17045/sthlmuni.7016369.v2",
+      "URL": "https://doi.org/10.17045/sthlmuni.7016369.v2",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "27b2104025b66e95792c2ca7d5bd0eeb73716776530e0293897e0e30a84a1496"
+}

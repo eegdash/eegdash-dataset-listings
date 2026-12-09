@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm001138",
+  "name": "Preprocessed EEG recordings during an emotional antisaccade task: A dataset comparing obsessive-compulsive disorder and healthy control groups.",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001138-blue)](https://doi.org/10.82901/nemar.nm001138)\n# Preprocessed EEG recordings during an emotional antisaccade task: A dataset comparing obsessive-compulsive disorder and healthy control groups.\n## Overview\nBIDS EEG **derivative** dataset (`DatasetType: derivative`, `BIDS 1.10.0`) packaging the **preprocessed** continuous BrainVision EEG recordings from version 1 of the Mendeley Data release by Liaukovich, Khayrullina, and Martynova (2025) (`doi:10.17632/fttr63xt5k.1`, https://data.mendeley.com/datasets/fttr63xt5k/1). Because the upstream Mendeley Data v1 release supplies signals after noisy-channel interpolation, common average re-referencing, `0.5\u201330 Hz` bandpass and `50 Hz` notch filtering, ICA ocular-artifact removal, and manual artifact clearing in BrainVision Analyzer 2.2, these recordings are preprocessed derivatives rather than raw amplifier output.\nAssociated journal article: Liaukovich, K., Khayrullina, G., & Martynova, O. (2025). Presaccadic brain activity in an emotional antisaccade task in obsessive-compulsive disorder. *International Journal of Psychophysiology*, 207, 112475. https://doi.org/10.1016/j.ijpsycho.2024.112475\n## Citation\nKrystsina Liaukovich, Guzal Khayrullina, and Olga Martynova (2025). \"Preprocessed EEG recordings during an emotional antisaccade task: A dataset comparing obsessive-compulsive disorder and healthy control groups.\" Mendeley Data, V1, `doi:10.17632/fttr63xt5k.1`, https://data.mendeley.com/datasets/fttr63xt5k/1. Associated study: https://doi.org/10.1016/j.ijpsycho.2024.112475.\n## Source and conversion scope\n- **Exact upstream release:** Mendeley Data version 1 (`doi:10.17632/fttr63xt5k.1`, https://data.mendeley.com/datasets/fttr63xt5k/1), licensed under `CC-BY-4.0`.\n- **Converted files (`61` of `61` participants):** All `61` continuous preprocessed BrainVision triplets (`.vhdr`, `.vmrk`, `.eeg`) across both upstream archives were packaged into BIDS:\n  - `Antisaccade_OCD.zip` (`31` participants with obsessive-compulsive disorder; one additional recruited participant was excluded by the original authors due to missing markers, leaving `31` in both the paper and the archive) -> `sub-*_task-ocdantisaccademarkers_eeg.*` (`group = OCD` in `participants.tsv`).\n  - `Antisaccade_control.zip` (`30` healthy control volunteers) -> `sub-*_task-controlantisaccademarkers_eeg.*` (`group = control` in `participants.tsv`).\n- **Omitted upstream material:** Only the outer `.zip` containers (`Antisaccade_OCD.zip` and `Antisaccade_control.zip`) were unpacked and omitted; no raw (unprocessed) EEG waveforms or EyeLink gaze files are distributed in Mendeley Data v1. No per-participant age, sex, or clinical scale table is included in the Mendeley archive, so `participants.tsv` records `participant_id` and `group` (`OCD` vs `control`) only.\n## Acquisition and upstream preprocessing pipeline\n1. **Original EEG acquisition (Liaukovich et al., 2025, Section 2.5):** Recorded from `64` Ag/AgCl scalp electrodes (`actiCAP snap`, Easycap GmbH, extended international `10\u201310` montage, online monopolar reference at `FCz`, impedance `< 10 k\u03a9`) using a `64`-channel `actiCHamp Plus` amplifier (Brain Products GmbH) with a `0.05\u201370 Hz` hardware bandpass filter at an **acquisition sampling rate of `500 Hz`**.\n2. **Upstream preprocessing in BrainVision Analyzer 2.2 (Brain Products GmbH) and Python 3.11.7:**\n   - Interpolation of noisy channels (`62`\u2013`64` channels retained per exported file across the `61` recordings) and re-referencing to the **common average reference**.\n   - Zero-phase bandpass filtering from **`0.5 Hz` to `30.0 Hz`** (`8 dB/octave`) and **`50 Hz` notch filtering** (recorded in `*_eeg.json` `SoftwareFilters` and `*_channels.tsv` `low_cutoff` / `high_cutoff`).\n   - Independent Component Analysis (**ICA**) to remove blink and eye-movement artifacts (`Fp1` blink marker channel; mean `3.68 \u00b1 1.53` components removed per participant), followed by visual inspection and manual clearing/annotation of muscle and motion artifacts.\n   - Export of antisaccade onset latencies from `EyeLink Data Viewer 4.1.1` and insertion of antisaccade markers into the `500 Hz` BrainVision files via Python `3.11.7`.\n3. **Conversion to BIDS (`DatasetType: derivative`):** BrainVision triplets were renamed into `sub-<label>/eeg/` with internal `DataFile`/`MarkerFile` references updated, CapTrak spherical electrode coordinates written to `*_space-CapTrak_electrodes.tsv`, and `.vmrk` markers exported to `*_events.tsv` at the **deposited sampling rate of `500.0 Hz`** (units: `uV`, total duration `23.6558` hours across `61` recordings). No further filtering, resampling, or signal rescaling was performed during BIDS packaging.\n## Task and marker labels\n- **Paradigm:** Emotional fixation overlap antisaccade task (`300` trials across `3` blocks per participant: `60` neutral white-circle trials, `20` pleasant IAPS picture trials, and `20` unpleasant IAPS picture trials per block; central fixation `700\u20131500 ms`, `200 ms` overlap with peripheral square at `\u00b16\u00b0`, `800 ms` peripheral target after fixation disappearance).\n- **BIDS task labels:**\n  - `task-ocdantisaccademarkers`: emotional antisaccade task recordings with inserted antisaccade markers from the `31` OCD group participants (`Antisaccade_OCD.zip`).\n  - `task-controlantisaccademarkers`: emotional antisaccade task recordings with inserted antisaccade markers from the `30` healthy control participants (`Antisaccade_control.zip`).\n- **Events and timestamps:** All `61` `.vmrk` files store anonymised `New Segment` date fields (`00000000...`, containing no calendar dates). `*_events.tsv` preserves `UserDefined/Blink`, `Bad Interval/Userdefined`, `Stimulus/Start`, `New Segment/`, and the `Stimulus/S*` / `Stimulus/R*` trigger codes from `.vmrk`.\n## Licence and ethics status (2026-12-06)\n- **Licence recorded for this deposit:** `CC-BY-4.0` (Creative Commons Attribution 4.0 International, matching Mendeley Data `doi:10.17632/fttr63xt5k.1`; see `LICENSE`).\n- **Ethics approvals recorded in `dataset_description.json`:** `\"The study was carried out in accordance with The Code of Ethics of the World Medical Association (Declaration of Helsinki) for experiments involving humans, and the Ethical committee of the Institute of Higher Nervous Activity and Neurophysiology of the Russian Academy of Sciences (IHNA & NPh RAS) approved the research protocols (\u21161 from 25.02.2021). Before the study, all participants provided written informed consent.\"` (verbatim from Section 2.1 of Liaukovich et al., 2025, `https://doi.org/10.1016/j.ijpsycho.2024.112475`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Krystsina Liaukovich",
+    "Guzal Khayrullina",
+    "Olga Martynova"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001138",
+  "associated_paper_doi": null,
+  "tasks": [
+    "controlantisaccademarkers",
+    "ocdantisaccademarkers"
+  ],
+  "sessions": [],
+  "total_files": 61,
+  "size_bytes": 17637390387,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 61,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Olga Martynova",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-09T14:44:33.395460+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-09 06:18:14"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001138",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-controlantisaccademarkers_events.json",
+      "task-ocdantisaccademarkers_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001138",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Mendeley Data v1 dataset (Liaukovich, Khayrullina, & Martynova, 2025, https://doi.org/10.17632/fttr63xt5k.1) and the associated article: Liaukovich, K., Khayrullina, G., & Martynova, O. (2025). Presaccadic brain activity in an emotional antisaccade task in obsessive-compulsive disorder. International Journal of Psychophysiology, 207, 112475 (https://doi.org/10.1016/j.ijpsycho.2024.112475).",
+  "ethics_approvals": [
+    "The study was carried out in accordance with The Code of Ethics of the World Medical Association (Declaration of Helsinki) for experiments involving humans, and the Ethical committee of the Institute of Higher Nervous Activity and Neurophysiology of the Russian Academy of Sciences (IHNA & NPh RAS) approved the research protocols (\u21161 from 25.02.2021). Before the study, all participants provided written informed consent."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.ijpsycho.2024.112475",
+    "https://data.mendeley.com/datasets/fttr63xt5k/1",
+    "https://doi.org/10.17632/fttr63xt5k.1"
+  ],
+  "generated_by": [
+    {
+      "Name": "BrainVision Analyzer",
+      "Version": "2.2",
+      "Description": "Upstream EEG preprocessing by the original authors (Liaukovich et al., 2025): interpolation of noisy channels, common average re-referencing, 0.5-30 Hz bandpass filtering (8 dB/octave), 50 Hz notch filtering, ICA removal of eye-movement and blink artifacts, manual clearing of muscle and motion artifacts, and insertion of EyeLink antisaccade onset markers via Python 3.11.7."
+    },
+    {
+      "Name": "NEMAR BIDS packaging",
+      "Description": "BIDS EEG derivative packaging preserving the upstream preprocessed 500 Hz BrainVision recordings and marker tables."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/fttr63xt5k.1",
+      "URL": "https://data.mendeley.com/datasets/fttr63xt5k/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "b8911b2dcba4cbbc78d52b96bcea776dbb34df95372484e2347fcabdb087184f"
+}

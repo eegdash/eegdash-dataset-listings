@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nm001104",
+  "name": "Data underlying the publication: Establishing the Role of Elbow Muscles by Evaluating Muscle Activation and Co-contraction Levels at Maximal External Rotation in Fastball Pitching",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001104-blue)](https://doi.org/10.82901/nemar.nm001104)\n# Data underlying the publication: Establishing the Role of Elbow Muscles by Evaluating Muscle Activation and Co-contraction Levels at Maximal External Rotation in Fastball Pitching\n## Overview\nBIDS-EMG (`BIDS 1.9.0`, `DatasetType: raw`) conversion of the surface electromyography (EMG) recordings from **version 3** of the 4TU.ResearchData dataset (`doi:10.4121/17021966.v3`, https://data.4tu.nl/articles/dataset/17021966/3, licensed under `CC-BY-NC-4.0`) accompanying van Trigt, Galjee, Hoozemans, van der Helm, and Veeger (2021, *Frontiers in Sports and Active Living*, `doi:10.3389/fspor.2021.698592`).\n## Citation\n- **Dataset (`SourceDatasets`):** Bart van Trigt, Dirkjan H. E. J. Veeger, and Frans C. T. van der Helm (2021). \"Data underlying the publication: Establishing the Role of Elbow Muscles by Evaluating Muscle Activation and Co-contraction Levels at Maximal External Rotation in Fastball Pitching\" 4TU.ResearchData, version 3 (`2021-12-10`), `https://doi.org/10.4121/17021966.v3` (https://data.4tu.nl/articles/dataset/17021966/3).\n- **Associated publication:** Bart van Trigt, Eva Galjee, Marco J. M. Hoozemans, Frans C. T. van der Helm, and Dirkjan H. E. J. Veeger (2021). Establishing the Role of Elbow Muscles by Evaluating Muscle Activation and Co-contraction Levels at Maximal External Rotation in Fastball Pitching. *Frontiers in Sports and Active Living*, 3, 698592. https://doi.org/10.3389/fspor.2021.698592.\n## Exact 4TU.ResearchData version and modality scope\n- **Converted version (`10.4121/17021966.v3`, `2021-12-10`):** Across the 4TU.ResearchData version history of `10.4121/17021966`, version 1 (`2021-12-07`) contained `EMGData.zip` (`399.5 MB`) and `Kinematics.zip` (`16.27 GB`), version 2 (`2021-12-07`) added the updated `EMGData_v2.zip` (`610,035,352` bytes, `md5: 617fab6e99cec392736eb3d569f7fc7d`) plus `README.rtf`/`README.txt`, and **version 3 (`10.4121/17021966.v3`, `2021-12-10`)** superseded `EMGData.zip` to retain `EMGData_v2.zip`, `Kinematics.zip`, `README.rtf`, and `README.txt`. Across all three upstream versions (`v1`\u2013`v3`) of `10.4121/17021966` on 4TU.ResearchData, `Kinematics.zip` accompanies the EMG archive (`v1` listed `EMGData.zip` and `Kinematics.zip`; `v2` added `EMGData_v2.zip`; `v3` dropped `EMGData.zip`, leaving `EMGData_v2.zip` and `Kinematics.zip` on the upstream record); this BIDS deposit converts the OpenSignals `.txt` recordings from **`EMGData_v2.zip` of version 3 (`10.4121/17021966.v3`)** and omits `Kinematics.zip`.\n- **Converted surface EMG recordings (`22` `.bdf` files, `11` of `11` pitchers):** All `11` uninjured male baseball pitchers (`sub-01` through `sub-11` in `participants.tsv`, corresponding to upstream `pp01`\u2013`pp11`) and both EMG tasks from the upstream v3 release (archive files not shipped in the BIDS tree) were converted into `22` continuous BDF files (`5.1561` hours total):\n  - `task-mvc` (`11` recordings): maximum voluntary contraction trials.\n  - `task-fastball` (`11` recordings): `15` fastball pitches per pitcher.\n- **Omitted upstream modality (`Kinematics.zip`):** The `16.27 GB` `Kinematics.zip` archive containing `240 Hz` high-speed video recordings of the baseball pitches (and the `1,133`-byte `README.rtf`/`README.txt` wrappers) was omitted because video recordings of participants are outside the de-identified electrophysiological scope of this BIDS-EMG deposit; `Kinematics.zip` remains available at `https://doi.org/10.4121/17021966.v3`.\n## Acquisition and conversion details\n- **Hardware and channel layout (`2000.0 Hz`):** Recorded at `2000.0 Hz` with a 16-bit Plux Biosignals **BioPlux** system (`25\u2013500 Hz` analog hardware bandpass filter, gain `506`, bipolar active surface electrodes, `50 Hz` power line):\n  - **`10` pitchers (`sub-01`\u2013`sub-09` and `sub-11`, `20` `.bdf` files):** `8` channels per file \u2014 `6` elbow muscles (`FPM` flexor pronator mass, `PT` pronator teres, `ESM` extensor supinator mass, `Anc` anconeus, `TricLa` triceps brachii lateralis, `Bic` biceps brachii), `1` shoulder muscle (`PM` pectoralis major), and `1` `MISC` optical LED synchronization channel (`LED`).\n  - **`sub-10` (`pp10`, both `task-mvc` and `task-fastball`, `2` `.bdf` files):** `7` channels per file \u2014 the `6` elbow muscles (`FPM`, `PT`, `ESM`, `Anc`, `TricLa`, `Bic`) plus `1` `MISC` `LED` channel (`PM` was not recorded for `pp10`; `EMGChannelCount = 6`).\n- **Transfer function, BDF microvolt scaling (`uV`), and header prefiltering:** Raw 16-bit unsigned ADC integers in the upstream OpenSignals `.txt` files were converted linearly to SI Volts in Python using the BioPlux hardware transfer specification (`((ADC / 65536) - 0.5) * 3.0 / 506.0`, giving a `\u00b12.964 mV` physical range at gain `506`), and `MNE-BIDS` wrote all `EMG` channels into 24-bit BDF headers in **microvolts** (`phys_dim = 'uV'`, physical min/max `-2964.43..+2964.34 uV`, matching `units = uV` in all `22` `*_channels.tsv` files), while the optical synchronization signal (`(ADC / 65536) * 3.0`, range `1.15..3.00`) was written unscaled as `MISC` (`phys_dim = ''`, `units = n/a`). All BDF headers use anonymised dates (`acq_time = n/a` in `*_scans.tsv`), and no digital filtering or resampling was applied (`SoftwareFilters: n/a`); note that the BDF header `prefiltering` string `'HP:0.0Hz LP:1000.0Hz N:50.0Hz'` is an `MNE-BIDS` export placeholder (`1000 Hz` Nyquist at `2000 Hz` + `PowerLineFrequency = 50 Hz`), whereas the true acquisition bandpass is the `25\u2013500 Hz` BioPlux analog hardware filter recorded in `*_emg.json` (`HardwareFilters`) and `*_channels.tsv` (`low_cutoff = 25.0`, `high_cutoff = 500.0`).\n- **Quality control:** `derivatives/neuralreport/` provides automated signal quality-control summaries (`11` subjects, `22` recordings, `7`\u2013`8` channels).\n## Licence and ethics status (2026-12-06)\n- **Licence recorded for this deposit:** `CC-BY-NC-4.0` (Creative Commons Attribution-NonCommercial 4.0 International, matching `doi:10.4121/17021966.v3`; see `LICENSE`).\n- **Ethics approvals recorded in `dataset_description.json`:** `\"This research was conducted in accordance with the Declaration of Helsinki and the local ethics committee of the Technical University Delft approved the research protocol. Informed consent was obtained from all participants after being informed of the procedure of the study.\"` (verbatim from van Trigt et al., 2021, `https://doi.org/10.3389/fspor.2021.698592`).",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-NC-4.0",
+  "authors": [
+    "Bart van Trigt",
+    "Dirkjan H. E. J. Veeger",
+    "Frans C. T. van der Helm"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001104",
+  "associated_paper_doi": null,
+  "tasks": [
+    "fastball",
+    "mvc"
+  ],
+  "sessions": [],
+  "total_files": 22,
+  "size_bytes": 886919607,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 11,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Frans C. T. van der Helm",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-09T14:44:28.937184+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-09 07:07:25"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001104",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001104",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the 4TU.ResearchData v3 dataset (van Trigt, Veeger, & van der Helm, 2021, https://doi.org/10.4121/17021966.v3) and the associated journal article: van Trigt, B., Galjee, E., Hoozemans, M. J. M., van der Helm, F. C. T., & Veeger, D. H. E. J. (2021). Establishing the Role of Elbow Muscles by Evaluating Muscle Activation and Co-contraction Levels at Maximal External Rotation in Fastball Pitching. Frontiers in Sports and Active Living, 3, 698592 (https://doi.org/10.3389/fspor.2021.698592).",
+  "ethics_approvals": [
+    "This research was conducted in accordance with the Declaration of Helsinki and the local ethics committee of the Technical University Delft approved the research protocol. Informed consent was obtained from all participants after being informed of the procedure of the study."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.4121/17021966.v3",
+    "https://data.4tu.nl/articles/dataset/17021966/3",
+    "https://doi.org/10.3389/fspor.2021.698592"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/",
+      "Description": "Conversion of 4TU.ResearchData v3 EMGData_v2.zip OpenSignals 16-bit ADC .txt recordings via the BioPlux hardware transfer specification to SI Volts in Python and written by MNE-BIDS into 24-bit BDF with EMG signals scaled in microvolts (uV) and unscaled 0-3 V optical LED sync in MISC."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.4121/17021966.v3",
+      "URL": "https://data.4tu.nl/articles/dataset/17021966/3",
+      "Version": "3"
+    }
+  ],
+  "ingestion_fingerprint": "16f5fbe56beb530b4fff3a8b7de95a93ad958a7f38958afafb0d553240574ea2"
+}

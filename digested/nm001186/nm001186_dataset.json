@@ -1,0 +1,89 @@
+{
+  "dataset_id": "nm001186",
+  "name": "Data from \"Asymmetries in behavioral and neural responses to spectral cues demonstrate the generality of auditory looming bias\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001186-blue)](https://doi.org/10.82901/nemar.nm001186)\n# Data from \"Asymmetries in behavioral and neural responses to spectral cues demonstrate the generality of auditory looming bias\"\n## Overview\nSignal-identical BIDS-EEG (`BIDS 1.10.0`, `DatasetType: raw`) conversion of Zenodo `https://zenodo.org/records/832899` (`DOI: 10.5281/zenodo.832899`, `v1`, `CC-BY-SA-4.0`), accompanying Baumgartner, Reed, T\u00f3th, Best, Majdak, Colburn, & Shinn-Cunningham (2017, *Proc. Natl. Acad. Sci. U.S.A.*, `https://doi.org/10.1073/pnas.1703247114`).\n- **Participants (`15` of `15` Experiment I listeners, `14.656381` hours total):** The paper reports `15` normal-hearing paid volunteers (aged `20`\u2013`29` years, `M = 24`, `SD = 3.7`; `10` female, `5` male) in Experiment I (`Exp. II` collected behavioral responses only without EEG). All `15` upstream `Exp1eeg_S##.bdf` recordings (`sub-09`\u2013`sub-18`, `sub-20`\u2013`sub-22`, `sub-24`, `sub-26`) are included; per-subject age and sex are not released upstream.\n- **Task key (`task-exp1eeg`):** Experiment I of Baumgartner et al. (2017), in which listeners performed 3-alternative forced-choice (`approaching`, `receding`, or `static`) judgments of instantaneous spectral-contrast switches (`C1` in `{0, 0.5, 1}` to `C2` in `{0, 0.5, 1}`, `ISI = 0 ms`) simulated via individualized HRTFs at `+90\u00b0` (left), `0\u00b0` (front), or `-90\u00b0` (right) azimuth.\n- **EEG acquisition & channel mapping (`512.0 Hz` BioSemi ActiveTwo, Boston `60 Hz` mains):** Recorded at Boston University (`ActiveView` software, `CMS/DRL` active common-mode acquisition, `104.0 Hz` sinc anti-aliasing low-pass, DC `low_cutoff = n/a`). Channel descriptions and types in `*_channels.tsv` follow the paper and upstream `chanLocs_refA.locs`: `A1`\u2013`A32` are the `32` `10-20` scalp `EEG` electrodes (`Fp1`\u2013`Cz`, rows `1`\u2013`32` of `chanLocs_refA.locs`), `EXG1`/`EXG2` are mastoid electrodes `TP9`/`TP10` (`MISC`, rows `33`\u2013`34`, placed but not used as reference), `EXG3`\u2013`EXG5` are `vEOG`/`hEOGl`/`hEOGr` (`EOG`, rows `35`\u2013`37`), `EXG6`/`EXG7` are the bilateral earlobe reference electrodes (`MISC`, used for offline referencing in the paper), `EXG8` is unconnected (`MISC`, `status = bad`, flat), and `Status` (`TRIG`) carries the TDT `RP2.1` digital event markers.\n- **Events (`task-exp1eeg_events.json`):** Extracted from the low byte of `Status` across all `15/15` BDFs and decoded using upstream `TriggerCodeInfo.txt` (`3`-digit azimuth/spectral-contrast stimulus codes and `5`\u2013`9` response/consistency codes). Upstream `analysis.zip` (MATLAB/EEGLAB/FieldTrip scripts and behavioral/HRTF `.mat` files), `TriggerCodeInfo.txt`, and `chanLocs_refA.locs` are available at the Zenodo record.\n## Citation, licence, and ethics (`2026-12-06`)\n- **Dataset citation (`SourceDatasets` / `Authors`):** Robert Baumgartner (2017). *Data from \"Asymmetries in behavioral and neural responses to spectral cues demonstrate the generality of auditory looming bias\"* (`v1`). Zenodo, `https://doi.org/10.5281/zenodo.832899` (`Authors` matches the sole Zenodo creator; see *PNAS* article for all 7 co-authors).\n- **Licence:** `CC-BY-SA-4.0` (Creative Commons Attribution-ShareAlike 4.0 International; see `LICENSE`).\n- **Ethics approvals (`EthicsApprovals`):** `\"All subjects gave informed consent as overseen by the Boston University Institutional Review Board.\"` (verbatim from *Materials and Methods \u2014 Subjects* of Baumgartner et al., 2017, `https://doi.org/10.1073/pnas.1703247114`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-SA-4.0",
+  "authors": [
+    "Robert Baumgartner"
+  ],
+  "funding": [
+    "Austrian Science Fund (Project SpExCue, Grant J3803-N30)",
+    "European Commission (Project ALT, Grant 691229)",
+    "Boston University Hearing Research Center"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001186",
+  "associated_paper_doi": null,
+  "tasks": [
+    "exp1eeg"
+  ],
+  "sessions": [],
+  "total_files": 15,
+  "size_bytes": 3325501901,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 15,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Robert Baumgartner",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-09T14:44:36.686370+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-09 07:11:24"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001186",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-exp1eeg_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001186",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Baumgartner et al. (2017, Proc. Natl. Acad. Sci. U.S.A., https://doi.org/10.1073/pnas.1703247114) and the Zenodo data release (Baumgartner, 2017, https://doi.org/10.5281/zenodo.832899).",
+  "ethics_approvals": [
+    "All subjects gave informed consent as overseen by the Boston University Institutional Review Board."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1073/pnas.1703247114",
+    "https://zenodo.org/records/832899"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.832899",
+      "URL": "https://zenodo.org/records/832899",
+      "Version": "v1"
+    }
+  ],
+  "ingestion_fingerprint": "f3dabbcbe05c4aeb110cf445a652177d05acd4886210bf5cb7ea06a6e4880293"
+}

@@ -1,0 +1,163 @@
+{
+  "dataset_id": "nm001339",
+  "name": "EEG Dataset of Exploring Navigation in Virtual Reality",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001339-blue)](https://doi.org/10.82901/nemar.nm001339)\n# EEG Dataset of Exploring Navigation in Virtual Reality\n## Overview\nWireless `32`-channel scalp electroencephalography (`EEG`, `mBrainTrain Smarting PRO` amplifier via `mbt Smarting Streamer` in BrainVision `.vhdr`/`.eeg`/`.vmrk` format with individual `CapTrak` 3D digitized electrode coordinates; **`101.6552` header-measured hours** across `241` runs: `237` runs at `500 Hz` [`99.2134 h`] and `4` runs at `250 Hz` [`sub-30` `run-01..02` and `sub-48` `run-01..02`, `2.4417 h`]), `1,000 Hz` virtual-reality (`VR`) spatial/social navigation trajectory and behavioral recall logs (`beh/`), and standardized psychological questionnaire phenotypes (`phenotype/`) recorded from `60` healthy right-handed adults (`30` female, `30` male; ages `18\u201336` years, mean `22.6` years; `59` participants with `241` BrainVision EEG runs [`sub-16` contains behavioral trajectory and questionnaire tables only, as EEG could not be recorded due to equipment malfunction documented in Zheng et al., 2025, Methods \u2014 Participants]) navigating a Unity 3D `HTC Vive Pro` environment with spatial landmarks, reward/punishment treasure boxes, and social avatars, curated from version-pinned Science Data Bank (`ScienceDB`) `V3` (`doi:10.57760/sciencedb.23155`, `CC0-1.0`; Junyuan Zheng, Xuanji Chen, & Haiyan Wu, *Scientific Data*, 2025, `10.1038/s41597-025-06175-2`).\n## Cohort, Sampling-Rate & Channel Reconciliation (`Rule D`), and De-identification\n- **Participant coverage (`60` enrolled participants; `59` with EEG across `241` runs)**: All `60` participants (`sub-01`\u2013`sub-60`) from upstream `An EEG Dataset of Exploring Navigation in Virtual Reality.zip` (`V3`) are preserved. Per Zheng et al. (2025), `sub-16` completed behavioral navigation and psychometric questionnaires while EEG acquisition failed due to equipment malfunction; `sub-01`\u2013`sub-08` and `sub-10` completed the 8-box/8-avatar (`HARD`) map configuration while `sub-09` and `sub-11`\u2013`sub-60` completed the 4-box/4-avatar (`EASY`) configuration; and `sub-48`\u2013`sub-60` were recorded with Smarting Streamer online Artifact Subspace Reconstruction (`ASR`) active during acquisition (disclosed in `*_eeg.json` `HardwareFilters`), whereas `sub-01`\u2013`sub-47` are unfiltered raw recordings.\n- **Sampling-rate, channel-count, and filter reconciliation across `241` runs**: Two hundred thirty-seven runs are sampled at `500.0 Hz` (`99.2134 h`) while four runs (`sub-30_task-navigation_run-01`, `sub-30_task-navigation_run-02`, `sub-48_task-navigation_run-01`, `sub-48_task-navigation_run-02`) were exported upstream at `250.0 Hz` (`2.4417 h`, with MNE-BIDS default `125.0 Hz` Nyquist placeholders cleared to `n/a` in `*_channels.tsv`). Two hundred forty runs contain the standard `32` `10-20` scalp `EEG` channels (`EEGChannelCount: 32`), whereas `sub-53_task-navigation_run-01` (`82.57 s`) was exported upstream in `pybv` after `0.1\u201330.0 Hz` band-pass filtering with the restored `FCz` reference channel appended as a 33rd channel (`EEGChannelCount: 33`, `SoftwareFilters` and `low_cutoff=0.1` / `high_cutoff=30.0` documented in its sidecars).\n- **Deduplicated primary BrainVision signal tree & full behavioral de-identification**: Upstream included duplicate `.fif` exports alongside BrainVision triplets inside `sub-*/eeg/` plus preprocessed epoch files in `derivatives/epochs/*.fif`. Only the primary BrainVision signal triplets, CapTrak 3D sensor coordinates, `beh/` tables, and `phenotype/` tables are retained here so every signal file passes binary identifier screening (`screen --committed: clean`) without `.fif` duplication. Calendar dates and PsychoPy session aliases in `beh/*_beh.tsv` (`date` columns set to `n/a`, `navtrajectory` clock timestamps converted to elapsed seconds from session start, and `participant_id` normalized to `sub-01`\u2013`sub-60`), `*_scans.tsv` `acq_time`, and BrainVision headers were scrubbed, and `*_eeg.json` `Manufacturer` was corrected from MNE-BIDS's default `\"Brain Products\"` to `\"mBrainTrain\"` (`\"Smarting PRO\"`, `50 Hz` University of Macau mains).\n- **Authors note**: `dataset_description.json` `Authors` matches the ScienceDB V3 DataCite creator metadata (`[\"Haiyan Wu\", \"Xuanji Chen\", \"Junyuan Zheng\"]`; companion *Scientific Data* 2025 article order: Junyuan Zheng, Xuanji Chen, and Haiyan Wu).\n## Paradigm and LSL Trigger Key (`trigger_information.csv` & `Trigger.md`)\n- **VR Spatial & Social Navigation (`task-navigation`, `236` event files, `75400` total events)**:\n  - `Stage 0` (Resting State): `20` = `60 s` eyes-open resting-state baseline onset.\n  - `Stage 1` (Practice & Surprise Memory Test): `21\u201334` = Unity practice lap onset markers; `40` = directional ground-arrow contact; `50` = PsychoPy Surprise Memory Test stimulus onset; `51, 52` = memory sequence submission markers.\n  - `Stage 2` (Spatial & Social Wayfinding): `54\u201390` = navigation/recall trial onset markers (`6` blocks \u00d7 `6` trials); `91\u201396` = landmark pointing instructions across 6 landmarks; `101\u2013108` = spatial treasure-box interactions (`101, 102, 105, 107` coin reward; `103, 104, 106, 108` bomb punishment); `111\u2013118` = social avatar interactions (`111, 113, 115, 116` smiling greeting reward; `112, 114, 117, 118` indifferent sigh punishment); `139` = anxiety rating (`1\u20137`); `140` = willingness-to-explore rating (`1\u20137`); `142` = target landmark contact.\n  - `Stage 3` (Post-Navigation Recognition & Scene Arrangement): `151\u2013204` = PsychoPy object recognition and spatial scene-arrangement LSL markers (sample counts: `100` (`1`), `101` (`585`), `102` (`404`), `103` (`173`), `104` (`176`), `105` (`432`), `106` (`110`), `107` (`277`), `108` (`108`), `109` (`1`), `110` (`1`), `111` (`561`), `112` (`98`), `113` (`366`), `114` (`89`), `115` (`442`), `116` (`105`), `117` (`543`), `118` (`160`), `139` (`1746`), `140` (`1647`), `142` (`2162`), `151` (`3615`), `152` (`4202`), `153` (`6102`)).\n## Ethics and Provenance\n- **Ethics Approval** (`10.1038/s41597-025-06175-2`, Methods \u2014 Participants): \"Each participant voluntarily enrolled in and signed the informed consent form before the experiment and received a 200-mops supermarket coupon as compensation for their participation. All the procedures involved were by the Declaration of Helsinki and were approved by the Institutional Review Board (IRB) of the University of Macau (BSERE21-APP005-ICI).\"\n- **Source Dataset (version-pinned ScienceDB V3)**: https://www.scidb.cn/en/detail?dataSetId=9cacad83bdaa45d08a264c7f2d21a222&version=V3 (`10.57760/sciencedb.23155`, Version `V3`, `CC0-1.0`)\n- **Companion Publication**: https://doi.org/10.1038/s41597-025-06175-2\n## Derivatives\n- `derivatives/neuralreport/`: Automated quality-control summary (`report.html` self-contained inline SVG, `summary.json`, `dataset_description.json`, `README.md`; 0 external image assets) generated by `nemar-digest neural-report` (`NeuralReport`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.7.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Haiyan Wu",
+    "Xuanji Chen",
+    "Junyuan Zheng"
+  ],
+  "funding": [
+    "Science and Technology Development Fund (FDCT) of Macau (0127/2020/A3, 0041/2022/A, 0112/2024/RIA2)",
+    "Natural Science Foundation of Guangdong Province (2021A1515012509)",
+    "Shenzhen-Hong Kong-Macao Science and Technology Innovation Project (SGDX2020110309280100)",
+    "University of Macau MYRG (MYRG2022-00188-ICI)"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001339",
+  "associated_paper_doi": null,
+  "tasks": [
+    "navigation"
+  ],
+  "sessions": [],
+  "total_files": 241,
+  "size_bytes": 24102333894,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 59,
+    "ages": [
+      26,
+      24,
+      24,
+      25,
+      21,
+      36,
+      24,
+      22,
+      24,
+      20,
+      23,
+      20,
+      23,
+      25,
+      21,
+      21,
+      22,
+      22,
+      23,
+      26,
+      21,
+      25,
+      23,
+      24,
+      23,
+      24,
+      18,
+      19,
+      23,
+      24,
+      23,
+      28,
+      18,
+      19,
+      19,
+      21,
+      26,
+      22,
+      21,
+      23,
+      20,
+      24,
+      22,
+      20,
+      22,
+      23,
+      22,
+      24,
+      22,
+      23,
+      23,
+      22,
+      23,
+      18,
+      22,
+      25,
+      22,
+      22,
+      18,
+      24
+    ],
+    "age_min": 18,
+    "age_max": 36,
+    "age_mean": 22.616666666666667,
+    "species": null,
+    "sex_distribution": {
+      "m": 30,
+      "f": 30
+    },
+    "handedness_distribution": {
+      "r": 60
+    }
+  },
+  "senior_author": "Junyuan Zheng",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-09T14:44:45.501803+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-08 15:48:15"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001339",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001339",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Each participant voluntarily enrolled in and signed the informed consent form before the experiment and received a 200-mops supermarket coupon as compensation for their participation. All the procedures involved were by the Declaration of Helsinki and were approved by the Institutional Review Board (IRB) of the University of Macau (BSERE21-APP005-ICI)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-025-06175-2"
+  ],
+  "generated_by": [
+    {
+      "Name": "nemar-digestion-framework ScienceDB BIDS-EEG curator",
+      "Description": "Retained primary BrainVision (.vhdr/.eeg/.vmrk), CapTrak 3D coordinates, beh/, and phenotype/ from ScienceDB 10.57760/sciencedb.23155 V3 (omitting duplicate .fif exports and derivatives/epochs), scrubbed behavioral/header dates and aliases, populated mBrainTrain Smarting PRO hardware metadata, and documented all LSL event codes."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://www.scidb.cn/en/detail?dataSetId=9cacad83bdaa45d08a264c7f2d21a222&version=V3",
+      "DOI": "10.57760/sciencedb.23155",
+      "Version": "V3"
+    }
+  ],
+  "ingestion_fingerprint": "3d4a6f59883c6646ae086a6618fb386182f301d1fd18a2c4923f96310e9ad00a"
+}

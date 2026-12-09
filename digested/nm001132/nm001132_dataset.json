@@ -1,0 +1,88 @@
+{
+  "dataset_id": "nm001132",
+  "name": "Open data: EEG correlates of detection and identification awareness for digits and letters",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001132-blue)](https://doi.org/10.82901/nemar.nm001132)\n# Open data: EEG correlates of detection and identification awareness for digits and letters\n## Overview\nBIDS-EEG (`BIDS 1.10.0`, `DatasetType: raw`) conversion of the raw `24-bit` BioSemi `.bdf` recordings from **Open data: EEG correlates of detection and identification awareness for digits and letters** (`https://doi.org/10.17045/sthlmuni.26879077.v1`, `https://su.figshare.com/articles/dataset/Open_data_EEG_correlates_of_detection_and_identification_awareness_for_digits_and_letters/26879077`, `v1`, `CC-BY-4.0`), accompanying Wiens (2026, *Neuropsychologia*, `222`, `109371`, `https://doi.org/10.1016/j.neuropsychologia.2026.109371`).\n## Cohort structure and subject/task label key (`60` participants, `26.47` hours)\nThe upstream Stockholm University Figshare `v1` release distributes two independent preregistered experiments that both numbered participants starting from `id01`. To ensure a strict one-to-one mapping between real human participants and BIDS `sub-*` directories (`60` distinct individuals across `60` continuous BDF recordings, `26.469985` hours total):\n- **Experiment 1 (`sub-exp1s07` to `sub-exp1s39`, `31` participants, `31` BDFs from `Experiment_1.zip`):** `31` recruited healthy adults pseudo-randomly assigned upon arrival to either:\n  - **`task-digit` (`16` participants, `data/digit/bdf/id<NN>_digit.bdf`):** Visual digit awareness staircase task.\n  - **`task-letter` (`15` participants, `data/letter/bdf/id<NN>_letter.bdf`):** Visual letter/digit awareness staircase task.\n- **Experiment 2 (`sub-exp2s01` to `sub-exp2s29`, `29` participants, `29` BDFs from `Experiment_2.zip`):** `29` recruited healthy adults (`data/bdf/id01.bdf`\u2013`id29.bdf`; note `1` participant was excluded from downstream ERP analyses in Section 5.2 of Wiens 2026 due to response pattern, leaving `N = 28` analyzed while all `29` raw BDF recordings are deposited upstream and included here) performing:\n  - **`task-digit` (`29` participants):** Visual small (`5x7 mm`) and big (`20x30 mm`) digit (`3, 4, 6, 7`) detection and identification awareness staircase task.\n## Acquisition and channel configuration\n- **Hardware (`512.0 Hz`, Stockholm, `50 Hz` mains):** Recorded with a **BioSemi ActiveTwo** system (`BioSemi, Amsterdam, Netherlands`) and **Electro-Cap International** cap at `512.0 Hz` using standard `CMS/DRL` active reference/ground and a hardware decimation low-pass filter (`-3 dB` at `102.4 Hz`, stored as `104.0 Hz` in BDF headers).\n- **Channel types (`72` channels per BDF):** `64` scalp `EEG` electrodes (`A1`\u2013`A32`, `B1`\u2013`B32`, standard `10-20` positions, `units = uV`), `6` auxiliary `MISC` channels (`GSR1`, `GSR2`, `Plet`, `Temp`, plus `Erg1`/`Erg2` in `53` files or `Audio`/`Photo` in `7` files, including the corner-screen photodiode sensor), `1` `RESP` channel (`Resp`), and `1` `TRIG` channel (`Status`).\n- **Header dates and repository scope:** All `60` BDF headers carry anonymized start dates (`01.01.85`) and `*_scans.tsv` records `acq_time = n/a`. All `60` raw BDF recordings across Experiment 1 (`31` BDFs) and Experiment 2 (`29` BDFs) are converted here; derived statistical outputs and MNE scripts (`CompleteResults`) are not part of this BIDS deposit and remain at the upstream Figshare record.\n## Events\nThe `*_events.tsv` files contain the `25,520` BioSemi `Status` trigger transitions extracted from the recordings' own digital trigger channel (`bits 1\u20138`), and `task-digit_events.json` / `task-letter_events.json` document the columns.\n<!-- enrich_events -->\n## Source, citation, licence, and ethics (`2026-12-06`)\n- **Upstream dataset (`SourceDatasets`):** Stefan Wiens (2025). *Open data: EEG correlates of detection and identification awareness for digits and letters* (`v1`). Stockholm University Figshare, `https://doi.org/10.17045/sthlmuni.26879077.v1`.\n- **Associated publication:** Wiens, S. (2026). *Neuropsychologia*, `222`, `109371` (`https://doi.org/10.1016/j.neuropsychologia.2026.109371`).\n- **Licence:** `CC-BY-4.0` (Creative Commons Attribution 4.0 International, matching Stockholm University Figshare `v1`; see `LICENSE`).\n- **Ethics approval (`EthicsApprovals`):** `\"The study was approved by the Swedish Ethical Review Authority (2022-06409-01).\"` (verbatim from Wiens, 2026, Sections 2.1 and 5.2).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Stefan Wiens"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001132",
+  "associated_paper_doi": null,
+  "tasks": [
+    "digit",
+    "letter"
+  ],
+  "sessions": [],
+  "total_files": 60,
+  "size_bytes": 10540792888,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 60,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Stefan Wiens",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-09T14:44:31.326130+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-09 07:21:55"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001132",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-digit_events.json",
+      "task-letter_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001132",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Stockholm University Figshare dataset v1 (Wiens, 2025, \"Open data: EEG correlates of detection and identification awareness for digits and letters\", https://doi.org/10.17045/sthlmuni.26879077.v1) and the associated article: Wiens, S. (2026). EEG correlates of detection and identification awareness for digits and letters. Neuropsychologia, 222, 109371 (https://doi.org/10.1016/j.neuropsychologia.2026.109371).",
+  "ethics_approvals": [
+    "The study was approved by the Swedish Ethical Review Authority (2022-06409-01)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.neuropsychologia.2026.109371",
+    "https://su.figshare.com/articles/dataset/Open_data_EEG_correlates_of_detection_and_identification_awareness_for_digits_and_letters/26879077",
+    "https://doi.org/10.17045/sthlmuni.26879077.v1"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17045/sthlmuni.26879077.v1",
+      "URL": "https://su.figshare.com/articles/dataset/Open_data_EEG_correlates_of_detection_and_identification_awareness_for_digits_and_letters/26879077",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "48f1f81d6669a6068e9f261309b747a5a9b859f53b73273d3a888d0024d62c3e"
+}

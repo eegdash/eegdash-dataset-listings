@@ -1,0 +1,187 @@
+{
+  "dataset_id": "nm001298",
+  "name": "Data from: Electromyography data for non-invasive naturally controlled robotic hand prostheses",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001298-blue)](https://doi.org/10.82901/nemar.nm001298)\n# Data from: Electromyography data for non-invasive naturally controlled robotic hand prostheses\n## What this dataset is\nBIDS (derivative) neurophysiology dataset: Data from: Electromyography data for non-invasive naturally controlled robotic hand prostheses. This deposit contains 78 participant(s); task(s): exerciseA, exerciseB, exerciseC, exerciseD. Source record: https://doi.org/10.5061/dryad.1k84r.\nThis is a derivative BIDS-EMG conversion of the NinaPro databases 1, 2 and 3: surface EMG with hand kinematics (data glove), inertial and finger-force signals of hand movements, from 27 intact subjects (DB1), 40 intact subjects (DB2) and 11 trans-radial amputees (DB3), 78 people in total. The three databases are three separately recruited groups; subject numbers restart at 1 in each, so labels are `sub-db1sNN`, `sub-db2sNN` and `sub-db3sNN` and the `database` column of `participants.tsv` names the group. There are 234 recordings (81 DB1, 120 DB2, 33 DB3) and 71.68 h of data (34.86 h DB1, 28.83 h DB2, 7.99 h DB3), measured from the converted files.\nThe signals are not raw amplifier output: the upstream authors processed them before deposit (see below), so the dataset is declared `DatasetType: derivative`.\n## Citation and contact\nAtzori, Manfredo, Gijsberts, Arjan, Castellini, Claudio, Caputo, Barbara, Mittaz Hager, Anne-Gabrielle, Elsig, Simone, Giatsidis, Giorgio, Bassetto, Franco, M\u00fcller, Henning. \"Data from: Electromyography data for non-invasive naturally controlled robotic hand prostheses\". https://doi.org/10.5061/dryad.1k84r. This deposit is a BIDS conversion of that release in which the signal values are preserved to within the quantisation step of the 24-bit BDF files (see Signals and sampling).\n## Source\nUpstream record: \"Data from: Electromyography data for non-invasive naturally controlled robotic hand prostheses\", Dryad https://doi.org/10.5061/dryad.1k84r (version 1, 2014-12-19; CC0 1.0). File checksums were verified against the upstream release manifest.\nData descriptor: Atzori M. et al., \"Electromyography data for non-invasive naturally-controlled robotic hand prostheses\", Scientific Data 1:140053 (2014), https://doi.org/10.1038/sdata.2014.53. The same group's later databases (DB4 to DB10) are different deposits and are not part of this dataset.\n## Mapping of upstream files\n- `sub-dbNsMM` is subject MM of NinaPro database N, as upstream numbers it within its database.\n- DB1 files `SMM_A1_EE.mat` (EE = 1..3) are tasks `exerciseA`, `exerciseB`, `exerciseC` (upstream exercises 1, 2, 3 = Exercises A, B, C of the data descriptor, Table 1 and Fig. 2). `A1` is the only acquisition upstream, so there is no run entity.\n- DB2 and DB3 files `SMM_EE_A1.mat` (EE = 1..3) are tasks `exerciseB`, `exerciseC`, `exerciseD` (upstream exercises 1, 2, 3 = Exercises B, C, D of the data descriptor). Exercise D holds nine force patterns recorded with the Finger-Force Linear Sensor.\n- Exercise A: 12 basic movements of the fingers. Exercise B: 8 isometric and isotonic hand configurations and 9 basic movements of the wrist. Exercise C: 23 grasping and functional movements. Exercise D: 9 force patterns (captions of Fig. 2 of the data descriptor).\n## Signals and sampling\n- DB1: 10 Otto Bock MyoBock 13E200 electrodes; the electrode outputs an amplified, band-pass-filtered and RMS-rectified version of the sEMG, so the 10 `EMG` channels are RMS envelopes, not raw sEMG. Sampled and deposited at 100 Hz (the data descriptor: signals were super-sampled to the highest sampling frequency, 2 kHz or 100 Hz depending on the electrodes). Channels `EMG01`..`EMG08` are electrodes equally spaced around the forearm at the height of the radio-humeral joint, `EMG09` the flexor digitorum superficialis and `EMG10` the extensor digitorum superficialis. 22 uncalibrated Cyberglove sensor channels (`GLOVE01`..`GLOVE22`, type MISC).\n- DB2 and DB3: 12 Delsys Trigno electrodes sampled at 2 kHz (`EMG01`..`EMG08` around the forearm, `EMG09` flexor and `EMG10` extensor digitorum superficialis, `EMG11` biceps brachii, `EMG12` triceps brachii), 36 accelerometer columns (`ACC01`..`ACC36`, type ACCEL; the upstream README says \"three-axes accelerometers of the 12 electrodes\" and does not give the column order, so channels are numbered by column), 22 uncalibrated Cyberglove channels, 2 inclinometer channels (`INCLIN01`, `INCLIN02`), and in Exercise D 6 force columns (`FORCE01`..`FORCE06`) and 6 `ACTIVATION` columns. The upstream deposit does not document `activation`; the columns are kept and labelled as undocumented. The `forcecal` calibration matrix is not converted. Upstream processing of the Delsys sEMG: synchronisation, relabelling and a Hampel filter against 50 Hz power-line interference and its harmonics (data descriptor); the raw data are \"available upon request\" upstream.\n- DB3 subjects whose recordings hold fewer than 12 EMG columns keep the number of columns the file has; the upstream README lists 10 electrodes for two DB3 subjects without saying which positions, so those channels carry no position description.\n- Units: the upstream files and documentation state no physical unit for any channel. The largest absolute EMG value in the files' own numbers is 4.67 in DB1, 1 in DB2 and 1 in DB3 (these ranges resemble the input range of the Delsys system expressed in volts, but that is an inference and upstream does not say so), so every `units` entry is `n/a` and no scaling was applied.\n- BDF stores whole seconds of data: 175134 samples of the last partial second of 234 recordings are not in the converted files. Values were written as 24-bit integers with a per-channel physical range that covers the data (largest quantisation step 0.000165 in the file's own numbers); every file was decoded again and compared with the source values.\n## Channel counts per recording (`*_emg.json` / `*_channels.tsv`)\n- **DB1 (`81` recordings across `27` intact subjects, `100.0 Hz`):** `EMGChannelCount = 10` (`EMG01`\u2013`EMG10`, Otto Bock MyoBock 13E200 RMS-rectified sEMG) + `MiscChannelCount = 22` (`GLOVE01`\u2013`GLOVE22`, `MISC`) = `32` channels.\n- **DB2 & DB3 Exercises B and C (`102` recordings across `51` subjects, `2000.0 Hz`):** `EMGChannelCount = 12` (`EMG01`\u2013`EMG12`, Delsys Trigno Wireless sEMG) (note: Atzori et al. 2014 Usage Notes state 10 electrodes were placed in `sub-db3s07` and `sub-db3s08` due to residual-limb space while upstream `.mat` files retain 12 `emg` columns) + `MiscChannelCount = 60` (`ACC01`\u2013`ACC36` typed `ACCEL`, `GLOVE01`\u2013`GLOVE22` typed `MISC`, and `INCLIN01`\u2013`INCLIN02` typed `MISC`) = `72` channels.\n- **DB2 & DB3 Exercise D (`51` recordings across `51` subjects, `2000.0 Hz`):** `EMGChannelCount = 12` (`EMG01`\u2013`EMG12`, Delsys Trigno Wireless sEMG) + `MiscChannelCount = 48` (`ACC01`\u2013`ACC36` typed `ACCEL`, `FORCE01`\u2013`FORCE06` typed `MISC`, and `ACTIVATION01`\u2013`ACTIVATION06` typed `MISC`) = `60` channels.\n## Derivatives (`derivatives/neuralreport/`)\n- `derivatives/neuralreport/` contains sanitized quality-control outputs (`README.md`, `dataset_description.json`, `report.html`, and `summary.json`) generated by `nemar-digest neural-report --modality emg` across all `234` recordings (`78` subjects).\n## Events\nEach `*_events.tsv` lists one event per contiguous non-zero run of the label vectors: `label_source = restimulus` (upstream `restimulus`: the movement label with its duration refined a posteriori to the real movement; counter `rerepetition`) and `label_source = stimulus` (upstream `stimulus`, the cue as displayed; counter `repetition`). Label 0 is the rest position and is not written as an event. Upstream names the movements only in pictures (Fig. 2 of the data descriptor), so `trial_type` is `exercise<X>_code<NN>` with the code stored in the file (`value`); the `events.json` of each task says what is known about the exercise. DB1 codes restart in each exercise (A 1-12, B 1-17, C 1-23); DB2 and DB3 codes continue across exercises (B 1-17, C 18-40, D force-pattern codes as stored). The DB2 Exercise D files contain no `restimulus` variable, so those recordings have `stimulus` events only. DB3 subjects imagined or attempted the movements with the amputated hand; the number of movements differs per subject, so the code sets differ.\n## Differences between the upstream documentation and the files\n- the upstream README of DB3 states 6 movement repetitions, while the repetition counters in the files reach 10\n- 1 of 11 DB3 Exercise C recordings do not contain every movement code of the exercise (18-40); the upstream README of DB3 says the number of movements differs between subjects\n- the upstream README of DB3 lists subject 3 under both '49 + rest' and '48 + rest' movements\n- the `exercise` variable inside sub-db3s03 exerciseD holds 102 instead of the exercise number given by the file name (3); the file name was followed.\n- DB3_s9.zip lists S9_E2_A1.mat twice (178582400 bytes, identical CRC 3825565189); it was converted once; DB3_s9.zip lists S9_E3_A1.mat twice (69493061 bytes, identical CRC 3146033833); it was converted once; DB2_s31.zip lists S31_E3_A1.mat twice (64352852 bytes, identical CRC 387295479); it was converted once.\n## What was left out\nThe per-subject archives were unpacked and only the `.mat` recordings were converted. The upstream README files were read for the subject tables (see `participants.tsv`; DB1 and DB2 columns as the upstream README publishes them, DB3 clinical columns as its README publishes them) and are not part of this deposit. The upstream `forcecal` matrices, `subject` and `exercise` scalars and the variable names themselves are not stored. No ethics statement other than the one quoted in `dataset_description.json` is given.\n## Conversion\nConverted to BIDS-compliant files (`DatasetType`: `derivative`) using NEMAR NinaPro BIDS-EMG conversion without changing the signal values beyond the 24-bit BDF quantisation step stated in Signals and sampling.\n## Licence and ethics status (2026-12-06)\n- Licence recorded for this deposit: CC0-1.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The experiment was conducted according to the principles expressed in the Declaration of Helsinki (www.wma.net/en/20activities/10ethics/10helsinki) and it was approved by the Ethics Commission of the Canton Valais (Switzerland).\n## At a glance\n- 78 participant(s); task(s): exerciseA, exerciseB, exerciseC, exerciseD (signal values preserved to within the 24-bit BDF quantisation step; details in Signals and sampling above).",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Atzori, Manfredo",
+    "Gijsberts, Arjan",
+    "Castellini, Claudio",
+    "Caputo, Barbara",
+    "Mittaz Hager, Anne-Gabrielle",
+    "Elsig, Simone",
+    "Giatsidis, Giorgio",
+    "Bassetto, Franco",
+    "M\u00fcller, Henning"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001298",
+  "associated_paper_doi": null,
+  "tasks": [
+    "exerciseA",
+    "exerciseB",
+    "exerciseC",
+    "exerciseD"
+  ],
+  "sessions": [],
+  "total_files": 234,
+  "size_bytes": 56883388137,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 78,
+    "ages": [
+      31,
+      27,
+      22,
+      27,
+      27,
+      22,
+      28,
+      27,
+      23,
+      30,
+      28,
+      25,
+      27,
+      29,
+      26,
+      29,
+      30,
+      29,
+      34,
+      26,
+      38,
+      35,
+      30,
+      26,
+      28,
+      40,
+      28,
+      29,
+      29,
+      31,
+      30,
+      25,
+      35,
+      27,
+      45,
+      23,
+      34,
+      32,
+      29,
+      30,
+      30,
+      30,
+      34,
+      29,
+      30,
+      31,
+      26,
+      32,
+      28,
+      25,
+      28,
+      31,
+      30,
+      29,
+      29,
+      27,
+      30,
+      29,
+      28,
+      25,
+      31,
+      24,
+      27,
+      34,
+      30,
+      31,
+      31,
+      32,
+      35,
+      50,
+      34,
+      67,
+      32,
+      35,
+      33,
+      44,
+      59,
+      45
+    ],
+    "age_min": 22,
+    "age_max": 67,
+    "age_mean": 31.102564102564102,
+    "species": null,
+    "sex_distribution": {
+      "m": 49,
+      "f": 18
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "M\u00fcller, Henning",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-09T14:44:41.235823+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-09 07:26:17"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001298",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-exerciseA_events.json",
+      "task-exerciseB_events.json",
+      "task-exerciseC_events.json",
+      "task-exerciseD_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001298",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Dryad record https://doi.org/10.5061/dryad.1k84r and the data descriptor https://doi.org/10.1038/sdata.2014.53.",
+  "ethics_approvals": [
+    "The experiment was conducted according to the principles expressed in the Declaration of Helsinki (www.wma.net/en/20activities/10ethics/10helsinki) and it was approved by the Ethics Commission of the Canton Valais (Switzerland)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/sdata.2014.53",
+    "https://doi.org/10.5061/dryad.1k84r"
+  ],
+  "generated_by": [
+    {
+      "Name": "NEMAR NinaPro BIDS-EMG conversion",
+      "Description": "Deterministic conversion of the upstream MATLAB files to BIDS-EMG (24-bit BDF, channels.tsv, events.tsv, participants.tsv); signal values are preserved to within the quantisation step of the 24-bit BDF files; units are n/a where upstream states none. Code: lanes/ninapro/bin of the NEMAR digestion framework campaign."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5061/dryad.1k84r",
+      "URL": "https://doi.org/10.5061/dryad.1k84r",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "2ddb1027fe7ec02deb4aa7659f75c7faede4f2cbbb0e82e42dd507415485d1e2"
+}

@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001302",
+  "name": "(In review) Evaluating portable EEG: A comparison between two wireless systems (EPOC Flex and LiveAmp) and the wired BrainAmp system",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001302-blue)](https://doi.org/10.82901/nemar.nm001302)\n# (In review) Evaluating portable EEG: A comparison between two wireless systems (EPOC Flex and LiveAmp) and the wired BrainAmp system\n## What this dataset is\nRaw scalp EEG from a within-subject comparison of three EEG systems: 19 participants, each recorded in three sessions, one per system: the wired BrainProducts BrainAmp (`ses-BA`), the wireless EMOTIV EPOC Flex (`ses-EM`) and the wireless BrainProducts LiveAmp (`ses-LA`). In each session the participant performed five tasks in a fixed order in one continuous recording: steady-state visual evoked potentials (SSVEP), active auditory oddball, passive auditory oddball, face perception and resting state. The recordings are raw, at each system's recorded sampling rate; none of the source record's processed outputs are included.\nThe dataset name is the title of the source record, which still begins with \"(In review)\"; the associated article has since been published (see Source).\n## Source\n- Source title: (In review) Evaluating portable EEG: A comparison between two wireless systems (EPOC Flex and LiveAmp) and the wired BrainAmp system\n- Source record: Epinat-Duclos, Justine (2025). Zenodo, version published 2025-06-24, https://doi.org/10.5281/zenodo.15698441 . This is the newest of the record's four versions; earlier versions have other DOIs and file sets and were not used.\n- Licence of the source record: Creative Commons Attribution 4.0 International. This dataset is distributed under the same licence (`CC-BY-4.0`).\n- Publication: Epinat-Duclos, J., et al. (2026). Evaluating portable EEG: a comparison between two wireless systems (EPOC Flex and LiveAmp) and the wired BrainAmp system. PeerJ 14:e20416. https://doi.org/10.7717/peerj.20416 . Its methods and data availability statement name this exact record (https://zenodo.org/records/15698441).\n## What was converted and what was left out\nThe source record is one archive, `dataset.zip`, with two folders.\n- Converted: the folder `raw data`, which holds the 57 raw recordings (19 participants x 3 sessions): 38 BrainVision recordings (BrainAmp and LiveAmp; header, marker and data file each) and 19 EDF recordings (EPOC Flex). The folder already used BIDS-style names; subject, session, task and run labels were taken from them unchanged.\n- Left out: the folder `statistical analyses`, which holds processed outputs of the authors' analyses: 857 BrainVision file sets (header, marker and data file), 513 of them SSVEP signal-to-noise results and 344 standardized measurement error results. They are derived data, not recordings, and remain available in the source record.\n- The EDF and BrainVision signal data were not modified. The EDF header's start date and the patient and recording identification fields were anonymised. In the 38 BrainVision marker files the date and time of the `New Segment` marker was replaced by `19000101000000000000`; all other marker positions, types and descriptions are unchanged.\n## Participants, sessions and recordings\n- Participants: 19. The publication states that twenty-one volunteers took part and that data from two of them were excluded (technical issues and an experimenter error), giving a final sample of 19. The source record holds the recordings of these 19; the subject labels (`sub-001` to `sub-021`, without `sub-017` and `sub-019`) are the source folder names. `participants.tsv` lists the labels only; no demographic data were added.\n- Sessions: `ses-BA` (BrainAmp), `ses-EM` (EMOTIV EPOC Flex), `ses-LA` (LiveAmp); every participant has all three.\n- Recordings: 57 continuous recordings (one per participant and session), 34.90 h in total, measured from the file headers.\n- Task label `all`: the source's label for the continuous recording of the five tasks in the order given above.\n- Run labels: as in the source file names. Every session has a single recording; for three EPOC Flex sessions the source file is numbered `run-2` or `run-3` instead of `run-1`, and the source does not say why.\n- Events: `events.tsv` lists the markers of each recording (BrainVision marker files; EDF annotations for EPOC Flex). `trial_type` holds the marker descriptions as recorded and `value` the event code. The record does not document the meaning of each code.\n## Channels and sampling rates\n- BrainAmp (`ses-BA`): 32 EEG channels. Sampling rate as recorded: 250 Hz in 9 recordings and 500 Hz in 10. The publication describes 250 Hz as the BrainAmp's native rate; the files are kept at the rate they were recorded at.\n- LiveAmp (`ses-LA`): 32 EEG channels at 500 Hz.\n- EMOTIV EPOC Flex (`ses-EM`): 32 EEG channels plus two EMOTIV marker channels (`MarkerValueInt`, `MARKER_HARDWARE`, typed `TRIG`), at 128 Hz.\nThe publication describes both wireless systems as having 32 electrodes.\n## Other content\n- `derivatives/neuralreport/`: an automated signal-quality summary (HTML report and JSON summary) computed by NEMAR from the converted recordings. It is not part of the source record.\n## Ethics\n`EthicsApprovals` quotes the publication (Methods, Participants): \"All participants provided written informed consent, and the study was approved by the University of Lyon ethics committee (CER-UdL n\u00b0 2023-06-15-003).\"\n## Citation\nPlease cite the source record (Epinat-Duclos, 2025, https://doi.org/10.5281/zenodo.15698441) and the publication (https://doi.org/10.7717/peerj.20416).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Epinat-Duclos, Justine"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001302",
+  "associated_paper_doi": null,
+  "tasks": [
+    "all"
+  ],
+  "sessions": [
+    "BA",
+    "EM",
+    "LA"
+  ],
+  "total_files": 57,
+  "size_bytes": 5013337878,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 19,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Epinat-Duclos, Justine",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-09T14:44:41.252700+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-09 07:14:12"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001302",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001302",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the source record (Epinat-Duclos, 2025, Zenodo, doi:10.5281/zenodo.15698441) and the publication Epinat-Duclos et al. (2026), PeerJ 14:e20416, doi:10.7717/peerj.20416.",
+  "ethics_approvals": [
+    "All participants provided written informed consent, and the study was approved by the University of Lyon ethics committee (CER-UdL n\u00b0 2023-06-15-003)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.7717/peerj.20416",
+    "https://doi.org/10.5281/zenodo.15698441"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.15698441",
+      "URL": "https://zenodo.org/records/15698441"
+    }
+  ],
+  "ingestion_fingerprint": "efb967a32e49009e4a0fcfbce3a5183ad7c4762b39c466693edddb68486a295a"
+}

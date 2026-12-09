@@ -1,0 +1,106 @@
+{
+  "dataset_id": "nm001197",
+  "name": "High-frequency stimulation\u2013induced secondary hyperalgesia: Data in healthy adults.",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001197-blue)](https://doi.org/10.82901/nemar.nm001197)\n# High-frequency stimulation\u2013induced secondary hyperalgesia: Data in healthy adults.\n## Overview\nSignal-identical BIDS-EEG (`BIDS 1.10.0`, `DatasetType: raw`) conversion of Figshare `https://figshare.com/articles/dataset/High-frequency_stimulation_induced_secondary_hyperalgesia_Data_in_healthy_adults_/33318534/1` (`DOI: 10.6084/m9.figshare.33318534.v1`, `Version 1`, `CC-BY-4.0`), accompanying Michihiro Osumi (2026, *PLoS One*, `https://doi.org/10.1371/journal.pone.0358552`).\n- **Participants (`16` of `16` healthy adults, `1.623885` hours total):** The paper reports `16` pain-free right-handed healthy adults (aged `22`\u2013`38` years, `mean = 28.5`, `SD = 4.61`; `7` women, `9` men). All `16` upstream subjects (`id1`\u2013`id16` -> `sub-01`\u2013`sub-16`) are present, with per-subject `age`, `handedness`, HFS electrical intensity (`mA`), HFS/pinprick NRS pain ratings, and tactile temporal-order-judgment PSS metrics transcribed from upstream `data.csv` into `participants.tsv` (per-subject sex is not released in `data.csv`).\n- **Task label key (`32` BDF recordings = `2` per subject):** Both tasks are eyes-closed resting-state EEG sessions (nominal `3 min` protocol; `6` upstream files in `sub-02`, `sub-06`, and `sub-10` span `94`\u2013`116 s` as deposited upstream):\n  - `task-preclose` (upstream `id<N>pre_close.bdf`): eyes-closed resting-state EEG recorded **before** forearm high-frequency electrical stimulation (`HFS`).\n  - `task-painclose` (upstream `id<N>pain_close.bdf`): eyes-closed resting-state EEG recorded **after** `10` trains of `100 Hz` forearm `HFS` during acute experimentally induced secondary hyperalgesia.\n- **EEG acquisition (`2048.0 Hz` BioSemi ActiveTwo, Nara `60 Hz` mains):** `64` `10-20` scalp `EEG` electrodes (`uV`) + `Status` (`TRIG`), `CMS/DRL` active common-mode reference/ground, `417.0 Hz` 5th-order sinc anti-aliasing filter (DC `low_cutoff = n/a`). Signal bytes are identical to upstream BDFs; only header patient/recording/date strings were anonymised.\n## Citation, licence basis, and ethics (`2026-12-06`)\n- **Dataset citation (`SourceDatasets` / `Authors`):** Michihiro Osumi (2026). *High-frequency stimulation\u2013induced secondary hyperalgesia: Data in healthy adults.* (`Version 1`). Figshare, `https://doi.org/10.6084/m9.figshare.33318534.v1`.\n- **Licence (`CC-BY-4.0`):** DataCite `rightsList` for `10.6084/m9.figshare.33318534.v1` declares *Creative Commons Attribution 4.0 International* (`CC-BY-4.0`), matching the *Data Availability* statement in Osumi (2026) (`\"The deposited dataset is released under a CC BY 4.0 license.\"`).\n- **Ethics approvals (`EthicsApprovals`):** `\"The study was approved by the Ethics Committee of Kio University (No. R5-51) and registered with the University Hospital Medical Information Network Clinical Trials Registry (UMIN000053182).\"` (verbatim from *Methods \u2014 Participants* of Osumi, 2026, `https://doi.org/10.1371/journal.pone.0358552`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Michihiro Osumi"
+  ],
+  "funding": [
+    "Japan Society for the Promotion of Science (JSPS KAKENHI Grant No. 23K10442)"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001197",
+  "associated_paper_doi": null,
+  "tasks": [
+    "painclose",
+    "preclose"
+  ],
+  "sessions": [],
+  "total_files": 32,
+  "size_bytes": 2335360074,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 16,
+    "ages": [
+      25,
+      23,
+      22,
+      35,
+      35,
+      28,
+      24,
+      29,
+      32,
+      27,
+      25,
+      32,
+      38,
+      29,
+      24,
+      28
+    ],
+    "age_min": 22,
+    "age_max": 38,
+    "age_mean": 28.5,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": {
+      "r": 16
+    }
+  },
+  "senior_author": "Michihiro Osumi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-09T14:44:38.768073+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-09 07:13:27"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001197",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001197",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Osumi (2026, PLoS One, https://doi.org/10.1371/journal.pone.0358552) and the Figshare dataset (Osumi, 2026, https://doi.org/10.6084/m9.figshare.33318534.v1).",
+  "ethics_approvals": [
+    "The study was approved by the Ethics Committee of Kio University (No. R5-51) and registered with the University Hospital Medical Information Network Clinical Trials Registry (UMIN000053182)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0358552",
+    "https://figshare.com/articles/dataset/High-frequency_stimulation_induced_secondary_hyperalgesia_Data_in_healthy_adults_/33318534/1"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.33318534.v1",
+      "URL": "https://figshare.com/articles/dataset/High-frequency_stimulation_induced_secondary_hyperalgesia_Data_in_healthy_adults_/33318534/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "08595ed753a281514909795918c019ee9e5cbcc3d514c0949658f3b30bd667f5"
+}

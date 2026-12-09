@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm001127",
+  "name": "Raw EEG dataset for manuscript: Preserved sensory processing but hampered conflict detection when stimulus input is task-irrelevant",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001127-blue)](https://doi.org/10.82901/nemar.nm001127)\n# Raw EEG dataset for manuscript: Preserved sensory processing but hampered conflict detection when stimulus input is task-irrelevant\n## Overview\nBIDS-EEG (`BIDS 1.10.0`, `DatasetType: raw`) conversion of the `216` raw `24-bit` BioSemi `.bdf` recordings from **Raw EEG dataset for manuscript: Preserved sensory processing but hampered conflict detection when stimulus input is task-irrelevant** (`https://doi.org/10.21942/uva.14709420.v1`, `https://uvaauas.figshare.com/articles/dataset/Raw_EEG_dataset_for_manuscript_Preserved_sensory_processing_but_hampered_conflict_detection_when_stimulus_input_is_task-irrelevant/14709420`, `v1`, `CC-BY-4.0`), accompanying Nuiten, Canales-Johnson, Beerendonk, Nanuashvili, Fahrenfort, Bekinschtein, & van Gaal (2021, *eLife*, `10`, `e64431`, `https://doi.org/10.7554/eLife.64431`; preprint `https://doi.org/10.1101/2020.10.31.363192`).\n## Cohort structure and subject/task/run label key (`48` participants, `216` BDFs, `104.18` hours)\nThe upstream UvA Figshare `v1` release distributes `6` behavioral tasks across two independent `24`-participant experiments (`48` distinct human participants in total, where Experiment 1 numbered participants `09`\u2013`32` and Experiment 2 numbered participants `01`\u2013`24`). To preserve strict one-person-per-`sub-*` identity (`48` participant directories, `216` BDF recordings, **`104.180716` hours** total):\n- **Experiment 1 (`sub-exp1s09` to `sub-exp1s32`, `24` participants, `96` BDFs = `4` recordings/participant):**\n  - **`task-cd1` (`run-0` pre-training, `run-1` post-training; `48` BDFs):** Auditory content discrimination task I (spoken Dutch `'links'`/`'rechts'` from left/right speakers; conflict task-relevant).\n  - **`task-vrdm` (`run-0` pre-training, `run-1` post-training; `48` BDFs):** Vertical random-dot motion discrimination while task-irrelevant conflicting spoken `'links'`/`'rechts'` words play.\n- **Experiment 2 (`sub-exp2s01` to `sub-exp2s24`, `24` participants, `120` BDFs = `5` recordings/participant; note `1` participant had `64.46%` artifact epochs and was excluded from downstream EEG analyses in *eLife* `e64431` leaving `N = 23` analyzed, while all `24` raw BDF sets are deposited upstream and converted here):**\n  - **`task-vo` (`run-0` pre-training, `run-1` post-training; `48` BDFs):** Auditory volume oddball task (detect rare lower-volume oddballs among conflicting `'links'`/`'rechts'` stimuli).\n  - **`task-cd2` (`run-0`; `24` BDFs):** Auditory content discrimination task II (`'links'`/`'rechts'` content judgment with central zero-coherence random dots).\n  - **`task-ld` (`run-0`; `24` BDFs):** Auditory spatial location discrimination task (left vs. right speaker judgment ignoring spoken content).\n  - **`task-hrdm` (`run-0`; `24` BDFs):** Horizontal random-dot motion discrimination while task-irrelevant conflicting `'links'`/`'rechts'` stimuli are presented.\n## Acquisition and channel configuration\n- **Hardware (`512.0 Hz`, University of Amsterdam, `50 Hz` mains):** Recorded with a `64`-channel **BioSemi ActiveTwo** system (`BioSemi B.V., Amsterdam, The Netherlands`) at `512.0 Hz` (`CMS/DRL` active common-mode reference; hardware sinc decimation low-pass filter `-3 dB` at `102.4 Hz`, recorded as `104.0 Hz` in BDF headers).\n- **Channel types (`73` channels per BDF):** `66` `EEG` channels (`64` scalp `10-20` electrodes `Fp1`\u2013`O2` plus left/right earlobe/mastoid offline-reference electrodes `M1` and `M2`, `uV`), `4` `EOG` channels (`HL`, `HR` outer canthi and `VU`, `VD` above/below left eye, `uV`), `2` unconnected BioSemi external `MISC` inputs (`ECD`, `ECU`), and `1` digital `TRIG` channel (`Status`).\n- **Header dates and repository scope:** All `216` BDF headers carry anonymized start dates (`01.01.85`) and `*_scans.tsv` records `acq_time = n/a`. All `216` raw BDF recordings across both experiments (`96` Experiment 1 BDFs and `120` Experiment 2 BDFs) are converted here.\n## Events\nThe `*_events.tsv` files (`208` of `216` runs; `8` Experiment 2 runs \u2014 `sub-exp2s13` `hrdm_run-0`/`vo_run-0`, `sub-exp2s17` all `5` runs, and `sub-exp2s24` `vo_run-1` \u2014 have `0` non-zero `Status` trigger transitions in the upstream BDF files) contain the `510,068` BioSemi `Status` trigger transitions (`bits 1\u20138`), and `task-*_events.json` documents the columns.\n<!-- enrich_events -->\n## Source, citation, licence, and ethics (`2026-12-06`)\n- **Upstream dataset (`SourceDatasets`):** S.A. Nuiten (2021). *Raw EEG dataset for manuscript: Preserved sensory processing but hampered conflict detection when stimulus input is task-irrelevant* (`v1`). UvA/AUAS Figshare, `https://doi.org/10.21942/uva.14709420.v1` (`https://uvaauas.figshare.com/articles/dataset/Raw_EEG_dataset_for_manuscript_Preserved_sensory_processing_but_hampered_conflict_detection_when_stimulus_input_is_task-irrelevant/14709420`).\n- **Associated publication:** Nuiten, S. A., et al. (2021). *eLife*, `10`, `e64431` (`https://doi.org/10.7554/eLife.64431`).\n- **Licence:** `CC-BY-4.0` (Creative Commons Attribution 4.0 International, matching UvA Figshare `v1`; see `LICENSE`).\n- **Ethics approval (`EthicsApprovals`):** `\"This study was approved by the local ethics committee of the University of Amsterdam, and written informed consent was obtained from all participants after explanation of the experimental protocol.\"` (verbatim from Nuiten et al., 2021, *eLife* `e64431`, Materials and Methods / Ethics; UvA ethics project numbers `2015-BC-4687`, `2017-BC-8257`, `2019-BC-10711` in `https://doi.org/10.1101/2020.10.31.363192`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "S.A. Nuiten"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001127",
+  "associated_paper_doi": null,
+  "tasks": [
+    "cd1",
+    "cd2",
+    "hrdm",
+    "ld",
+    "vo",
+    "vrdm"
+  ],
+  "sessions": [],
+  "total_files": 216,
+  "size_bytes": 42072385489,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 48,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "S.A. Nuiten",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-09T14:44:29.265732+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-09 07:25:28"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001127",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-cd1_events.json",
+      "task-cd2_events.json",
+      "task-hrdm_events.json",
+      "task-ld_events.json",
+      "task-vo_events.json",
+      "task-vrdm_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001127",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the UvA/AUAS Figshare v1 dataset (Nuiten, 2021, \"Raw EEG dataset for manuscript: Preserved sensory processing but hampered conflict detection when stimulus input is task-irrelevant\", https://doi.org/10.21942/uva.14709420.v1) and the associated article: Nuiten, S. A., Canales-Johnson, A., Beerendonk, L., Nanuashvili, N., Fahrenfort, J. J., Bekinschtein, T., & van Gaal, S. (2021). Preserved sensory processing but hampered conflict detection when stimulus input is task-irrelevant. eLife, 10, e64431 (https://doi.org/10.7554/eLife.64431).",
+  "ethics_approvals": [
+    "This study was approved by the local ethics committee of the University of Amsterdam, and written informed consent was obtained from all participants after explanation of the experimental protocol."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.7554/eLife.64431",
+    "https://doi.org/10.1101/2020.10.31.363192",
+    "https://uvaauas.figshare.com/articles/dataset/Raw_EEG_dataset_for_manuscript_Preserved_sensory_processing_but_hampered_conflict_detection_when_stimulus_input_is_task-irrelevant/14709420",
+    "https://doi.org/10.21942/uva.14709420.v1"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.21942/uva.14709420.v1",
+      "URL": "https://uvaauas.figshare.com/articles/dataset/Raw_EEG_dataset_for_manuscript_Preserved_sensory_processing_but_hampered_conflict_detection_when_stimulus_input_is_task-irrelevant/14709420",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "319029553bd686d8fc3839f3b79b9b6fcefdcb0a32f4e9b2231516df03a8ea30"
+}

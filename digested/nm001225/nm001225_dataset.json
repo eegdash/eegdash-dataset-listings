@@ -1,0 +1,84 @@
+{
+  "dataset_id": "nm001225",
+  "name": "Data of paper: \"Neural responses to emotional displays by politicians\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001225-blue)](https://doi.org/10.82901/nemar.nm001225)\n# Data of paper: \"Neural responses to emotional displays by politicians\"\n## What this dataset is\nRaw 64-channel scalp EEG (BioSemi BDF, 512 Hz) from a study of mu and alpha suppression while Dutch participants watched dynamic emotional displays (angry, happy, neutral) of in-party politicians, out-party politicians and non-politicians in a Go/No-Go mimicry task (`task-mu`). One continuous recording per participant from the main experiment, for 51 participants. EEG only: the source record's surveys, task logs and processed tables are not included. The recordings are raw: no filtering, re-referencing, resampling or epoching was applied.\nThe dataset name is the title of the source record.\n## Source\n- Source title: Data of paper: \"Neural responses to emotional displays by politicians\"\n- Source record: Homan, Maaike (2025). Figshare dataset, version 1 (published 2025-12-30), https://doi.org/10.6084/m9.figshare.30971284.v1 . Version 1 is the only version of the record.\n- Licence of the source record: Creative Commons Attribution 4.0 International, as registered in the DataCite metadata of the version DOI (the Figshare API returns no licence field for this record). This dataset is distributed under the same licence (`CC-BY-4.0`).\n- Publication named by the source record: Homan, M. D., Hamdan, M., Hendriks, K., & Petropoulos Petalas, D. (2025). Neural responses to emotional displays by politicians: differential mu and alpha suppression patterns in response to in-party and out-party leaders. Scientific Reports. https://doi.org/10.1038/s41598-025-92898-6 . The record's description gives this article's title, authors and abstract. Preprint of the same article: https://doi.org/10.31234/osf.io/u2d8x .\n## What was converted and what was left out\nThe source record holds 209 files: 63 BDF recordings, 77 `.log` and 61 `.txt` task files, 4 `.csv` files, 3 `.RData` files and 1 `.xlsx` file.\n- Converted: the 52 BDF files whose names end in `_MU` (one of them `_MU_`), one BIDS recording per file.\n- Left out: 11 BDF files whose names end in `_pilot`. The record does not describe them (the publication mentions a pilot from June 2021 used for its power analysis). They were not converted.\n- Left out: all non-recording files (task logs, survey exports, processed tables and analysis data). They remain available in the source record.\n- The BDF signal data were not modified. The BDF header's start date and the patient and recording identification fields were anonymised.\n## Participants and recordings\n- Participants: 51 subject labels (`sub-002` to `sub-052`), taken from the participant codes in the converted file names. `participants.tsv` lists the labels only; no demographic or survey data were added.\n- Participant count: the publication states that data were collected from 52 participants and that 5 were excluded from its analysis (one stopped the experiment, four were left-handed), leaving 47. The record's task-log files carry 52 participant codes, matching the paper's count. Main-experiment BDF files exist for 51 of these codes, so this dataset has 51 participants; for the remaining code the record holds only a BDF file named as a pilot, which was not converted (see above). The recordings of participants excluded from the paper's analysis are included.\n- Recordings: 52 continuous recordings, 29.47 h in total, measured from the file headers. For one participant the record holds two main-experiment files: the first is only 2 s long and is kept as the recording without a run label, the second (about 34 min) as `run-2`. Every other participant has one recording.\n- Task label `mu`: the label the source file names use (`_MU`) for the main experiment, in which each trial showed a 6 s video of an emotional display followed by a Go or No-Go cue to mimic or suppress the expression.\n- Events: no `events.tsv` files were written. Stimulus codes are in the BDF `Status` channel; the record does not document the code values. The Presentation log files in the record were not converted.\n## Channels\nEach recording has 73 channels at 512 Hz:\n- 64 scalp electrodes (10-20 system), as described in the publication (BioSemi ActiveTwo).\n- `M1`, `M2`: the mastoid electrodes, which the publication used as reference (typed `EEG`).\n- `EOGH`, `EOGV`: the two eye-movement electrodes (typed `EOG`).\n- `EXG5` to `EXG8`: four further BioSemi external inputs that the publication does not describe (typed `EEG`, kept under their recorded names).\n- `Status`: trigger channel (`TRIG`).\n`EEGChannelCount` (70) therefore counts the 64 scalp channels, `M1`, `M2` and `EXG5` to `EXG8`.\n## Other content\n- `derivatives/neuralreport/`: an automated signal-quality summary (HTML report and JSON summary) computed by NEMAR from the converted recordings. It is not part of the source record.\n## Ethics\n`EthicsApprovals` quotes the publication (Method, Design): \"The present study has been approved by the Ethics Review Board of the University of Amsterdam (#2021-AISSR-13386) and was performed in accordance with the psychophysiological research regulations.\"\n## Citation\nPlease cite the source record (Homan, 2025, https://doi.org/10.6084/m9.figshare.30971284.v1) and the publication (Homan et al., 2025, https://doi.org/10.1038/s41598-025-92898-6).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Maaike Homan"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001225",
+  "associated_paper_doi": null,
+  "tasks": [
+    "mu"
+  ],
+  "sessions": [],
+  "total_files": 52,
+  "size_bytes": 11896362241,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 51,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Maaike Homan",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-09T14:44:38.841559+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-09 07:22:33"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001225",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001225",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the source record (Homan, 2025, Figshare, doi:10.6084/m9.figshare.30971284.v1) and the publication Homan et al. (2025), Scientific Reports, doi:10.1038/s41598-025-92898-6.",
+  "ethics_approvals": [
+    "The present study has been approved by the Ethics Review Board of the University of Amsterdam (#2021-AISSR-13386) and was performed in accordance with the psychophysiological research regulations."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41598-025-92898-6",
+    "https://doi.org/10.6084/m9.figshare.30971284.v1",
+    "https://doi.org/10.31234/osf.io/u2d8x"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.30971284.v1",
+      "URL": "https://figshare.com/articles/dataset/Data_of_paper_Neural_responses_to_emotional_displays_by_politicians_/30971284/1"
+    }
+  ],
+  "ingestion_fingerprint": "021137904f915d00f5d1c984e75c6a091f6c6c6ea18dcf233c4ff4692b9cae04"
+}

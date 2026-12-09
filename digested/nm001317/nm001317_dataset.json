@@ -1,0 +1,127 @@
+{
+  "dataset_id": "nm001317",
+  "name": "sourcedata (raw EEG files) from the study \"effects of TBS of the DLPFC with TMS-EEG\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001317-blue)](https://doi.org/10.82901/nemar.nm001317)\n# sourcedata (raw EEG files) from the study \"effects of TBS of the DLPFC with TMS-EEG\"\nSource repository: https://doi.org/10.25452/figshare.plus.19294641.v2 (DOI: 10.25452/figshare.plus.19294641.v2). Licence: CC0-1.0.\nAssociated publication: Nikolin et al. (2022), Scientific Data, DOI: 10.1038/s41597-022-01820-6 (PMC9681877).\nThis derivative BIDS EEG dataset contains continuous 2048 Hz TMSi Refa recordings (64 EEG channels in 10-20 EasyCap layout grounded at Fpz with common-average reference, 1 ECG channel, and 2 EOG channels `EOG_VERT` and `EOG_LAT`) from 24 healthy adult participants (127.0102 hours total across up to 5 crossover sessions of iTBS, cTBS, and sham TBS applied to left DLPFC).\n## Scope & Provenance\nConverted all raw FieldTrip `.mat` session recordings (`sub-*_ses-*_sourcedata.mat`) from Figshare+ `19294641` (`v2`) into BIDS BrainVision (`IEEE_FLOAT_32`) with all calendar dates/times (`s*_date_time`, `hdr.measurementdate`, `hdr.measurementtime`, `hdr.path`, `hdr.filename`) stripped. Upstream missing sessions (`sub-08` session 5 in `sub-08_miss_S5.7z`, `sub-15` session 3 per `participants.csv`, and `sub-17` session 2 in `sub-17_miss_S2.7z`) are absent upstream. MRI/DTI scans (`figshare:19306594`), MATLAB analysis code (`figshare:17283917`), and pre-epoched block files (`figshare:19297701`) remain at the upstream Figshare+ collection (`c.5910329`).\n## Authors Note\n`Authors` in `dataset_description.json` matches the 3 creators on the Figshare+ DataCite record (`10.25452/figshare.plus.19294641.v2`). Upstream `dataset_description.csv` and the Scientific Data paper (`10.1038/s41597-022-01820-6`) also credit Ashley Wang, Donel Martin, and Colleen Loo.\n## Ethics\nWritten informed consent was obtained from all participants prior to starting the study, which was approved by the University of New South Wales Human Research Ethics Committee (HC17765).\n## Session Completeness Note\nAcross 24 participants x 5 sessions (120 planned), 116 sessions are present: 4 sessions are absent or truncated upstream (`sub-08` `ses-05`, `sub-10` `ses-05`, `sub-15` `ses-03`, and `sub-17` `ses-02`, reconciling the paper's note of 1 session excluded due to technical issues alongside 3 missing/truncated upstream session archives).\n## Derivatives\nLight QC summary metrics (`report.html`, `summary.json`, `details.tsv`, `README.md`) are stored in `derivatives/neuralreport/`.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Stevan Nikolin",
+    "Tjeerd Boonstra",
+    "Adriano Henrique De Matos Moffa"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001317",
+  "associated_paper_doi": null,
+  "tasks": [
+    "tbstmseeg"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05"
+  ],
+  "total_files": 116,
+  "size_bytes": 249788764231,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 24,
+    "ages": [
+      65,
+      29,
+      37,
+      21,
+      31,
+      24,
+      20,
+      20,
+      21,
+      20,
+      23,
+      19,
+      23,
+      19,
+      33,
+      24,
+      20,
+      22,
+      33,
+      21,
+      21,
+      19,
+      22,
+      18
+    ],
+    "age_min": 18,
+    "age_max": 65,
+    "age_mean": 25.208333333333332,
+    "species": null,
+    "sex_distribution": {
+      "m": 13,
+      "f": 11
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Adriano Henrique De Matos Moffa",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-09T14:44:42.335086+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-08 16:03:00"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001317",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001317",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Nikolin et al. (2022) Scientific Data / Figshare+ doi:10.25452/figshare.plus.19294641.v2 and doi:10.1038/s41597-022-01820-6.",
+  "ethics_approvals": [
+    "Written informed consent was obtained from all participants prior to starting the study, which was approved by the University of New South Wales Human Research Ethics Committee (HC17765)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-022-01820-6",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9681877/"
+  ],
+  "generated_by": [
+    {
+      "Name": "TMS-EEG FieldTrip-to-BIDS BrainVision pipeline (nemar-digestion-framework)",
+      "Description": "Converted continuous 2048 Hz TMSi Refa 64-ch EEG + ECG + EOG FieldTrip MAT recordings to BIDS BrainVision with measurement dates/paths stripped and Marker events extracted per upstream MATLAB scripts."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.25452/figshare.plus.19294641.v2",
+      "URL": "https://doi.org/10.25452/figshare.plus.19294641.v2",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "7aa13caad75c8eb87f159e0e9d6ff4243f22a30bf9b69a426f4934e34eaa3a7b"
+}
