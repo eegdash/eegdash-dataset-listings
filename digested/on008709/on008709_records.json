@@ -1,0 +1,114 @@
+{
+  "dataset": "on008709",
+  "source": "nemar",
+  "digested_at": "2026-12-10T16:51:45.868881+00:00",
+  "record_count": 1,
+  "records_with_integrity_issues": 0,
+  "records": [
+    {
+      "dataset": "on008709",
+      "data_name": "on008709_sub-1_task-semcat_eeg.set",
+      "bidspath": "on008709/sub-1/eeg/sub-1_task-semcat_eeg.set",
+      "bids_relpath": "sub-1/eeg/sub-1_task-semcat_eeg.set",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".set",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "1",
+        "session": null,
+        "task": "semcat",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "1",
+        "session": null,
+        "task": "semcat",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/on008709",
+        "raw_key": "sub-1/eeg/sub-1_task-semcat_eeg.set",
+        "dep_keys": [
+          "sub-1/eeg/sub-1_task-semcat_channels.tsv",
+          "sub-1/eeg/sub-1_task-semcat_events.tsv",
+          "sub-1/eeg/sub-1_task-semcat_eeg.json",
+          "sub-1/eeg/sub-1_task-semcat_eeg.fdt"
+        ],
+        "annex_keys": {
+          "sub-1/eeg/sub-1_task-semcat_eeg.set": "SHA256E-s6903240--3ec8264ccf235fba2904bd52e7f35cf5ad1878a6e35f5d8db8f45f1f4dec617b.set",
+          "sub-1/eeg/sub-1_task-semcat_eeg.fdt": "SHA256E-s102528000--b27999324b835ab7270b28f736a8a2145a45f43afc726e5511bade32ffc3b612.fdt"
+        }
+      },
+      "ch_names": [
+        "LE",
+        "HE",
+        "A2",
+        "Fz",
+        "Cz",
+        "Pz",
+        "C3",
+        "Fp1",
+        "F7",
+        "T3",
+        "T5",
+        "O1",
+        "F3",
+        "FC5",
+        "CP5",
+        "P3",
+        "FC1",
+        "CP1",
+        "Fpz",
+        "FC2",
+        "CP2",
+        "Oz",
+        "F4",
+        "FC6",
+        "CP6",
+        "P4",
+        "C4",
+        "Fp2",
+        "F8",
+        "T4",
+        "T6",
+        "O2"
+      ],
+      "sampling_frequency": 500.0,
+      "nchans": 32,
+      "ntimes": 801000,
+      "duration_seconds": 1602.0,
+      "digested_at": "2026-12-10T16:51:45.868881+00:00",
+      "participant_tsv": {
+        "Gender": "M",
+        "Age": 20.0,
+        "Group": null,
+        "Handedness": "R",
+        "EDU_level": "Bachelor"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "nemar_records",
+        "ntimes": "size_arithmetic",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 60,
+      "eeg_reference": "left mastoid",
+      "software_filters": {
+        "FilterDescription": {
+          "Description": ".1-30Hz"
+        }
+      },
+      "recording_type": "continuous",
+      "recording_duration": 1602,
+      "montage_hash": null
+    }
+  ]
+}
