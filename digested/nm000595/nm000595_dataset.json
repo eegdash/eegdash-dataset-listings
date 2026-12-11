@@ -1,0 +1,111 @@
+{
+  "dataset_id": "nm000595",
+  "name": "Human LFP recordings from STN during sequential conflict task",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000595-blue)](https://doi.org/10.82901/nemar.nm000595)\n# Human LFP recordings from STN during sequential conflict task\nDerivative BIDS release (filtered and cue-epoched STN LFP) converted from the MRC BNDU Data Sharing Platform (University of Oxford) record 'Human LFP recordings from STN during sequential conflict task' (doi:10.5287/bodleian:DEj58DYPb). The record is released under CC BY-NC 4.0 behind the platform's login and download form.\n## Citation and contact\nRafal Bogacz, Vladimir Litvak, Ashwini Oswal, Simon Little, David Pedrosa, Damian Herz, Viswas Dayal, E. Zita Patai. \"Human LFP recordings from STN during sequential conflict task\". https://data.mrc.ox.ac.uk/data-set/human-lfp-recordings-stn-during-sequential-conflict-task.\n## Source and licence\n- MRC BNDU Data Sharing Platform: \"Human LFP recordings from STN during sequential conflict task\", creators Rafal Bogacz,\n  Vladimir Litvak, Ashwini Oswal, Simon Little, David Pedrosa, Damian Herz, Viswas Dayal, E. Zita Patai; publisher University\n  of Oxford, published June 2020; doi:10.5287/bodleian:DEj58DYPb.\n- Licence (release file dataset_description_MRCBDNU.txt): \"LICENSE: CC BY-NC 4.0\n  https://creativecommons.org/licenses/by-nc/4.0/legalcode.txt\". Non-commercial use only.\n- Release description: \"LFP recordings from human subthalamic nucleus, filtered for beta and theta band oscillations, epoched\n  around cue stimulus presentation, in a sequential decision making paradigm. STN-LFP signals recorded referenced to a common\n  cephalic reference (right mastoid). Additional source files, with raw LFP for STN and raw source-reconstructed time courses\n  from MEG source signals. Continuous data were downsampled at 150Hz, bandpass filtered 48-52 Hz, and then MEG signals were\n  beamformed using LCMV and significant vertices extracted based on sensor level results, finally epoched around cue\n  presentation.\" (The text says \"bandpass filtered 48-52 Hz\"; for line-noise removal this is presumably a band-stop.)\n## Why this is a DERIVATIVE dataset\nNo continuous recording is released: every signal is an epoch around the cue. Each patient's epochs are concatenated in\nrelease order into one run per signal view (`RecordingType` = epoched), so runs are discontinuous at every epoch boundary.\n## Contents\n- 13 patients (`sub-Pxx` = release `Pxx`), task `conflict`, 13622 cue-locked epochs, three views of the same epochs:\n  - `acq-broadband`: STN channels of `SOURCE/Pxx_raw_source_timecourse.mat` (\"raw LFP for STN\": 150 Hz, -1 to +1 s, 301\n    samples per epoch): 7.5930 h. This is the view counted as recording time.\n  - `acq-beta`, `acq-theta`: `BETA_LFP` / `THETA_LFP/Pxx_allchans_cue.mat` (20 Hz, -0.5 to +0.8 s, 27 samples per epoch):\n    5.1083 h and 5.1083 h; band-filtered versions of the same epochs (not additional time).\n- Channels: `STN_<side><contact><contact>` as released (6 per patient; 5 for P08 and 3 for P11 as released), type DBS.\n- Values: float32 BrainVision; each value equals the float32 cast of the release float64 value (read back for every run;\n  code/conversion_report.json gives the count of values not exactly representable in float32). Units are not stated (`n/a`).\n- `events.tsv`: per epoch an `epoch` row and a `cue_onset` row at time zero, with the release `trialinfo`, the `seq` struct\n  (trial, sequence, index, response) and a flag for epochs listed in the release variable `bad` (meaning not documented;\n  nothing removed). The trial order and `seq`/`trialinfo` of the three views are identical (checked per patient).\n- MEG: the 6 MEG LCMV source time courses per patient (labelled by MNI coordinate) in the SOURCE files are not iEEG and\n  BIDS-iEEG has no channel type for them, so they are NOT written as iEEG channels; they are kept only inside the release\n  MAT files in `sourcedata/mrc-bndu-humanLFPconflicttask/SOURCE/` (with the sensor `grad` structures of the band files).\n- `sourcedata/mrc-bndu-humanLFPconflicttask/`: all 39 release MAT files and the release description text (MAT files: only the\n  text-header creation day set to 01; data bytes identical; in the text file only the day of the published date omitted).\n- The release values are float32-representable: the runs hold exactly the release values (0 values differ).\n- Analysis scripts: https://github.com/zits69/MOUSE_LFPMEG (not included).\n- Related: the continuous MEG of the same study (13 patients, task `mouse`) is OpenNeuro ds002908 \"Human MEG recordings\n  during sequential conflict task\" (NEMAR mirror on002908). Its sidecars list no EEG/LFP channels (EEGChannelCount 0;\n  the CTF channel list of sub-01 ses-1 has none), so the STN LFP here is not available there.\n## Ethics\nUnited Kingdom National Research Ethics Service (NRES) Committee for South Central Oxford (patients) and University College London Ethics Committee (controls); written informed consent (Patai et al. 2022, Journal of Neuroscience, doi:10.1523/JNEUROSCI.0572-21.2022, PMC9186803).\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-NC-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: United Kingdom National Research Ethics Service (NRES) Committee for South Central Oxford (patients) and University College London Ethics Committee (controls); written informed consent (Patai et al. 2022, Journal of Neuroscience, doi:10.1523/JNEUROSCI.0572-21.2022, PMC9186803)..\n## At a glance\n- 13 participant(s); task(s): conflict.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-NC-4.0",
+  "authors": [
+    "Rafal Bogacz",
+    "Vladimir Litvak",
+    "Ashwini Oswal",
+    "Simon Little",
+    "David Pedrosa",
+    "Damian Herz",
+    "Viswas Dayal",
+    "E. Zita Patai"
+  ],
+  "funding": [
+    "MRC, UKRI: MC_UU_12024/5",
+    "MRC, UKRI: MC_UU_00003/1",
+    "BBSRC, UKRI: BB/S006338/1",
+    "Wellcome Trust 203147/Z/16/Z",
+    "MRC, UKRI: MR/K005464/1"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000595",
+  "associated_paper_doi": null,
+  "tasks": [
+    "conflict"
+  ],
+  "sessions": [],
+  "total_files": 39,
+  "size_bytes": 362143171,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 13,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "E. Zita Patai",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:05.281852+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 14:22:18"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000595",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-conflict_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000595",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the MRC BNDU record doi:10.5287/bodleian:DEj58DYPb and Patai EZ et al., bioRxiv doi:10.1101/2020.06.09.141713 (and its journal version).",
+  "ethics_approvals": [
+    "United Kingdom National Research Ethics Service (NRES) Committee for South Central Oxford (patients) and University College London Ethics Committee (controls); written informed consent (Patai et al. 2022, Journal of Neuroscience, doi:10.1523/JNEUROSCI.0572-21.2022, PMC9186803)."
+  ],
+  "references_and_links": [
+    "https://data.mrc.ox.ac.uk/data-set/human-lfp-recordings-stn-during-sequential-conflict-task",
+    "https://doi.org/10.5287/bodleian:DEj58DYPb",
+    "https://www.biorxiv.org/content/10.1101/2020.06.09.141713v1",
+    "https://github.com/zits69/MOUSE_LFPMEG",
+    "https://doi.org/10.1523/JNEUROSCI.0572-21.2022"
+  ],
+  "generated_by": [
+    {
+      "Name": "Authors' FieldTrip pipeline",
+      "Description": "Downsampled to 150 Hz, 48-52 Hz band-stop, MEG LCMV beamforming, epoched around the cue; beta/theta band signals (release description)."
+    },
+    {
+      "Name": "dep1023d_conv.py",
+      "Description": "STN channels of each release array: trials concatenated into BrainVision float32 runs; release MAT files kept in sourcedata/. Code in code/."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5287/bodleian:DEj58DYPb",
+      "Version": "1",
+      "URL": "https://data.mrc.ox.ac.uk/data-set/human-lfp-recordings-stn-during-sequential-conflict-task"
+    }
+  ],
+  "ingestion_fingerprint": "bf70ff8f0d9464df8d327dbd40ef07c6fe38e4aa7de7bd565e2e07074539faee"
+}

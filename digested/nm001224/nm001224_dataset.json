@@ -1,0 +1,88 @@
+{
+  "dataset_id": "nm001224",
+  "name": "EEG_Auditory_Oddball_Raw_Data",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001224-blue)](https://doi.org/10.82901/nemar.nm001224)\n# EEG_Auditory_Oddball_Raw_Data\n## What this dataset is\nRaw scalp EEG (BioSemi ActiveTwo, 64 scalp channels plus external electrodes, 1024 Hz, BDF) from 21 healthy adults performing an audio-spatial attention task: white noise was played to both ears and an oddball sequence of pure tones (standard 85%, deviant 15%) to one ear, while participants attended one ear and reported single or double gaps in the white noise on that side, ignoring the tones (`task-audiospatialattention`). One continuous recording per participant. This deposit is the raw replication dataset from Harris et al. (2018, Figshare 10.6084/m9.figshare.5769141.v1), not the original paradigm's cohort (Garrido et al., 2017, doi:10.1093/cercor/bhx087) or the separately archived preprocessed release. The recordings are raw: no filtering, re-referencing, resampling or epoching was applied.\n## Source\n- Source title: EEG_Auditory_Oddball_Raw_Data\n- Source record: Harris, Clare D; Randeniya, Roshini; Rowe, Elise; Garrido, Marta I (2018). Figshare, version 1, https://doi.org/10.6084/m9.figshare.5769141.v1 (published 2018-01-27; the record's only version).\n- Licence of the source record: Creative Commons Attribution 4.0 International, as registered in the DataCite metadata of the version DOI (the Figshare API returns no licence field for this record). This dataset is distributed under the same licence (`CC-BY-4.0`).\n- Publication: Harris, C. D., Rowe, E. G., Randeniya, R., & Garrido, M. I. (2018). Bayesian Model Selection Maps for Group Studies Using M/EEG Data. Frontiers in Neuroscience, 12, 598. https://doi.org/10.3389/fnins.2018.00598 . The record's description names it as the associated methods paper, and the article's Results and reference list cite the raw dataset \"EEG_Auditory_Oddball_Raw_Data\" on Figshare.\n- The record also points to Garrido, Rowe, Halasz & Mattingley (2017), Cerebral Cortex (https://doi.org/10.1093/cercor/bhx087), for a description of the oddball paradigm.\n## What was converted and what was left out\n- Converted: all 21 files of the source record (`sub-01_EEG.bdf` to `sub-21_EEG.bdf`), one BIDS recording per participant. The record holds no other files.\n- The BDF signal data were not modified. The BDF header's start date and the patient and recording identification fields were anonymised.\n- The record points to analysis scripts on GitHub (https://github.com/ClareDiane/BMS4EEG); they are not part of the record or of this dataset.\n## Participants and recordings\n- Participants: 21. The publication states that twenty-one healthy adults took part; the record holds one recording for each, labelled `sub-01` to `sub-21` as in the source file names. `participants.tsv` lists the labels only.\n- Recordings: 21 continuous recordings, 11.99 h in total, measured from the file headers (29 to 45 minutes each).\n- Task label `audiospatialattention`: the publication's name for the task (\"audio-spatial attention task\"; \"audio-spatial oddball attention task\" in its abstract). The publication describes eight blocks of 190 s, each with 30 gap targets, attended-ear instructions and standard/deviant tones at 500 or 550 Hz.\n- Events: no `events.tsv` files were written. The publication states that targets, standards and deviants were recorded with unique trigger codes; they are in the BDF `Status` channel. The record does not list the code values.\n## Channels\nEach recording has 73 channels at 1024 Hz:\n- 64 scalp electrodes (10-10 system), as described in the publication.\n- `LH`, `RH`, `LV`, `UV`: the eye electrodes (lateral to the left and right outer canthi, below and above the left eye) that the publication describes for horizontal and vertical EOG; typed `EOG`.\n- `Nz`, `SNz`, `M1`, `M2`: four further external electrodes under these names, typed `EEG`; the publication does not describe them.\n- `Status`: trigger channel (`TRIG`).\n## Other content\n- `derivatives/neuralreport/`: an automated signal-quality summary (HTML report and JSON summary) computed by NEMAR from the converted recordings. It is not part of the source record.\n## Ethics\n`EthicsApprovals` quotes the publication (Methods, Participants): \"This study was approved by the University of Queensland Human Research Ethics Committee.\"\n## Citation\nPlease cite the source record (Harris, Randeniya, Rowe & Garrido, 2018, \"EEG_Auditory_Oddball_Raw_Data\", Figshare, https://doi.org/10.6084/m9.figshare.5769141.v1) and the publication (Harris et al., 2018, https://doi.org/10.3389/fnins.2018.00598).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Clare D Harris",
+    "Roshini Randeniya",
+    "Elise Rowe",
+    "Marta I Garrido"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001224",
+  "associated_paper_doi": null,
+  "tasks": [
+    "audiospatialattention"
+  ],
+  "sessions": [],
+  "total_files": 21,
+  "size_bytes": 9677528240,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 21,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Marta I Garrido",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:12.094374+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 14:25:03"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001224",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001224",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the source record (Harris, Randeniya, Rowe & Garrido, 2018, 'EEG_Auditory_Oddball_Raw_Data', Figshare, doi:10.6084/m9.figshare.5769141.v1) and the publication Harris, Rowe, Randeniya & Garrido (2018), Frontiers in Neuroscience 12:598, doi:10.3389/fnins.2018.00598.",
+  "ethics_approvals": [
+    "This study was approved by the University of Queensland Human Research Ethics Committee."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3389/fnins.2018.00598",
+    "https://doi.org/10.6084/m9.figshare.5769141.v1",
+    "https://doi.org/10.1093/cercor/bhx087"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.5769141.v1",
+      "URL": "https://figshare.com/articles/EEG_Auditory_Oddball_Raw_Data/5769141/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "890ba78489eeb1360c5dd4d022d1ae7cd66235cb035ab27e2f302e5f9b7bb686"
+}

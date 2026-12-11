@@ -1,0 +1,85 @@
+{
+  "dataset_id": "nm001208",
+  "name": "EEG datasets of stroke patients",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001208-blue)](https://doi.org/10.82901/nemar.nm001208)\n# EEG datasets of stroke patients\n## What this dataset is\nBIDS (raw) EEG dataset: EEG datasets of stroke patients. This deposit contains 50 participant(s); 50 EEG recording(s); task(s): motor. Source record: https://doi.org/10.6084/m9.figshare.21679035.\nThis data set consists of electroencephalography (EEG) data from 50 (Subject1 \u2013 Subject50) participants with acute ischemic stroke aged between 30 and 77 years. The participants included 39 male and 11 female. The time after stroke ranged from 1 days to 30 days. 22 participants had right hemisphere hemiplegia and 28 participants had left hemisphere hemiplegia. All participants were originally right-handed. Each of the participants sat in front of a computer screen with an arm resting on a pillow on their lap or on a table and they carried out the instructions given on the computer screen. At the trial start, a picture with text description which was circulated with left right hand, were presented for 2s. We asked the participants to focus their mind on the hand motor imagery which was instructed, at the same time, the video of ipsilateral hand movement is displayed on the computer screen and lasts for 4s. Next, take a 2s break.\nThis BIDS dataset contains 50 recordings (50 EDF) from 50 subject labels, 4.4 h of data in total (measured from the file headers).\n## Citation and contact\nHaijie Liu, Xiaodong Lv. \"EEG datasets of stroke patients\". https://doi.org/10.6084/m9.figshare.21679035. This deposit packages that release into BIDS format.\n## Source\nUpstream record: EEG datasets of stroke patients, https://doi.org/10.6084/m9.figshare.21679035.v5 (version 5, CC-BY-4.0), retrieved 2026-12-05.\nAssociated publication: https://doi.org/10.1038/s41597-023-02787-8\n## What was converted\n- Every EEG/physiological recording in EDF format found in the upstream record, one BIDS recording per upstream file. Subject, session, task and run labels come from the upstream file and folder names.\n- EDF/BDF files are copied unmodified (no filtering, resampling or channel removal); only the header date, patient and recording fields were anonymised.\n## What was left out\nFiles of the upstream record that are not recordings are not part of this deposit: 5 .json file(s); 4 .tsv file(s); 1 .md file(s); everything in the 4 upstream archive(s) other than the recording files. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars with original recordings packaged into BIDS. Sidecar sampling frequency: 500.0 Hz.\n## Licence and ethics status (2026-12-05)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: All experiments were approved by the Ethics Committee of Xuanwu Hospital of Capital Medical University (No. 2021-236).\n## At a glance\n- 50 participant(s); 50 EEG recording(s); task(s): motor; device (sidecar): n/a; sampling 500.0 Hz (raw recordings packaged into BIDS; details in Conversion above).\n## Licence basis\nThe Figshare API record states no licence; the licence of this deposit (CC-BY-4.0) is taken from the DataCite rights of the record's DOI 10.6084/m9.figshare.21679035.v5.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Haijie Liu",
+    "Xiaodong Lv"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001208",
+  "associated_paper_doi": null,
+  "tasks": [
+    "motor"
+  ],
+  "sessions": [],
+  "total_files": 50,
+  "size_bytes": 528703686,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 50,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Xiaodong Lv",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:10.006385+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 14:10:10"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001208",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001208",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "All experiments were approved by the Ethics Committee of Xuanwu Hospital of Capital Medical University (No. 2021-236)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-023-02787-8",
+    "https://doi.org/10.6084/m9.figshare.21679035"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.21679035.v5",
+      "URL": "https://figshare.com/articles/dataset/EEG_datasets_of_stroke_patients/21679035/5",
+      "Version": "5"
+    }
+  ],
+  "ingestion_fingerprint": "238b4e221d61a8faee3b4773dccfbc3abfc63fc4faa1bd913b98c6a0ed99fb0b"
+}

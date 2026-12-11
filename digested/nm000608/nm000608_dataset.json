@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm000608",
+  "name": "Prediction of movement intention using connectivity within motor-related network: An electrocorticography study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000608-blue)](https://doi.org/10.82901/nemar.nm000608)\n# Prediction of movement intention using connectivity within motor-related network: An electrocorticography study\n## Overview\nBIDS-iEEG (`BIDS 1.10.0`, `DatasetType: raw`, BrainVision IEEE `float32`) conversion of the **`S1 Data.mat`** electrophysiological supplement (`https://doi.org/10.1371/journal.pone.0191480.s002`, hosted on PLOS Figshare as item `5819985` **version 1**, file ID `10298361`, `CC-BY-4.0`) accompanying Kang, Kim, Ryun, and Chung (2018, *PLOS ONE*, 13(1), e0191480, `https://doi.org/10.1371/journal.pone.0191480`).\n## Exact signal input and upstream provenance\n- **PLOS `S1 Data` component (`SourceDatasets[0]`):** `https://doi.org/10.1371/journal.pone.0191480.s002` (*S1 Data: Dataset used in the present study*).\n- **Versioned PLOS Figshare mirror (`SourceDatasets[1]`):** `https://plos.figshare.com/articles/dataset/Prediction_of_movement_intention_using_connectivity_within_motor-related_network_An_electrocorticography_study/5819985/1` (record `5819985`, **version 1**, verified in `sourcedata/figshare/record.json` and `sourcedata/figshare/download_checksums.json`). Note that PLOS institutional Figshare registers the PLOS supplement DOI (`10.1371/journal.pone.0191480.s002`) rather than a separate DataCite Figshare DOI prefix.\n- **Associated journal article (`ReferencesAndLinks`):** Kang, B. K., Kim, J. S., Ryun, S., & Chung, C. K. (2018). Prediction of movement intention using connectivity within motor-related network: An electrocorticography study. *PLOS ONE*, 13(1), e0191480 (`https://doi.org/10.1371/journal.pone.0191480`).\n- **Portion of the upstream record converted:**\n  - **Converted (`S1 Data.mat`, file ID `10298361`, `40,791,966` bytes, `md5: 0b652ad1a8272ea39caaf09189fd0aee`):** Contains one MATLAB struct `DATA` with three fields: `DATA.data` (`19 x 270,800` `float64` subdural ECoG samples), `DATA.sEMG` (`270,800` `float64` surface EMG samples), and `DATA.description` (`'ECoG sampling rate: 1000 Hz'`, `'sEMG sampling rate: 1000 Hz'`, channel region notes). **All `19` ECoG channels and the `1` surface EMG channel across all `270,800` time points (`270.8 s` = `0.0752` hours) were converted in full.** Although Kang et al. (2018) analysed `3` intractable epilepsy patients, `S1 Data.mat` publicly distributes this single `270.8 s` patient recording (`sub-01` in `participants.tsv`).\n  - **Omitted non-electrophysiological file (`S1 Fig.tif`, file ID `10298340`, `3,765,176` bytes):** Supplementary manuscript figure (`image/tiff`) bundled in PLOS Figshare item `5819985`; omitted from the BIDS repository.\n## Representation of ECoG and EMG channels in BIDS\nAll `20` channels from `S1 Data.mat` (`np.vstack([DATA.data, DATA.sEMG])`) are stored together in a single time-synchronized `20`-channel multiplexed IEEE `float32` BrainVision recording (`sub-01/ieeg/sub-01_task-grasp_ieeg.vhdr`, `.vmrk`, `.eeg`, `SamplingFrequency: 1000.0`, `RecordingDuration: 270.8` s, max relative `float64 -> float32` cast error `4.04e-8`) and documented in `sub-01/ieeg/sub-01_task-grasp_channels.tsv` and `sub-01_task-grasp_ieeg.json`:\n1. **`ECOG` channels (`19` channels, `ECOGChannelCount: 19`, `units: \u00b5V`):**\n   - `M1_01`\u2013`M1_10` (`rows 1\u201310` of `DATA.data`, `group: M1`): subdural platinum grid/strip contacts (`Ad-Tech`, `4 mm` diameter, `10 mm` inter-electrode spacing) over primary motor cortex.\n   - `DLPFC_01`\u2013`DLPFC_09` (`rows 11\u201319` of `DATA.data`, `group: DLPFC`): subdural contacts over dorsolateral prefrontal cortex.\n   - Acquired at Seoul National University Hospital on a `128`-channel **Compumedics Neuroscan SynAmps2** amplifier (`1000 Hz`, `60 Hz` power line, online reference on cheekbone electrodes; Methods of Kang et al., 2018 describe common average re-referencing across recorded channels, `1\u2013300 Hz` two-way least-squares FIR filtering, and `60 Hz` notch filtering, though `S1 Data.mat` does not state whether the exported array precedes or follows those steps). Individual contact coordinates were not released (`x, y, z = n/a` in `sub-01_space-Other_electrodes.tsv`).\n2. **`EMG` channel (`1` channel, `EMGChannelCount: 1`, `units: \u00b5V`):**\n   - `sEMG` (`row 20`, `DATA.sEMG`, `type: EMG`, `group: n/a`): simultaneous surface electromyography recorded over the **opponens pollicis** muscle of the hand contralateral to the subdural implant during self-paced repeated hand grasp and release (`>= 5 s` inter-grasp interval while fixating a cross). Discrete movement-onset markers were not distributed in `S1 Data.mat` because Kang et al. (2018) thresholded `sEMG` directly to segment active (`AS`) vs idle (`IS`) states.\n## Source terms for reuse (`CC-BY-4.0`)\nThe upstream PLOS ONE `S1 Data` component (`https://doi.org/10.1371/journal.pone.0191480.s002`) and its PLOS Figshare version 1 record (`https://plos.figshare.com/articles/dataset/Prediction_of_movement_intention_using_connectivity_within_motor-related_network_An_electrocorticography_study/5819985/1`) are published under the **Creative Commons Attribution 4.0 International (`CC-BY-4.0`)** open license (`LICENSE`), which governs reuse and redistribution of this BIDS conversion with attribution to Kang et al. (2018).\n## Study ethics approval and written informed consent\nDistinct from the `CC-BY-4.0` license for data reuse, clinical data collection in the original study was conducted with participant written informed consent under Institutional Review Board approval as stated verbatim in the *Ethics statement* of Kang et al. (2018, `https://doi.org/10.1371/journal.pone.0191480`, `PMC5783365`) and recorded in `dataset_description.json` (`EthicsApprovals`):\n> \"Prior to the study, all subjects submitted written informed consent for participating in the study. This was approved by the Institutional Review Board of the Seoul National University Hospital (IRB number: H-0912-067-304).\"\n## What changed in version 1.0.3 (2026-12-06)\n- Cited both the PLOS `S1 Data` component DOI (`10.1371/journal.pone.0191480.s002`) and the versioned PLOS Figshare record (`5819985` version 1, file `S1 Data.mat` ID `10298361`) in `SourceDatasets` while keeping the journal article DOI (`10.1371/journal.pone.0191480`) separate in `ReferencesAndLinks`.\n- Documented the exact converted contents of `S1 Data.mat` (`DATA.data` 19 ECoG channels + `DATA.sEMG` 1 opponens pollicis surface EMG channel, `270,800` samples at `1000 Hz`, omitting `S1 Fig.tif`) and how the `19` `ECOG` and `1` `EMG` channels are represented in BrainVision and `*_channels.tsv`.\n- Updated `EthicsApprovals` to the verbatim Seoul National University Hospital IRB (`H-0912-067-304`) and written informed consent statement from Kang et al. (2018), clearly separated from the `CC-BY-4.0` terms for data reuse, and added `LICENSE`.\n## Quality control (`derivatives/neuralreport/`)\n- Sanitized 4-file `derivatives/neuralreport/` summary (`dataset_description.json`, `README.md`, `summary.json`, `report.html`): `1 / 1` recording loaded (`20` channels at `1000.0 Hz`, `0.0752` hours, `0` bad channels).\n## What changed in version 1.0.4 (2026-12-11)\n- Set `dataset_description.json` `Name`, `README` heading, and `.nemar/metadata.json` publication title to the exact PLOS Figshare version 1 record title, `\"Prediction of movement intention using connectivity within motor-related network: An electrocorticography study\"` (`https://plos.figshare.com/articles/dataset/Prediction_of_movement_intention_using_connectivity_within_motor-related_network_An_electrocorticography_study/5819985/1`), while preserving the ECoG/EMG hand-grasping subset description and exact `S1 Data.mat` version 1 provenance (`10.1371/journal.pone.0191480.s002`, item `5819985` v1, file ID `10298361`).\n- Added 4-file sanitized `derivatives/neuralreport/` quality-control summary and `.gitattributes` non-annex text/HTML rules.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Byeong Keun Kang",
+    "June Sic Kim",
+    "Seokyun Ryun",
+    "Chun Kee Chung"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000608",
+  "associated_paper_doi": null,
+  "tasks": [
+    "grasp"
+  ],
+  "sessions": [],
+  "total_files": 1,
+  "size_bytes": 21881089,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Chun Kee Chung",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:05.330252+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 13:07:37"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000608",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000608",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the PLOS ONE S1 Data supplement (https://doi.org/10.1371/journal.pone.0191480.s002; PLOS Figshare item 5819985 version 1, file S1 Data.mat, ID 10298361) and the associated article: Kang, B. K., Kim, J. S., Ryun, S., & Chung, C. K. (2018). Prediction of movement intention using connectivity within motor-related network: An electrocorticography study. PLOS ONE, 13(1), e0191480 (https://doi.org/10.1371/journal.pone.0191480).",
+  "ethics_approvals": [
+    "Prior to the study, all subjects submitted written informed consent for participating in the study. This was approved by the Institutional Review Board of the Seoul National University Hospital (IRB number: H-0912-067-304)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0191480",
+    "https://doi.org/10.1371/journal.pone.0191480.s002",
+    "https://plos.figshare.com/articles/dataset/Prediction_of_movement_intention_using_connectivity_within_motor-related_network_An_electrocorticography_study/5819985/1"
+  ],
+  "generated_by": [
+    {
+      "Name": "convert104.py",
+      "Description": "Conversion of S1 Data.mat (PLOS ONE S1 Data doi:10.1371/journal.pone.0191480.s002 / PLOS Figshare item 5819985 v1 file 10298361) MATLAB struct DATA (19 ECoG channels + 1 surface EMG channel at 1000 Hz) into multiplexed BrainVision IEEE float32 format."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.1371/journal.pone.0191480.s002",
+      "URL": "https://doi.org/10.1371/journal.pone.0191480.s002",
+      "Version": "S1 Data.mat"
+    },
+    {
+      "URL": "https://plos.figshare.com/articles/dataset/Prediction_of_movement_intention_using_connectivity_within_motor-related_network_An_electrocorticography_study/5819985/1",
+      "Version": "1 (file 10298361, S1 Data.mat, md5 0b652ad1a8272ea39caaf09189fd0aee)"
+    }
+  ],
+  "ingestion_fingerprint": "a48e622606fdaad7a78b0035f0f0277755189dc024ea926e26f23535188d9b12"
+}

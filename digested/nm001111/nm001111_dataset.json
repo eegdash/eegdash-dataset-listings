@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm001111",
+  "name": "EEG Dataset for 'Cortical Tracking of Surprisal during Continuous Speech Comprehension'",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001111-blue)](https://doi.org/10.82901/nemar.nm001111)\n# EEG Dataset for 'Cortical Tracking of Surprisal during Continuous Speech Comprehension'\n## What this dataset is\nBIDS (`raw`) EEG conversion of Zenodo v2.0.0 release **EEG Dataset for 'Cortical Tracking of Surprisal during Continuous Speech Comprehension'** (`https://doi.org/10.5281/zenodo.7775260`, Version `2.0.0`, `CC-BY-4.0`), created by **Hugo Weissbart**, **Katerina Kandylaki**, and **Tobias Reichenbach** and accompanying Weissbart, H., Kandylaki, K. D., & Reichenbach, T. (2020), *Journal of Cognitive Neuroscience*, 32(1):155\u2013166 (`https://doi.org/10.1162/jocn_a_01467`). This deposit contains 13 participants (`sub-00` through `sub-12`) and 195 continuous EEG recordings (`task-audiobook`, 63 EEG channels at `1000.0 Hz`, Brain Products).\n## Segmentation and Conversion (13 Source HDF5 Files -> 195 BIDS Runs)\n- **Source HDF5 structure to BIDS runs:** Each of the 13 participants in Zenodo v2.0.0 (`10.5281/zenodo.7775260`) has one HDF5 archive containing EEG data aligned to 15 continuous audiobook stimulus story trials (`StimulusStoryCode`: `AUNP01`\u2013`AUNP08`, `BROP01`\u2013`BROP03`, `FLOP01`\u2013`FLOP04`). During BIDS conversion with MNE-BIDS, each participant's HDF5 container was split along those stimulus-aligned boundaries into 15 separate runs (`run-01` through `run-15`), yielding `13 \u00d7 15 = 195` BIDS BrainVision recordings (`.vhdr`/`.eeg`/`.vmrk`) with stimulus codes recorded in each `*_eeg.json` sidecar (`StimulusStoryCode`).\n- Signal arrays were converted to BrainVision via MNE-BIDS (`0.20.0`) without filtering or re-referencing; concept DOI `10.5281/zenodo.7086167` resolves to the Zenodo record series while this conversion is pinned specifically to Version `2.0.0` (`10.5281/zenodo.7775260`).\n## Citation and contact\nWeissbart, Hugo, Kandylaki, Katerina, & Reichenbach, Tobias. \"EEG Dataset for 'Cortical Tracking of Surprisal during Continuous Speech Comprehension'\" (Zenodo v2.0.0, `https://doi.org/10.5281/zenodo.7775260`). Associated article: Weissbart, H., Kandylaki, K. D., & Reichenbach, T. (2020), *Journal of Cognitive Neuroscience* 32(1):155\u2013166 (`https://doi.org/10.1162/jocn_a_01467`).\nReferences\n----------\nAppelhoff, S., Sanderson, M., Brooks, T., Vliet, M., Quentin, R., Holdgraf, C., Chaumon, M., Mikulan, E., Tavabi, K., H\u00f6chenberger, R., Welke, D., Brunner, C., Rockhill, A., Larson, E., Gramfort, A. and Jas, M. (2019). MNE-BIDS: Organizing electrophysiological data into the BIDS format and facilitating their analysis. Journal of Open Source Software 4: (1896). https://doi.org/10.21105/joss.01896\nPernet, C. R., Appelhoff, S., Gorgolewski, K. J., Flandin, G., Phillips, C., Delorme, A., Oostenveld, R. (2019). EEG-BIDS, an extension to the brain imaging data structure for electroencephalography. Scientific Data, 6, 103. https://doi.org/10.1038/s41597-019-0104-8\n## Licence and ethics status (2026-12-11)\n- **Licence:** `CC-BY-4.0` (matching Zenodo v2.0.0 `10.5281/zenodo.7775260`).\n- **Ethics:** The experimental procedures were approved by the Imperial College Research Ethics Committee. All participating volunteers provided written informed consent prior to the experiment. (Weissbart et al., 2020, Journal of Cognitive Neuroscience, doi:10.1162/jocn_a_01467)\n## At a glance\n- `13` participant(s); `195` EEG recording(s) (`15` story trials per subject); `task-audiobook`; device (sidecar): `Brain Products`; sampling `1000.0 Hz`.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Hugo Weissbart",
+    "Katerina Kandylaki",
+    "Tobias Reichenbach"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001111",
+  "associated_paper_doi": null,
+  "tasks": [
+    "audiobook"
+  ],
+  "sessions": [],
+  "total_files": 195,
+  "size_bytes": 7805324207,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 13,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Tobias Reichenbach",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:07.341217+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 14:21:07"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001111",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001111",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Zenodo v2.0.0 (Weissbart, H., Kandylaki, K., & Reichenbach, T., https://doi.org/10.5281/zenodo.7775260, Version 2.0.0) and Weissbart, H., Kandylaki, K. D., & Reichenbach, T. (2020), \"Cortical Tracking of Surprisal during Continuous Speech Comprehension\", Journal of Cognitive Neuroscience 32(1):155-166 (https://doi.org/10.1162/jocn_a_01467).",
+  "ethics_approvals": [
+    "The experimental procedures were approved by the Imperial College Research Ethics Committee. All participating volunteers provided written informed consent prior to the experiment. (Weissbart et al., 2020, Journal of Cognitive Neuroscience, doi:10.1162/jocn_a_01467)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.7775260",
+    "https://doi.org/10.1162/jocn_a_01467"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.7775260",
+      "Version": "2.0.0",
+      "URL": "https://zenodo.org/records/7775260"
+    }
+  ],
+  "ingestion_fingerprint": "d36681efba9a83db02a4b7a37649d0173e27dd7705738ac5935af9f6eb235a15"
+}

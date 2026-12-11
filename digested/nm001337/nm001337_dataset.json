@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm001337",
+  "name": "Theta and alpha power across fast and slow timescales in cognitive control",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001337-blue)](https://doi.org/10.82901/nemar.nm001337)\n# Theta and alpha power across fast and slow timescales in cognitive control\n## What this dataset is\nBIDS (raw) EEG dataset: Theta and alpha power across fast and slow timescales in cognitive control. This deposit contains 30 participant(s); 30 EEG recording(s); task(s): stimulusactionlearning. Source record: https://zenodo.org/records/4659714.\nThis dataset contains the raw EEG data collected in a study investigating the neural signatures of extensive training. Specifically, 30 subjects performed a simple stimulus-action association task in which they learned to respond with one out of two key presses to a stimulus presented on screen. In each block, four different stimuli were presented, meaning that half of the stimuli was associated with a right response (press 'j') and the other half was associated with a left response (press 'f'). To investigate distinct timescale, stimuli repeated both within experimental blocks (each stimulus 8 times), and one set of stimuli repeated across experimental blocks (8/16 blocks contained the same four stimuli). This dataset contains the raw EEG data collected using a BioSemi 64 channel setup. Also, six external electrodes were used to measure eye activity (left and right mastoid; lateral canthi of both eyes; above and below left eye). The electrodes were placed using the 10-20 system, and this system contained a posterior CMS-DLR electrode combination. The SUBID.npy files contain the behavioral data of the experiment phase (512 trials; i.e. exercise phase data is not included). The SUBI\nThis BIDS dataset contains 30 recordings (30 BDF) from 30 subject labels, 33.1 h of data in total (measured from the file headers).\n## Citation and contact\nHuycke, Pieter, Verbeke, Pieter, Boehler, Carsten Nico, Verguts, Tom. \"Theta and alpha power across fast and slow timescales in cognitive control\". https://zenodo.org/records/4659714. This deposit packages that release into BIDS format.\n## Source\nUpstream record: Theta and alpha power across fast and slow timescales in cognitive control, https://doi.org/10.5281/zenodo.4659714 (version 1.0.0, CC-BY-4.0), retrieved 2026-12-06.\nAssociated publication: https://doi.org/10.1111/ejn.15320\n## What was converted\n- Every EEG/physiological recording in BDF format found in the upstream record, one BIDS recording per upstream file. Subject, session, task, run and acquisition labels come from a mapping of the upstream recording files written by reading the upstream record, its documentation files and its publication (the basis of each file's labels is quoted in the mapping, which is not part of this deposit).\n- EDF/BDF files are copied unmodified (no filtering, resampling or channel removal); only the header date, patient and recording fields were anonymised.\n- The file names of this upstream record do not carry subject or task labels. Subject, session, task, run and acquisition labels were assigned file by file by reading the upstream record, its documentation files and its publication; 30 subject labels result.\n## What was left out\nFiles of the upstream record that are not recordings are not part of this deposit: 31 .npy file(s); 1 .csv file(s). See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars with original recordings packaged into BIDS. Sidecar sampling frequency: 1024.0 Hz.\n## Licence and ethics status (2026-12-06)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The experimental procedure was approved by the Ghent University Ethical committee (Faculty of Psychology and Educational Sciences).\n## At a glance\n- 30 participant(s); 30 EEG recording(s); task(s): stimulusactionlearning; device (sidecar): Biosemi; sampling 1024.0 Hz (raw recordings packaged into BIDS; details in Conversion above).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Huycke, Pieter",
+    "Verbeke, Pieter",
+    "Boehler, Carsten Nico",
+    "Verguts, Tom"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001337",
+  "associated_paper_doi": null,
+  "tasks": [
+    "stimulusactionlearning"
+  ],
+  "sessions": [],
+  "total_files": 30,
+  "size_bytes": 26693613708,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Verguts, Tom",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:26.976897+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 14:14:13"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001337",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001337",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The experimental procedure was approved by the Ghent University Ethical committee (Faculty of Psychology and Educational Sciences)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1111/ejn.15320",
+    "https://zenodo.org/records/4659714",
+    "https://doi.org/10.1101/2020.08.21.259341",
+    "https://doi.org/10.1111/ejn.15320/v1/decision1",
+    "https://doi.org/10.1111/ejn.15320/v2/decision1",
+    "https://doi.org/10.1111/ejn.15320/v2/response1",
+    "https://doi.org/10.37473/fic/10.1111/ejn.15320",
+    "https://doi.org/10.5281/zenodo.4659713"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.4659714",
+      "URL": "https://zenodo.org/records/4659714",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "a84d3bf4307f7d2e9fac561817a39a28c1b90489386cf91b5215a322e81d95af"
+}

@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm001240",
+  "name": "Harnessing New Frontiers in Art Therapy: An Interactive Installation Integrating EEG, VR, and AIGC for the Alleviation of Negative Emotions",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001240-blue)](https://doi.org/10.82901/nemar.nm001240)\n# Harnessing New Frontiers in Art Therapy: An Interactive Installation Integrating EEG, VR, and AIGC for the Alleviation of Negative Emotions\n## What this dataset is\nBIDS (raw) EEG dataset: Harnessing New Frontiers in Art Therapy: An Interactive Installation Integrating EEG, VR, and AIGC for the Alleviation of Negative Emotions. This deposit contains 30 participant(s); 180 EEG recording(s); task(s): post, postdone, pre, predone. Source record: https://www.scidb.cn/detail?dataSetId=3a8d8eed07fc4494ab89d201059314f3.\nThis set of data is mainly divided into two parts. One part is the data that measured the subjects before and after the experiment using the PANAS scale. The other part is the data that measured the subjects before and after the experiment using the EEG equipment. SPSS was used for data analysis.\nThis BIDS dataset contains 180 recordings (60 EDF, 120 EEGLAB) from 30 subject labels, 8.1 h of data in total (measured from the file headers).\n## Citation and contact\nChenghong, Cen, Kang, Li, Jing, Xu, Guanghui, Huang, Tan, Jiang. \"Harnessing New Frontiers in Art Therapy: An Interactive Installation Integrating EEG, VR, and AIGC for the Alleviation of Negative Emotions\". https://www.scidb.cn/detail?dataSetId=3a8d8eed07fc4494ab89d201059314f3. This deposit is a BIDS conversion of that release (EEGLAB signals rewritten as float32 BrainVision, see below).\n## Source\nUpstream record: Harnessing New Frontiers in Art Therapy: An Interactive Installation Integrating EEG, VR, and AIGC for the Alleviation of Negative Emotions, https://doi.org/10.57760/sciencedb.08758 (version 1, CC-BY-4.0), retrieved 2026-12-06.\nAssociated publication: https://doi.org/10.3389/fpsyg.2025.1665506\nParticipant count: the upstream record's description states no participant count (its other files or its paper may); the 30 subject labels come from the upstream file and folder names, and no mapping of labels to participants was added or inferred.\n## What was converted\n- Every EEG/physiological recording in EDF, EEGLAB format found in the upstream record, one BIDS recording per upstream file. Subject, session, task and run labels come from the upstream file and folder names.\n- EDF/BDF files are copied unmodified (no filtering, resampling or channel removal); only the header date, patient and recording fields were anonymised.\n- The source recordings were EEGLAB `.set` files (120 converted). NEMAR does not distribute MATLAB containers, so each was rewritten as BrainVision (`.vhdr/.vmrk/.eeg`, IEEE float32) with MNE-Python and pybv. Sample values agree with the source to float32 precision (largest relative difference 6.0e-08) and the 0 event markers inside the recorded samples were preserved (60 marker(s) positioned beyond the last recorded sample cannot be stored in BrainVision and are omitted from the `.vmrk`).\n## What was left out\nFiles of the upstream record that are not recordings are not part of this deposit: 120 .set file(s); 8 .(no extension) file(s); 2 .xlsx file(s); 1 .sav file(s); 1 .m file(s). See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars with signal values preserved (EEGLAB sources to float32 precision). Sidecar sampling frequency: 128.0 Hz.\n## Licence and ethics status (2026-12-06)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json (from Chenghong et al., Frontiers in Psychology 2025, doi:10.3389/fpsyg.2025.1665506): Approved by Research Ethics Committee (REC), University of Macau (PMC12702737, doi:10.3389/fpsyg.2025.1665506; written informed consent was waived per institutional and national legislation).\n## At a glance\n- 30 participant(s); 180 EEG recording(s); task(s): post, postdone, pre, predone; device (sidecar): n/a; sampling 128.0 Hz (signal values preserved, EEGLAB sources to float32 precision; details in Conversion above).\n## Ethics\nFrom Chenghong et al. (2025, Frontiers in Psychology, doi:10.3389/fpsyg.2025.1665506): The studies involving humans were approved by Research Ethics Committee (REC), University of Macau. The studies were conducted in accordance with the local legislation and institutional requirements. Written informed consent for participation was not required from the participants or the participants' legal guardians/next of kin in accordance with the national legislation and the institutional requirements.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Chenghong, Cen",
+    "Kang, Li",
+    "Jing, Xu",
+    "Guanghui, Huang",
+    "Tan, Jiang"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001240",
+  "associated_paper_doi": null,
+  "tasks": [
+    "post",
+    "postdone",
+    "pre",
+    "predone"
+  ],
+  "sessions": [],
+  "total_files": 180,
+  "size_bytes": 623865270,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Tan, Jiang",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:14.222297+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 15:01:54"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001240",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001240",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The studies involving humans were approved by Research Ethics Committee (REC), University of Macau. The studies were conducted in accordance with the local legislation and institutional requirements. Written informed consent for participation was not required from the participants or the participants' legal guardians/next of kin in accordance with the national legislation and the institutional requirements."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3389/fpsyg.2025.1665506",
+    "https://www.scidb.cn/detail?dataSetId=3a8d8eed07fc4494ab89d201059314f3",
+    "https://doi.org/10.57760/sciencedb.08758"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.57760/sciencedb.08758",
+      "URL": "https://www.scidb.cn/detail?dataSetId=3a8d8eed07fc4494ab89d201059314f3",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "9517342a5c56b59ff84ec436a2f888015274c30315b3a5635c90a58f7872ec75"
+}

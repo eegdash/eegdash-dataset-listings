@@ -1,0 +1,90 @@
+{
+  "dataset_id": "nm001345",
+  "name": "A simultaneous electroencephalography, electrocardiography, and RGB video dataset of yoga practicioners during concentration and mind wandering tasks (volume 7)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001345-blue)](https://doi.org/10.82901/nemar.nm001345)\n# A simultaneous electroencephalography, electrocardiography, and RGB video dataset of yoga practicioners during concentration and mind wandering tasks (volume 7)\n## What this dataset is\nBIDS (raw) EEG dataset: A simultaneous electroencephalography, electrocardiography, and RGB video dataset of yoga practicioners during concentration and mind wandering tasks (volume 7). This deposit contains 2 participant(s); 4 EEG recording(s); task(s): rec001, rec002, rec003. Source record: https://zenodo.org/doi/10.5281/zenodo.15438513.\nThis BIDS dataset contains 4 recordings (4 BrainVision) from 2 subject labels, 3.1 h of data in total (measured from the file headers).\n## Citation and contact\nKashevnik, Alexey, Glekler, Eduard, Nekrasova, Elena, Brak, Ivan, Shoshina, Irina. \"A simultaneous electroencephalography, electrocardiography, and RGB video dataset of yoga practicioners during concentration and mind wandering tasks (volume 7)\". https://zenodo.org/doi/10.5281/zenodo.15438513. This deposit packages that release into BIDS format.\n## Source\nUpstream record: A simultaneous electroencephalography, electrocardiography, and RGB video dataset of yoga practicioners during concentration and mind wandering tasks (volume 7), https://doi.org/10.5281/zenodo.15438513 (version 1, CC-BY-4.0)\nAssociated data descriptor publication: https://doi.org/10.1038/s41597-026-07209-z (Kashevnik et al., Scientific Data 13:850, 2026), retrieved 2026-12-06.\nParticipant count: this Zenodo release (volume 7) contains 2 of the 49 participants from the full study described in Kashevnik et al. (Scientific Data 2026, doi:10.1038/s41597-026-07209-z); each subject directory maps 1:1 to a participant in volume 7.\n## What was converted\n- Every EEG/physiological recording in BrainVision format found in the upstream record, one BIDS recording per upstream file. Subject, session, task and run labels come from the upstream file and folder names.\n- BrainVision files (header, marker and data file) are copied apart from file renaming and the references between the three files (anonymisation edits, if any were made, are listed below); the markers are also listed in `events.tsv`.\n- Anonymisation edit in BrainVision marker files: the acquisition date/time field of the `New Segment` marker is set to `19000101000000000000` in 4 of the 4 .vmrk files (the NEMAR identifier sanitiser replaces the recording date); marker positions, types and descriptions are unchanged.\n## What was left out\nFiles of the upstream record that are not recordings are not part of this deposit: everything in the 1 upstream archive(s) other than the recording files. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\nIn 8 BrainVision header/marker file(s) the upstream record names a data or marker file that is not in the deposit (the files carry a different name); the text reference was pointed at the file of the same name stem. No signal byte was changed.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars with original recordings packaged into BIDS. Sidecar sampling frequency: 2048.0 Hz.\n## Licence and ethics status (2026-12-06)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json (from Kashevnik et al., Scientific Data 2026, doi:10.1038/s41597-026-07209-z): Approved by the St. Petersburg Federal Research Center of the Russian Academy of Sciences ethics committee (protocol 7 from 26.06.2025), with informed consent for participation and anonymized open data sharing obtained from each participant.\n## At a glance\n- 2 participant(s); 4 EEG recording(s); task(s): rec001, rec002, rec003; device (sidecar): Brain Products; sampling 2048.0 Hz (raw recordings packaged into BIDS; details in Conversion above).\n## Ethics\nFrom Kashevnik et al. (2026, Scientific Data 13:850, doi:10.1038/s41597-026-07209-z): The St. Petersburg Federal Research Center of the Russian Academy of Sciences ethics committee provided ethical approval for the experiments and data capturing, including confirmation that informed consent for participation and data sharing was obtained from each participant (protocol 7 from 26.06.2025).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Kashevnik, Alexey",
+    "Glekler, Eduard",
+    "Nekrasova, Elena",
+    "Brak, Ivan",
+    "Shoshina, Irina"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001345",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rec001",
+    "rec002",
+    "rec003"
+  ],
+  "sessions": [],
+  "total_files": 4,
+  "size_bytes": 5959940703,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 2,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Shoshina, Irina",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:29.236310+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 15:00:02"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001345",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001345",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The St. Petersburg Federal Research Center of the Russian Academy of Sciences ethics committee provided ethical approval for acquiring the experiments and data capturing, including confirmation that informed consent for participation and data sharing was obtained from each participant (protocol 7 from 26.06.2025; Kashevnik et al., Scientific Data 13:850, 2026, doi:10.1038/s41597-026-07209-z)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-026-07209-z",
+    "https://zenodo.org/doi/10.5281/zenodo.15438513"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.15438513",
+      "URL": "https://zenodo.org/records/15438513",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "d5af2f9ce52f4ab79b751e4f89fbfe6b74a1b761ed11f33d1ddd5d848d08074e"
+}

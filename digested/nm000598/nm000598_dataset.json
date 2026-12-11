@@ -1,0 +1,103 @@
+{
+  "dataset_id": "nm000598",
+  "name": "Memory related processing is the primary driver of human hippocampal theta oscillations",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000598-blue)](https://doi.org/10.82901/nemar.nm000598)\n# Memory related processing is the primary driver of human hippocampal theta oscillations\n## What this dataset is\nBIDS (derivative) iEEG dataset: Memory related processing is the primary driver of human hippocampal theta oscillations. This deposit contains 11 participant(s); 14 session label(s); 70 iEEG recording(s); task(s): crosshair, navigation, practice, simulation, storefront. Source record: https://zenodo.org/records/8058006.\nNEMAR BIDS release of Zenodo record 10.5281/zenodo.8058006. The record is openly released under CC-BY-4.0 (\"Creative Commons Attribution 4.0 International\").\n## THESE ARE PREPROCESSED TRIALS, NOT CONTINUOUS RECORDINGS\nThe release holds trial-level iEEG of hippocampal contacts only, after the authors' initial preprocessing and downsampling to\n250 Hz. Every trial includes a 2 s (500 sample) buffer at both ends (record text: \"all trial level iEEG data contains a 2\nsecond (500 sample) buffer flanking both ends\"). Each run here is one condition of one participant: its trials concatenated in\nrelease order, so the run is discontinuous at every trial boundary (`RecordingType` = epoched). Do not analyse a run as a\ncontinuous signal.\n## Source and licence\n- Zenodo: Sarah Seger, Brad C Lega, Arne D Ekstrom, \"Memory related processing is the primary driver of human hippocampal theta\n  oscillations\" (2023), doi:10.5281/zenodo.8058006. Licence stated by the record: \"Creative Commons Attribution 4.0 International\"\n  (CC-BY-4.0).\n- Paper: Seger SE, Kriegel JLS, Lega BC, Ekstrom AD, \"Memory-related processing is the primary driver of human hippocampal\n  theta oscillations\", Neuron (2023), doi:10.1016/j.neuron.2023.06.015.\n## Contents\n- 11 participants (`sub-<NN>` = release `subject_ID`), 87 hippocampal contacts in total, 70 runs.\n- Sessions: `ses-env1` / `ses-env2` = release `env_version` (paradigm version: two versions of the virtual town); a participant\n  whose contacts appear under both versions has two sessions (14 sessions in total). Within a session\n  all contacts share the same trials (checked: trial lengths, time vectors and trial_info identical across contacts).\n- Tasks: `navigation` and `simulation` (navigation-and-mental-simulation block: navigate a route between two stores of a\n  virtual town, then mentally simulate it), `practice` (practice navigation), `storefront` and `crosshair` (presentation trials).\n- Signal: 9.4409 h of trial signal in total, counted once per session (all channels share the time base), of which\n  7.5253 h without the 2 s buffers.\n- Values: runs whose release trials are all integers (int16 class, or another class holding only int16-range integers) are\n  written as BrainVision INT_16 with exactly the release values; runs with non-integer release values (float64 trials in some\n  files) are written as float32 (code/conversion_report.json gives the release classes per run and the number of values that\n  are not exactly float32-representable; the exact release values stay in sourcedata/). Every run is read back and compared. Units, the\n  reference and the preprocessing filters are not stated in the record (`n/a`); see the paper. `PowerLineFrequency` 60 (US site).\n- `events.tsv`: per trial a `trial` row (whole trial incl. buffers) and a `trial_time_zero` row at the sample where the release\n  time vector `*_tVect` (ms) is 0, with the release `trial_info` fields (start_store, end_store, speed, trial, catch) where given.\n- Channels: `E<elec_ID>`; channels.tsv `description` gives the release anatomical label and hemisphere. No coordinates are in the\n  release (electrodes.tsv x, y, z = n/a).\n- `sourcedata/zenodo-8058006/`: all 87 release electrode files (MAT text-header creation day set to 01; data bytes\n  identical), including the navigation positions (`nav_position`) that are not written as iEEG.\n## Notes on the values\n- Participant 1's channels have a median standard deviation of 770-970 against 55-210 in the other participants (values as released, units not stated); the release gives no reason. Treat its scale separately.\n- The paper reports 12 iEEG participants (7 males, 5 females); the release contains 11 `subject_ID` values and does not say why one is absent.\n## Ethics\nThe paper (Seger et al., Neuron 2023; author manuscript PMC10685603) states: \"Each participants provided written informed consent to participants in the study, which was approved by the University of Texas Southwestern Medical Center Institutional Review Board.\" The same sentence, as printed (including its typos), is recorded in `EthicsApprovals`.\n## Preprocessing in the source versus the NEMAR conversion\nDone before release by the data authors (Seger, Lega and Ekstrom 2023; Zenodo record 8058006). The paper states that the iEEG was recorded with a Nihon Kohden EEG-1200 clinical system, sampled at 1000 Hz and referenced to a common intracranial contact. The record states that the recordings \"underwent the initial preprocessing steps as described in the paper and were subsequently downsampled to 250Hz for the purpose of this dataset\", and that every trial carries a 2 s (500 sample) buffer at both ends. Only hippocampal contacts are released. These steps are part of the source files and cannot be undone or inspected here.\nDone by the NEMAR conversion (`code/dep1023e_conv.py`): the trials of each participant and condition were concatenated in release order into one run, all contacts of a participant were written as channels of one BrainVision file, and BIDS file names, sidecars and events were created. Runs whose release values are integers (5 runs) are stored as INT_16 and runs whose release values are float64 (65 runs) as float32; every value is exactly representable in the stored type, and each run was read back and compared with the release values. Nothing was filtered, resampled, re-referenced or rescaled: the 250 Hz in the sidecars is the source's rate.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Sarah Seger",
+    "Brad C Lega",
+    "Arne D Ekstrom"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000598",
+  "associated_paper_doi": null,
+  "tasks": [
+    "crosshair",
+    "navigation",
+    "practice",
+    "simulation",
+    "storefront"
+  ],
+  "sessions": [
+    "env1",
+    "env2"
+  ],
+  "total_files": 70,
+  "size_bytes": 733001996,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 11,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Arne D Ekstrom",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:05.295420+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 14:13:25"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000598",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000598",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the Zenodo record doi:10.5281/zenodo.8058006 (Seger S, Lega BC, Ekstrom AD, 2023) and the paper Seger SE, Kriegel JLS, Lega BC, Ekstrom AD, 'Memory-related processing is the primary driver of human hippocampal theta oscillations', Neuron 2023, doi:10.1016/j.neuron.2023.06.015.",
+  "ethics_approvals": [
+    "Each participants provided written informed consent to participants in the study, which was approved by the University of Texas Southwestern Medical Center Institutional Review Board."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.8058006",
+    "https://doi.org/10.1016/j.neuron.2023.06.015"
+  ],
+  "generated_by": [
+    {
+      "Name": "Authors' preprocessing (Seger et al. 2023)",
+      "Description": "Initial preprocessing as described in the paper, then downsampled to 250 Hz and cut into trials with a 2 s (500 sample) buffer at both ends; hippocampal contacts only (record text)."
+    },
+    {
+      "Name": "dep1023e_conv.py",
+      "Description": "Trials concatenated per (participant, condition), all contacts of a participant as channels of one BrainVision file (INT_16 for 5 runs whose release values are int16, float32 for 65 runs whose release values are float64; every value exactly representable, read back and compared); release files in sourcedata/. Code in code/."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.8058006",
+      "URL": "https://zenodo.org/records/8058006",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "a6b71fb1c36106da0509adf1f9d2d5a797165d013e7f95c0414555413491fb25"
+}

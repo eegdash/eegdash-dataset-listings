@@ -1,0 +1,86 @@
+{
+  "dataset_id": "nm001304",
+  "name": "Cross-modal Distractor-Induced Deafness (Distractor-evoked ERPs)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001304-blue)](https://doi.org/10.82901/nemar.nm001304)\n# Cross-modal Distractor-Induced Deafness (Distractor-evoked ERPs)\n## Overview\nThis BIDS dataset (`DatasetType = \"raw\"`) contains all `26` raw continuous scalp EEG recordings (`21.9340 hours` total at `500 Hz`) from the cross-modal distractor-induced deafness (DID) event-related potential (ERP) study by Hanke & Niedeggen (2026, *Brain and Cognition*, `10.1016/j.bandc.2026.106458`), converted from the version-pinned Mendeley Data release (`10.17632/33swrjzp5g.1`, Version `1`, `CC-BY-4.0`).\nParticipants performed a rapid serial auditory/visual presentation (RSAP/RSVP) task in which a visual cue signaled the onset of an auditory target embedded in a stream of `0`, `1`, `3\u20134`, or `5\u20136` preceding auditory distractors at a `0 ms` or `300 ms` cue\u2013target stimulus-onset asynchrony (SOA).\n## Source Provenance, Cohort Reconciliation (`41` Recruited -> `26` Deposited), and Scope\n- **Upstream dataset release (exact version converted)**: Hanke, Sophie (2026). *Cross-modal Distractor-Induced Deafness (Distractor-evoked ERPs)*. Mendeley Data, Version `1` (issued `2026-02-04`), `CC-BY-4.0`, `https://doi.org/10.17632/33swrjzp5g.1`.\n- **Companion publication**: Hanke, S., & Niedeggen, M. (2026). *Auditory distractor processing under concurrent visual cueing: ERP correlates of cross-modal distractor-induced deafness.* *Brain and Cognition*, 197, 106458 (`https://doi.org/10.1016/j.bandc.2026.106458`). Both Section 2 (*Methods*) and the *Data availability* statement of Hanke & Niedeggen (2026) explicitly cite `https://doi.org/10.17632/33swrjzp5g.1`.\n- **Cohort and recording reconciliation (`N = 26` recordings across `sub-05`..`sub-49`)**:\n  - In Hanke & Niedeggen (2026, Section 2.1 *Participants*), `41` individuals recruited at Freie Universit\u00e4t Berlin took part in the experiment, and `15` datasets were excluded under pre-specified screening criteria (`2` for `< 60%` target-detection accuracy in the zero-distractor condition, `8` for `> 50%` false-alarm rate in the single-distractor condition, and `5` for excessive electrophysiological artifacts leaving `< 10` artifact-free trials in at least one condition), yielding a final analyzed cohort of **`26` participants** (`21` women; `19\u201340` years old; `M_age = 23.27`, `SD = 4.53`).\n  - Matching Section 2.1, the upstream Mendeley Data v1 archive (`ReadMe_Raw Data.txt`: *\"Contains the EEG raw data of the 26 participants included in the final sample in CNT data format\"*) deposits `26` raw Neuroscan `.cnt` files with non-contiguous numeric participant codes reflecting the `15` excluded screening sessions: `05`, `06`, `07`, `08`, `09`, `11`, `14`, `17`, `19`, `20`, `21`, `24`, `26`, `28`, `30`, `33`, `34`, `36`, `38`, `39`, `41`, `42`, `43`, `46`, `47`, `49` (`05.cnt` through `49.cnt`).\n  - **Converted vs. omitted files**: All `26` raw `.cnt` recordings (`sub-05` through `sub-49`, `task-crossmodaldid`, `21.9340 hours`) are converted to BIDS BrainVision format and paired with the `26` trial-condition marker files from `EEG Marker.zip` (`trav_<id>.txt`). Upstream PsychoPy experiment scripts/binaries (`main.py`, `bitmapplayer.py`, `misc.py`, `parameters.py`, `*.pyc`, `env.bat`, `inpout32.dll`, `preloader.zip`), German instruction slides/screenshots (`Instruktion_Exp1_2_Target_Visuell.pptx`, `*.PNG`/`*.png`), stimulus archives (`Stimuli.zip`), and behavioral/aggregated ERP tables (`Behavioral Data.xlsx`, `Behavioral Data.zip`, `Trial Lists.zip`, `dis_180_280.txt`, `dis_300_380.txt`) remain at `https://doi.org/10.17632/33swrjzp5g.1` and are not duplicated in this BIDS electrophysiological repository.\n## Acquisition and Conversion Details\n- **Amplifier and montage**: `40`-channel Compumedics Neuroscan `NuAmps` amplifier (`Acquire v4.3`) sampled at `500 Hz` (`0.1\u2013100 Hz` recording bandpass): `29` active Ag/AgCl scalp electrodes in an equidistant `10\u201320` cap (`EASYCAP`) plus linked earlobe references (`A1`, `A2`; `31` `EEG` channels in `*_channels.tsv`), `4` bipolar EOG electrodes (`HEOL`, `HEOR`, `VEOU`, `VEOO` typed `EOG`), and `5` unused/ground ports (`open`, `Ground`, `38`, `39`, `40` typed `MISC`), with ground at `FCz`.\n- **Format conversion**: Original 16-bit Neuroscan `.cnt` recordings were calibrated to microvolts using each channel's `.cnt` header baseline, sensitivity, and calibration factor (`(raw - baseline) * (sensitivity * calib / 204.8)`) and written to 32-bit IEEE float BIDS BrainVision (`IEEE_FLOAT_32`, `.vhdr`/`.vmrk`/`.eeg`) with acquisition dates scrubbed.\n- **Event markers**: Hardware triggers from each `.cnt` event table (`18,719` events total across `26` recordings) were matched 1-to-1 against upstream `EEG Marker.zip` (`trav_<id>.txt`) condition codes (`Event 1`\u2013`Event 16` \u00d7 `t1` trial onset / `t2` probe or final distractor / `t3` visual cue onset for `25/26` recordings; `sub-19` has `719` hardware triggers vs. `720` marker lines and retains raw `stim_1` trigger codes as documented in `events.json`).\n## Ethics and Informed Consent\nVerbatim from Hanke & Niedeggen (2026, *Brain and Cognition*, `10.1016/j.bandc.2026.106458`, Section 2.1 *Participants*):\n- **Ethics Approval**:\n  > \"The study protocol was approved in advance by the local ethics committee of Freie Universit\u00e4t Berlin (027/2019).\"\n- **Informed Consent**:\n  > \"A total of 41 individuals took part in the study and provided written informed consent before participation.\"\n## Derivatives\nAutomated signal-quality summaries generated by `NeuralReport` are provided in `derivatives/neuralreport/` (`summary.json`, `report.html`, `dataset_description.json`, `README.md`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Sophie Hanke"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001304",
+  "associated_paper_doi": null,
+  "tasks": [
+    "crossmodaldid"
+  ],
+  "sessions": [],
+  "total_files": 26,
+  "size_bytes": 6317747596,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 26,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Sophie Hanke",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:21.674699+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 04:15:09"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001304",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001304",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Original raw Compumedics Neuroscan NuAmps EEG recordings deposited by Sophie Hanke on Mendeley Data (doi:10.17632/33swrjzp5g.1, Version 1, 2026, CC-BY-4.0) accompanying Hanke & Niedeggen (2026), Brain and Cognition, 197, 106458 (doi:10.1016/j.bandc.2026.106458).",
+  "how_to_acknowledge": "Please cite the Mendeley Data release (Hanke, S., 2026, 'Cross-modal Distractor-Induced Deafness (Distractor-evoked ERPs)', Mendeley Data, Version 1, https://doi.org/10.17632/33swrjzp5g.1) and the companion article: Hanke, S., & Niedeggen, M. (2026). Auditory distractor processing under concurrent visual cueing: ERP correlates of cross-modal distractor-induced deafness. Brain and Cognition, 197, 106458. https://doi.org/10.1016/j.bandc.2026.106458.",
+  "ethics_approvals": [
+    "The study protocol was approved in advance by the local ethics committee of Freie Universit\u00e4t Berlin (027/2019)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17632/33swrjzp5g.1",
+    "https://doi.org/10.1016/j.bandc.2026.106458"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/33swrjzp5g.1",
+      "URL": "https://doi.org/10.17632/33swrjzp5g.1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "7a1453af04ef4bb04199cd197c251c399948f92922de81db65693059e52d249e"
+}

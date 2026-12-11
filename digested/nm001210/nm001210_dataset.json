@@ -1,0 +1,91 @@
+{
+  "dataset_id": "nm001210",
+  "name": "Towards a 384-channel magnetoencephalography system based on optically pumped magnetometers",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001210-blue)](https://doi.org/10.82901/nemar.nm001210)\n# Towards a 384-channel magnetoencephalography system based on optically pumped magnetometers\n## What this dataset is\nBIDS (raw) MEG dataset: Towards a 384-channel magnetoencephalography system based on optically pumped magnetometers. This deposit contains 1 participant(s); 5 session label(s); 10 MEG recording(s); task(s): circles, dogday. Source record: https://zenodo.org/records/17807938.\n\ufeffReferences\n----------\nAppelhoff, S., Sanderson, M., Brooks, T., Vliet, M., Quentin, R., Holdgraf, C., Chaumon, M., Mikulan, E., Tavabi, K., H\u00f6chenberger, R., Welke, D., Brunner, C., Rockhill, A., Larson, E., Gramfort, A. and Jas, M. (2019). MNE-BIDS: Organizing electrophysiological data into the BIDS format and facilitating their analysis. Journal of Open Source Software 4: (1896). https://doi.org/10.21105/joss.01896\nNiso, G., Gorgolewski, K. J., Bock, E., Brooks, T. L., Flandin, G., Gramfort, A., Henson, R. N., Jas, M., Litvak, V., Moreau, J., Oostenveld, R., Schoffelen, J., Tadel, F., Wexler, J., Baillet, S. (2018). MEG-BIDS, the brain imaging data structure extended to magnetoencephalography. Scientific Data, 5, 180110. https://doi.org/10.1038/sdata.2018.110\n## Files left out\n8 auxiliary FIF file(s) of the upstream deposit that are not BIDS recordings (for example event or transform files with names ending in -eve.fif) are not part of this release.\n## Citation and contact\nSchofield, Holly. \"Towards a 384-channel magnetoencephalography system based on optically pumped magnetometers\". https://zenodo.org/records/17807938. This deposit is a BIDS conversion of that release (10 OPM-MEG FIF recordings across 5 sessions for 1 participant; headers verified anonymized via MNE-Python `read_raw_fif(..., preload=False)`).\n## Conversion\nPackaged as BIDS MEG (`DatasetType`: `raw`) with BIDS sidecars; recordings are stored in raw FIFF (`.fif`) format with all header identifiers verified anonymized. Sidecar sampling frequency: 375.0 Hz.\n## Licence and ethics status (2026-12-06)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The participant provided written informed consent prior to taking part, and all experiments were approved by the University of Nottingham School of Medicine and Health Sciences Research Ethics Committee. (europepmc:PMC12723407 (doi:10.1162/imag.a.1042)).\n## At a glance\n- 1 participant(s); 5 session(s); 10 MEG recording(s); task(s): circles, dogday; device (sidecar): Elekta; sampling 375.0 Hz (raw OPM-MEG `.fif` recordings, headers verified anonymized; TRIG channel units normalized to n/a in channels.tsv).",
+  "recording_modality": [
+    "meg"
+  ],
+  "datatypes": [
+    "meg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.7.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Schofield, Holly"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001210",
+  "associated_paper_doi": null,
+  "tasks": [
+    "circles",
+    "dogday"
+  ],
+  "sessions": [
+    "001",
+    "002",
+    "003",
+    "004",
+    "005"
+  ],
+  "total_files": 10,
+  "size_bytes": 4235881623,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Schofield, Holly",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:10.021367+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 15:01:00"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001210",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001210",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The participant provided written informed consent prior to taking part, and all experiments were approved by the University of Nottingham School of Medicine and Health Sciences Research Ethics Committee."
+  ],
+  "references_and_links": [
+    "https://zenodo.org/records/17807938",
+    "https://doi.org/10.1162/imag.a.1042"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/17807938",
+      "DOI": "10.5281/zenodo.17807938",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "c8da028279b21f1e429963fe72cd27672355b655036651252e9101a6ae51309b"
+}

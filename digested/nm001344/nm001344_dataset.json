@@ -1,0 +1,100 @@
+{
+  "dataset_id": "nm001344",
+  "name": "MultiModal Vigilance dataset",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001344-blue)](https://doi.org/10.82901/nemar.nm001344)\n# MultiModal Vigilance dataset\nThis NEMAR copy contains the EEG/EOG subset of the MultiModal Vigilance dataset used for the RSVP and SSVEP tasks: raw continuous EEG and EOG of 18 participants in four sessions each (two RSVP, two SSVEP), 144 recordings. The title above is the published title of the source record (Science Data Bank, https://doi.org/10.57760/sciencedb.ai.00010 , version V3).\n## What this dataset is\nRaw continuous EEG and EOG (Neuroscan SynAmps2, 1000 Hz) from 18 healthy adults, each recorded in four sessions on four days while performing long brain-computer interface (BCI) tasks used to study vigilance: two sessions of a rapid serial visual presentation (RSVP) target-image retrieval task and two sessions of a steady-state visual evoked potential (SSVEP) cursor-control task. This dataset holds the EEG and EOG part only. The source record's other modalities (ECG, EDA, PPG, EMG, eye tracking) and its processed data are not included. The recordings are raw: no filtering, re-referencing, resampling or epoching was applied.\n## Source\n- Source title: MultiModal Vigilance dataset\n- Source record: Wei, Wei; Kangning Wang; Qiu, Shuang; Huiguang He (2024). Science Data Bank, version V3, https://doi.org/10.57760/sciencedb.ai.00010 , https://www.scidb.cn/en/detail?dataSetId=270bcdeaab0c48adb8eee700479daafd&version=V3\n- Licence of the source record: Creative Commons Attribution 4.0 International. This dataset is distributed under the same licence (`CC-BY-4.0`).\n- Publication: Wei, W., Wang, K., Qiu, S., & He, H. (2024). A MultiModal Vigilance (MMV) dataset during RSVP and SSVEP brain-computer interface tasks. Scientific Data. https://doi.org/10.1038/s41597-024-03729-8 . Its Data Records section and reference list cite the source record (doi:10.57760/sciencedb.ai.00010).\n## What was converted and what was left out\nThe publication describes the record's four directories (Raw Data, Preprocessed Data, Trial Data, Feature Data), each with one folder per subject and session.\n- Converted: the raw EEG/EOG files of the Raw Data directory (Neuroscan `.cnt`, file mark `eegeog`), one BIDS recording per subject, session and block: 144 recordings. They were converted to BrainVision files (32-bit float samples in \u00b5V, 1000 Hz) without filtering, re-referencing or resampling; identifying header fields were not carried over.\n- Left out: the raw eye-tracking files (`.edf`, file mark `eye`), the raw biosignal files (`.mat`, file mark `bio`: ECG, EDA, PPG, EMG), and the Preprocessed Data, Trial Data and Feature Data directories and the record's code. They remain available in the source record.\n## Participants, sessions and recordings\n- Participants: 18. The publication states that eighteen voluntary participants were recruited; the record holds data for subject-01 to subject-18, labelled `sub-01` to `sub-18` here. `participants.tsv` lists the labels only; per-participant demographics were not included because they could not be checked against a source table. The publication reports for the group: twelve males and six females, ages 24.00 \u00b1 2.54 years, all right-handed.\n- Sessions: `ses-01` to `ses-04`, the four experimental sessions of the source (one per day). Each participant has two RSVP sessions and two SSVEP sessions; which session numbers hold which task differs between participants, as in the source.\n- Runs: `run-01` and `run-02` are the source's blocks 01 and 02: a short calibration block (about 3 to 7 minutes) and, after a 3-minute rest, the long vigilance block (about 113 to 126 minutes for RSVP, 91 to 93 minutes for SSVEP).\n- Recordings: 144 continuous recordings (18 participants x 4 sessions x 2 blocks), 131.26 h in total, measured from the file headers.\n- Task labels: `rsvp` (street-scene images at 10 Hz, about 4% targets containing pedestrians; the participant presses the space bar for targets) and `ssvep` (four flickering targets at 8, 9, 10 and 11 Hz controlling a cursor, decoded online).\n- Events: `events.tsv` lists the trigger codes recorded in the files, with the meanings given in the publication and in `events.json`: 1 target image, 2 non-target image, 3 button press (RSVP), 9 start of each SSVEP trial/segment.\n## Channels\n- RSVP sessions (reference near Cz): 66 channels, 64 typed `EEG` (62 scalp electrodes of the 10-20 system plus the mastoids `M1` and `M2`) and 2 typed `EOG` (`HEO`, `VEO`).\n- SSVEP sessions (reference at the left mastoid M1, which is therefore not stored): 65 channels, 63 typed `EEG` (62 scalp electrodes plus `M2`) and 2 typed `EOG`.\n- The publication describes horizontal and vertical EOG recorded from 4 electrodes; in the files they are stored as the two channels `HEO` and `VEO`. Ground was at AFz.\n## Other content\n- `derivatives/neuralreport/`: an automated signal-quality summary (HTML report and JSON summary) computed by NEMAR from the converted recordings. It is not part of the source record.\n## Ethics\n`EthicsApprovals` quotes the publication (Methods, Participants): \"The experiment was carried out according to the Declaration of Helsinki. The ethical committee of the Institute of Automation, Chinese Academy of Sciences (institution number: EC-20230427-1014) approved this study, approved number: IA21-2203-18. All participants were asked to sign the informed consent before the experiments. These participants were identified only by their aliases \u201csubject-01\u201d through \u201csubject-18\u201d.\"\n## Citation\nPlease cite the source record (Wei, Wang, Qiu & He, 2024, \"MultiModal Vigilance dataset\", Science Data Bank, https://doi.org/10.57760/sciencedb.ai.00010 , version V3) and the publication (https://doi.org/10.1038/s41597-024-03729-8).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Wei Wei",
+    "Kangning Wang",
+    "Shuang Qiu",
+    "Huiguang He"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001344",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rsvp",
+    "ssvep"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04"
+  ],
+  "total_files": 144,
+  "size_bytes": 124098123558,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 18,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Huiguang He",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:29.157568+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 05:07:26"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001344",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001344",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the source record (Wei, Wang, Qiu & He, 2024, 'MultiModal Vigilance dataset', Science Data Bank, doi:10.57760/sciencedb.ai.00010, version V3) and the publication Wei, Wang, Qiu & He (2024), Scientific Data, doi:10.1038/s41597-024-03729-8.",
+  "ethics_approvals": [
+    "The experiment was carried out according to the Declaration of Helsinki. The ethical committee of the Institute of Automation, Chinese Academy of Sciences (institution number: EC-20230427-1014) approved this study, approved number: IA21-2203-18. All participants were asked to sign the informed consent before the experiments. These participants were identified only by their aliases \u201csubject-01\u201d through \u201csubject-18\u201d."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-024-03729-8",
+    "https://doi.org/10.57760/sciencedb.ai.00010"
+  ],
+  "generated_by": [
+    {
+      "Name": "nemar-digestion-framework Neuroscan CNT to BrainVision BIDS-EEG converter",
+      "Description": "Converted all 144 raw 1000 Hz Neuroscan SynAmps2 *_eegeog.cnt recordings from ScienceDB 10.57760/sciencedb.ai.00010 V3 into de-identified IEEE_FLOAT_32 BrainVision BIDS-EEG with Table 5 event definitions."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://www.scidb.cn/en/detail?dataSetId=270bcdeaab0c48adb8eee700479daafd&version=V3",
+      "DOI": "10.57760/sciencedb.ai.00010",
+      "Version": "V3"
+    }
+  ],
+  "ingestion_fingerprint": "b0834b727da8749d9420e4b1e231cdebb1c5856572912ee471bf2f74c98e5257"
+}

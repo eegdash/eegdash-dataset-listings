@@ -1,0 +1,84 @@
+{
+  "dataset_id": "nm001363",
+  "name": "Memory reactivation in slow wave sleep enhances relational learning",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001363-blue)](https://doi.org/10.82901/nemar.nm001363)\n# Memory reactivation in slow wave sleep enhances relational learning\n## What this dataset is\n**Scope of this NEMAR copy:** the title above is the title of the source Zenodo record (https://doi.org/10.5281/zenodo.6973571, version v1, CC-BY-4.0). This copy contains exactly what that record holds: 16 raw overnight sleep EEG recordings (one per participant, BrainVision, 123.38 h). It is not the full study cohort: the associated publication analysed 20 of 30 enrolled participants, and recordings for four of the 20 analysed participants are not in the record (see Participants and recordings).\nRaw EEG (BrainVision, 500 Hz) from 16 healthy volunteers. Each volunteer has one continuous overnight sleep recording in this deposit, made while targeted memory reactivation (TMR) sounds were presented during sleep. The source record describes two stimulation conditions (up-going and down-going slow-oscillation phases) and two sound types (experimental sounds heard before sleep and completely new control sounds); both are coded inside each recording by its stimulus markers, not by separate files. The recordings are raw as deposited: the BIDS conversion did not filter, re-reference, resample or epoch the signals.\n## Source\n- Source title: Memory reactivation in slow wave sleep enhances relational learning\n- Source record: Santamaria, Lorena (2022). Zenodo, version v1, https://doi.org/10.5281/zenodo.6973571 (the versioned record converted here; the record's only creator is Santamaria, Lorena, Cardiff University).\n- Licence of the source record: Creative Commons Attribution 4.0 International (CC-BY-4.0). This dataset is distributed under the same licence (`CC-BY-4.0` in `dataset_description.json` and the `License` field).\n- Publication: Santamaria, L., Kashif, I., McGinley, N., & Lewis, P. A. (2024). Memory reactivation in slow wave sleep enhances relational learning in humans. Communications Biology. https://doi.org/10.1038/s42003-024-05947-7 . The article's Data availability statement names the source record (`Raw data are available at 10.5281/zenodo.6973571`), and the ethics approval quoted below is taken verbatim from that article. An earlier citation to a different article that does not describe this record has been removed in v1.0.2.\n## What was converted and what was left out\nThe source record holds 16 ZIP archives and nothing else. Each archive held one BrainVision recording set (header, marker and data file; 48 files in total).\n- Converted: all 16 BrainVision recording sets, one BIDS recording per set, with BIDS sidecars (`_channels.tsv`, `_eeg.json`, `_events.tsv` and `_events.json` per recording and one `_scans.tsv` per participant). Subject labels are the participant numbers in the upstream BrainVision file names; `participants.tsv` lists those 16 labels only and no demographic data were added.\n- Left out: the 16 ZIP containers themselves. The archives contained no files other than the 48 recording files, so no other source file is omitted. Behavioural, questionnaire and analysis material of the study is not in the source record and is therefore not in this deposit.\n- The BrainVision signal data were not modified. At conversion the files were renamed to BIDS names and the references between header, marker and data file updated accordingly; in 2 header/marker files the upstream record names a data or marker file under a different stem and the text reference was pointed at the file of the same stem in the deposit. In the 16 marker files the date and time of the `New Segment` marker was replaced by `19000101000000000000` and in all 16 headers the free-text `[Comment]` block was emptied (the section header is kept); marker positions, types and descriptions and the channel tables are otherwise unchanged.\n- Relabel in v1.0.2: the BIDS task entity now uses the single label `sleep` for every recording (see Participants and recordings). Only file names and the references to them (`DataFile`/`MarkerFile` in the headers, `DataFile` in the marker files, `TaskName` in the EEG sidecars and the file names in `_scans.tsv`) were updated; the deposited `.eeg` signal files are byte-identical to v1.0.1 under their new names.\n## Participants and recordings\n- This deposit holds 16 participants with one overnight recording each: 16 recordings in total, 123.38 h measured from the file headers (about 5.3 to 9.5 h per recording).\n- The associated publication reports that thirty adults completed the overnight experiment, ten were then eliminated (three for technical problems and seven without enough stable slow-wave sleep for the stimulations) and twenty remained for the main analysis. This deposit holds 16 of the 20 analysed participants. The source record and the publication do not state why recordings for the other four are absent from the record, and no reason is inferred here.\n- Task label `sleep`: the single overnight closed-loop TMR sleep recording for that participant. In v1.0.1 the task entity reproduced the recorder filename suffix of each upstream file, which gave seven different labels for this one recording type. Those suffixes are file counters, not separate tasks, sessions or runs: every participant has exactly one recording and the same suffix occurs for several different participants, so no `run-` or `acq-` entity is used and v1.0.2 uses `task-sleep` alone.\n- Conditions are inside the recordings. The source record states the stimulus coding as: 100-112 up experimental sounds, above 112 up control sounds, 1-12 down experimental sounds and 12-100 down control sounds. `events.tsv` lists the BrainVision markers of each recording as `Stimulus/S<code>` (with `Comment/...` rows for the text markers); codes without a documented meaning in the source are kept as the raw code.\n## Channels\nEach recording has 64 EEG channels at 500 Hz typed `EEG` in the channel sidecars, including the scalp positions and the channels named `L_EMG`, `R_EMG`, `L_EOG_DOWN` and `R_EOG_UP`. Three recordings (`sub-10`, `sub-21` and `sub-27`) have three additional `MISC` channels named `x_dir`, `y_dir` and `z_dir`, 67 channel rows in total; the other 13 recordings have 64 rows. No channel was added, removed or retyped to make the counts agree.\n## Other content\n- `derivatives/neuralreport/`: an automated signal-quality summary (HTML report, JSON summary and README) computed by NEMAR from the converted recordings at v1.0.1. It is not part of the source record. Its counts (16 recordings, 123.38 h) are unchanged by the v1.0.2 relabel; any file names inside the HTML report are the pre-relabel names.\n## Ethics\n`EthicsApprovals` quotes the associated publication verbatim: \"The experiment was approved by the School of Psychology Ethics Committee at Cardiff University.\"\n## Citation\nPlease cite the source record (Santamaria, 2022, \"Memory reactivation in slow wave sleep enhances relational learning\", https://doi.org/10.5281/zenodo.6973571) and the associated publication (Santamaria et al., 2024, https://doi.org/10.1038/s42003-024-05947-7).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Santamaria,Lorena"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001363",
+  "associated_paper_doi": null,
+  "tasks": [
+    "sleep"
+  ],
+  "sessions": [],
+  "total_files": 16,
+  "size_bytes": 34647848258,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 16,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Santamaria,Lorena",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:31.312239+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 06:12:35"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001363",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001363",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the source record (Santamaria, 2022, 'Memory reactivation in slow wave sleep enhances relational learning', Zenodo, doi:10.5281/zenodo.6973571) and the associated publication (Santamaria et al., 2024, Communications Biology, doi:10.1038/s42003-024-05947-7).",
+  "ethics_approvals": [
+    "The experiment was approved by the School of Psychology Ethics Committee at Cardiff University."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s42003-024-05947-7",
+    "https://doi.org/10.5281/zenodo.6973571"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.6973571",
+      "URL": "https://doi.org/10.5281/zenodo.6973571",
+      "Version": "v1"
+    }
+  ],
+  "ingestion_fingerprint": "30570822c1c4d9f99402d8c51d98b6f151eaeaa765b1f13f5893e0fe96d186f4"
+}

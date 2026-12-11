@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001320",
+  "name": "Grammatical category and the neural processing of phrases - EEG data",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001320-blue)](https://doi.org/10.82901/nemar.nm001320)\n# Grammatical category and the neural processing of phrases - EEG data\nThis NEMAR copy contains the 20 raw 32-channel BrainVision EEG recordings (20 participants, one continuous recording per participant, 17.25 h) converted from Zenodo version 3 (https://doi.org/10.5281/zenodo.4385970) of \"Grammatical category and the neural processing of phrases - EEG data\"; the record's 5 companion text files remain in the Zenodo release.\n## What this dataset is\nRaw scalp EEG (BrainAmp DC, 32 channels, 1000 Hz, BrainVision) from 20 right-handed native English speakers who listened to isochronous streams of monosyllabic words (320 ms per word) built from two-word sequences of four conditions (adjective-noun, adjective-verb, mixed phrase, random) plus two filler conditions, with an attention question after each stream. One continuous recording per participant (`task-phrasetracking`). EEG only: the record's text files are not included. The recordings are raw: no filtering, re-referencing, resampling or epoching was applied.\n## Source\n- Source title: Grammatical category and the neural processing of phrases - EEG data\n- Source record: Burroughs, Amelia; Kazanina, Nina; Houghton, Conor (2020). Zenodo, version 3, https://doi.org/10.5281/zenodo.4385970 (published 2020-09-30; the newest of the record's three versions, concept DOI 10.5281/zenodo.4019709).\n- Licence of the source record: Creative Commons Attribution 4.0 International. This dataset is distributed under the same licence (`CC-BY-4.0`).\n- Publication: Burroughs, A., Kazanina, N., & Houghton, C. (2021). Grammatical category and the neural processing of phrases. Scientific Reports, 11, 2446. https://doi.org/10.1038/s41598-021-81901-5 . Its data availability statement cites the record's concept DOI 10.5281/zenodo.4019709, and the record's description names the article. Preprint: https://doi.org/10.1101/2020.12.22.423994 .\n## What was converted and what was left out\n- Converted: the 20 BrainVision recordings of the record (participants P1 to P20; header, marker and data file each), one BIDS recording per participant. The source file names also carry the recording date; the dates are not used. In 4 headers or marker files the source refers to a data or marker file under a different name; that reference was pointed at the file of the same name stem.\n- Left out: the record's 5 text files (`markers.README`, `file_list.README`, `file_list.txt`, `file_list_full.txt`, `file_list_P1-4.txt`). They remain available in the source record.\n- The BrainVision signal data were not modified. In the 20 marker files the date and time of the `New Segment` marker was replaced by `19000101000000000000`; all other marker positions, types and descriptions are unchanged.\n## Participants and recordings\n- Participants: 20. The publication states that twenty right-handed native English speakers took part; the record holds one recording for each of P1 to P20, labelled `sub-P01` to `sub-P20`. `participants.tsv` lists the labels only.\n- Recordings: 20 continuous recordings, one per participant, 17.25 h in total, measured from the file headers (48 to 59 minutes each).\n- Task label `phrasetracking`: listening to the frequency-tagged word streams described in the publication (words at 3.125 Hz, two-word phrases at 1.5625 Hz).\n- Events: `events.tsv` lists the BrainVision markers as recorded (`Stimulus/S<code>`, plus `DC Correction` markers). The record's `markers.README` gives the code ranges of six stream types (advp 0-24, rrrv 30-54, rrrr 60-84, avav 90-114, anan 120-144, phmi 150-174) and the response buttons (201 enter, 202 y, 203 n). It also states that the marker files of P5 to P20 are fully corrected, while those of P1 to P4 are corrected only for the avav, anan and phmi streams. The publication names four conditions (AN, AV, MP, RR) and two filler conditions but does not give the mapping to these codes, so no mapping is added here.\n## Channels\nEach recording has 32 EEG channels (10-20 layout including TP9, TP10, PO9 and PO10) at 1000 Hz, as described in the publication (32 Ag/AgCl electrodes, FCz reference; the reference is not stored as a channel).\n## Other content\n- `derivatives/neuralreport/`: an automated signal-quality summary (HTML report and JSON summary) computed by NEMAR from the converted recordings. It is not part of the source record.\n## Ethics\n`EthicsApprovals` quotes the publication (Methods, Participants): \"Ethical approval for our experimental procedures were obtained from the University of Bristol Faculty of Science ethics board.\"\n## Citation\nPlease cite the source record (Burroughs, Kazanina & Houghton, 2020, \"Grammatical category and the neural processing of phrases - EEG data\", https://doi.org/10.5281/zenodo.4385970) and the publication (https://doi.org/10.1038/s41598-021-81901-5).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Burroughs, Amelia",
+    "Kazanina, Nina",
+    "Houghton, Conor"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001320",
+  "associated_paper_doi": null,
+  "tasks": [
+    "phrasetracking"
+  ],
+  "sessions": [],
+  "total_files": 20,
+  "size_bytes": 3974053504,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Houghton, Conor",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:22.772899+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 04:15:50"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001320",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001320",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the source record (Burroughs, Kazanina & Houghton, 2020, 'Grammatical category and the neural processing of phrases - EEG data', Zenodo, doi:10.5281/zenodo.4385970) and the publication Burroughs, Kazanina & Houghton (2021), Scientific Reports 11:2446, doi:10.1038/s41598-021-81901-5.",
+  "ethics_approvals": [
+    "Ethical approval for our experimental procedures were obtained from the University of Bristol Faculty of Science ethics board."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41598-021-81901-5",
+    "https://doi.org/10.5281/zenodo.4385970",
+    "https://doi.org/10.1101/2020.12.22.423994"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.4385970",
+      "URL": "https://zenodo.org/records/4385970",
+      "Version": "3"
+    }
+  ],
+  "ingestion_fingerprint": "549204cabe3175bd033d4b06b0a8b0bbc3fe9ec0e870b61cac8fc203f365bdb8"
+}

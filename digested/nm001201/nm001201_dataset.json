@@ -1,0 +1,85 @@
+{
+  "dataset_id": "nm001201",
+  "name": "Supporting data for: \"Steady state visual evoked potentials in reading aloud: Effects of lexicality, frequency and orthographic familiarity\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001201-blue)](https://doi.org/10.82901/nemar.nm001201)\n# Supporting data for: \"Steady state visual evoked potentials in reading aloud: Effects of lexicality, frequency and orthographic familiarity\"\n## What this dataset is\nBIDS (raw) EEG dataset: Supporting data for: \"Steady state visual evoked potentials in reading aloud: Effects of lexicality, frequency and orthographic familiarity\". This deposit contains 16 participant(s); 16 EEG recording(s); task(s): ssvep. Source record: https://zenodo.org/records/2577156.\nSupporting data for the article \"Steady state visual evoked potentials in reading aloud: Effects of lexicality, frequency and orthographic familiarity\". The dataset consists of the 16 original .bdf files.\nThis BIDS dataset contains 16 recordings (16 BDF) from 16 subject labels, 7.6 h of data in total (measured from the file headers).\n## Citation and contact\nMontani Veronica. \"Supporting data for: \"Steady state visual evoked potentials in reading aloud: Effects of lexicality, frequency and orthographic familiarity\"\". https://zenodo.org/records/2577156. This deposit packages that release into BIDS format.\n## Source\nUpstream record: Supporting data for: \"Steady state visual evoked potentials in reading aloud: Effects of lexicality, frequency and orthographic familiarity\", https://doi.org/10.5281/zenodo.2577156 (version 1, CC-BY-4.0), retrieved 2026-12-05.\nAssociated publication: https://doi.org/10.1016/j.bandl.2019.01.004\nParticipant count: the upstream record's description states no participant count (its other files or its paper may); the 16 subject labels come from the upstream file and folder names, and no mapping of labels to participants was added or inferred.\n## What was converted\n- Every EEG/physiological recording in BDF format found in the upstream record, one BIDS recording per upstream file. Subject (and, where present, session and run) labels come from the upstream file and folder names; the task label is explained below.\n- EDF/BDF files are copied unmodified (no filtering, resampling or channel removal); only the header date, patient and recording fields were anonymised.\n- The file names carry no task name; the task label `ssvep` was taken from the upstream record text (the upstream record title names the paradigm 'Steady state visual' (\"...Supporting data for: \"Steady state visual evoked potentials in reading aloud: Effects of le...\"); no file or folder name carries a task name).\n## What was left out\nEverything that is not a raw recording is not part of this deposit. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars with original recordings packaged into BIDS. Sidecar sampling frequency: 512.0 Hz.\n## Licence and ethics status (2026-12-05)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json (from Montani et al., Brain and Language 2019, doi:10.1016/j.bandl.2019.01.004): Approved by the local ethics committee of the University of Aix-Marseille, conducted in accordance with the Declaration of Helsinki.\n## At a glance\n- 16 participant(s); 16 EEG recording(s); task(s): ssvep; device (sidecar): Biosemi; sampling 512.0 Hz (raw recordings packaged into BIDS; details in Conversion above).\n## Ethics\nFrom Montani et al. (2019, Brain and Language, doi:10.1016/j.bandl.2019.01.004): The procedure was approved by the local ethics committee of the University of Aix-Marseille, and the experiment was performed in accordance with relevant guidelines and regulations and with the Declaration of Helsinki.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Montani Veronica"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001201",
+  "associated_paper_doi": null,
+  "tasks": [
+    "ssvep"
+  ],
+  "sessions": [],
+  "total_files": 16,
+  "size_bytes": 3340807940,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 16,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Montani Veronica",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:09.990610+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 14:58:49"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001201",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001201",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The procedure was approved by the local ethics committee of the University of Aix-Marseille. The experiment was performed in accordance with relevant guidelines and regulations and in accordance with the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.bandl.2019.01.004",
+    "https://zenodo.org/records/2577156",
+    "https://doi.org/10.5281/zenodo.2577155"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.2577156",
+      "URL": "https://zenodo.org/records/2577156",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "97b267459dc2b207e819279ca2fb9d1419f3630d209803a42df525fc48825a11"
+}

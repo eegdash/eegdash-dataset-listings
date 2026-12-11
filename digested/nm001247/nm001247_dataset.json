@@ -1,0 +1,91 @@
+{
+  "dataset_id": "nm001247",
+  "name": "Separating Slow and Fast Sleep Spindles",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001247-blue)](https://doi.org/10.82901/nemar.nm001247)\n# Separating Slow and Fast Sleep Spindles\n## What this dataset is\nBIDS (raw) EEG dataset: Separating Slow and Fast Sleep Spindles. This deposit contains 3 participant(s); 6 EEG recording(s); task(s): n2csd, n3csd. Source record: https://figshare.com/articles/dataset/Separating_Slow_and_Fast_Sleep_Spindles/4905677.\nThis Matlab code demonstrates how to implement slow and fast sigma peak detection based on generalized eigendecomposition, as described in the following paper: R Cox, AC Schapiro, DS Manoach, R Stickgold, Front. Hum. Neurosci. 11 (2017), doi:10.3389/fnhum.2017.00433. exampleSigmaPeakGED.m is the main script *.set files hold multichannel EEG sleep records in EEGlab format of three subjects (N2 and N3 separate) vline.m is a helper file for drawing vertical lines\nThis BIDS dataset contains 6 recordings (6 EEGLAB) from 3 subject labels, 5.5 h of data in total (measured from the file headers).\n## Citation and contact\nRoy Cox. \"Separating Slow and Fast Sleep Spindles\". https://figshare.com/articles/dataset/Separating_Slow_and_Fast_Sleep_Spindles/4905677. This deposit is a BIDS conversion of that release (EEGLAB signals rewritten as float32 BrainVision, see below).\n## Source\nUpstream record: Separating Slow and Fast Sleep Spindles, https://doi.org/10.6084/m9.figshare.4905677.v1 (version 1, CC-BY-4.0), retrieved 2026-12-06.\nAssociated publication: https://doi.org/10.1016/j.sleep.2017.11.212\nParticipant count: the upstream record's description states no participant count (its other files or its paper may); the 3 subject labels come from the upstream file and folder names, and no mapping of labels to participants was added or inferred.\n## What was converted\n- Every EEG/physiological recording in EEGLAB format found in the upstream record, one BIDS recording per upstream file. Subject, session, task and run labels come from the upstream file and folder names.\n- The source recordings were EEGLAB `.set` files (6 converted). NEMAR does not distribute MATLAB containers, so each was rewritten as BrainVision (`.vhdr/.vmrk/.eeg`, IEEE float32) with MNE-Python and pybv. Sample values agree with the source to float32 precision (largest relative difference 6.0e-08) and the 0 event markers inside the recorded samples were preserved.\n## What was left out\nFiles of the upstream record that are not recordings are not part of this deposit: 6 .set file(s); 2 .m file(s). See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars with signal values preserved (EEGLAB sources to float32 precision). Sidecar sampling frequency: 400.0 Hz.\n## Licence and ethics status (2026-12-06)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json (from Cox et al., Front. Hum. Neurosci. 2017, doi:10.3389/fnhum.2017.00433): Approved by the Partners Human Research Committee; written informed consent obtained from all subjects; sharing of de-identified data exempted and covered by consent.\n## At a glance\n- 3 participant(s); 6 EEG recording(s); task(s): n2csd, n3csd; device (sidecar): Brain Products; sampling 400.0 Hz (signal values preserved, EEGLAB sources to float32 precision; details in Conversion above).\n## Licence basis\nThe Figshare API record states no licence; the licence of this deposit (CC-BY-4.0) is taken from the DataCite rights of the record's DOI 10.6084/m9.figshare.4905677.v1.\n## Ethics\nFrom Cox et al. (2017, Frontiers in Human Neuroscience, doi:10.3389/fnhum.2017.00433): The study protocol was approved by the Partners Human Research Committee. All subjects gave written informed consent in accordance with the Declaration of Helsinki and were compensated monetarily for their participation. Sharing of de-identified data was exempted from ethical approval and was covered by the informed consent procedure.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Roy Cox"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001247",
+  "associated_paper_doi": null,
+  "tasks": [
+    "n2csd",
+    "n3csd"
+  ],
+  "sessions": [],
+  "total_files": 6,
+  "size_bytes": 1820923976,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 3,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Roy Cox",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:15.313748+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 14:11:39"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001247",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001247",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study protocol was approved by the Partners Human Research Committee. All subjects gave written informed consent in accordance with the Declaration of Helsinki and were compensated monetarily for their participation. Sharing of de-identified data was exempted from ethical approval and was covered by the informed consent procedure."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.sleep.2017.11.212",
+    "https://figshare.com/articles/dataset/Separating_Slow_and_Fast_Sleep_Spindles/4905677",
+    "https://doi.org/10.1016/j.sleep.2019.11.1104",
+    "https://doi.org/10.1016/s1388-2457(00)00374-6",
+    "https://doi.org/10.1101/113373",
+    "https://doi.org/10.3389/fnhum.2017.00433",
+    "https://doi.org/10.5665/sleep.1290",
+    "https://doi.org/10.6084/m9.figshare.4905677"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.4905677.v1",
+      "URL": "https://figshare.com/articles/dataset/Separating_Slow_and_Fast_Sleep_Spindles/4905677/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "4703c82e02b68fa616496f30beff5ec52fa42115d7b4f09f5e98dfbc69cdaa5a"
+}

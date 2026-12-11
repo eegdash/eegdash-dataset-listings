@@ -1,0 +1,85 @@
+{
+  "dataset_id": "nm001250",
+  "name": "EEG signatures of contextual influences on visual search with real scenes",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001250-blue)](https://doi.org/10.82901/nemar.nm001250)\n# EEG signatures of contextual influences on visual search with real scenes\n## What this dataset is\nBIDS (raw) EEG dataset: EEG signatures of contextual influences on visual search with real scenes. This deposit contains 13 participant(s); 13 EEG recording(s); task(s): exp07. Source record: https://data.mendeley.com/datasets/4t6hjv3cm6/2.\nThis BIDS dataset contains 13 recordings (13 BDF) from 13 subject labels, 15.3 h of data in total (measured from the file headers).\n## Citation and contact\nAmir Meghdadi. \"EEG signatures of contextual influences on visual search with real scenes\". https://data.mendeley.com/datasets/4t6hjv3cm6/2. This deposit packages that release into BIDS format.\n## Source\nUpstream record: EEG signatures of contextual influences on visual search with real scenes, https://doi.org/10.17632/4t6hjv3cm6.2 (version 2, CC-BY-4.0), retrieved 2026-12-06.\nAssociated publication: https://doi.org/10.1007/s00221-020-05984-8\nParticipant count: the upstream record's description states no participant count (its other files or its paper may); the 13 subject labels come from the upstream file and folder names, and no mapping of labels to participants was added or inferred.\n## What was converted\n- Every EEG/physiological recording in BDF format found in the upstream record, one BIDS recording per upstream file. Subject, session, task and run labels come from the upstream file and folder names.\n- EDF/BDF files are copied unmodified (no filtering, resampling or channel removal); only the header date, patient and recording fields were anonymised.\n## What was left out\nEverything that is not a raw recording is not part of this deposit. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars with original recordings packaged into BIDS. Sidecar sampling frequency: 512.0 Hz.\n## Licence and ethics status (2026-12-06)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json (from Meghdadi et al., Exp Brain Res 2021, doi:10.1007/s00221-020-05984-8): The experimental protocol was approved by the UCSB Human Subjects Committee (protocol number 15-18-0468); all participants signed IRB-approved consent forms.\n## At a glance\n- 13 participant(s); 13 EEG recording(s); task(s): exp07; device (sidecar): Biosemi; sampling 512.0 Hz (raw recordings packaged into BIDS; details in Conversion above).\n## Ethics\nFrom Meghdadi et al. (2021, Experimental Brain Research, doi:10.1007/s00221-020-05984-8): The experimental protocol was approved by the UCSB Human Subjects Committee (protocol number 15-18-0468). All participants signed consent forms approved by the IRB for participation and publication.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Amir Meghdadi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001250",
+  "associated_paper_doi": null,
+  "tasks": [
+    "exp07"
+  ],
+  "sessions": [],
+  "total_files": 13,
+  "size_bytes": 4223936779,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 13,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Amir Meghdadi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:16.354903+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 14:19:54"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001250",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001250",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The experimental protocol was approved by the institutional review board UCSB Human Subjects Committee (protocol number 15-18-0468). All participants signed informed consent forms approved by the IRB for participation and publication."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1007/s00221-020-05984-8",
+    "https://data.mendeley.com/datasets/4t6hjv3cm6/2",
+    "https://doi.org/10.1101/2020.10.08.332247"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/4t6hjv3cm6.2",
+      "URL": "https://data.mendeley.com/datasets/4t6hjv3cm6/2",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "516bab71d16b650646bc9d0be9b5853f9b11e1d5e28dd26235a767e35f3d4cf7"
+}

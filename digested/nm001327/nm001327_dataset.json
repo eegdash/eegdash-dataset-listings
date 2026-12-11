@@ -1,0 +1,102 @@
+{
+  "dataset_id": "nm001327",
+  "name": "Tactile-evoked EEG Dataset for Natural Perception Using an Integrated Stimulation-Recording Framework",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001327-blue)](https://doi.org/10.82901/nemar.nm001327)\n# Tactile-evoked EEG Dataset for Natural Perception Using an Integrated Stimulation-Recording Framework\n## Overview\nContinuous `1,000 Hz` `22`-channel wireless scalp electroencephalography (`EEG`, Neuracle `NeuSen W` 64-channel acquisition system, `CPz` online reference, `50 Hz` Tianjin mains) recorded from all `10` healthy right-handed adult male participants (`sub-01`\u2013`sub-10`; ages `20\u201326` years, mean `23.0 \u00b1 2.3` years) across `80` passive natural tactile perception blocks (`4.9975 hours` total) involving motorized curved/flat roller contact with three materials (`artificial fur`, `artificial leather`, and `sandpaper`) on the left and right palms, converted from version-pinned Figshare v1 (`10.6084/m9.figshare.30479234.v1`, Version `1`, `CC-BY-4.0`; Mao et al., *Scientific Data*, 2025, `10.1038/s41597-025-06250-8`) into `IEEE_FLOAT_32` BrainVision BIDS-EEG (`DatasetType = \"raw\"`).\n## Channel-Count Reconciliation (`22` EEG Channels in Figshare v1 MATLAB & BIDS Sidecars vs. `21` in Paper Usage Notes)\nDirect inspection of all `80` upstream EEGLAB MATLAB files (`data/mat_doc/sub_01..sub_10/Left_block1..4.mat` and `Right_block1..4.mat`) in Figshare release `10.6084/m9.figshare.30479234.v1` confirms that every deposited `.mat` structure has `EEG.nbchan = 22`, `EEG.data` shape `22 \u00d7 T`, and the identical `22`-channel `EEG.chanlocs` ordering (`1..22`):\n| `EEG.chanlocs` Index | Channel Label | BIDS `type` (`units`) | Relationship to Mao et al. (2025) Fig. 2 & Usage Notes |\n| --- | --- | --- | --- |\n| `1`\u2013`7` | `FCz, FC1, FC2, FC3, FC4, FC5, FC6` | `EEG` (`\u00b5V`) | `7` active frontocentral leads drawn in Fig. 2 |\n| `8`\u2013`14` | `Cz, C1, C2, C3, C4, C5, C6` | `EEG` (`\u00b5V`) | `7` active central sensorimotor leads drawn in Fig. 2 |\n| `15`\u2013`16` | `T7, T8` | `EEG` (`\u00b5V`) | `2` active bilateral temporal `10-20` scalp leads retained from the 64-channel NeuSen W cap (not drawn in the sensorimotor schematic of Fig. 2) |\n| `17`\u2013`22` | `CP1, CP2, CP3, CP4, CP5, CP6` | `EEG` (`\u00b5V`) | `6` active centroparietal leads drawn in Fig. 2 (`CPz` online reference is not stored as a data row) |\n- **Why the paper states `21` (Usage Notes / Fig. 2), `16` (Methods prose), and `64` (hardware) while the deposited `.mat` files contain `22` `EEG` channels**:\n  1. **Hardware (`64` channels)**: Acquisition used a 64-channel wireless Neuracle `NeuSen W` amplifier (`1,000 Hz`).\n  2. **Paper Fig. 2 & Usage Notes (`21` electrodes)**: Fig. 2 draws `21` sensorimotor cap sites (`7` `FC*` + `7` `C*` + `7` `CP*`), comprising **`20` active sensorimotor leads plus `1` online reference (`CPz`)**, which Usage Notes (p. 6) summarizes as *\"21 channels recorded at a sampling frequency of 1000 Hz\"* (while Methods p. 3 lists `16` example medial leads `FC5..FC1, FCz, C5..C1, CP5..CP1` referenced to `CPz`).\n  3. **Exact Figshare v1 MATLAB source (`22` active scalp `EEG` rows)**: In the deposited `EEG.data` matrices, online reference **`CPz` is omitted** (`\u22121`, standard for online-referenced recordings, recorded in BIDS as `\"EEGReference\": \"CPz\"`), while **two bilateral temporal `10-20` scalp leads (`T7` and `T8`, indices `15` and `16`)** exported from the NeuSen W montage are present (`+2`), giving **`21 \u2212 1 (CPz reference) + 2 (T7, T8) = 22` active scalp `EEG` channels**.\n  4. **No sidecar mutation required**: All `22` rows in `EEG.data` (including `T7` and `T8`) carry continuous physiological scalp EEG in microvolts (`~56\u2013330 \u00b5V` SD, zero flat reference, trigger, EOG/ECG/EMG, or dummy channels). Therefore, `EEGChannelCount: 22`, `EEGReference: \"CPz\"`, and `type: EEG` across all `22` rows of `*_channels.tsv` (with per-channel provenance in the `description` column) are exact and unchanged.\n## Cohort Scope and Converted vs. Omitted Upstream Files\n- **Complete 10-participant cohort (`10` participants, `80` blocks, `4.9975 hours`)**: All `10` participants (`sub-01`\u2013`sub-10`, matching upstream `data/mat_doc/sub_01..sub_10`) completed `4` left-palm blocks (`task-tactileleft`, `run-01`\u2013`run-04`) and `4` right-palm blocks (`task-tactileright`, `run-01`\u2013`run-04`), each with `54` four-second trials (`2 s` passive material contact + `2 s` suspended rest; `4,320` photoelectric trigger events across codes `1`, `2`, and `3`, `1,440` each).\n- **Converted vs. omitted files in `data_org.zip`**: All `80` primary EEGLAB `.mat` recordings under `data/mat_doc/` were converted to `IEEE_FLOAT_32` BrainVision BIDS-EEG (`.vhdr`/`.vmrk`/`.eeg`). Redundant ASCII CSV exports of the same signals (`data/csv_doc/`) and any upstream preprocessing/demo `.mat` artifacts remain at `https://figshare.com/articles/dataset/30479234/1` and are omitted from the BIDS raw tree.\n## Ethics and Source Attribution\n- **Ethics Approval** (`10.1038/s41597-025-06250-8`, Methods \u2014 *Participants*, verbatim):\n  > \"This study was approved by the Ethics Review Committee of Tianjin University (TJUE-2021-019), and 10 healthy participants (ages 20\u201326 years, male, Right-handed) were recruited. All participants had no history of neurological or musculoskeletal disorders, did not take medications that affect the central nervous system, had no mental health conditions, maintained normal living habits, and had no wounds, scars, or skin conditions on their scalp. All experiments were conducted in accordance with the approved guidelines. All participants were informed and understood the experimental procedures and possible problems before the experiment. After understanding the details and potential risks, all participants provided written informed consent before participating in the study and were fully informed about the nature of the research, including the recording of EEG data. All participants were also informed that the anonymized data collected in this study would be publicly shared for research purposed and provided their consent for such data sharing.\"\n- **Source Dataset (version-pinned Figshare v1, `CC-BY-4.0`)**: Mao, L., Liu, P., Li, J., Wang, X., Su, H., Zhang, X., Sun, J., & Li, T. (2025). *Tactile-evoked EEG Dataset for Natural Perception Using an Integrated Stimulation-Recording Framework* (Version 1) [Dataset]. Figshare. https://doi.org/10.6084/m9.figshare.30479234.v1 (https://figshare.com/articles/dataset/30479234/1, `CC-BY-4.0`)\n- **Companion Publication**: Mao, L., Liu, P., Li, J., Wang, X., Su, H., Zhang, X., Sun, J., & Li, T. (2025). Tactile-evoked EEG Dataset for Natural Perception Using an Integrated Stimulation-Recording Framework. *Scientific Data*, 12, 1906. https://doi.org/10.1038/s41597-025-06250-8\n## Derivatives\n- `derivatives/neuralreport/`: Automated quality-control summary (`report.html` self-contained inline SVG, `summary.json`, `dataset_description.json`, `README.md`; 0 external image assets) generated by `nemar-digest neural-report` (`NeuralReport`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Linna Mao",
+    "Peishuai Liu",
+    "Jingyang Li",
+    "Xuhui Wang",
+    "Hengjie Su",
+    "Xin Zhang",
+    "Jing Sun",
+    "Ting Li"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001327",
+  "associated_paper_doi": null,
+  "tasks": [
+    "tactileleft",
+    "tactileright"
+  ],
+  "sessions": [],
+  "total_files": 80,
+  "size_bytes": 1583930891,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 10,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "m": 10
+    },
+    "handedness_distribution": {
+      "r": 10
+    }
+  },
+  "senior_author": "Ting Li",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:23.848922+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 05:09:42"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001327",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001327",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "This study was approved by the Ethics Review Committee of Tianjin University (TJUE-2021-019), and 10 healthy participants (ages 20\u201326 years, male, Right-handed) were recruited. All participants had no history of neurological or musculoskeletal disorders, did not take medications that affect the central nervous system, had no mental health conditions, maintained normal living habits, and had no wounds, scars, or skin conditions on their scalp. All experiments were conducted in accordance with the approved guidelines. All participants were informed and understood the experimental procedures and possible problems before the experiment. After understanding the details and potential risks, all participants provided written informed consent before participating in the study and were fully informed about the nature of the research, including the recording of EEG data. All participants were also informed that the anonymized data collected in this study would be publicly shared for research purposed and provided their consent for such data sharing."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-025-06250-8"
+  ],
+  "generated_by": [
+    {
+      "Name": "nemar-digestion-framework EEGLAB MAT to BrainVision BIDS-EEG converter",
+      "Description": "Converted all 1000 Hz Neuracle NeuSen W EEGLAB-compatible .mat recordings from Figshare 10.6084/m9.figshare.30479234.v1 data/mat_doc/ into de-identified IEEE_FLOAT_32 BrainVision BIDS-EEG."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://figshare.com/articles/dataset/30479234/1",
+      "DOI": "10.6084/m9.figshare.30479234.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "e11c8b061f12ea48e7b0f3172dc28a4cbdef56ce2e9cf20109931d1d3b91a759"
+}

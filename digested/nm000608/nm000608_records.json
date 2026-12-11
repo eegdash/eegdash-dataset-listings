@@ -1,0 +1,111 @@
+{
+  "dataset": "nm000608",
+  "source": "nemar",
+  "digested_at": "2026-12-11T18:07:05.330252+00:00",
+  "record_count": 1,
+  "records_with_integrity_issues": 0,
+  "records": [
+    {
+      "dataset": "nm000608",
+      "data_name": "nm000608_sub-01_task-grasp_ieeg.vhdr",
+      "bidspath": "nm000608/sub-01/ieeg/sub-01_task-grasp_ieeg.vhdr",
+      "bids_relpath": "sub-01/ieeg/sub-01_task-grasp_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "01",
+        "session": null,
+        "task": "grasp",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "01",
+        "session": null,
+        "task": "grasp",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm000608",
+        "raw_key": "sub-01/ieeg/sub-01_task-grasp_ieeg.vhdr",
+        "dep_keys": [
+          "sub-01/ieeg/sub-01_task-grasp_channels.tsv",
+          "sub-01/ieeg/sub-01_task-grasp_ieeg.json",
+          "sub-01/ieeg/sub-01_space-Other_electrodes.tsv",
+          "sub-01/ieeg/sub-01_space-Other_coordsystem.json",
+          "sub-01/ieeg/sub-01_task-grasp_ieeg.eeg",
+          "sub-01/ieeg/sub-01_task-grasp_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-01/ieeg/sub-01_task-grasp_ieeg.vhdr": "SHA256E-s1088--76a70ec180ef70594b32995950fb14042e1b7663a8d7c29f9df1d716489df53e.vhdr",
+          "sub-01/ieeg/sub-01_task-grasp_ieeg.eeg": "SHA256E-s21664000--c40e0ebc74a16b4cafaf7df95cfead4d2bfd2be49bba9708570ce3da42bda0f0.eeg"
+        }
+      },
+      "ch_names": [
+        "M1_01",
+        "M1_02",
+        "M1_03",
+        "M1_04",
+        "M1_05",
+        "M1_06",
+        "M1_07",
+        "M1_08",
+        "M1_09",
+        "M1_10",
+        "DLPFC_01",
+        "DLPFC_02",
+        "DLPFC_03",
+        "DLPFC_04",
+        "DLPFC_05",
+        "DLPFC_06",
+        "DLPFC_07",
+        "DLPFC_08",
+        "DLPFC_09",
+        "sEMG"
+      ],
+      "sampling_frequency": 1000.0,
+      "nchans": 20,
+      "ntimes": 270800,
+      "duration_seconds": 270.8,
+      "digested_at": "2026-12-11T18:07:05.330252+00:00",
+      "participant_tsv": {
+        "species": "homo sapiens",
+        "pathology": "epilepsy"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 60,
+      "ieeg_reference": "common average (CAR) over all recorded channels after acquisition referenced to cheekbone electrodes (Kang et al. 2018, Methods)",
+      "software_filters": {
+        "CAR": {
+          "Description": "common average reference"
+        },
+        "FIR": {
+          "LowCutoff": 1,
+          "HighCutoff": 300,
+          "Description": "two-way least-squares FIR, 1-300 Hz, plus 60 Hz notch (Kang et al. 2018, Methods); whether S1 Data is before or after this step is not stated"
+        }
+      },
+      "manufacturer": "Compumedics Neuroscan",
+      "manufacturers_model_name": "SynAmps2 (128 channels)",
+      "institution_name": "Seoul National University Hospital",
+      "recording_type": "continuous",
+      "recording_duration": 270.8,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    }
+  ]
+}

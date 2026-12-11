@@ -1,0 +1,89 @@
+{
+  "dataset_id": "nm001270",
+  "name": "tFUS-EEG-BCI mVEP Speller Dataset for \"Transcranial Focused Ultrasound to V5 Enhances Human Visual Motion Brain-Computer Interface by Modulating Feature-Based Attention\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001270-blue)](https://doi.org/10.82901/nemar.nm001270)\n# tFUS-EEG-BCI mVEP Speller Dataset for \"Transcranial Focused Ultrasound to V5 Enhances Human Visual Motion Brain-Computer Interface by Modulating Feature-Based Attention\"\n## What this dataset is\nBIDS (raw) EEG dataset: tFUS-EEG-BCI mVEP Speller Dataset for \"Transcranial Focused Ultrasound to V5 Enhances Human Visual Motion Brain-Computer Interface by Modulating Feature-Based Attention\". This deposit contains 25 participant(s); 88 EEG recording(s); task(s): decoupledshamtesting, nonmodulatedtesting, tfusgctesting, tfusgptesting. Source record: https://figshare.com/articles/dataset/tFUS-EEG-BCI_mVEP_Speller_Dataset_for_Transcranial_Focused_Ultrasound_to_V5_Enhances_Human_Visual_Motion_Brain-Computer_Interface_by_Modulating_Feature-Based_Attention_/25583334/1.\nThis EEG Brain Computer Interface (BCI) dataset was collected as part of the study titled: \u201cTranscranial Focused Ultrasound to V5 Enhances Human Visual Motion Brain-Computer Interface by Modulating Feature-Based Attention\u201d. If you use a part of this dataset in your work, please cite the following publication:J. Kosnoff, K. Yu, C. Liu, and B. He, \u201cTranscranial Focused Ultrasound to V5 Enhances Human Visual Motion Brain-Computer Interface by Modulating Feature-Based Attention.\u201d bioRxiv, p. 2023.09.04.556252, Sep. 5, 2023. doi: 10.1101/2023.09.04.556252.In the shared dataset, the README file includes the essential data structure and event labels for reading the EEG data collected from 25 healthy human subjects in our study. The file \"BCI Outcomes\" includes the behavior readout associated with specific experiment conditions in this visual motion based BCI task implemented by those human subjects. The associated code and software to read the EEG data can be accessed through GitHub at https://github.com/bfinl/tFUS-mVEPBCI-Analysis. This work was supported by NIH grants R01NS124564 (PI: B.H.), R01AT009263 (PI: B.H.), U18EB029354 (PI: B.H.), T32EB029365 (J.K.), RF1NS131069 (PI: B.H.), R01NS096761 (PI: B.H.), R01NS127849 (PI: B.H.), and National Science Foundation Graduate Research Fellowship Program grant DGE2140739 (J.K.).\nThis BIDS dataset contains 88 recordings (88 BrainVision) from 25 subject labels, 8.2 h of data in total (measured from the file headers).\n## Citation and contact\nJoshua Kosnoff, Kai Yu, Bin He. \"tFUS-EEG-BCI mVEP Speller Dataset for \"Transcranial Focused Ultrasound to V5 Enhances Human Visual Motion Brain-Computer Interface by Modulating Feature-Based Attention\"\". https://figshare.com/articles/dataset/tFUS-EEG-BCI_mVEP_Speller_Dataset_for_Transcranial_Focused_Ultrasound_to_V5_Enhances_Human_Visual_Motion_Brain-Computer_Interface_by_Modulating_Feature-Based_Attention_/25583334/1. This deposit packages that release into BIDS format.\n## Source\nUpstream record: tFUS-EEG-BCI mVEP Speller Dataset for \"Transcranial Focused Ultrasound to V5 Enhances Human Visual Motion Brain-Computer Interface by Modulating Feature-Based Attention\", https://doi.org/10.6084/m9.figshare.25583334.v1 (version 1, CC-BY-4.0), retrieved 2026-12-05.\nAssociated publication: https://doi.org/10.1038/s41467-024-48576-8\n## What was converted\n- Every EEG/physiological recording in BrainVision format found in the upstream record, one BIDS recording per upstream file. Subject, session, task and run labels come from the upstream file and folder names.\n- BrainVision files (header, marker and data file) are copied apart from file renaming and the references between the three files (anonymisation edits, if any were made, are listed below); the markers are also listed in `events.tsv`.\n- Anonymisation edit in BrainVision marker files: the acquisition date/time field of the `New Segment` marker is set to `19000101000000000000` in 88 of the 88 .vmrk files (the NEMAR identifier sanitiser replaces the recording date); marker positions, types and descriptions are unchanged.\n## What was left out\n86 upstream recording file(s) whose path marks them as test, pilot, demo, dummy, practice or training recordings (not participants) were not converted.\nFiles of the upstream record that are not recordings are not part of this deposit: 1 .rtf file(s); 1 .csv file(s); everything in the 25 upstream archive(s) other than the recording files. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\nIn 178 BrainVision header/marker file(s) the upstream record names a data or marker file that is not in the deposit (the files carry a different name); the text reference was pointed at the file of the same name stem. No signal byte was changed.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars with original recordings packaged into BIDS. Sidecar sampling frequency: 1000.0 Hz.\n## Licence and ethics status (2026-12-05)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: It was reviewed and approved by the Advarra Institutional Review Board (protocol number: STUDY2017_00000426).\n## At a glance\n- 25 participant(s); 88 EEG recording(s); task(s): decoupledshamtesting, nonmodulatedtesting, tfusgctesting, tfusgptesting; device (sidecar): Brain Products; sampling 1000.0 Hz (raw recordings packaged into BIDS; details in Conversion above).\n## Licence basis\nThe Figshare API record states no licence; the licence of this deposit (CC-BY-4.0) is taken from the DataCite rights of the record's DOI 10.6084/m9.figshare.25583334.v1.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Joshua Kosnoff",
+    "Kai Yu",
+    "Bin He"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001270",
+  "associated_paper_doi": null,
+  "tasks": [
+    "decoupledshamtesting",
+    "nonmodulatedtesting",
+    "tfusgctesting",
+    "tfusgptesting"
+  ],
+  "sessions": [],
+  "total_files": 88,
+  "size_bytes": 3659979441,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 25,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Bin He",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:18.444979+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 14:16:37"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001270",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001270",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "It was reviewed and approved by the Advarra Institutional Review Board (protocol number: STUDY2017_00000426)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41467-024-48576-8",
+    "https://figshare.com/articles/dataset/tFUS-EEG-BCI_mVEP_Speller_Dataset_for_Transcranial_Focused_Ultrasound_to_V5_Enhances_Human_Visual_Motion_Brain-Computer_Interface_by_Modulating_Feature-Based_Attention_/25583334/1"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.25583334.v1",
+      "URL": "https://figshare.com/articles/dataset/tFUS-EEG-BCI_mVEP_Speller_Dataset_for_Transcranial_Focused_Ultrasound_to_V5_Enhances_Human_Visual_Motion_Brain-Computer_Interface_by_Modulating_Feature-Based_Attention_/25583334/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "34999c04ec7ee9bd953d9b881f8df05e5f156846708bc436834249d62c0fee48"
+}

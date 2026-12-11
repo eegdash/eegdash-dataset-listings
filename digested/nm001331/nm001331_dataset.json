@@ -1,0 +1,111 @@
+{
+  "dataset_id": "nm001331",
+  "name": "ChineseEEG-2:An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001331-blue)](https://doi.org/10.82901/nemar.nm001331)\n# ChineseEEG-2:An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening\n## Overview\nThis NEMAR deposit is a BIDS conversion of the **raw 128-channel scalp EEG recordings** of ChineseEEG-2 (Chen et al.). It contains the raw BrainVision recordings of all 12 participants: 8 in the Passive Listening cohort (`task-lis`, `sub-01` to `sub-08`) and 4 in the Reading Aloud cohort (`task-reading`, `sub-f1`, `sub-f2`, `sub-m1`, `sub-m2`). Stimuli were two Chinese literary works, *The Little Prince* (`ses-littleprince`) and *Garnett Dream* (`ses-garnettdream`). The upstream preprocessed and filtered derivatives, stimulus texts and language-model embeddings are not included.\n- Recordings: 427 continuous runs (283 `task-lis` runs at 1000 Hz; 144 `task-reading` runs at 250 Hz), 128 EEG channels per run (EGI HydroCel Geodesic Sensor Net 128), with per-session 3D electrode positions (`*_space-CapTrak_electrodes.tsv`, `*_coordsystem.json`) as provided upstream.\n- Duration measured from the recording headers: 46.53 h in total (28.19 h `task-lis`, 18.34 h `task-reading`). Chen et al. report about 32.4 h of task data (about 21.6 h listening and 10.8 h reading); the header-measured total is larger because each run file also contains the periods before, between and after the text passages.\n- Runs per participant: 36 for `sub-01` to `sub-04` and for each Reading Aloud participant, 35 for `sub-05`, `sub-07` and `sub-08`, 34 for `sub-06`, exactly as present in the upstream archives.\n- `participants.tsv` gives only the BIDS label, sex, handedness and task cohort.\n## Source release\n- Upstream dataset: Sitong Chen, Beiqianyi Li, Cuilin He, Dongyang Li, Mingyang Wu, Xinke Shen, Song Wang, Xuetao Wei, Xindi Wang, Haiyan Wu, Quanying Liu. *ChineseEEG-2:An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening*. Science Data Bank, **Version V2**, DOI [10.57760/sciencedb.CHNNeuro.00001](https://doi.org/10.57760/sciencedb.CHNNeuro.00001), record https://www.scidb.cn/en/detail?dataSetId=cf79be5a415c488b9ebbee97e77a2f16&version=V2 . Licence: CC0 1.0.\n- Science Data Bank assigns one DOI to this record for all of its versions. The V2 page gives this DOI and the version \"V2\" in its own citation. Version V2 lists 46 files (102,852,792,285 bytes).\n- Only the 12 raw participant archives of V2 were converted (`ChineseEEG-2/PassiveListening/sub-01.zip` to `sub-08.zip` and `ChineseEEG-2/ReadingAloud/sub-f1.zip`, `sub-f2.zip`, `sub-m1.zip`, `sub-m2.zip`). They were downloaded by their V2 Science Data Bank file identifiers.\n- The legacy record DOI 10.57760/sciencedb.20611 (also labelled V2) is **not** the source. Its description says it is no longer maintained and points to 10.57760/sciencedb.CHNNeuro.00001. Its raw participant archives have different MD5 checksums from the converted release, and two of them also differ in size.\n- Companion article: Chen et al., *Scientific Data* 13, 148, https://doi.org/10.1038/s41597-025-06466-8 . The article cites 10.57760/sciencedb.CHNNeuro.00001 as its data record.\n## Source inventory\n- `source_inventory.tsv` lists the 46 files of the V2 release: path, Science Data Bank file identifier, size, MD5 and file-level CSTR as published by the repository, and the status of each file (`converted`, `not_copied` or `not_included`) with the reason.\n- `source_runs.tsv` maps each of the 427 BIDS `*_eeg.eeg` files to its member in the upstream V2 archive. It gives the member size and CRC-32 from the archive's central directory and the size of the deposited file. All 427 sizes match. The binary `.eeg` signal files were not modified.\n- Archive members that were not carried over: the per-run `*_events.json` files (427, which only contained generic column descriptions; replaced by the root `events.json`), and 35 `*_bad_channels.json` plus 35 `*_ica_components.json` files in the `sub-05` archive (preprocessing by-products, not raw BIDS files).\n- Both inventory files are listed in `.bidsignore`.\n## Changes made during conversion\n- The two upstream cohort trees (`PassiveListening`, `ReadingAloud`) were merged under one BIDS root. Their subject labels do not overlap, and `task_cohort` in `participants.tsv` records the cohort.\n- De-identification: the BrainVision `[Comment]` blocks and the `New Segment` date stamps in `.vmrk` files were removed, and `acq_time` in `*_scans.tsv` was set to `n/a`.\n- Sidecars: Manufacturer and model were set from the article. `PowerLineFrequency` was set to 50 where it was empty. Placeholder filter values in `*_channels.tsv` (a low cutoff of 0, or a high cutoff of 249 Hz or more) were set to `n/a`. Coordinate-system descriptions were added where upstream did not give them. These text files and the `.vhdr`/`.vmrk` files therefore differ from the upstream members. The `.eeg` signal files do not.\n- `events.tsv` files are those provided upstream. In `events.json`, `CHxx`, `ROWS` and `ROWE` are described as in the upstream README. The codes `BEGN`, `IBEG`, `IEND` and `net` are kept as raw codes marked \"not documented upstream\".\n## Ethics\nQuoted from Chen et al. (*Scientific Data*, 10.1038/s41597-025-06466-8): \"All participants have given their written informed consent to participate in the research and for their data to be shared. This study complied with the Declaration of Helsinki and was approved by the Institutional Review Board of the University of Macau (Approval No. BSERE20 \u2212 APP011 \u2212 ICI).\"\n## Derivatives\n- `derivatives/neuralreport/`: an automated quality-control summary (`report.html` with inline SVG only, `summary.json`, `dataset_description.json`, `README.md`) produced by NeuralReport from the 427 runs.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Sitong Chen",
+    "Beiqianyi Li",
+    "Cuilin He",
+    "Dongyang Li",
+    "Mingyang Wu",
+    "Xinke Shen",
+    "Song Wang",
+    "Xuetao Wei",
+    "Xindi Wang",
+    "Haiyan Wu",
+    "Quanying Liu"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001331",
+  "associated_paper_doi": null,
+  "tasks": [
+    "lis",
+    "reading"
+  ],
+  "sessions": [
+    "garnettdream",
+    "littleprince"
+  ],
+  "total_files": 427,
+  "size_bytes": 60425972330,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 12,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "f": 8,
+      "m": 4
+    },
+    "handedness_distribution": {
+      "r": 12
+    }
+  },
+  "senior_author": "Quanying Liu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:25.923587+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 05:15:09"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001331",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv",
+      "source_inventory.tsv",
+      "source_runs.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001331",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "All participants have given their written informed consent to participate in the research and for their data to be shared. This study complied with the Declaration of Helsinki and was approved by the Institutional Review Board of the University of Macau (Approval No. BSERE20 \u2212 APP011 \u2212 ICI)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-025-06466-8"
+  ],
+  "generated_by": [
+    {
+      "Name": "nemar-digestion-framework ChineseEEG-2 BIDS curator",
+      "Description": "Unified the 12 raw BrainVision participant archives (PassiveListening sub-01..sub-08, ReadingAloud sub-f1, sub-f2, sub-m1, sub-m2) of Science Data Bank 10.57760/sciencedb.CHNNeuro.00001 Version V2 into one BIDS root and scrubbed acquisition dates; see source_inventory.tsv and source_runs.tsv."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://www.scidb.cn/en/detail?dataSetId=cf79be5a415c488b9ebbee97e77a2f16&version=V2",
+      "DOI": "10.57760/sciencedb.CHNNeuro.00001",
+      "Version": "V2"
+    }
+  ],
+  "ingestion_fingerprint": "70f9a1b6deabe6cf3105fdb4068562cba1fd1fcf7984a03fc52e8625c7ea1332"
+}

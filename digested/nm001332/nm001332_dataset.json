@@ -1,0 +1,84 @@
+{
+  "dataset_id": "nm001332",
+  "name": "Aalborg University Wearable Sleep Study (AAUWSS)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001332-blue)](https://doi.org/10.82901/nemar.nm001332)\n# Aalborg University Wearable Sleep Study (AAUWSS)\n## What this dataset is\nBIDS (raw) EEG dataset: Aalborg University Wearable Sleep Study (AAUWSS). This deposit contains 13 participant(s); 16 EEG recording(s); task(s): overnightsleep. Source record: https://zenodo.org/records/16919071.\nAbstract This repository contains the Aalborg University Wearable Sleep Study (AAUWSS) dataset. This reprises of an overnight stay of 13 subjects wearing PSG and the wearable Empatica E4. The subject's sleep was scored by a manual rater according to the AASM guidelines. This repository accompanies the publication Djanian S, Nielsen TD, Nielsen SH, Bruun A. Towards real-time sleep stage classification: A deep learning approach leveraging PPG and ECG. Physiol Meas. Published online March 18, 2026. doi:10.1088/1361-6579/ae5458. Both should be cited if used. Code to process these files is available on the accompanying GitHub for the publication. Background There is a lack of consumer sleep technology datasets that are gathered alongside a PSG and sleep-staged according to the AASM guidelines. The focus of this dataset was to use ECG and PPG data, but for completeness\u2019s sake, the rest of the data gathered is also added, as the other sensors might aid further research into sleep stage classification. The data in this study were used to classify sleep using deep learning. Methods We gathered 13 subjects with no prior diagnosed sleep issues and had them stay overnight sleeping with a PSG,\nThis BIDS dataset contains 16 recordings (16 EDF) from 13 subject labels, 104.5 h of data in total (measured from the file headers).\n## Citation and contact\nDjanian, Shagen, Nielsen, Thomas Dyhre, Nielsen, S\u00f8ren H., Bruun, Anders. \"Aalborg University Wearable Sleep Study (AAUWSS)\". https://zenodo.org/records/16919071. This deposit packages that release into BIDS format.\n## Source\nUpstream record: Aalborg University Wearable Sleep Study (AAUWSS), https://doi.org/10.5281/zenodo.16919071 (version 1.1, CC-BY-4.0), retrieved 2026-12-06.\nAssociated publication: https://doi.org/10.1088/1361-6579/ae5458\n## What was converted\n- Every EEG/physiological recording in EDF format found in the upstream record, one BIDS recording per upstream file. Subject (and, where present, session and run) labels come from the upstream file and folder names; the task label is explained below.\n- EDF files keep all recorded signal samples unmodified (no filtering, resampling, scaling factor changes, or channel removal); header date/patient/recording fields were anonymised and non-ASCII EDF ASCII-header `phys_dim` bytes (`\\xc2\\xb0` / `\\xc2\\xb0C` / `?C` on PosAngle, RIP Phase, and Temperature channels) were repaired in-place to 7-bit ASCII (`deg` / `degC`) across all 16 EDF headers (matched in `*_channels.tsv`).\n- The file names carry no task name; the task label `sleep` was taken from the upstream record text (the upstream record description names the paradigm 'PSG' (\"...rises of an overnight stay of 13 subjects wearing PSG and the wearable Empatica E4. The subject's sleep...\"); no file or folder name carries a task name).\n- The file names of this upstream record do not carry subject or task labels. Subject, session, task, run and acquisition labels were assigned file by file by reading the upstream record, its documentation files and its publication; 13 subject labels result.\n## What was left out\nFiles of the upstream record that are not recordings are not part of this deposit: everything in the 1 upstream archive(s) other than the recording files. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars with original recordings packaged into BIDS. Sidecar sampling frequency: 8000.2 Hz.\n## Licence and ethics status (2026-12-06)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics status (statutory exemption documented in Djanian et al., *Physiol. Meas.* 2026, doi:10.1088/1361-6579/ae5458, p. 3): Data gathering was exempted from additional ethics committee approval beyond participant consent under Danish law, as no interventions were performed, and conducted under Aalborg University ethics guidelines and the Declaration of Helsinki with verbal and written informed consent from all 13 volunteers (`EthicsApprovals` not set because no formal IRB/ethics-board approval number exists).\n## At a glance\n- 13 participant(s); 16 EEG recording(s); task(s): overnightsleep; device (sidecar): n/a; sampling 8000.2 Hz (raw recordings packaged into BIDS; details in Conversion above).\n## Ethics\nFrom Djanian et al. (*Physiological Measurement*, 2026, doi:10.1088/1361-6579/ae5458, Aalborg University open-access preprint PDF):\n> \"Data gathering for the small-scale dataset was planned in collaboration with Dr. Pia Dreyer, professor in nursing. Dr. Dreyer deemed that an additional ethics approval, beyond participant consent, was unnecessary according to Danish law, as no interventions were performed on the subjects. The research was conducted in accordance with the Declaration of Helsinki. We followed the ethics guidelines of Aalborg University at the time of the study. All participants were volunteers and were verbally informed, along with a written explanation. All participants consented.\"\nBecause this non-interventional observational data collection is legally exempt from additional ethics committee approval under Danish law beyond informed consent, `EthicsApprovals` is not populated with a formal board protocol number.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Djanian, Shagen",
+    "Nielsen, Thomas Dyhre",
+    "Nielsen, S\u00f8ren H.",
+    "Bruun, Anders"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001332",
+  "associated_paper_doi": null,
+  "tasks": [
+    "overnightsleep"
+  ],
+  "sessions": [],
+  "total_files": 16,
+  "size_bytes": 12832305275,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 13,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Bruun, Anders",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:25.934307+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 14:23:56"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001332",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001332",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "references_and_links": [
+    "https://doi.org/10.1088/1361-6579/ae5458",
+    "https://zenodo.org/records/16919071"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.16919071",
+      "URL": "https://zenodo.org/records/16919071",
+      "Version": "1.1"
+    }
+  ],
+  "ingestion_fingerprint": "c1d86ab030117523bf8f6e4ff0826d2739247f46317154d78d78c83c330fb556"
+}

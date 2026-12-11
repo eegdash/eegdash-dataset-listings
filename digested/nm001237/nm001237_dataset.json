@@ -1,0 +1,88 @@
+{
+  "dataset_id": "nm001237",
+  "name": "Eyeblink Artifact Dry EEG Datasets",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001237-blue)](https://doi.org/10.82901/nemar.nm001237)\n# Eyeblink Artifact Dry EEG Datasets\n## What this dataset is\nBIDS (raw) EEG dataset: Eyeblink Artifact Dry EEG Datasets. This deposit contains 12 participant(s); 12 EEG recording(s); task(s): eyeblinkdatasetdry. Source record: https://figshare.com/articles/dataset/Eyeblink_Artifact_Dry_EEG_Datasets/5537293/1.\nDescription of the upstream record (as written by its authors; it describes the whole upstream record, not only the files in this release): Datasets containing EEG.mat structures with raw (unprocesed) data, channel locations, and data characteristics. Data contains eyeblink artifacts used to train and test SVM classifier.\nThis BIDS-EEG dataset contains 12 recordings from 12 subject labels, 0.89 h of data in total (measured from the converted files).\n## Citation and contact\nGabriella Tamburro, David B. Stone, Silvia Comani, Jens Haueisen, Patrique Fiedler. \"Eyeblink Artifact Dry EEG Datasets\". https://figshare.com/articles/dataset/Eyeblink_Artifact_Dry_EEG_Datasets/5537293/1. This deposit is a BIDS conversion of that release (EEGLAB arrays rewritten as BrainVision IEEE float32; see What was converted).\n## Source\nUpstream record: Eyeblink Artifact Dry EEG Datasets, https://doi.org/10.6084/m9.figshare.5537293.v1 (version 1, CC-BY-4.0)\nAssociated publication: https://doi.org/10.7717/peerj.4380, retrieved 2026-12-06.\nParticipant count: the 12 subject labels come from the upstream file and folder names; no mapping of labels to participants was added or inferred.\n## What was converted\n- 12 upstream file(s) (12 .mat), each holding an EEGLAB EEG struct (fields data, srate, chanlocs, event), were read with scipy / h5py / numpy and written as BrainVision files (`.vhdr/.vmrk/.eeg`, IEEE float32); the first and the last 30 000 samples of every recording agree with the source to float32 precision (largest relative difference 5.5e-08). Sampling rate(s) in this release: 1024 Hz. Subject, session, task and run labels come from the upstream file and folder names.\n- Basis of the sampling rate (12 recording(s)): EEG.srate of the file.\n- Basis of the channel names (12 recording(s)): EEG.chanlocs.labels of the file.\n- Basis of the unit (12 recording(s)): microvolts, the unit of the EEGLAB data structure (complete EEG struct).\n- No filtering, resampling, re-referencing or rescaling was applied here beyond the value-preserving change of the unit to the one the writer stores.\n- No event markers were read from the source files.\n## Ethics\nFrom Tamburro et al. (2018, PeerJ, doi:10.7717/peerj.4380): The Comitato Etico per la Ricerca Biomedica of the University \"G. d'Annunzio\" of Chieti-Pescara (Italy) approved to carry out the study within its facilities (Ethical Application Ref. n. 10-21/05/2015). All participants gave written informed consent prior to participation.\n## What was left out\nThe upstream record lists no other files. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars; signal values were carried over as described in What was converted. Sidecar sampling frequency: 1024.0 Hz.\n## Licence and ethics status (2026-12-06)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json (from Tamburro et al., PeerJ 2018, doi:10.7717/peerj.4380): Approved by the Comitato Etico per la Ricerca Biomedica of the University \"G. d'Annunzio\" of Chieti-Pescara (Ethical Application Ref. n. 10-21/05/2015).\n## At a glance\n- 12 participant(s); 12 EEG recording(s); task(s): eyeblinkdatasetdry; device (sidecar): n/a; sampling 1024.0 Hz (values carried over as described in What was converted).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Gabriella Tamburro",
+    "David B. Stone",
+    "Silvia Comani",
+    "Jens Haueisen",
+    "Patrique Fiedler"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001237",
+  "associated_paper_doi": null,
+  "tasks": [
+    "eyeblinkdatasetdry"
+  ],
+  "sessions": [],
+  "total_files": 12,
+  "size_bytes": 1277189088,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 12,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Patrique Fiedler",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:14.195582+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 14:17:24"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001237",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001237",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The Comitato Etico per la Ricerca Biomedica of the University \"G. d'Annunzio\" of Chieti-Pescara (Italy) approved to carry out the study within its facilities (Ethical Application Ref. n. 10-21/05/2015). All participants gave their written informed consent prior to participation in the study."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.7717/peerj.4380",
+    "https://figshare.com/articles/dataset/Eyeblink_Artifact_Dry_EEG_Datasets/5537293/1"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.5537293.v1",
+      "URL": "https://figshare.com/articles/dataset/Eyeblink_Artifact_Dry_EEG_Datasets/5537293/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "990ab0484d0cbf0a3bf3abec13db0d40981ff4614077e37e24ef5cbaeefedb71"
+}

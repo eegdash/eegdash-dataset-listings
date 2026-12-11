@@ -1,0 +1,94 @@
+{
+  "dataset_id": "nm000602",
+  "name": "Cortical-limbic circuit dynamics of approach-avoidance conflict in humans: minimally processed data",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000602-blue)](https://doi.org/10.82901/nemar.nm000602)\n# Cortical-limbic circuit dynamics of approach-avoidance conflict in humans: minimally processed data\nNEMAR BIDS-iEEG conversion of the minimally processed (cleaned, filtered, bipolar-referenced, epoched) SEEG data in Zenodo record 10.5281/zenodo.22717455 (version 2 of concept 10.5281/zenodo.17726564). This is a derivative (`DatasetType: derivative`): the runs are the authors' processed epochs, not continuous raw recordings. The record is openly released under CC-BY-4.0 (\"Creative Commons Attribution 4.0 International\").\n## Citation and contact\nBrooke Staveland. \"Cortical-limbic circuit dynamics of approach-avoidance conflict in humans: minimally processed data\" (Zenodo, version 2). https://doi.org/10.5281/zenodo.22717455. This deposit is a exact-float32 BIDS conversion of the iEEG epochs and behaviour files of that release.\n## Source and licence\n- Zenodo: Brooke Staveland, \"Cortical-limbic circuit dynamics of approach-avoidance conflict in humans: minimally processed\n  data\", doi:10.5281/zenodo.22717455 (concept 10.5281/zenodo.17726564). Licence stated by the record: \"Creative Commons\n  Attribution 4.0 International\" (CC-BY-4.0). Record text: \"minimally processed (cleaned, filtered, bipolar-referenced, and\n  epoched) iEEG data files, the localization of the electrodes, and the behavioral data for the Staveland et al Nature\n  Communications paper\".\n## Included and omitted upstream material\nZenodo version 2 holds two archives: `minimally_processed_ieeg_data.zip` and `for_minimal_upload_behavior.zip`.\n- Included, converted: all 22 MNE Epochs `.fif` files found in `minimally_processed_ieeg_data.zip` (one per patient for 20 patients as `acq-bp`, plus the release's extra `_tmp` file of one patient as `acq-bptmp` and its white-matter-referenced file of another patient as `acq-wm`). Every presentation-locked epoch of every file is kept, in release order (5,603 `acq-bp` epochs; summed epoch duration 25.3149 h, 9.5276 h of distinct recording time).\n- Included, unchanged: the behaviour CSV files of `for_minimal_upload_behavior.zip`, in `sourcedata/zenodo-22717455-behaviour/`. The release has behaviour files for 24 patient codes; 4 of them have no iEEG file in the release, so they have behaviour files but no `sub-` folder.\n- Omitted: macOS metadata entries of the behaviour archive. The electrode localisation files mentioned in the record description are not in either archive, so `*_electrodes.tsv` lists contact names with coordinates `n/a`.\n- Not included: continuous raw recordings, which the release does not contain.\n## THESE ARE OVERLAPPING EPOCHS, NOT CONTINUOUS RECORDINGS\nEach run is one release .fif file: its epochs (around each presentation event) concatenated in release order, so the run is\ndiscontinuous at every epoch boundary (`RecordingType` = epoched). Epochs are long (16-21 s) and consecutive events are only\nseconds apart, so neighbouring epochs OVERLAP in time and the same recording time appears in several epochs. Summed epoch\nduration (acq-bp): 25.3149 h; recording time actually covered (union of all epoch windows per participant, counted\nonce): 9.5276 h. Use the second number as the amount of distinct signal.\n## Contents\n- 20 participants (`sub-<ID>` = release patient code), 22 runs. `acq-bp` = the main release file per patient;\n  the release also has `BJH027 ..._tmp_ieeg.fif` (written as `acq-bptmp`) and `SLCH002_wm_clean...fif` (white-matter\n  referenced, written as `acq-wm`); both are kept as released and are not counted in the summed epoch time.\n- Values: exactly the stored float32 values of the release FIF epochs (every epoch read back and compared byte for byte via\n  md5; MNE read-back of the first and last epoch). Units are not stated in the release (`n/a`); filter band from the FIF header.\n- `events.tsv`: per epoch an `epoch` row and a `presentation` row at time 0 of the epoch, with the release event sample (in the\n  original recording) and code.\n- Channels: release labels (bipolar pairs; one `STI` stimulus channel typed TRIG). FIF headers carry no measurement date,\n  subject information or experimenter (checked for every file).\n- `sourcedata/zenodo-22717455-behaviour/`: the release behaviour CSV files (for_minimal_upload_behavior.zip; macOS metadata\n  files dropped). Electrode localisations promised by the record text are not in the downloaded files.\n- A separate NEMAR deposit of Starkweather et al. (2026, orbitofrontal cortex in approach-avoidance decisions, same lab)\n  holds high-frequency activity (a derived feature) of 6 patients; it is not the same signal as these voltage epochs.\n## Review notes (Julien Gadonneix report, Oct 2026)\n- In LL14 and LL17 the release's behaviour trial numbering diverges from the epochs: 6 epochs in each have no behaviour row\n  (as released).\n## Ethics\n\"All patients provided written informed consent as part of the research protocol approved by each hospital\u2019s Institutional Review Board and by the University of California, Berkeley.\" (verbatim, Methods of Staveland et al. (2026), Nature Communications, https://doi.org/10.1038/s41467-026-70287-5).\n## Licence and ethics status (2026-12-11)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: the verbatim sentence quoted above, from Staveland et al. (2026), Nature Communications, https://doi.org/10.1038/s41467-026-70287-5.\n## At a glance\n- 20 participant(s); task(s): approachavoid (stored float32 epoch values preserved byte-for-byte).",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Brooke Staveland"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000602",
+  "associated_paper_doi": null,
+  "tasks": [
+    "approachavoid"
+  ],
+  "sessions": [],
+  "total_files": 22,
+  "size_bytes": 83784419733,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Brooke Staveland",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-11T18:07:05.311725+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 05:14:00"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000602",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000602",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the source Zenodo release: Staveland B. \"Cortical-limbic circuit dynamics of approach-avoidance conflict in humans: minimally processed data\" (version 2), https://doi.org/10.5281/zenodo.22717455; and Staveland et al., 'Cortical-limbic circuit dynamics of approach-avoidance conflict in humans', Nature Communications, https://doi.org/10.1038/s41467-026-70287-5.",
+  "ethics_approvals": [
+    "All patients provided written informed consent as part of the research protocol approved by each hospital\u2019s Institutional Review Board and by the University of California, Berkeley."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.22717455",
+    "https://doi.org/10.1038/s41467-026-70287-5"
+  ],
+  "generated_by": [
+    {
+      "Name": "Authors' minimal processing (Staveland et al.)",
+      "Description": "Cleaned, filtered, bipolar-referenced and epoched (record text); MNE Epochs .fif."
+    },
+    {
+      "Name": "dep1023e_conv.py",
+      "Description": "Epochs concatenated per release file into BrainVision float32 (stored values exact); behaviour CSV in sourcedata/. Code in code/."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.22717455",
+      "URL": "https://doi.org/10.5281/zenodo.22717455",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "47a1fa11197a5b00497ac2d7614e97232b79419255c5e1848100ea140c346f23"
+}
