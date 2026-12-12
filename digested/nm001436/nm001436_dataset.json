@@ -1,0 +1,121 @@
+{
+  "dataset_id": "nm001436",
+  "name": "Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001436-blue)](https://doi.org/10.82901/nemar.nm001436)\n# Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis\n## What This Dataset Is\nThis BIDS `ieeg` derivative dataset contains preprocessed 100 Hz (`10 ms`) intracortical neural threshold crossings and spike-band power from participants `sub-T17` and `sub-T18`.\n## Source & License\n- **Dryad Upstream**: `10.5061/dryad.cz8w9gjjk` (Version `2`, https://datadryad.org/dataset/doi:10.5061/dryad.cz8w9gjjk) \u2014 **License: `CC0-1.0`**\n- **Companion Paper**: Jude et al. (2026), *Nature Neuroscience*, `doi:10.1038/s41593-026-02218-y` (preprint `doi:10.1101/2025.04.01.25324990`)\n## Converted vs. Omitted Files\n- **Converted**: `164` unique non-duplicate neural RedisMat blocks (`328` BrainVision headers: `164` `acq-tx` `INT_16` threshold-crossing + `164` `acq-sbp` `IEEE_FLOAT_32` spike-band-power complete pairs at `100 Hz`, `384` intracortical channels) for participants `sub-T17` and `sub-T18` with task/trial `events.tsv` (**`25.4773` unique block hours / `50.9546` total BrainVision stream hours**).\n- **Omitted**: `1` byte-identical duplicate source block (`sub-T18/ses-02` `task-typing` `run-06`, whose converted `.eeg` payload matches `run-05` byte-for-byte, `SHA256` `48e43ec5...`, out of the `165` upstream RedisMat blocks), plus `LanguageModels.zip` (`18.55 GB`), `*.tfrecord`, diagnostic `.png` plots, `.ipynb`, `microphone_data` clinical audio channels (omitted for participant voice privacy), and raw `Data.zip`/`.mat` files; session calendar dates were replaced by sequential session IDs (`acq_time=n/a`).\n## Ethics\n> Permission for this study was granted by the US Food and Drug Administration and the Institutional Review Boards of Massachusetts General Hospital (MGH), Brown University and the VA Providence Healthcare System. This pilot clinical trial was approved under an Investigational Device Exemption (IDE) by the US Food and Drug Administration (IDE G090003) (Caution-Investigational Device, Limited by Federal Law to Investigational Use).",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Jude, Justin",
+    "Levi Aharoni, Hadar",
+    "Acosta, Alexander",
+    "Allcroft, Shane",
+    "Nicolas, Claire",
+    "Lacayo, Bayardo",
+    "Card, Nicholas",
+    "Wairagkar, Maitreyee",
+    "Levin, Alisa",
+    "Brandman, David",
+    "Stavisky, Sergey",
+    "Willett, Francis",
+    "Williams, Ziv",
+    "Simeral, John",
+    "Hochberg, Leigh",
+    "Rubin, Daniel"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001436",
+  "associated_paper_doi": null,
+  "tasks": [
+    "braintotext",
+    "handwriting",
+    "typing"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+  ],
+  "total_files": 328,
+  "size_bytes": 21143531954,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 2,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Rubin, Daniel",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-12T16:59:17.326759+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 22:18:01"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001436",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001436",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "We thank participants T17 and T18 and caregivers in the BrainGate2 clinical trial.",
+  "how_to_acknowledge": "Please cite Jude et al. (2026), Nature Neuroscience (doi:10.1038/s41593-026-02218-y) and Dryad doi:10.5061/dryad.cz8w9gjjk.",
+  "ethics_approvals": [
+    "Permission for this study was granted by the US Food and Drug Administration and the Institutional Review Boards of Massachusetts General Hospital (MGH), Brown University and the VA Providence Healthcare System. This pilot clinical trial was approved under an Investigational Device Exemption (IDE) by the US Food and Drug Administration (IDE G090003) (Caution-Investigational Device, Limited by Federal Law to Investigational Use)."
+  ],
+  "references_and_links": [
+    "https://datadryad.org/dataset/doi:10.5061/dryad.cz8w9gjjk",
+    "https://doi.org/10.1038/s41593-026-02218-y",
+    "https://doi.org/10.1101/2025.04.01.25324990",
+    "https://github.com/justin-jude/typingBCI"
+  ],
+  "generated_by": [
+    {
+      "Name": "BrainGate2 Bimanual Typing Neural Extraction Pipeline (Jude et al., 2026)",
+      "Description": "10 ms (100 Hz) binned threshold crossings and spike-band power from 384 intracortical channels across T17 and T18."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.cz8w9gjjk",
+      "DOI": "10.5061/dryad.cz8w9gjjk",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "9346a645c5caf11a10d3f6f98770c43088e04053c5142ee410180b3968c29e4d"
+}

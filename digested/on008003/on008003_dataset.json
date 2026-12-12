@@ -1,0 +1,88 @@
+{
+  "dataset_id": "on008003",
+  "name": "Working Memory Disruption and Altered Alpha Dynamics In Misophonics",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on008003-blue)](https://doi.org/10.82901/nemar.on008003)\nThis dataset is related to project on misophonia and working memory. The publication is in write-up at the time of this writing and will be linked appropriately. Concurrent behavioral data files (in the form of subject-level .mat files) can be found in a derivatives folder titled \"Behavioral Data\".\n## PROJECT OVERVIEW\nMisophonia is characterized by disproportionate emotional and physiological responses to specific \"trigger\" sounds, often accompanied by self-reported difficulty maintaining focus. This study sought to provide objective evidence of such cognitive disruptions by combining behavioral measures of auditory working memory (WM) with electroencephalographic (EEG) indices of neural processing. Fifty-five participants (23 misophonic, 32 control) completed a pitch-matching WM task under three distractor conditions: silence, neutral sounds, and individualized trigger sounds.\n## TASK DESCRIPTION\nParticipants were presented with a pure tone target to remember and later reproduce. After the target presentation, an 8-second retention interval followed. The first 3.5 seconds of this retention interval included a distractor period during which one of three conditions was applied.\nIn the neutral condition, the retention interval was filled with an emotionally neutral sound, as verified for each participant through a stimulus ranking task completed on day 1 of the project. In the trigger condition, the distractor was a triggering or aversive sound, selected using the same stimulus ranking task. In the silent condition, no distractor was presented.\nAt the end of the retention interval, participants reproduced the pitch of the target tone by adjusting the pitch of a response tone. The response tone was controlled by moving a finger along the x-axis of a MIDI touchpad device. The accuracy and precision of these adjustments were analyzed alongside EEG activity during the retention interval.\n## DATA DESCRIPTION\nThe dataset consists of single-session recordings collected using a 70-channel BioSemi ActiveTwo system, including 64 EEG channels and 6 external channels. The root directory contains BIDS-compliant EEG data. These data were imported into EEGLAB, high-pass filtered at 1 Hz, low-pass filtered at 50 Hz, and re-referenced to the average reference. No additional artifact rejection, independent component removal, or other data-cleaning steps were applied.\nThe derivatives folder contains the processed datasets in the original format used by the experimenter. This includes the original subfolder structure and MATLAB-specific file formats, allowing direct replication of the published analyses using the analysis pipelines provided in the code folder. To replicate the data processing pipeline, run the \"Misocogmasterpipeline.m\" file. To replicate the statistical analysis, run \"MisoCogERSPExploreAll.m\"",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.8.0",
+  "license": "CC0",
+  "authors": [
+    "Michael A. Tollefsrud",
+    "Matthew G. Wisniewski"
+  ],
+  "funding": [
+    "National Science Foundation [#2341582]",
+    "National Institutes of Health [#P20GM113109]"
+  ],
+  "dataset_doi": "10.82901/nemar.on008003",
+  "associated_paper_doi": null,
+  "tasks": [
+    "PitchMatch"
+  ],
+  "sessions": [],
+  "total_files": 54,
+  "size_bytes": 71678036170,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 54,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Matthew G. Wisniewski",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-12T16:59:38.708916+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 23:56:14"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on008003",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-PitchMatch_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on008003",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "references_and_links": [
+    ""
+  ],
+  "generated_by": [
+    {
+      "Name": "EEG-BIDS",
+      "Version": "10.5"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds008003.v1.1.0"
+    }
+  ],
+  "ingestion_fingerprint": "52681959c071f313e60eeda03edec2d69eba84deec3a68d8c393df2e7eacd83c"
+}

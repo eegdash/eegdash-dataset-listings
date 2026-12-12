@@ -1,0 +1,82 @@
+{
+  "dataset_id": "on009133",
+  "name": "Effects of Active and Sham tDCS on Pain Perception and Brain Activity",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on009133-blue)](https://doi.org/10.82901/nemar.on009133)\nThis dataset contains raw neurophysiological and pain-outcome data from 42 human participants who took part in up to three experimental sessions. Across the sessions, the study compared three transcranial direct current stimulation (tDCS) conditions:\n- Active (2 mA)\n- Minimal intensity (0.3 mA)\n- Low intensity (0.0 mA).\nData are organised by participant (`sub-XX`) and session (`ses-01`, `ses-02`, and `ses-03`). Within each session, resting-state EEG recordings are labelled `task-rest` and TMS-evoked EEG recordings are labelled `task-tep`. The acquisition labels `acq-01pre` and `acq-02post` identify recordings collected before and after the session\u2019s stimulation procedure. TEP refers to a TMS-evoked potential, which is the EEG response measured following a TMS pulse. The accompanying pain-outcome data include pain ratings, heat pain threshold (HPT), and pressure pain threshold (PPT), with `post-0` and `post-30` indicating measurements collected immediately and 30 minutes after stimulation, respectively.\nThe EEG and TMS-EEG recordings are stored in BrainVision format as linked `.vhdr`, `.vmrk`, and `.eeg` files. The `.vhdr` file should be opened when loading a recording, the `.eeg` file contains the recorded EEG signal, and the `.vmrk` file contains the associated event and stimulus markers. Original motor-evoked potential files named `MEPpre`, `MEPpost5`, and `MEPpost35` are retained as text files under `sourcedata`; these are source MEP recordings and have not been converted into validated EMG-BIDS files. All EEG and TMS-EEG recordings are raw and have not been preprocessed, so users should apply and document appropriate filtering, re-referencing, artefact removal, and TMS-artefact correction before analysis.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.11.2",
+  "license": "CC0",
+  "authors": [
+    "Joshua Rawsthorne",
+    "Tina Tang",
+    "Nahian Chowdhury"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.on009133",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rest",
+    "tep"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03"
+  ],
+  "total_files": 499,
+  "size_bytes": 203272421106,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 42,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Nahian Chowdhury",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-12T17:00:21.704736+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-12 00:02:54"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on009133",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on009133",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "source_datasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds009133.v2.0.0",
+      "URL": "https://openneuro.org/datasets/ds009133/versions/2.0.0",
+      "Version": "2.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "3843a2cd743d036cedb8a6457b91a2abcf9e8f5125f655ad37ff97646e3071a1"
+}

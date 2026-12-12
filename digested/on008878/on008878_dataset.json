@@ -1,0 +1,88 @@
+{
+  "dataset_id": "on008878",
+  "name": "Chinese compound word priming EEG local review snapshot",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on008878-blue)](https://doi.org/10.82901/nemar.on008878)\n# Chinese compound word EEG local review dataset\nThis directory organizes the available native recordings against Table 3 of\n2026.9.9 Scientific Data Data Descriptor Final Expert Polished Methods Migrated.\nIt is a local review snapshot, not a frozen or authorized public release.\n## Start here\n- `derivatives/qc/table3_crosswalk.tsv`: each Table 3 row and its actual status.\n- `derivatives/qc/retention_by_experiment.tsv`: observed trial and derivative counts.\n- `derivatives/harmonized/trial_resolved_eeg_behavior.tsv`: complete linked trial table.\n- `derivatives/harmonized/data_dictionary.tsv`: field types, units and definitions.\n- `code/WORKFLOW.md`: reproducible commands and known limitations.\n## Layers and keys\n`sub-*/eeg/` contains unchanged EEG binaries and renamed BrainVision headers/markers,\nwith acquisition timestamps removed from New Segment markers. Recorded target and\nresponse markers are retained. Other display onsets are reconstructed in named columns.\n`participant_id`, `run`, `trial_index` link events, epochs and trial features. Trial\nindices retain original main-task order, including gaps. `native_list` identifies\nthe randomized stimulus list; it is distinct from chronological `block`.\n`sourcedata/behavior/` retains every main-task behavioural row with pseudonymous codes,\nincluding unlinked rows. Original workbooks and native EEG remain in their source folder.\n`sourcedata/native_to_bids_mapping.tsv` records the mapping, offsets and known corrections.\n`stimuli/materials.tsv` uses a stable `stimulus_key`. Raw Stimulus1/Stimulus2 strings\nare retained because prime/target roles still require program-level confirmation.\nNo pinyin, translations, morpheme labels or item norms have been invented.\n`derivatives/harmonized/` contains a code-defined 0.5\u201330 Hz, average-mastoid branch.\nEpochs span -0.4 to 1.0 s in every experiment, with experiment-specific baselines.\nNPZ arrays contain all in-bounds epochs, including artifact and incorrect-response trials.\nThe posterior ROI peak-to-peak threshold applies to its channel-averaged waveform.\nInclusion flags do not delete observations. Missing values in TSV files are `n/a`.\nTiming-sensitive inclusion is provisional. RT=0 without a response is not a fast RT.\n`derivatives/published-analysis/` documents missing historical inputs; no files in\nthat directory are presented as reproduced published condition averages.\n`derivatives/qc/` contains record and channel reports, PSDs, timing flags and checks.\nNo measured electrode coordinates are available; no synthetic montage is supplied.\n## Inventory corrections relative to the earlier manuscript audit\nThe earlier code omitted exp2p35, although a 110-trial recording exists and matches\nthe first 110 formal behavioural rows exactly. This snapshot retains it: 98 codes,\n99 recordings, 53,456 linked trials. Of 53,900 formal behavioural rows, 444 lack a\nmatched preserved target marker: 4 for exp2p02 and 440 for exp2p35. This is a file\ninventory finding, not evidence about participant recruitment or exclusions.\nThe earlier 213 timing mismatches included 209 RT=0/no-response trials. These are\nnow separated from 4 valid-response residuals outside the provisional 25-ms threshold.\nEarlier fast-response counts also included RT=0; use the regenerated positive-RT counts.\nFinal public cohorts, consent, license, DOI, source-analysis histories, lexical\nannotations and several acquisition parameters still require author records.\nSee code/TABLE3_ALIGNMENT.md before updating manuscript claims.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0",
+  "authors": [
+    "Yuling Wang",
+    "Yunlong Huang",
+    "Ziyi Ye",
+    "Minghu Jiang"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.on008878",
+  "associated_paper_doi": null,
+  "tasks": [
+    "lexdec"
+  ],
+  "sessions": [],
+  "total_files": 99,
+  "size_bytes": 23223097828,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 98,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": {
+      "r": 98
+    }
+  },
+  "senior_author": "Minghu Jiang",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-12T17:00:09.490906+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 23:57:52"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on008878",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-lexdec_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on008878",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "generated_by": [
+    {
+      "Name": "scientific-data-code",
+      "Version": "0.2.0-review"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds008878.v1.0.0",
+      "URL": "https://openneuro.org/datasets/ds008878/versions/1.0.0",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "4d5c67a88180b7b33f4512301e2299374f2f28c3e85a4f5ab325e05a6eea7e7f"
+}

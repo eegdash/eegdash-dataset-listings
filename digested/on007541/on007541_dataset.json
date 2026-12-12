@@ -1,0 +1,141 @@
+{
+  "dataset_id": "on007541",
+  "name": "Multi-identity Information Authentication EEG Dataset",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on007541-blue)](https://doi.org/10.82901/nemar.on007541)\nAn ERP Dataset for Multi-Information Identity Authentication\nThis dataset contains EEG recordings collected from 32 healthy adult participants during a multi-information identity authentication experiment. The participants included 16 males and 16 females, aged between 19 and 25 years. The experiment was designed to investigate RSVP-based EEG responses to different identity-related stimuli.\nEach participant completed three identity-related recognition tasks:\n1. Face recognition task\n2. Name recognition task\n3. Verification-image recognition task\nEach participant completed two independent sessions, labeled ses-01 and ses-02. Each session contains EEG recordings for the three tasks. In each task, visual stimuli were presented using a rapid serial visual presentation (RSVP) paradigm at 10 Hz. Each stimulus was presented for 100 ms.\nEEG signals were recorded using a portable TiTan EEG system at a sampling rate of 1000 Hz. Eight scalp EEG channels were used:\nFpz, F3, F4, FCz, POz, O1, Oz, and O2.\nThe dataset is organized according to the Brain Imaging Data Structure (BIDS) format.\nDataset structure:\ndataset_description.json\nparticipants.tsv\nparticipants.json\nREADME\nCHANGES\nsub-01/\nsub-02/\n...\nsub-32/\nEach participant folder contains two session folders:\nsub-XX/\n  ses-01/\n    eeg/\n  ses-02/\n    eeg/\nEach EEG folder contains BrainVision EEG files and BIDS metadata files for each task and run:\nsub-XX_ses-YY_task-face_run-ZZ_eeg.vhdr\nsub-XX_ses-YY_task-face_run-ZZ_eeg.vmrk\nsub-XX_ses-YY_task-face_run-ZZ_eeg.eeg\nsub-XX_ses-YY_task-face_run-ZZ_events.tsv\nsub-XX_ses-YY_task-face_run-ZZ_channels.tsv\nsub-XX_ses-YY_task-face_run-ZZ_eeg.json\nThe same naming structure is used for the name recognition task and the verification-image recognition task.\nTask labels:\ntask-face: face recognition task\ntask-name: name recognition task\ntask-verification: verification-image recognition task\nSession labels:\nses-01: first experimental session\nses-02: second experimental session\nThe EEG recordings are provided in BrainVision format. The .eeg file contains the continuous EEG signal, the .vhdr file contains header information, and the .vmrk file contains marker information. The events.tsv files provide event onset times, durations, sample indices, and event types. The channels.tsv files provide EEG channel information. JSON sidecar files provide task and recording metadata.\nTarget labels\nFor the target/non-target classification task, the target label is defined according to the task type.\nFor the face recognition task, the target label is 1 for all participants.\nFor the name recognition task, the target labels are:\nsub-01: 16, sub-02: 2, sub-03: 1, sub-04: 5, sub-05: 5, sub-06: 6, sub-07: 7, sub-08: 8, sub-09: 9, sub-10: 10, sub-11: 1, sub-12: 12, sub-13: 13, sub-14: 14, sub-15: 15, sub-16: 16, sub-17: 2, sub-18: 3, sub-19: 4, sub-20: 20, sub-21: 19, sub-22: 2, sub-23: 6, sub-24: 14, sub-25: 10, sub-26: 19, sub-27: 11, sub-28: 16, sub-29: 13, sub-30: 20, sub-31: 15, sub-32: 9.\nFor the verification-image recognition task, the target labels are:\nsub-01: 16, sub-02: 2, sub-03: 1, sub-04: 5, sub-05: 5, sub-06: 6, sub-07: 17, sub-08: 8, sub-09: 9, sub-10: 10, sub-11: 11, sub-12: 12, sub-13: 13, sub-14: 14, sub-15: 15, sub-16: 16, sub-17: 2, sub-18: 18, sub-19: 4, sub-20: 20, sub-21: 1, sub-22: 2, sub-23: 6, sub-24: 17, sub-25: 18, sub-26: 16, sub-27: 17, sub-28: 13, sub-29: 11, sub-30: 12, sub-31: 19, sub-32: 20.\nAll target labels are anonymized numeric labels. They do not contain real names, facial identities, or other personally identifiable information.\nThis dataset can support research on event-related potential (ERP) analysis, RSVP-based target detection, EEG-based identity authentication, cross-session evaluation, and machine learning or deep learning methods for brain-computer interface applications.\nEthics:\nThis study was approved by the Ethics Committee of Beijing University of Posts and Telecommunications. Approval number: BUPT-E-2024008. All participants provided written informed consent before the experiment. All released data were anonymized before public sharing. Personally identifiable information, including real names and identifiable facial images, was removed or replaced with coded labels before public release.\nLicense:\nThis dataset is released under the Creative Commons CC0 1.0 Universal Public Domain Dedication.\nCitation:\nIf you use this dataset, please cite the corresponding dataset paper and the OpenNeuro dataset.\nOpenNeuro accession number:\nds007541\nDataset DOI:\n10.18112/openneuro.ds007541.v1.0.2",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.7.0",
+  "license": "CC0",
+  "authors": [
+    "Duan Li",
+    "Songyu Deng",
+    "Yimin Li",
+    "Jiaofen Nan",
+    "Chunlai Yu",
+    "Liqin Yue",
+    "Chen Yang",
+    "Hongxin Zhang"
+  ],
+  "funding": [
+    "National Natural Science Foundation of China under Grant 62376035",
+    "National Natural Science Foundation of China under Grant 62476255",
+    "Fundamental Research Funds for the Beijing University of Posts and Telecommunications under Grant 2025AI4S04",
+    "Key Science and Technology Program of Henan Province under Grant 262102211027",
+    "Key Science and Technology Program of Henan Province under Grant 262102211021",
+    "Key Science and Technology Program of Henan Province under Grant 252102211056",
+    "Key Science and Technology Program of Henan Province under Grant 252102210002"
+  ],
+  "dataset_doi": "10.82901/nemar.on007541",
+  "associated_paper_doi": null,
+  "tasks": [
+    "face",
+    "name",
+    "verification"
+  ],
+  "sessions": [
+    "01",
+    "02"
+  ],
+  "total_files": 960,
+  "size_bytes": 1200060327,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 32,
+    "ages": [
+      23,
+      24,
+      23,
+      19,
+      20,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      22,
+      22,
+      22,
+      22,
+      23,
+      23,
+      24,
+      24,
+      25,
+      25,
+      22,
+      21,
+      21,
+      21,
+      21,
+      22,
+      22
+    ],
+    "age_min": 19,
+    "age_max": 25,
+    "age_mean": 21.90625,
+    "species": null,
+    "sex_distribution": {
+      "m": 16,
+      "f": 16
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Hongxin Zhang",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-12T16:59:34.722044+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 18:47:40"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on007541",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "datacite.yml",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on007541",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "The authors thank all participants who took part in the EEG experiments.",
+  "how_to_acknowledge": "Please cite the corresponding dataset paper and the OpenNeuro dataset when using this dataset.",
+  "ethics_approvals": [
+    "This study was approved by the Ethics Committee of Beijing University of Posts and Telecommunications. Approval number: BUPT-E-2024008."
+  ],
+  "references_and_links": [
+    "OpenNeuro accession number: ds007541"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds007541.v1.0.2",
+      "URL": "https://openneuro.org/datasets/ds007541/versions/1.0.2",
+      "Version": "1.0.2"
+    }
+  ],
+  "ingestion_fingerprint": "e837b007c5bd511234555026f16736946f8d7156585539602aac44e90dfa7b74"
+}

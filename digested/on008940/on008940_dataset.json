@@ -1,0 +1,174 @@
+{
+  "dataset_id": "on008940",
+  "name": "Dietary identity and the neural categorization of food images: an open EEG dataset with Food-pics stimuli",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on008940-blue)](https://doi.org/10.82901/nemar.on008940)\n# Dietary identity and the neural categorization of food images: an open EEG dataset with Food-pics stimuli\n## Overview\n14-channel EEG (EMOTIV EPOC X; four recordings, sub-01, sub-02, sub-03 and sub-09,\non the earlier EPOC+ model; scalp positions AF3 F7 F3 FC5 T7 P7 O1 O2 P8 T8 FC6\nF4 F8 AF4) recorded from 77 adults while they categorized prepared-food images\nas meat or vegetarian. Each recording also includes a short eyes-open /\neyes-closed resting baseline that precedes the task. Stimuli were presented and\nevent markers logged by the EmotivLABS web-based experiment platform (EMOTIV\nBuilder). Images are from the Food-pics database (Blechert et al., 2014, 2019).\nThese data were collected within longer sessions that also recorded other\nmeasures (reported elsewhere). Only the categorization paradigm and its resting\nbaseline are released here.\n## Task\nThe same set of 37 prepared-food images was presented twice (up to ~74 trials).\nOn each trial a participant pressed M (meat) or X (vegetarian). Participants\nwere instructed that accuracy mattered more than speed. Response times were\nrecorded.\nIn the events files:\n- `stim_category` is the displayed image's true category: m (meat) or v (vegetarian).\n- `response_key` is the physical key pressed: M or X.\n- `response` is that key mapped back to category (m/v) so it lines up with `stim_category`.\n- `accuracy` is 1 when `response` matches `stim_category`.\n- `boundary` rows mark the two segment joins (see \"Recording structure\").\n## Files\n- `participants.tsv` / `participants.json`: one row per participant, with\n  demographics, baseline questionnaire (verbatim answers; the JSON gives the\n  question wording and response options), dietary-preference profile (verbatim\n  answer, binary exclusion indicators, derived category), and per-subject task\n  summaries. `.tsv` is tab-separated and opens like a CSV.\n- `sub-NN/eeg/`: the recording (`_eeg.edf`), `_events.tsv`, `_channels.tsv`,\n  `_eeg.json` sidecar, and standard 10-20 electrode positions\n  (`_electrodes.tsv`, `_coordsystem.json`).\n- `derivatives/eeglab/`: the same data as EEGLAB `.set` files with labelled\n  events (see the README there). `code/`: the script that generates them.\n- `stimuli/foodpics_stimuli.tsv` / `.json`: the 37 Food-pics images used in the\n  task (19 meat, 18 vegetarian), with their Food-pics image number and\n  description, their category in the task, and their Food-pics normative\n  familiarity (percentage of omnivore raters familiar with the food). The image\n  files themselves are available from the Food-pics database, not from here.\n## Recording structure\nEach EDF joins three segments of the source recording: a 30-s eyes-open window\n(0-30 s), a 30-s eyes-closed window (30-60 s) and the categorization task (60 s\nto the end). The resting segments advanced on the participant's button press, so\na fixed 30-s window inside each instructed segment is released. Each join is a\ndiscontinuity and is marked by a `boundary` event (in `events.tsv` and as an EDF+\nannotation); filter each segment separately, or use software that respects\nboundary events (EEGLAB does so natively).\n## Channels and data quality\nEach EDF holds 46 channels:\n- 14 EEG channels (\u00b5V).\n- `CQ_<sensor>` (14): EMOTIV contact quality, impedance-based, coded 0 (very\n  bad), 1 (bad), 2 (ok) and 4 (good); the device does not use the value 3.\n- `EQ_<sensor>` (14): EMOTIV EEG quality, 0-4, the minimum of contact quality,\n  a signal-quality score and a signal-magnitude score, each over 2-s windows.\n  Low impedance alone does not guarantee a usable signal, so EQ is the more\n  informative index for screening.\n- `CQ_CMS`, `CQ_DRL`: contact quality of the two reference sensors.\n- `CQ_OVERALL`, `EQ_OVERALL`: overall indices in percent.\nAll quality channels are typed MISC in `channels.tsv`, which also gives each EEG\nsensor's mean CQ and EQ over the recording. Contact quality was uniformly high\nacross the released recordings; EEG quality varied more between and within\nsessions, so re-users can set their own thresholds per channel, per time window\nor per participant.\nThe resting baseline supports a per-participant eyes-closed alpha-reactivity\ncheck (`berger_alpha_ratio`, `berger_pass` in `participants.tsv`); 12 of 77\nrecordings do not show the expected increase and are retained.\n## Processing\nData are released minimally processed: no re-referencing, artifact rejection,\nICA or filtering beyond the anti-aliasing step described below. The device applies its built-in filtering (0.16-43 Hz\nbandwidth, 5th-order sinc filter, 50/60 Hz notch). All recordings are provided\nat 128 Hz; where the headset recorded at 256 Hz, the signal was downsampled with\na zero-phase anti-aliasing low-pass filter (cutoff 51.2 Hz, above the headset's\n43 Hz bandwidth), so all recordings are comparable within that bandwidth.\n## Event timing\nEvent markers were generated in software by the web-based platform; their\nlatency and jitter relative to the on-screen stimulus were not measured\nindependently (no photodiode). Analyses of spectral power, resting-state\nactivity, behaviour and slow or late components are little affected. Analyses\nof early, short-latency event-related potentials are the most sensitive to\nmarker jitter and should take it into account (see Williams et al., 2021,\nhttps://doi.org/10.7717/peerj.10700).\n## Notes for re-use\n- Read the EDFs with a reader that parses the EMOTIV header correctly, for\n  example pyedflib, EEGLAB (BIOSIG) or the provided EEGLAB `.set` files; some\n  general-purpose readers return flat signals for these files.\n- Recording dates have been removed; files carry a neutral fixed date. No names\n  or device identifiers are included.\n- Keypresses other than M or X are coded `response_key` = other and scored\n  `accuracy` = n/a (43 trials in total). Forty-one of them come from one\n  participant, sub-52, whose keypresses were registered by the platform with a\n  non-standard key code on 41 of 68 trials: on 31 of 33 vegetarian images and\n  on 10 of 35 meat images. This code probably stood in for the X key in most,\n  but not all, cases. The `mean_accuracy` for sub-52 in `participants.tsv` is\n  therefore based on only 27 trials; re-users may wish to exclude sub-52 from\n  analyses of accuracy or response time.\n## References\n- Blechert, J., Meule, A., Busch, N. A., & Ohla, K. (2014). Food-pics: an image\n  database for experimental research on eating and appetite. Frontiers in\n  Psychology, 5, 617. https://doi.org/10.3389/fpsyg.2014.00617\n- Blechert, J., Lender, A., Polk, S., Busch, N. A., & Ohla, K. (2019).\n  Food-Pics_Extended. Frontiers in Psychology, 10, 307.\n  https://doi.org/10.3389/fpsyg.2019.00307",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0",
+  "authors": [
+    "Attila Pohlmann",
+    "Silvia Noro\u00f1a",
+    "Marithza V\u00e9lez"
+  ],
+  "funding": [
+    "This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors."
+  ],
+  "dataset_doi": "10.82901/nemar.on008940",
+  "associated_paper_doi": null,
+  "tasks": [
+    "foodcat"
+  ],
+  "sessions": [],
+  "total_files": 77,
+  "size_bytes": 323583035,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 77,
+    "ages": [
+      33,
+      44,
+      44,
+      26,
+      42,
+      32,
+      24,
+      44,
+      35,
+      49,
+      36,
+      33,
+      28,
+      30,
+      28,
+      28,
+      27,
+      32,
+      37,
+      25,
+      39,
+      19,
+      19,
+      26,
+      25,
+      30,
+      30,
+      26,
+      26,
+      26,
+      39,
+      38,
+      21,
+      35,
+      44,
+      33,
+      33,
+      36,
+      21,
+      38,
+      23,
+      26,
+      32,
+      37,
+      40,
+      27,
+      22,
+      27,
+      24,
+      30,
+      40,
+      24,
+      26,
+      27,
+      25,
+      33,
+      32,
+      31,
+      25,
+      27,
+      29,
+      37,
+      35,
+      35,
+      34,
+      24,
+      28,
+      36,
+      30,
+      20,
+      21,
+      20,
+      21,
+      20,
+      23,
+      22,
+      21
+    ],
+    "age_min": 19,
+    "age_max": 49,
+    "age_mean": 30.064935064935064,
+    "species": null,
+    "sex_distribution": {
+      "m": 51,
+      "f": 26
+    },
+    "handedness_distribution": {
+      "a": 2
+    }
+  },
+  "senior_author": "Marithza V\u00e9lez",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-12T17:00:16.566099+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-11 18:47:31"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on008940",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-foodcat_channels.json",
+      "task-foodcat_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on008940",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Stimuli are images from the Food-pics database (Blechert et al., 2014, 2019).",
+  "how_to_acknowledge": "Please cite the associated Data in Brief article and this dataset: A. Pohlmann, S. Noro\u00f1a, M. V\u00e9lez, Dietary identity and the neural categorization of food images: an open EEG dataset with Food-pics stimuli [dataset], OpenNeuro. https://doi.org/10.18112/openneuro.ds008940",
+  "ethics_approvals": [
+    "Comit\u00e9 de \u00c9tica de Investigaci\u00f3n en Seres Humanos, Universidad San Francisco de Quito (CEISH-USFQ), Oficio N\u00b0 078-2022-CA-P22-053M-CEISH-USFQ"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3389/fpsyg.2014.00617",
+    "https://doi.org/10.3389/fpsyg.2019.00307"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds008940.v1.0.0",
+      "URL": "https://openneuro.org/datasets/ds008940/versions/1.0.0",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "fbb0ffbad2bc8307918be838646bfdacf25fc50ac73e64f93992583b2896b2ff"
+}
