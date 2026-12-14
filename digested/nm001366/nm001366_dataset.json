@@ -1,0 +1,90 @@
+{
+  "dataset_id": "nm001366",
+  "name": "The mpib_ecomp_sourcedata dataset",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001366-blue)](https://doi.org/10.82901/nemar.nm001366)\n# The mpib_ecomp_sourcedata dataset\n## What this dataset is\nRaw scalp EEG recordings from the eComp experiment conducted at the Max Planck Institute for Human Development (MPIB), Berlin, deposited here as one BIDS EEG dataset (`DatasetType`: `raw`). Participants judged rapid sequences of ten digits (1-9, five in red and five in blue) under two task conditions (single-stream averaging and dual-stream comparison; see the task key below).\nThis BIDS dataset contains 64 recordings (BrainVision) from 32 participants, 39.9 h of data in total (measured from the file headers). There are no session or run entities: each participant contributes exactly two recordings, one per task. Each recording holds 64 EEG channels plus 2 EOG channels (HEOG, VEOG) and 1 ECG channel (67 channels in total), all sampled at 1000 Hz, as the `channels.tsv` files show.\nParticipant count: the sourcedata folders hold 32 participants with two task recordings each (64 recordings); the associated paper states that 32 volunteers took part and reports results for the remaining subset after two exclusions, while this conversion keeps every deposited recording, so the tree holds 32 subject labels.\n## Citation and contact\nStefan Appelhoff, Ralph Hertwig, Bernhard Spitzer. \"The mpib_ecomp_sourcedata dataset\". https://doi.org/10.12751/g-node.lir3qw. This deposit is a converted BIDS conversion of that release.\n## Source\nUpstream record: The mpib_ecomp_sourcedata dataset, https://doi.org/10.12751/g-node.lir3qw (PDDL-1.0), retrieved 2026-12-08. This DOI is the converted GIN release (DataCite version 1.0, 2022); the upstream title and DOI are cited here and in `SourceDatasets`, separately from this deposit.\nAssociated publication: https://doi.org/10.1101/2022.03.31.486560 (preprint for this record; the record lists it as IsSupplementTo).\nUpstream also provides a BIDS formatting of the same experiment (https://doi.org/10.12751/g-node.jtfg5d, 30 participants) and a derivatives record (https://doi.org/10.12751/g-node.9rtg6f). This deposit is converted from the sourcedata record above, which holds all 32 recorded participants in source (BrainVision) format; it does not copy those deposits' file sets.\n## What was converted\n- Every BrainVision EEG recording in the upstream record was converted: 64 `.vhdr` recordings became 64 BIDS recordings, one per upstream recording. No upstream EEG recording was omitted.\n- Subject and task labels come from the upstream DataLad paths (`sub-XX/<task>/sub-XX_stream-<task>.vhdr`): the subject label is the upstream `sub-XX` folder label and the task label is the upstream stream folder/file token. The per-file `*_info.json` subject number and stream field and the `*_beh.tsv` stream column agree with those labels for every recording. Task key: `single` is the single-stream averaging task (judge whether the average of all 10 samples, regardless of colour, was larger or smaller than 5); `dual` is the dual-stream comparison task (judge whether the red or the blue samples had the higher average value), as the associated publication's Experimental design describes them. The stimulus protocols of the two tasks were identical; each participant performed 300 trials per task.\n- The event markers of the `.vmrk` files are listed in the `events.tsv` files. Their meanings are the TTL trigger definitions of the experiment code the upstream README and paper cite (eComp experiment code, eComp Experiment Code (Zenodo); trigger table in `ecomp_experiment/define_ttl.py` of that code): for example the new-trial, fixation-offset, digit-onset, response and feedback triggers, with dual-task values offset by 100 relative to single-task values. No marker meaning was invented here.\n- Each recording holds 64 EEG channels plus HEOG and VEOG (typed EOG) and ECG (typed ECG), 67 channels in total, as every `channels.tsv` shows. The paper describes the acquisition (64 active actiCap electrodes, BrainAmp DC amplifier, FCz recording reference, 1000 Hz sampling with a 0.016 Hz high-pass and a 450 Hz anti-aliasing low-pass). BrainVision signal samples are copied without filtering, resampling or channel removal, so the deposited sampling rate equals the acquisition rate (1000 Hz). The filtering, ICA and epoching the paper describes were applied upstream only for its analyses and produced the separate derivatives record; they were not applied to these sourcedata signals, which are deposited as recorded.\n- Anonymisation edit in BrainVision marker files: the date/time field of the `New Segment` markers was shifted to the NEMAR sanitiser's 1900 base (`19000101000000000000` plus the intra-file offset) in 64 of 127 `New Segment` markers across the `.vmrk` files, because the upstream 1912 anonymised segment dates are still day-level dates for the identifier screen; marker positions, types and descriptions are unchanged.\n## What was left out\n- Eye-tracking files were not converted: the upstream record holds 64 EyeLink `.edf` files (EyeLink Data Format, not European Data Format; one per EEG recording), which the BrainVision EEG conversion does not carry. Behaviour files were not deposited as files: 64 `*_beh.tsv` trial tables (300 trials each) and 64 per-recording `*_info.json` files defined the labels above, but their trial and demographic values were not carried into this deposit, so `participants.tsv` lists the subject labels only. The upstream root files (`README.md`, `LICENSE`, `datacite.yml`, `CHANGES.txt`) are not deposited as files; the licence and source are cited in the metadata instead. See the upstream record above for those files.\n## Licence and ethics\nLicence: PDDL-1.0, as stated by the upstream record (the `License` field, this statement and the upstream rights agree).\nEthics approval recorded in `dataset_description.json` (verbatim from the associated publication):\n> The study was approved by the ethics committee of the Max Planck Institute for Human Development.\n## Licence and ethics status (2026-12-08)\n- Licence recorded for this deposit: PDDL-1.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The study was approved by the ethics committee of the Max Planck Institute for Human Development.\n## At a glance\n- 32 participant(s); 64 EEG recording(s); task(s): dual, single; device (sidecar): Brain Products; sampling 1000.0 Hz.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "PDDL-1.0",
+  "authors": [
+    "Stefan Appelhoff",
+    "Ralph Hertwig",
+    "Bernhard Spitzer"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001366",
+  "associated_paper_doi": null,
+  "tasks": [
+    "dual",
+    "single"
+  ],
+  "sessions": [],
+  "total_files": 64,
+  "size_bytes": 19249897430,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 32,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Bernhard Spitzer",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-14T17:27:24.112166+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 17:01:49"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001366",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001366",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study was approved by the ethics committee of the Max Planck Institute for Human Development."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1101/2022.03.31.486560",
+    "https://doi.org/10.12751/g-node.lir3qw",
+    "https://doi.org/10.12751/g-node.9rtg6f",
+    "https://doi.org/10.12751/g-node.jtfg5d",
+    "https://doi.org/10.5281/zenodo.6411287",
+    "https://doi.org/10.5281/zenodo.6411313"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.12751/g-node.lir3qw",
+      "URL": "https://doi.org/10.12751/g-node.lir3qw",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "914ca9c2d5e74087e51061bdb03fe0561f459d251016dd02c0f60422d85bcebc"
+}

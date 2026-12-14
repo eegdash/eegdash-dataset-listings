@@ -1,0 +1,94 @@
+{
+  "dataset_id": "nm001299",
+  "name": "CRYPTO and PROVIDE EEG Data_Infants and Children",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001299-blue)](https://doi.org/10.82901/nemar.nm001299)\n# CRYPTO and PROVIDE EEG Data_Infants and Children\nPreprocessed baseline EEG from the CRYPTO and PROVIDE cohorts of infants and children, converted from EEGLAB to BrainVision as a derivative.\n## What this dataset is\nBIDS derivative EEG dataset converted from upstream Mendeley deposit `CRYPTO and PROVIDE EEG Data_Infants and Children`. This deposit contains 226 participant(s); 226 EEG recording(s); task(s): baseline. Source record: https://data.mendeley.com/datasets/xc9vr5s52g/1.\nThese are the EEG baseline data used in the study on the association between stunting and EEG brain functional connectivity in Bangladeshi children. Xie et al. (2019) Growth faltering is associated with altered brain functional connectivity and cognitive outcomes in urban Bangladeshi children exposed to early adversity. BMC Medicine. https://doi.org/10.1186/s12916-019-1431-5 The data are in BIDS M/EEG format. Data with an ID < 2000 were collected for a cohort of 36-month-old toddlers, and those with an ID > 2000 were collected for a cohort of 6-month-old infants. The children were watching screen savers for 2 minutes.\nThis BIDS dataset contains 226 BrainVision recordings (converted from 226 upstream EEGLAB files) from 226 subject labels, 7.7 h of data in total (measured from the file headers).\n## Citation and contact\nWanze Xie. \"CRYPTO and PROVIDE EEG Data_Infants and Children\". https://data.mendeley.com/datasets/xc9vr5s52g/1. This deposit is a BIDS conversion of that release (EEGLAB signals rewritten as float32 BrainVision, see below).\n## Source\nUpstream record: CRYPTO and PROVIDE EEG Data_Infants and Children, https://doi.org/10.17632/xc9vr5s52g.1 (version 1, CC-BY-4.0)\nAssociated publication: https://doi.org/10.1186/s12916-019-1431-5, retrieved 2026-12-06.\nParticipant scope: this conversion includes the 226 recordings deposited in the pinned source. The paper reports 260 initially recruited children and a final analysis sample of 210 (92 infants and 118 toddlers), after exclusions for missing measurements and insufficient clean EEG. Deposited recording count and analyzed participant count therefore differ; this conversion does not infer which individual recordings belong to the final analysis sample.\n## What was converted\n- Every EEG/physiological recording in EEGLAB format found in the upstream record, one BIDS recording per upstream file. Subject, session, task and run labels come from the upstream file and folder names.\n- The source recordings were EEGLAB `.set` files (226 converted). NEMAR does not distribute MATLAB containers, so each was rewritten as BrainVision (`.vhdr/.vmrk/.eeg`, IEEE float32) with MNE-Python and pybv. Sample values agree with the source to float32 precision (largest relative difference 6.0e-08) and the 13781 event markers inside the recorded samples were preserved.\n## What was left out\nOriginal source containers and metadata are not redistributed as source files after conversion: 679 .tsv file(s); 227 .json file(s); 226 .set file(s); 2 .(no extension) file(s). See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `derivative`) with BIDS sidecars with signal values preserved (EEGLAB sources to float32 precision). Sidecar sampling frequency: 500.0 Hz.\n## Licence and ethics status (2026-12-06)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approval recorded verbatim in dataset_description.json from Xie et al., BMC Medicine 2019, doi:10.1186/s12916-019-1431-5: Ethical approval for the study was obtained from research review and ethics review committees at the International Centre for Diarrheal Disease Research, Bangladesh, and Institutional Review Boards at Boston Children\u2019s Hospital and was in accordance with local guidelines and regulations.\n## At a glance\n- 226 participant(s); 226 EEG recording(s); task(s): baseline; device (sidecar): Electrical Geodesics Inc., Net Amps 300; sampling 500.0 Hz (signal values preserved, EEGLAB sources to float32 precision; details in Conversion above).\n## Ethics\nVerbatim from Xie et al. (2019, BMC Medicine, doi:10.1186/s12916-019-1431-5):\n> Ethical approval for the study was obtained from research review and ethics review committees at the International Centre for Diarrheal Disease Research, Bangladesh, and Institutional Review Boards at Boston Children\u2019s Hospital and was in accordance with local guidelines and regulations.\n## Upstream processing\nThe original deposited EEGLAB history records `pop_basicfilter` band-pass filtering at 1\u201350 Hz with an eighth-order Butterworth filter. This processing predates the NEMAR conversion; the deposited signals are therefore a derivative. The paper reports acquisition at 500 Hz and the deposited files are also 500 Hz. Conversion added no filtering or resampling.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Wanze Xie"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001299",
+  "associated_paper_doi": null,
+  "tasks": [
+    "baseline"
+  ],
+  "sessions": [],
+  "total_files": 226,
+  "size_bytes": 6912035718,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 226,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Wanze Xie",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-14T17:26:54.425599+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 04:16:35"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001299",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001299",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Ethical approval for the study was obtained from research review and ethics review committees at the International Centre for Diarrheal Disease Research, Bangladesh, and Institutional Review Boards at Boston Children\u2019s Hospital and was in accordance with local guidelines and regulations."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1186/s12916-019-1431-5",
+    "https://data.mendeley.com/datasets/xc9vr5s52g/1"
+  ],
+  "generated_by": [
+    {
+      "Name": "EEGLAB/ERPLAB",
+      "Description": "Upstream EEGLAB history records pop_basicfilter band-pass filtering at 1\u201350 Hz with an eighth-order Butterworth filter before deposit; software version is not recorded here."
+    },
+    {
+      "Name": "MNE-Python and pybv",
+      "Description": "Converted deposited EEGLAB signals to float32 BrainVision without additional filtering or resampling."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/xc9vr5s52g.1",
+      "URL": "https://data.mendeley.com/datasets/xc9vr5s52g/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "e6a0cbb00d76789ba851b564df79e32576e908a9a47d01723371bb2930baab7c"
+}

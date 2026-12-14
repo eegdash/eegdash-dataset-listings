@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm000553",
+  "name": "Stunting in Infancy: visual working memory fNIRS recordings",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000553-blue)](https://doi.org/10.82901/nemar.nm000553)\n# Stunting in Infancy: visual working memory fNIRS recordings\nSource title: Stunting in Infancy\n## Upstream source and related publication\n- **Upstream OSF dataset (`SourceDatasets`):** Samuel H. Forbes, Sobanawartiny Wijeakumar, and John P Spencer (2023). *Stunting in Infancy*. OSF, https://osf.io/kc3n8/ (DOI: https://doi.org/10.17605/OSF.IO/KC3N8; Version: `2023-08-31`; License: `CC-BY-4.0`).\n- **Related publication (`ReferencesAndLinks`):** Sobanawartiny Wijeakumar, Samuel H. Forbes, Vincent A. Magnotta, Sean Deoni, Kiara Jackson, Vinay P. Singh, Madhuri Tiwari, Aarti Kumar, and John P. Spencer (2023). *Stunting in infancy is associated with atypical activation of working memory and attention networks*. *Nature Human Behaviour*, https://doi.org/10.1038/s41562-023-01725-3 (`PMC10730391`).\n## Overview and scope of this BIDS-NIRS conversion\nThis repository is a BIDS-NIRS (`BIDS 1.10.0`, `DatasetType: raw`, SNIRF) conversion of `375` functional near-infrared spectroscopy (`fNIRS`) recording files across `223` infant participant labels (`63.32` hours total) recorded during a visual working memory task (`task-vwm`, `run-1` through `run-6`) in rural India.\n- **Included recordings and channels:** `223` participant directories (`participants.tsv`) containing `375` continuous-wave `SNIRF` recordings (`72` `NIRSCWAMPLITUDE` channels per recording: `36` source-detector pairs across `12` sources and `20` detectors at `690.0` nm and `830.0` nm, `units: V`, sampled at `25.0 Hz`), accompanied by `*_nirs.json`, `*_channels.tsv`, `*_events.tsv`, `*_events.json`, and `*_scans.tsv` sidecars, plus a sanitized 4-file `derivatives/neuralreport/` quality-control summary (`375 / 375` recordings loaded, `0` bad channels).\n- **Omitted non-fNIRS upstream components:** Companion structural/template MRI components (`ClipToBrain MRI files`, `ClipToBrain Template files`, `Supp Stdev15 ClipToBrain MRI files`), `Text and Behavioural files`, and repository documentation (`Overview_Of_OSF_Repository.pdf`) on OSF project `kc3n8` are not included in this fNIRS-only BIDS tree and remain available at https://osf.io/kc3n8/.\n## What was changed during BIDS conversion\n- Signal arrays, time vectors, nominal wavelengths (`690.0` and `830.0` nm), and probe optode positions inside each SNIRF file were copied unchanged from the upstream source files.\n- SNIRF `metaDataTags` were reduced to subject ID, units, measurement date/time, and device tags, with measurement date and time cleared (`unknown`, `scans.tsv` `acq_time` set to `n/a`).\n- Subject, task (`vwm`), and run labels were derived from the upstream file names while replacing any personal-name strings with de-identified BIDS participant labels (`participants.tsv`, `participants.json`).\n## Optode positions and events\n- **Optode positions:** Probe geometry and optode positions are preserved inside each SNIRF file (`probe` group, units per `LengthUnit`) as distributed upstream. Separate `optodes.tsv` / `coordsystem.json` files are omitted because the upstream release does not specify the external coordinate frame.\n- **Stimulus events:** Event onsets in `*_events.tsv` were extracted from the upstream Homer `s` stimulus matrices; because upstream condition labels and stimulus durations are not specified in those matrices, event durations are recorded as `0`.\n## Ethics\nEthics approval statement, quoted verbatim from the Methods of Wijeakumar et al. (2023, *Nature Human Behaviour*, https://doi.org/10.1038/s41562-023-01725-3; `PMC10730391`):\n> The research complies with all relevant ethical regulations. Approval for this study was provided by the Institutional Ethics Committee at the Community Empowerment Lab (CELIEC/2017002), Lucknow, India.\n## Citation and licence (`CC-BY-4.0`)\n- **Upstream data citation:** Samuel H. Forbes, Sobanawartiny Wijeakumar, John P Spencer (2023). \"Stunting in Infancy\". OSF, https://osf.io/kc3n8/ (https://doi.org/10.17605/OSF.IO/KC3N8). Licensed under Creative Commons Attribution 4.0 International (`CC-BY-4.0`), covering the converted BIDS-NIRS recordings and generated `derivatives/neuralreport/` quality-control files.\n- **Related article citation:** Wijeakumar et al. (2023). \"Stunting in infancy is associated with atypical activation of working memory and attention networks\". *Nature Human Behaviour*, https://doi.org/10.1038/s41562-023-01725-3.\n## At a glance\n- `223` participants; `375` continuous-wave SNIRF recordings (`63.32` hours); task: `vwm`; `72` channels (`12` sources, `20` detectors, `690`/`830` nm); sampling rate: `25.0 Hz`; device sidecar: `n/a`.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Samuel H. Forbes",
+    "Sobanawartiny Wijeakumar",
+    "John P Spencer"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000553",
+  "associated_paper_doi": null,
+  "tasks": [
+    "vwm"
+  ],
+  "sessions": [],
+  "total_files": 375,
+  "size_bytes": 3407167149,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 223,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "John P Spencer",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-14T17:26:22.271687+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 16:41:20"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000553",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000553",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the upstream OSF dataset: Samuel H. Forbes, Sobanawartiny Wijeakumar, John P Spencer (2023). \"Stunting in Infancy\", OSF, https://osf.io/kc3n8/ (https://doi.org/10.17605/OSF.IO/KC3N8, CC-BY-4.0), and the related publication: Sobanawartiny Wijeakumar, Samuel H. Forbes, Vincent A. Magnotta, Sean Deoni, Kiara Jackson, Vinay P. Singh, Madhuri Tiwari, Aarti Kumar, John P. Spencer (2023). \"Stunting in infancy is associated with atypical activation of working memory and attention networks\", Nature Human Behaviour, https://doi.org/10.1038/s41562-023-01725-3.",
+  "ethics_approvals": [
+    "The research complies with all relevant ethical regulations. Approval for this study was provided by the Institutional Ethics Committee at the Community Empowerment Lab (CELIEC/2017002), Lucknow, India."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41562-023-01725-3",
+    "https://osf.io/kc3n8/"
+  ],
+  "generated_by": [
+    {
+      "Name": "nemar-digestion-framework fNIRS intake (claude-fnirs-intake)",
+      "Description": "Format conversion of OSF project kc3n8 fNIRS recordings to BIDS-NIRS (SNIRF); signal arrays, time vectors, wavelengths, and optode positions preserved; identifying metadata removed (see README)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/OSF.IO/KC3N8",
+      "URL": "https://osf.io/kc3n8/",
+      "Version": "2023-08-31"
+    }
+  ],
+  "ingestion_fingerprint": "2814f9f21e320ef1d3e4a9cf68b3e80aec3737d6674a3a4c646ca8a5bcead421"
+}
