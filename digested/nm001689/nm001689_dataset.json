@@ -1,0 +1,91 @@
+{
+  "dataset_id": "nm001689",
+  "name": "5-Class Burst C-VEP with Dry EEG",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001689-blue)](https://doi.org/10.82901/nemar.nm001689)\n# 5-Class Burst C-VEP with Dry EEG\nRaw (unprocessed) 8-channel dry-electrode scalp EEG from 24 healthy volunteers during a five-target burst code-modulated visual evoked potential (c-VEP) task, converted to BIDS (BrainVision) from the Zenodo record \"5-Class Burst C-VEP with Dry EEG\" (Cabrera Castillos and Dehais, record 10.5281/zenodo.13838406, published 2024-09-25, CC-BY-4.0).\n## Source and licence\n- Source: https://doi.org/10.5281/zenodo.13838406 (this exact record; the record's concept DOI is not used). Licence CC-BY-4.0, matching the LICENSE file and `License` field.\n- Upstream states that no preprocessing, slicing or epoching was applied; the EEG was recorded with an 8-electrode dry Enobio system at 500 Hz and streamed with Lab Streaming Layer. Sampling rate in the converted files: 500 Hz (unchanged).\n- Upstream notes that the Enobio streaming system introduced a constant 80 ms lag that is NOT corrected in the data (and not corrected here); event times are as stored upstream.\n## What was converted\n- All 72 upstream EEGLAB recordings (.set/.fdt): participants P1 to P24 in each of the three upstream folders `Dry_Full`, `Dry_Gabor` and `Dry_Ricker`. Nothing from the archive was omitted except the archive itself; the upstream `.loc` file was used for electrode names.\n- Participant P<N> is `sub-<NN>` (P1 is `sub-01`). 24 participants, matching the upstream description.\n- Task labels are the upstream folder names: `task-full` (Dry_Full), `task-gabor` (Dry_Gabor), `task-ricker` (Dry_Ricker). The upstream description lists three stimulus conditions (Gabor-based textures, Ricker-based textures, plain stimuli); it does not state which folder is the plain condition, so `full` is not assigned a stimulus description here.\n- Total recording time measured from the converted headers: about 5.64 h across 72 recordings.\n## Channels and units\n- 8 EEG channels per recording. Upstream names them with the generic Enobio scheme and provides a `.loc` file mapping them in order to PO7, O1, Oz, O2, PO8, PO3, POz, PO4; this mapping was applied.\n- The physical unit of the stored values is not documented upstream; `units` in `*_channels.tsv` is `n/a`. Reference, ground and mains frequency are not documented upstream (`n/a`).\n## Events\n- `events.tsv` markers are the upstream EEGLAB event labels. `BURST_1` to `BURST_5` are marker names; long strings of 0 and 1 followed by `_<k>` are also stored upstream as event types. Their meaning is not documented beyond the names, so they are kept unchanged.\n## Ethics\nThe upstream record states: \"The study was approved by the ethics committee of the University of Toulouse (CER approval number 2023-749) and was carried in accordance with the declaration of Helsinki.\" (quoted in `EthicsApprovals`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Kalou Cabrera Castillos",
+    "Fr\u00e9d\u00e9ric Dehais"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001689",
+  "associated_paper_doi": null,
+  "tasks": [
+    "full",
+    "gabor",
+    "ricker"
+  ],
+  "sessions": [],
+  "total_files": 72,
+  "size_bytes": 327730138,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 24,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Fr\u00e9d\u00e9ric Dehais",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:48.832198+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 09:00:00"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001689",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001689",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release listed in SourceDatasets.",
+  "ethics_approvals": [
+    "The study was approved by the ethics committee of the University of Toulouse (CER approval number 2023-749) and was carried in accordance with the declaration of Helsinki."
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5281/zenodo.13838406",
+      "DOI": "10.5281/zenodo.13838406",
+      "Version": "2024-09-25 (Zenodo record 13838406)"
+    }
+  ],
+  "ingestion_fingerprint": "070d8b52a0542ebab26048348fb45f59a257c603d0cd13d5edfbf9b021c8252d"
+}

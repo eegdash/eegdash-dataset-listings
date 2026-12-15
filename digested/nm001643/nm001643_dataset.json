@@ -1,0 +1,94 @@
+{
+  "dataset_id": "nm001643",
+  "name": "Dataset accompanying 'The Representation of Priors and Decisions in The Human Parietal Cortex'",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001643-blue)](https://doi.org/10.82901/nemar.nm001643)\n# Dataset accompanying 'The Representation of Priors and Decisions in The Human Parietal Cortex'\nThis is a derivative MEG dataset containing source-localized, time-frequency power epochs rather than raw sensor recordings.\nSource and scope\n================\nThis conversion is from the immutable Zenodo release https://doi.org/10.5281/zenodo.10209832 (CC BY 4.0). The registry title above is retained verbatim. The source release contains five MATLAB data files, one MATLAB analysis script, and sixty text files of figure-summary values. Participant-level neural signals are the 26 structures in data_2.mat through data_5.mat, and all 26 were converted. data_1.mat contains a neural mass model rather than participant recordings and was omitted. The analysis script and sixty figure-summary text files were also omitted because they are code or summary tables, not additional neurophysiology recordings.\nData representation\n===================\nEach participant structure contains eight source-space virtual channels and 100 samples per epoch from -2.00 through 2.95 seconds at a deposited sampling rate of 20 Hz. Twenty-four structures contain 600 epochs and two contain 450 epochs, for 15,300 epochs total. For BIDS storage, each participant's epochs are concatenated in source order into one FIF file; events.tsv identifies every five-second epoch. No samples were interpolated or rescaled during this conversion. Channel physical units are not documented by the source and are therefore recorded as n/a. The labels lHTag/rHTag, lFEF/rFEF, lPar/rPar, and lHTagOcc/rHTagOcc are the source labels for paired left/right virtual channels. The task label dotmotion means the dot-motion perceptual decision-making task described by the record and paper.\nProcessing provenance\n=====================\nThe paper reports original MEG acquisition at 1.2 kHz with an Elekta Neuromag VectorView 306 system. Source processing used MaxFilter, downsampling to 200 Hz, 1-80 Hz band-pass and 50 Hz band-stop filtering, artifact rejection, ICA, LCMV beamforming, and sliding-window time-frequency analysis. The deposited arrays are source-space power time series sampled at 20 Hz, so DatasetType is derivative and the processing is recorded in GeneratedBy.\nParticipants and ethics\n=======================\nThe source states a final imaging sample of 26 participants, matching the 26 participant structures and 26 sub-* directories here. Conversion labels sub-p01 through sub-p26 preserve source structure order and do not assert any identity outside this release. The paper states exactly: \"Ethical approval for the study was granted by the local ethics board (Medical Sciences Interdivisional Research Ethics Committee, R53476/RE004), and all participants provided written informed consent.\"\nLicense and citation\n====================\nThe source release is licensed CC BY 4.0. Cite the versioned dataset DOI 10.5281/zenodo.10209832 and the associated article, Marshall et al. (2024), https://doi.org/10.1371/journal.pbio.3002383.",
+  "recording_modality": [
+    "meg"
+  ],
+  "datatypes": [
+    "meg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Marshall, Tom Rhys",
+    "Ruesseler, Maria",
+    "Hunt, Laurence T",
+    "O'Reilly, Jill X"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001643",
+  "associated_paper_doi": null,
+  "tasks": [
+    "dotmotion"
+  ],
+  "sessions": [],
+  "total_files": 26,
+  "size_bytes": 51292465,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 26,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "O'Reilly, Jill X",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:48:56.140324+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 03:44:21"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001643",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-dotmotion_events.json",
+      "task-dotmotion_meg.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001643",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the versioned source dataset DOI 10.5281/zenodo.10209832 and Marshall et al. (2024), doi:10.1371/journal.pbio.3002383.",
+  "ethics_approvals": [
+    "Ethical approval for the study was granted by the local ethics board (Medical Sciences Interdivisional Research Ethics Committee, R53476/RE004), and all participants provided written informed consent."
+  ],
+  "generated_by": [
+    {
+      "Name": "FieldTrip, OSL, MaxFilter and custom MATLAB preprocessing reported by the source article",
+      "Description": "Maxwell filtering, 1-80 Hz band-pass filtering, 50 Hz band-stop filtering, downsampling to 200 Hz, artifact rejection, ICA, LCMV beamforming, and time-frequency power extraction into eight source-space virtual channels"
+    },
+    {
+      "Name": "NEMAR Digestion Framework",
+      "Description": "Concatenated the deposited 600 five-second epochs per participant without changing sample values and wrote BIDS-compatible FIF plus sidecars"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.5281/zenodo.10209832",
+      "URL": "https://zenodo.org/records/10209832"
+    }
+  ],
+  "ingestion_fingerprint": "b525b0c61e2cb416c1e45f6e0fa044412e9854e6d1b93cde4ff684f1968d3db8"
+}

@@ -1,0 +1,170 @@
+{
+  "dataset_id": "nm001443",
+  "name": "Human EEG Dataset for Brain-Computer Interface and Meditation",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001443-blue)](https://doi.org/10.82901/nemar.nm001443)\n# Human EEG Dataset for Brain-Computer Interface and Meditation\n## Overview\nThis BIDS `raw` electroencephalography (`EEG`) dataset contains all **598** longitudinal sensorimotor-rhythm BCI training sessions across **62** healthy adult participants (**615.52 hours** total recording duration, **269099** BCI cursor trials; 62 scalp EEG channels at `1,000 Hz`, `60 Hz` line frequency) from Stieger et al. (2020, *Cerebral Cortex*).\n## Upstream Source Citation & Rights\n- **Upstream Figshare title**: Human EEG Dataset for Brain-Computer Interface and Meditation\n- **Upstream creators**: James Stieger\n- **Pinned Figshare deposit**: DOI `10.6084/m9.figshare.13123148.v1`, Version `1` (https://figshare.com/articles/dataset/Human_EEG_Dataset_for_Brain-Computer_Interface_and_Meditation/13123148)\n- **Primary publication**: Stieger, J. R., Engel, S., Jiang, H., Cline, C. C., Kreitzer, M. J., & He, B. (2020). *Mindfulness Improves Brain-Computer Interface Performance by Increasing Control Over Neural Activity in the Alpha Band*. Cerebral Cortex. https://doi.org/10.1093/cercor/bhaa234\n- **License**: Creative Commons Attribution 4.0 International (`CC-BY-4.0`)\n## Participant Cohort Reconciliation & Converted Files\n- **Participant reconciliation**: In Stieger et al. (2020, `10.1093/cercor/bhaa234`), `144` participants were enrolled and `76` completed all experimental requirements; the public Figshare repository `10.6084/m9.figshare.13123148.v1` deposits de-identified raw EEG for **`62` participants** (`S1`\u2013`S62`, `sub-01`\u2013`sub-62`, `7`\u2013`11` sessions per participant, `598` `.mat` files). All **`62`/62** deposited participants and **`598`/598** sessions were converted.\n- **Converted**: All `598` `S*_Session_*.mat` recordings (`BCI.data`, 1x450 trial cells per session in microvolts) converted into continuous 24-bit `.bdf` files with anonymized headers (`X X X X`, `Startdate X X X X`, `01.01.85`), `*_channels.tsv`, `*_eeg.json`, `*_events.tsv`, `participants.tsv` (session `date`/`time` metadata scrubbed), and regular-Git 4-file `derivatives/neuralreport/`.\n- **Omitted**: `README.pdf` documentation (incorporated into this `README.md`) and raw MATLAB `.mat` containers (retained at `https://figshare.com/articles/dataset/Human_EEG_Dataset_for_Brain-Computer_Interface_and_Meditation/13123148`).\n## Ethics Approval\nVerbatim from Stieger et al. (2020, `10.1093/cercor/bhaa234`):\n> \"All participants provided written informed consent and the study was approved by the Institutional Review Boards of the University of Minnesota and Carnegie Mellon University.\"",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "James Stieger"
+  ],
+  "funding": [
+    "NIH AT009263",
+    "NIH EB021027",
+    "NIH NS096761",
+    "NIH MH114233",
+    "NIH RF1MH114233"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001443",
+  "associated_paper_doi": null,
+  "tasks": [
+    "bcicursorcontrol"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11"
+  ],
+  "total_files": 598,
+  "size_bytes": 412176334240,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 62,
+    "ages": [
+      42,
+      59,
+      19,
+      60,
+      18,
+      30,
+      62,
+      47,
+      31,
+      53,
+      52,
+      48,
+      42,
+      34,
+      53,
+      32,
+      43,
+      34,
+      58,
+      24,
+      22,
+      23,
+      20,
+      47,
+      27,
+      52,
+      42,
+      44,
+      50,
+      56,
+      49,
+      50,
+      52,
+      54,
+      32,
+      57,
+      59,
+      55,
+      21,
+      45,
+      54,
+      52,
+      18,
+      30,
+      18,
+      52,
+      25,
+      19,
+      24,
+      52,
+      27,
+      29,
+      50,
+      25,
+      27,
+      50,
+      38,
+      21,
+      19,
+      25
+    ],
+    "age_min": 18,
+    "age_max": 62,
+    "age_mean": 39.21666666666667,
+    "species": null,
+    "sex_distribution": {
+      "m": 12,
+      "f": 48
+    },
+    "handedness_distribution": {
+      "r": 55,
+      "l": 4
+    }
+  },
+  "senior_author": "James Stieger",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:48:30.004991+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 08:53:37"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001443",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-bcicursorcontrol_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001443",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Stieger, J. R., Engel, S., Jiang, H., Cline, C. C., Kreitzer, M. J., & He, B. (2020). Mindfulness Improves Brain-Computer Interface Performance by Increasing Control Over Neural Activity in the Alpha Band. Cerebral Cortex, 31(1), 426-438 (https://doi.org/10.1093/cercor/bhaa234) and the Figshare dataset (https://doi.org/10.6084/m9.figshare.13123148.v1).",
+  "ethics_approvals": [
+    "All participants provided written informed consent and the study was approved by the Institutional Review Boards of the University of Minnesota and Carnegie Mellon University."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1093/cercor/bhaa234",
+    "https://figshare.com/articles/dataset/Human_EEG_Dataset_for_Brain-Computer_Interface_and_Meditation/13123148"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.13123148.v1",
+      "URL": "https://figshare.com/articles/dataset/Human_EEG_Dataset_for_Brain-Computer_Interface_and_Meditation/13123148",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "5b803ab1719e4b977d66109cd50b7ab6feb44ed6fe23110d84b925e74c14b010"
+}

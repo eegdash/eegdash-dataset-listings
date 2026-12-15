@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm001691",
+  "name": "A Conversational Brain-Artificial Intelligence Interface",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001691-blue)](https://doi.org/10.82901/nemar.nm001691)\n# A Conversational Brain-Artificial Intelligence Interface\nRaw 6-channel EEG (BrainVision format) from five participants performing a code-modulated visual evoked potential (cVEP) brain-computer interface experiment, converted to BIDS from Zenodo record 10.5281/zenodo.15599286 (https://zenodo.org/records/15599286), licence CC-BY-4.0. Data are raw as deposited upstream (\"the raw EEG recordings of the experiment\"); no processing was applied during conversion.\n## Source\nMeunier, A., \u017d\u00e1k, M. R., Munz, L., Garkot, S., Eder, M., Xu, J., Grosse-Wentrup, M. (2024). A Conversational Brain-Artificial Intelligence Interface. Zenodo. https://doi.org/10.5281/zenodo.15599286. The record points to the paper at https://arxiv.org/abs/2402.15011.\n## Contents\n- 5 participants (sub-01 to sub-05, upstream subject1 to subject5), one continuous recording each (task-cvep, run-01), 4.47 hours in total measured from the file headers (0.97, 0.83, 0.73, 0.77 and 1.17 h).\n- Acquisition: 6 EEG channels (PO3, PO4, Oz, POz, O9, O10), 1000 Hz sampling rate, amplitude unit \u00b5V, IEEE float32 binary samples, as stored in the upstream BrainVision headers (written by a NeurOne to BrainVision conversion, Bittium Biosignals). The files were deposited at the acquisition rate; no downsampling was done in this conversion.\n- Reference, ground, filter settings, power-line frequency and electrode placement scheme are not stated in the upstream files and are recorded as n/a.\n- events.tsv: the BrainVision stimulus markers, with trial_type taken from the upstream trigger table (see below). Counts per recording are in the events files.\n## Event codes (from the source record's trigger table)\nexperiment_start 100, rs_open_start 200, rs_open_end 201, rs_closed_start 210, rs_closed_end 211, calibration_block_start 110, calibration_block_end 111, training_start 120, new_block_train 129, training_end 121, evaluation_start 130, new_block_eval 139, evaluation_end 131, accucary_eval_block_start 140, accucary_eval_block_end 141 (spelling as upstream), experiment_end 101, trial_start 1, rec_audio_start 2, rec_audio_end 3, stim_start 4, stim_end 5, stim_new_rep 6, audio_start 7, audio_end 8, trial_end 9. The record states stim_start and stim_end are the most important markers, denoting the start and end of the cVEP flashing. Only codes that occur in the recordings appear in events.tsv. Upstream gives no further description of the codes.\n## What was converted and what was not\nThe upstream record holds 40 files. Converted: the 15 raw recording files (.eeg, .vhdr, .vmrk for each of the 5 participants). Not included: 5 subjectX_info.json and 5 subjectX_trials.json experiment logs, 10 trained classifier models (.keras), and 5 zip archives of classifier train/test windows. These are analysis products or logs that can be fetched from the Zenodo record above.\n## Ethics\nEthicsApprovals is quoted verbatim from section 6 (\"Ethical compliance\") of the paper cited by the source record (arXiv:2402.15011v2): \"The study protocol was evaluated and approved by the Ethics Committee of the University of Vienna prior to the start of the study.\" The same section states that informed consent was obtained from all participants. Demographic information is not given upstream, so participants.tsv lists identifiers only.\n## Task label\nThe task label \"cvep\" is taken from the source record's description of cVEP selections; each recording contains resting-state (eyes open and closed), calibration, training and evaluation blocks, all in one continuous file.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Meunier, Anja",
+    "\u017d\u00e1k, Michal Robert",
+    "Munz, Lucas",
+    "Garkot, Sofiya",
+    "Eder, Manuel",
+    "Xu, Jiachen",
+    "Grosse-Wentrup, Moritz"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001691",
+  "associated_paper_doi": null,
+  "tasks": [
+    "cvep"
+  ],
+  "sessions": [],
+  "total_files": 5,
+  "size_bytes": 446381599,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 5,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Grosse-Wentrup, Moritz",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:52.884767+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 09:01:01"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001691",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001691",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the source record: Meunier, A., \u017d\u00e1k, M. R., Munz, L., Garkot, S., Eder, M., Xu, J., Grosse-Wentrup, M. A Conversational Brain-Artificial Intelligence Interface [Data set]. Zenodo. https://doi.org/10.5281/zenodo.15599286",
+  "ethics_approvals": [
+    "The study protocol was evaluated and approved by the Ethics Committee of the University of Vienna prior to the start of the study."
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/",
+      "Description": "Conversion of the upstream BrainVision files to BIDS naming; signals copied as stored."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/15599286",
+      "DOI": "doi:10.5281/zenodo.15599286"
+    }
+  ],
+  "ingestion_fingerprint": "2aec2157ed8e175fd348850f2a346cd5d7333d8c6de9871a9e16ecda043da14b"
+}

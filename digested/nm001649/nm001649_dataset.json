@@ -1,0 +1,85 @@
+{
+  "dataset_id": "nm001649",
+  "name": "Open data: Visual load effects on the auditory steady-state responses to 20-, 40-, and 80-Hz amplitude-modulated tones",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001649-blue)](https://doi.org/10.82901/nemar.nm001649)\n# Open data: Visual load effects on the auditory steady-state responses to 20-, 40-, and 80-Hz amplitude-modulated tones\nRaw EEG from all 33 participants in the registered visual-load/ASSR dataset: 35 continuous BDF recordings, including eight pilot participants and 25 participants in the preregistered sample. The source processing scripts distinguish the raw BDF recordings from the separately deposited preprocessed FIF files.\nSource release: https://doi.org/10.17045/sthlmuni.12582002.v1 (version 1), https://su.figshare.com/articles/dataset/Open_data_Visual_load_effects_on_the_auditory_steady-state_responses_to_20-_40-_and_80-Hz_amplitude-modulated_tones/12582002/1. Creators, in registry order: Stefan Wiens; Malina Szychowska. License: CC-BY-4.0; see LICENSE. Associated paper: https://doi.org/10.1016/j.physbeh.2020.113240.\nAll 35 raw BDF files were converted. Their source container is ASSR2_rawdata.zip/data_EEG.zip; neither archive is distributed in this BIDS release. The two recordings for each of the two split acquisitions remain runs of the same participant, as explicitly handled in upstream preprocess_ASSR2.py. No people were merged or split. The total header-measured duration is 28.4411111111 hours. Each recording contains nine channels sampled at 2048 Hz: six scalp EEG electrodes (Fpz, Fz, FCz, Cz, CPz, Pz), the nose electrode Nz (seven EEG channels in total), Cheek (one MISC electrode), and Status (one TRIG channel). Electrode units are microvolts from the BDF headers; Status units are n/a. Acquisition and deposited sampling rates are identical.\nThe task label visualload denotes the source visual letter task at no, low and high load with amplitude-modulated auditory tones. Participant labels preserve the source fp codes; run-01 is the sole acquisition or the source a part, and run-02 is the source b part. Status-channel transitions are retained in events.tsv. NoLoad, LowNonTarget, LowTarget, HiNonTarget, HiTarget, BlockOnset_20, BlockOnset_40 and BlockOnset_80 follow the exact TTL mapping in upstream preprocess_ASSR2.py. Unmapped transitions are statuschange with their original numeric value; no undocumented stimulus meaning is assigned. Timing is relative to the start of each run.\nBDF signals and trigger samples were copied without filtering, resampling, epoching or re-referencing. The upstream 0.1-Hz high-pass and nose reference are analysis operations applied after reading these BDFs, as shown in preprocess_ASSR2.py; they were not applied here. The paper specifies the acquisition hardware low-pass at 417 Hz. Patient and recording header text were replaced with anonymous placeholders and start date/time replaced with a fixed sentinel. No source session dates are retained in metadata.\nScope exclusions: the data_log.zip behavioral log files within ASSR2_rawdata.zip were omitted. ASSR2_README_figshare.txt, ASSR2.html, ASSR2_subset.html, ASSR2_experiment_scripts.zip, ASSR2_EEG_scripts.zip, ASSR2_EEG_preprocessed_data.zip, ASSR2_R_scripts.zip and ASSR2_results.zip are not release files. These are upstream documentation, analysis outputs, code, or alternative processed copies; consult the pinned source for them. All source EEG recordings in the selected raw archive were included. No archives, speech audio, images, documents, executable source code or demographic tables are distributed here.\nEthics: the associated paper states verbatim: \u201cEthical review and approval were not required for this study in accordance with local legal and institutional requirements.\u201d This is an explicit exemption statement, not a claim of board approval.\nQuality-control output is under derivatives/neuralreport/: a light metadata and recording-timeline report (35 recordings, 33 participants), not full signal-artifact analysis.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Stefan Wiens",
+    "Malina Szychowska"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001649",
+  "associated_paper_doi": null,
+  "tasks": [
+    "visualload"
+  ],
+  "sessions": [],
+  "total_files": 35,
+  "size_bytes": 5674989945,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 33,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Malina Szychowska",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:06.240538+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 05:03:26"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001649",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-visualload_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001649",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Ethical review and approval were not required for this study in accordance with local legal and institutional requirements."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17045/sthlmuni.12582002.v1",
+    "https://doi.org/10.1016/j.physbeh.2020.113240"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17045/sthlmuni.12582002.v1",
+      "URL": "https://su.figshare.com/articles/dataset/Open_data_Visual_load_effects_on_the_auditory_steady-state_responses_to_20-_40-_and_80-Hz_amplitude-modulated_tones/12582002/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "6e66011c8ccb2641d038be6e01438ab07e6247a9fecbef2c373fea160ec753f7"
+}

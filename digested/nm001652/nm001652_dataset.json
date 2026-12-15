@@ -1,0 +1,82 @@
+{
+  "dataset_id": "nm001652",
+  "name": "Dataset for \"Semantic distance differently modulates FPVS-EEG responses to words and pictures\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001652-blue)](https://doi.org/10.82901/nemar.nm001652)\n# Dataset for \"Semantic distance differently modulates FPVS-EEG responses to words and pictures\"\nRaw FPVS EEG from all 24 participants deposited in the OSF semantic-distance dataset; 24 BrainVision recordings with acquisition interruptions with 61 EEG and two EOG channels each.\nAll 24 EEG signal files, headers, markers, and event tables are retained. Header-measured recording duration totals 22.363458116 hours. Both acquisition and deposited sampling rates are 512 Hz. The paper\u2019s filtering, rereferencing and frequency-domain analysis were not applied here. Channel units are microvolts, as specified by the source channel table and BrainVision header resolution. Trailing whitespace in source channel labels was normalized to match the actual headers. Reference 5Z is described upstream and is not an additional stored signal channel.\nThe source label FpvsSemanticDistance is retained. Word/Pic denote word/picture stimuli; HD/LD denote high/low semantic distance from the bird reference category; Ctrl denotes the source transformed control stimuli. Exact condition descriptions are retained in task-FpvsSemanticDistance_events.json. Source semantic condition events are zero-duration triggers; other marker durations retain their source sample lengths. Absolute New Segment timestamps and dated companion filenames were removed. Segment boundaries remain in the marker files; every non-segment marker is represented in the event tables, with its original type, description, sample, length and channel. Semantic condition-table rows are matched by sample or retained separately when unmatched. The binary signal payloads are preserved.\nThe 24 vocabulary behavioral tables and their 24 beh.json sidecars are omitted. task-FpvsFixation.xlsx from the project root is omitted. The eight source root metadata files (electrodes.tsv, channels.tsv, eeg.json, README.txt, coordsystem.json, dataset_description.json, events.json, participants.tsv) are either replaced by reconciled metadata or omitted; electrode positions and demographics are not redistributed. No EEG recording was omitted.\nSource pinning: this conversion uses the OSF files and immutable file-version download URLs listed below, captured on 2026-12-15. The project DOI names the study record; OSF provides file versions rather than a project-wide release version. Each converted EEG binary is pinned to its source file version.\nhttps://osf.io/download/n9fwv/?version=1\nhttps://osf.io/download/uxdes/?version=1\nhttps://osf.io/download/duw9x/?version=1\nhttps://osf.io/download/6aa114a6411e049823a26c0e/?version=1\nhttps://osf.io/download/v76bn/?version=1\nhttps://osf.io/download/6aa115121332f382a506f481/?version=1\nhttps://osf.io/download/bfu5n/?version=1\nhttps://osf.io/download/8awdg/?version=1\nhttps://osf.io/download/g3kf9/?version=1\nhttps://osf.io/download/6aa13e72e992d52c22af929b/?version=1\nhttps://osf.io/download/6aa13f2fb1aadaa6e206f417/?version=1\nhttps://osf.io/download/6aa13f7f6203f3c37d06f44e/?version=1\nhttps://osf.io/download/6aa13fd3669906949806f4b7/?version=1\nhttps://osf.io/download/6aa1406890eba3e1a83f080a/?version=1\nhttps://osf.io/download/6aa140aa0c11943a5f905745/?version=1\nhttps://osf.io/download/6aa140e730add33484af9449/?version=1\nhttps://osf.io/download/6aa1412fb91c77525f06f56b/?version=1\nhttps://osf.io/download/6aa141bc669906949806f60f/?version=1\nhttps://osf.io/download/6aa1421b937ad3ccac3f08e8/?version=1\nhttps://osf.io/download/6aa142738e9b3deb269057b4/?version=1\nhttps://osf.io/download/at7hw/?version=1\nhttps://osf.io/download/uc78m/?version=1\nhttps://osf.io/download/6aa14388eb9e226bd39056ea/?version=1\nhttps://osf.io/download/6aa143d0c1f0795050af92cb/?version=1\nAssociated paper: https://doi.org/10.1162/NOL.a.315.\nSource: https://doi.org/10.17605/osf.io/bqc4x. License: CC-BY-4.0.\nEthics approval quoted from the associated paper: \u201cThe study was approved by Queensland University of Technology Human Research Ethics Committee (LR 2023-5352-15049).\u201d\nRecordingType is discontinuous, following the source metadata and multiple New Segment markers. Relative segment boundaries are retained; wall-clock timestamps are omitted.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.1",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Angelique Volfart",
+    "Aliette LOCHY",
+    "Bruno Rossion",
+    "Matt Lambon Ralph"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001652",
+  "associated_paper_doi": null,
+  "tasks": [
+    "FpvsSemanticDistance"
+  ],
+  "sessions": [],
+  "total_files": 24,
+  "size_bytes": 10400413126,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 24,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Matt Lambon Ralph",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:10.292108+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 06:10:52"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001652",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv",
+      "task-FpvsSemanticDistance_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001652",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The study was approved by Queensland University of Technology Human Research Ethics Committee (LR 2023-5352-15049)."
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/osf.io/bqc4x",
+      "URL": "https://doi.org/10.17605/osf.io/bqc4x",
+      "Version": "OSF file versions captured 2026-12-15"
+    }
+  ],
+  "ingestion_fingerprint": "9592700eff880e7130dde9cefa79df0aadec98feefe1fc6db2b7f3743bd367c7"
+}

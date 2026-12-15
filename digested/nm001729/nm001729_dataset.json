@@ -1,0 +1,90 @@
+{
+  "dataset_id": "nm001729",
+  "name": "Cortical correlates of a translating point-light walker; an event-related potentials study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001729-blue)](https://doi.org/10.82901/nemar.nm001729)\n# Cortical correlates of a translating point-light walker; an event-related potentials study\nBIDS conversion of the EEG dataset deposited at Zenodo under https://zenodo.org/records/20044 (DOI: 10.5281/zenodo.20044, CC0-1.0). The source deposit contains 13 participants (S1-S13), each recorded during passive observation of point-light walker (PLW) animations. This conversion includes all 39 source files (13 subjects x .eeg/.vhdr/.vmrk) without omission.\n## Participants\nThirteen participants (sub-01 through sub-13) are included, corresponding to source files S1-S13. No demographic information (age, sex, handedness) is available in the upstream Zenodo record. The published study (Inuggi et al., 2018) describes participants as right-handed adults; individual demographics were not deposited. The source file naming S{n} maps directly to BIDS sub-{n:02d}.\n## Task: plw\nParticipants passively observed animations of a point-light walker (PLW). Four stimulus conditions were presented within a single continuous recording session per participant:\n| trial_type        | value | Condition                                      |\n|-------------------|-------|------------------------------------------------|\n| Stimulus/S  1     |     1 | cwalker: coherent PLW presented in place       |\n| Stimulus/S  2     |     2 | twalker: coherent PLW translating across screen|\n| Stimulus/S  3     |     3 | cscrambled: scrambled PLW presented in place   |\n| Stimulus/S  4     |     4 | tscrambled: scrambled PLW translating across   |\nAdditional trigger codes (S 5, S 6, S 7, S 8, S 10, S 11, S 14, S 15, S 255) are present in the data files but are not described in the upstream Zenodo deposit. BrainVision segment and comment markers (New Segment/, Comment/actiCAP not connected) are retained as-is.\n## Sampling rates\nSub-02 (S2) and sub-13 (S13) were recorded at 250 Hz. Sub-01 and sub-03 through sub-12 were recorded at 1000 Hz. This difference exists in the source files and is reflected verbatim in the BIDS conversion; no resampling was performed. Each subject eeg.json sidecar reports the correct SamplingFrequency.\n## Total recording time\n7.38 hours across all 13 participants (measured from file headers).\n## EEG equipment\n64-channel BrainAmp system (Brain Products) with actiCAP active electrodes. Recordings in BrainVision format (.eeg/.vhdr/.vmrk). Reference and ground electrodes are not documented in the upstream record (EEGReference: n/a).\n## License\nCC0-1.0. The upstream Zenodo deposit is in the public domain.\n## Ethics\nThe study has been conducted according to the principles expressed in the revised Declaration of Helsinki (World Medical Association General Assembly, 2008) and was approved by the local ethical committee of ASL-3 (\"Azienda Sanitaria Locale,\" local health unit) of Genova, Italy. All participants provided written informed consent before the experiment began. Source: Inuggi et al. (2018), Front. Psychol. 9:303, doi:10.3389/fpsyg.2018.00303.\n## Citation\nInuggi A, Campus C, Keuroghlanian A, Vastano R, Pozzo T. Observation of Point-Light-Walker Locomotion Induces Motor Resonance When Explicitly Represented; An EEG Source Analysis Study. Front Psychol. 2018;9:303. doi:10.3389/fpsyg.2018.00303\n## Source\nDataset record: https://zenodo.org/records/20044 (DOI: 10.5281/zenodo.20044)",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Inuggi, Alberto",
+    "Campus, Claudio",
+    "Keuroghlanian, Alejo",
+    "Vastano, Roberta",
+    "Pozzo, Thierry"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001729",
+  "associated_paper_doi": null,
+  "tasks": [
+    "plw"
+  ],
+  "sessions": [],
+  "total_files": 13,
+  "size_bytes": 6086797289,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 13,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Pozzo, Thierry",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:53.910318+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 10:12:29"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001729",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-plw_eeg.json",
+      "task-plw_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001729",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Inuggi A, Campus C, Keuroghlanian A, Vastano R, Pozzo T. Observation of Point-Light-Walker Locomotion Induces Motor Resonance When Explicitly Represented; An EEG Source Analysis Study. Front Psychol. 2018;9:303. doi:10.3389/fpsyg.2018.00303",
+  "ethics_approvals": [
+    "The study has been conducted according to the principles expressed in the revised Declaration of Helsinki (World Medical Association General Assembly, 2008) and was approved by the local ethical committee of ASL-3 (\"Azienda Sanitaria Locale,\" local health unit) of Genova, Italy. All participants provided written informed consent before the experiment began."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3389/fpsyg.2018.00303",
+    "https://zenodo.org/records/20044"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/20044",
+      "DOI": "10.5281/zenodo.20044",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "8a04c4648136955074d4dddc1d605141c96f1eb50a75ba7bcc9c4ab2c686c7b5"
+}

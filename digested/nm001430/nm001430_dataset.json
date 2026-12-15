@@ -1,0 +1,138 @@
+{
+  "dataset_id": "nm001430",
+  "name": "Data for: A high-performance speech neuroprosthesis",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001430-blue)](https://doi.org/10.82901/nemar.nm001430)\n# Data for: A high-performance speech neuroprosthesis\n## Overview\nProcessed derivative intracortical electrophysiological (`ieeg`) BIDS conversion of 20 ms binned spike-band power (`50 Hz`) recordings from human BrainGate2 clinical trial participant `sub-T12` (4 x 64-channel Utah microelectrode arrays, 256 channels in `area6v` and `area44`), converted from Dryad (`doi:10.5061/dryad.x69p8czpq`, version `9`, `CC0-1.0`) and Willett et al. (2023, *Nature*, `doi:10.1038/s41586-023-06377-x`; preprint `doi:10.1101/2023.01.21.524489`).\nUpstream Dryad tarballs release denoised 20 ms `spikePow` and `tx1`-`tx4` threshold crossings alongside microphone audio variables and Kaldi/TensorFlow ML models. This NEMAR derivative conversion extracts only the 256 neural `spikePow` channels across `sentences.tar.gz`, `diagnosticBlocks.tar.gz`, `tuningTasks.tar.gz`, and the held-out blocks in `competitionData.tar.gz`, yielding **391 BrainVision iEEG recordings** totaling **40.9674 header-measured hours** across 28 session dates.\n## Scope: Converted vs Omitted\n- **Converted**:\n  - `task-sentences`: 306 continuous block recordings split by `blockNum` from `sentences.tar.gz`.\n  - `task-sentences_acq-holdout`: 15 discontinuous session recordings from `competitionData/competitionHoldOut` (the early-day held-out blocks removed from `sentences.tar.gz`).\n  - `task-diagnostic`: 32 continuous blocks from `diagnosticBlocks.tar.gz`.\n  - `task-tuning`: 38 continuous blocks from `tuningTasks.tar.gz` (orofacial movement, phoneme, and 50-word tuning tasks).\n- **Omitted for Privacy and Redundancy**:\n  - `audio` (30 kHz participant microphone voice snippets), `audioEnvelope`, and `audioFeatures` (42-D MFCC acoustic features) inside `.mat` files were strictly omitted and never written to BIDS.\n  - `competitionData/train` and `competitionData/test` snippets (redundant subsets of `sentences.tar.gz`), `tx1`-`tx4` threshold crossings, `derived.tar.gz` (8.1 GB TFRecords/RNN weights), `languageModel.tar.gz` (14.1 GB Kaldi FSTs), and `languageModel_5gram.tar.gz` (38.2 GB Kaldi FSTs) were excluded.\n## Limitations\n- Signals are 20 ms binned `spikePow` (`50 Hz`, `units = n/a`), and 3D stereotactic coordinates are omitted (`x/y/z = n/a`), with array parcellation (`area6v`, `area44`) in `*_electrodes.tsv`.\n## At a glance\n- 1 participant (`sub-T12`); 28 sessions; 391 BrainVision iEEG recordings; 256 channels at 50 Hz; 40.9674 h total.\n## Ethics & Regulatory Approval\n> Participant T12 gave informed consent and was enrolled in the BrainGate2 Neural Interface System clinical trial (ClinicalTrials.gov Identifier: NCT00912041), conducted under an Investigational Device Exemption (IDE #G090003) granted by the US Food and Drug Administration and approved by the Institutional Review Board of Stanford University (protocol #52060).\nSource: Willett, Kunz, Fan, Avansino, Wilson et al. (2023), Nature doi:10.1038/s41586-023-06377-x; bioRxiv doi:10.1101/2023.01.21.524489 (NCT00912041).",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Francis Willett",
+    "Erin Kunz",
+    "Chaofei Fan",
+    "Donald Avansino",
+    "Guy Wilson",
+    "Eun Young Choi",
+    "Foram Kamdar",
+    "Matthew Glasser",
+    "Leigh Hochberg",
+    "Shaul Druckmann",
+    "Krishna Shenoy",
+    "Jaimie Henderson"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001430",
+  "associated_paper_doi": null,
+  "tasks": [
+    "diagnostic",
+    "sentences",
+    "tuning"
+  ],
+  "sessions": [
+    "20220421",
+    "20220426",
+    "20220428",
+    "20220503",
+    "20220505",
+    "20220517",
+    "20220519",
+    "20220524",
+    "20220526",
+    "20220602",
+    "20220607",
+    "20220614",
+    "20220616",
+    "20220621",
+    "20220623",
+    "20220628",
+    "20220705",
+    "20220707",
+    "20220714",
+    "20220721",
+    "20220727",
+    "20220729",
+    "20220802",
+    "20220811",
+    "20220813",
+    "20220818",
+    "20220823",
+    "20220825"
+  ],
+  "total_files": 391,
+  "size_bytes": 7558815757,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Jaimie Henderson",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:48:05.808860+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 22:19:33"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001430",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001430",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original Dryad data release in SourceDatasets and the primary publication in ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Participant T12 gave informed consent and was enrolled in the BrainGate2 Neural Interface System clinical trial (ClinicalTrials.gov Identifier: NCT00912041), conducted under an Investigational Device Exemption (IDE #G090003) granted by the US Food and Drug Administration and approved by the Institutional Review Board of Stanford University (protocol #52060)."
+  ],
+  "references_and_links": [
+    "https://datadryad.org/dataset/doi:10.5061/dryad.x69p8czpq",
+    "https://doi.org/10.1038/s41586-023-06377-x",
+    "https://doi.org/10.1101/2023.01.21.524489"
+  ],
+  "generated_by": [
+    {
+      "Name": "Upstream Dryad Preprocessing",
+      "Description": "250 Hz high-pass filtering and binned spike-band power / threshold-crossing extraction"
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "BIDS-iEEG BrainVision conversion and NeuralReport QC"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.x69p8czpq",
+      "DOI": "10.5061/dryad.x69p8czpq",
+      "Version": "9"
+    }
+  ],
+  "ingestion_fingerprint": "8f1e21920aaa0511d6def1af9c1a0cfc32252ca60a4683b30f8560b14c8de414"
+}

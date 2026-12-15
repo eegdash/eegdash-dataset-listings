@@ -1,0 +1,159 @@
+{
+  "dataset_id": "nm001427",
+  "name": "Data for: An accurate and rapidly calibrating speech neuroprosthesis",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001427-blue)](https://doi.org/10.82901/nemar.nm001427)\n# Data for: An accurate and rapidly calibrating speech neuroprosthesis\n## Overview\nProcessed derivative intracortical electrophysiological (`ieeg`) BIDS conversion of 20 ms binned spike-band power (`50 Hz`) recordings from human BrainGate2 clinical trial participant `sub-T15` (4 x 64-channel Utah microelectrode arrays, 256 channels in left ventral precentral gyrus `vPCG`), converted from Dryad (`doi:10.5061/dryad.dncjsxm85`, version `5`, `CC0-1.0`) and Card et al. (2024, *New England Journal of Medicine*, `doi:10.1056/NEJMoa2314132`).\nUpstream `t15_copyTask_neuralData.zip` releases 11,000+ Copy Task trials across 45 recording sessions (`train`, `val`, and `test` splits) as per-trial `(T, 512)` z-scored features (`threshold_crossings` and `spike_band_power` at 20 ms / `50 Hz`). This NEMAR conversion packages the 256 continuous `spike_band_power` channels across all 127 HDF5 session/split files (53.9205 header-measured hours) as discontinuous BrainVision BIDS-iEEG runs.\n## Scope: Converted vs Omitted\n- **Converted**: All 127 Copy Task HDF5 files in `t15_copyTask_neuralData.zip` (`acq-train`: 45, `acq-val`: 41, `acq-test`: 41; `53.9205` h at `50 Hz` across 256 Utah-array channels `UTAH001`-`UTAH256`) with per-trial sentence `transcription` in `*_events.tsv`.\n- **Omitted**: Secondary threshold-crossing columns (`input_features[:, 0:256]`), evaluation summary pickles (`t15_copyTask.pkl`, `t15_personalUse.pkl`), and pretrained RNN decoder weights (`t15_pretrained_rnn_baseline.zip`) remain at Dryad (`doi:10.5061/dryad.dncjsxm85`); no audio or video files exist in the release.\n## Ethics\n> This pilot clinical trial was approved under an investigational device exemption by the US Food and Drug Administration (Investigational Device Exemption #G090003). Permission was also granted by the Institutional Review Boards at Mass General Brigham (#2009P000505) and the University of California, Davis (protocol #1843264).\nSource: Card et al. (`doi:10.1101/2023.12.26.23300110` / `doi:10.1056/NEJMoa2314132`).\n## Limitations\n- Signals are z-scored 20 ms binned `spike_band_power` (`50 Hz`, `units = n/a`), concatenated across trials per `(session, split)` with `RecordingType = discontinuous`. 3D stereotactic coordinates are not released (`x/y/z = n/a`).\n## At a glance\n- 1 participant (`sub-T15`); 45 sessions; 127 discontinuous BrainVision iEEG recordings; 256 channels at 50 Hz; 53.9205 h total.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Nicholas Card",
+    "Maitreyee Wairagkar",
+    "Carrina Iacobacci",
+    "Xianda Hou",
+    "Tyler Singer-Clark",
+    "Francis Willett",
+    "Erin Kunz",
+    "Chaofei Fan",
+    "Maryam Vahdati Nia",
+    "Darrell Deo",
+    "Aparna Srinivasan",
+    "Eun Young Choi",
+    "Matthew Glasser",
+    "Leigh Hochberg",
+    "Jaimie Henderson",
+    "Kiarash Shahlaie",
+    "Sergey Stavisky",
+    "David Brandman"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001427",
+  "associated_paper_doi": null,
+  "tasks": [
+    "copytask"
+  ],
+  "sessions": [
+    "20230811",
+    "20230813",
+    "20230818",
+    "20230820",
+    "20230825",
+    "20230827",
+    "20230901",
+    "20230903",
+    "20230924",
+    "20230929",
+    "20231001",
+    "20231006",
+    "20231008",
+    "20231013",
+    "20231015",
+    "20231020",
+    "20231022",
+    "20231103",
+    "20231104",
+    "20231117",
+    "20231119",
+    "20231126",
+    "20231203",
+    "20231208",
+    "20231210",
+    "20231217",
+    "20231229",
+    "20240225",
+    "20240303",
+    "20240308",
+    "20240315",
+    "20240317",
+    "20240425",
+    "20240428",
+    "20240510",
+    "20240614",
+    "20240719",
+    "20240721",
+    "20240728",
+    "20250110",
+    "20250112",
+    "20250314",
+    "20250316",
+    "20250330",
+    "20250413"
+  ],
+  "total_files": 127,
+  "size_bytes": 9941756437,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "David Brandman",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:47:56.762439+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 21:12:36"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001427",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001427",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original Dryad data release in SourceDatasets and the primary publication in ReferencesAndLinks.",
+  "ethics_approvals": [
+    "This pilot clinical trial was approved under an investigational device exemption by the US Food and Drug Administration (Investigational Device Exemption #G090003). Permission was also granted by the Institutional Review Boards at Mass General Brigham (#2009P000505) and the University of California, Davis (protocol #1843264)."
+  ],
+  "references_and_links": [
+    "https://datadryad.org/dataset/doi:10.5061/dryad.dncjsxm85",
+    "https://doi.org/10.1056/NEJMoa2314132",
+    "https://doi.org/10.1101/2023.12.26.23300110"
+  ],
+  "generated_by": [
+    {
+      "Name": "Upstream Dryad Preprocessing",
+      "Description": "250 Hz high-pass filtering and binned spike-band power / threshold-crossing extraction"
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "BIDS-iEEG BrainVision conversion and NeuralReport QC"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.dncjsxm85",
+      "DOI": "10.5061/dryad.dncjsxm85",
+      "Version": "5"
+    }
+  ],
+  "ingestion_fingerprint": "4ce35717b20d0bd0f099558d04f9392e78c7be15653ea2c610d9c843162f5e08"
+}

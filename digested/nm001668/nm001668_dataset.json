@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nm001668",
+  "name": "Are the new mobile wireless EEG headsets reliable for the evaluation of musical pleasure?",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001668-blue)](https://doi.org/10.82901/nemar.nm001668)\nDerivative EGI EEG subset of the musical-pleasure study: 15 recordings from 14 participants, with acquisition high-pass filtering reported by the paper. Cartool EPH exports are not included.\n# Are the new mobile wireless EEG headsets reliable for the evaluation of musical pleasure?\nSource: https://doi.org/10.6084/m9.figshare.12936800.v1 (version 1). License: CC-BY-4.0, verified in the version-specific DataCite rights metadata; Figshare API licence fields are empty.\n## Scope\nThe 15 available EGI MFF recordings across S1.zip through S16.zip are converted to BrainVision, totaling 3.881130278 header-measured hours. One participant label represents each upstream S-number. The paper reports 23 recruited people and a 16-person analysis cohort; this conversion contains the 15 MFF recordings from 14 distinct people. People with only EPH exports are excluded. Each recording has 256 scalp channels plus the stored vertex reference channel (257 EEG channels).\nThe Cartool EPH exports (mobile devices and EGI exports) and marker files are omitted because physical units and channel-column identities are not documented in the inspected files. Exact omitted paths appear below. Archives, native MFF containers, XML, logs and other auxiliary files are omitted after conversion.\n## Signals and labels\nTask musiclistening denotes the music-listening paradigm; acquisition egi denotes the Electrical Geodesic device. Numbered runs preserve the explicit source file part numbers where one participant has multiple MFF files. Participants listened to eight 90-second excerpts with 30-second pauses and reported pleasure. Source and deposited EGI sampling rates are 1000 Hz. The paper reports a 1 Hz high-pass applied during acquisition. Per-channel low_cutoff uses that documented value; high_cutoff is n/a because the acquisition low-pass cutoff is not specified. This conversion adds no temporal filtering, resampling, ICA or epoch rejection. The subset is conservatively designated derivative for the reported source filtering, and is not the subsequently downsampled and epoched concordance-analysis output.\nVoltage scaling comes from the MFF reader. MFF annotations are retained, including acquisition gaps. Labels retain upstream codes without inferred meanings. Source stimulus channels are represented as events rather than extra EEG channels. Subject metadata, acquisition dates and electrode coordinates are omitted.\n## Ethics\nThe study was approved by an independent ethics committee (CPP Ouest V\u2013Rennes; n\u00b0 2018-A01653-52)\nVerbatim source: https://doi.org/10.1371/journal.pone.0244820\n## Omitted Cartool files\n- unpacked/S1/S1/S1_EGI.mff/S1_EGI.mff/S1_EGI.mff/signal1.bin.2.mrk\n- unpacked/S1/S1/S1_Emotiv/Emotiv/S1_Emotiv.eph\n- unpacked/S1/S1/S1_Emotiv/Emotiv/S1_Emotiv.eph.mrk\n- unpacked/S1/S1/S1_g.tech/g.tech/AC01GtechS1.eph\n- unpacked/S1/S1/S1_g.tech/g.tech/AC01GtechS1.eph.mrk\n- unpacked/S2/S2/S2_g.tech/S2_g.tech/g.tech/S2_g.tech.eph\n- unpacked/S2/S2/S2_g.tech/S2_g.tech/g.tech/S2_g.tech.eph.mrk\n- unpacked/S2/S2/S2_Emotiv/S2_Emotiv/Emotiv/S2_Emotiv.eph\n- unpacked/S2/S2/S2_Emotiv/S2_Emotiv/Emotiv/S2_Emotiv.eph.mrk\n- unpacked/S3/S3/S3_g.tech/S3_g.tech/S3_g.tech.eph\n- unpacked/S3/S3/S3_g.tech/S3_g.tech/S3_g.tech.eph.mrk\n- unpacked/S4/S4/S4_g.tech/S4_g.tech/S4_g.tech.eph\n- unpacked/S4/S4/S4_g.tech/S4_g.tech/S4_g.tech.eph.mrk\n- unpacked/S5/S5/S5_g.tech/S5_g.tech/S5_g.tech.eph\n- unpacked/S5/S5/S5_g.tech/S5_g.tech/S5_g.tech.eph.mrk\n- unpacked/S5/S5/S5_Emotiv/S5_Emotiv/S5_Emotiv.eph\n- unpacked/S5/S5/S5_Emotiv/S5_Emotiv/S5_Emotiv.eph.mrk\n- unpacked/S5/S5/S5_EGI/S5_EGI/S5_EGI.eph.mrk\n- unpacked/S5/S5/S5_EGI/S5_EGI/S5_EGI.Export.eph\n- unpacked/S6/S6/S6_g.tech/S6_g.tech/S6_g.tech.eph\n- unpacked/S6/S6/S6_g.tech/S6_g.tech/S6_g.tech.eph.mrk\n- unpacked/S6/S6/S6_Emotiv/S6_Emotiv/S6_Emotiv.eph\n- unpacked/S6/S6/S6_Emotiv/S6_Emotiv/S6_Emotiv.eph.mrk\n- unpacked/S7/S7/S7_g.tech/S7_g.tech/S7_g.tech.eph\n- unpacked/S7/S7/S7_g.tech/S7_g.tech/S7_g.tech.eph.mrk\n- unpacked/S7/S7/Emotiv/Emotiv/S7_Emotiv.eph\n- unpacked/S7/S7/Emotiv/Emotiv/S7_Emotiv.eph.mrk\n- unpacked/S8/S8/S8_Emotiv/S8_Emotiv/S8_Emotiv.eph\n- unpacked/S8/S8/S8_Emotiv/S8_Emotiv/S8_Emotiv.eph.mrk\n- unpacked/S9/S9/S9_Emotiv/S9_Emotiv/S9_Emotiv.eph\n- unpacked/S9/S9/S9_Emotiv/S9_Emotiv/S9_Emotiv.eph.mrk\n- unpacked/S10/S10/S10_Emotiv/S10_Emotiv/S10_EGI.eph\n- unpacked/S10/S10/S10_Emotiv/S10_Emotiv/S10_EGI.eph.mrk\n- unpacked/S11/S11/S11_Emotiv/S11_Emotiv/S11_Emotiv.eph\n- unpacked/S11/S11/S11_Emotiv/S11_Emotiv/S11_Emotiv.eph.mrk\n- unpacked/S12/S12/S12_g.tech/S12_g.tech/S12_g.tech.eph\n- unpacked/S12/S12/S12_g.tech/S12_g.tech/S12_g.tech.eph.mrk\n- unpacked/S12/S12/S12_EGI/S12_EGI/S12_EGI.eph\n- unpacked/S12/S12/S12_EGI/S12_EGI/S12_EGI.eph.mrk\n- unpacked/S13/S13/S13_g.tech/S13_g.tech/S13_g.tech.eph\n- unpacked/S13/S13/S13_g.tech/S13_g.tech/S13_g.tech.eph.mrk\n- unpacked/S13/S13/S13_Emotiv/S13_Emotiv/S13_Emotiv.eph\n- unpacked/S13/S13/S13_Emotiv/S13_Emotiv/S13_Emotiv.eph.mrk\n- unpacked/S14/S14/S14_g.tech/S14_g.tech/S14_g.tech.eph\n- unpacked/S14/S14/S14_g.tech/S14_g.tech/S14_g.tech.eph.mrk\n- unpacked/S14/S14/S14_Emotiv/S14_Emotiv/S14_Emotiv.eph\n- unpacked/S14/S14/S14_Emotiv/S14_Emotiv/S14_Emotiv.eph.mrk\n- unpacked/S15/S15/S15_Emotiv/S15_Emotiv.eph\n- unpacked/S15/S15/S15_Emotiv/S15_Emotiv.eph.mrk\n- unpacked/S15/S15/S15_g.tech/S15_g.tech.eph\n- unpacked/S15/S15/S15_g.tech/S15_g.tech.eph.mrk\n- unpacked/S16/S16/S16_g.tech/S16_g.tech/S16_g.tech.eph\n- unpacked/S16/S16/S16_g.tech/S16_g.tech/S16_g.tech.eph.mrk\n- unpacked/S16/S16/S16_Emotiv/S16_Emotiv/S16_Emotiv.eph\n- unpacked/S16/S16/S16_Emotiv/S16_Emotiv/S16_Emotiv.eph.mrk",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Thibault CHABIN",
+    "Damien Gabriel",
+    "Emmanuel Haffen",
+    "Thierry Moulin",
+    "Lionel Pazart"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001668",
+  "associated_paper_doi": null,
+  "tasks": [
+    "musiclistening"
+  ],
+  "sessions": [],
+  "total_files": 15,
+  "size_bytes": 14363888154,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 14,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Lionel Pazart",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:23.562877+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 12:11:59"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001668",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001668",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The study was approved by an independent ethics committee (CPP Ouest V\u2013Rennes; n\u00b0 2018-A01653-52)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0244820"
+  ],
+  "generated_by": [
+    {
+      "Name": "EGI Netstation",
+      "Version": "5.4",
+      "Description": "Source acquisition with 1 Hz high-pass filtering as reported in the source paper"
+    },
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "Description": "EGI MFF to BrainVision conversion; header anonymization; no additional temporal filtering or resampling"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.12936800.v1",
+      "URL": "https://figshare.com/articles/dataset/Are_the_new_mobile_wireless_EEG_headsets_reliable_for_the_evaluation_of_musical_pleasure_/12936800/1"
+    }
+  ],
+  "ingestion_fingerprint": "cde0b89dd63b0730462f45f0efabe1d6a94fff3c5aab6abcc5f0698f884017d2"
+}

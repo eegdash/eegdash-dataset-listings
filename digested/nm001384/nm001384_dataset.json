@@ -1,0 +1,119 @@
+{
+  "dataset_id": "nm001384",
+  "name": "EEG Dataset for Visual Imagery",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001384-blue)](https://doi.org/10.82901/nemar.nm001384)\n# EEG Dataset for Visual Imagery\n## Overview\nThis BIDS `raw` dataset contains **125** continuous 1,000 Hz 33-channel Neuracle NeuSenW32 electroencephalography (EEG) recordings (**98.41 hours** total header-measured duration; **16,680** visual imagery trial events) from **22** healthy adult participants performing visual imagery (VI) tasks across three semantic categories:\n- `task-avi`: **Animal visual imagery** (`dog`, `bird`, `fish`)\n- `task-fvi`: **Figure visual imagery** (`circle`, `square`, `pentagram`)\n- `task-ovi`: **Object visual imagery** (`cup`, `chair`, `watch`, `scissor`)\n## Session & Recording Completeness (125 Recordings Across 22 Participants)\nEach participant completed up to two sessions (`ses-01`, `ses-02`) separated by at least 48 hours, with three task runs (`avi`, `fvi`, `ovi`) per session. As documented on the upstream Figshare v4 record and in Gao & Zhao (*Scientific Data*, 2025), two participants completed only the first session (`ses-01`) due to personal scheduling reasons, and one second-session animal visual imagery run was not available upstream (`20 * 6 + 2 * 3 - 1 = 125` BDF recordings).\n## Upstream Source Citation & Rights\n- **Upstream title**: EEG Dataset for Visual Imagery\n- **Upstream creators**: Jing'ao Gao, Lei Zhao\n- **Pinned dataset release**: DOI `10.6084/m9.figshare.30227503.v4`, Version `4` (https://doi.org/10.6084/m9.figshare.30227503.v4)\n- **Companion publication**: Gao, J., & Zhao, L. (2025). *An EEG Dataset for Visual Imagery-Based Brain-Computer Interface*. Scientific Data. https://doi.org/10.1038/s41597-025-06512-5\n- **License**: Creative Commons Attribution 4.0 International (`CC-BY-4.0`)\n## What Is Included vs. Omitted in This BIDS Conversion\n- **Converted**: All **125** raw 1,000 Hz `.bdf` recordings (`32` 10-10 scalp EEG channels `Fpz..O2` in `uV` + `1` `Status` `TRIG` channel), all **125** author-supplied `*_events.tsv` trial tables restored from the upstream `sub-*.zip` archives, upstream participant and electrode coordinate metadata, and `derivatives/neuralreport/` QC summary. Non-standard sidecar keys (`ElectrodeFile`, `SoftwareFiltersApplied`) were normalized to valid BIDS 1.9.0 fields and task labels standardized to lowercase (`task-avi`, `task-fvi`, `task-ovi`).\n- **Omitted**: Standalone stimulus `.jpg` images (`Animal_*.jpg`, `Figure_*.jpg`, `Object_*.jpg`), standalone Python baseline scripts (`EEGNet.py`, `Machine learning.py`, `Preprocess.py`), and outer `sub-*.zip` containers.\n## De-identification & Ethics\n- All 256-byte BDF headers were scrubbed (`Local Patient Identification` = `X X X X`, `Local Recording Identification` = `Startdate 01-JAN-1985 X X X`, `startdate` = `01.01.85`).\n- **Ethics approval**: This study was approved by the Medical Ethics Committee of Kunming University of Science and Technology (approval number: KMUST-MEC-2023-029) and conducted in strict accordance with the Declaration of Helsinki.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Jing'ao Gao",
+    "Lei Zhao"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001384",
+  "associated_paper_doi": null,
+  "tasks": [
+    "avi",
+    "fvi",
+    "ovi"
+  ],
+  "sessions": [
+    "01",
+    "02"
+  ],
+  "total_files": 125,
+  "size_bytes": 35075866092,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 22,
+    "ages": [
+      20,
+      22,
+      22,
+      21,
+      22,
+      21,
+      21,
+      22,
+      22,
+      22,
+      22,
+      22,
+      22,
+      22,
+      21,
+      20,
+      21,
+      21,
+      23,
+      21,
+      20,
+      21
+    ],
+    "age_min": 20,
+    "age_max": 23,
+    "age_mean": 21.40909090909091,
+    "species": null,
+    "sex_distribution": {
+      "m": 17,
+      "f": 5
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Lei Zhao",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:47:39.536580+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 19:14:53"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001384",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-avi_events.json",
+      "task-fvi_events.json",
+      "task-ovi_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001384",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Gao, J., & Zhao, L. (2025). An EEG Dataset for Visual Imagery-Based Brain-Computer Interface. Scientific Data (https://doi.org/10.1038/s41597-025-06512-5) and the Figshare Version 4 dataset release (https://doi.org/10.6084/m9.figshare.30227503.v4).",
+  "ethics_approvals": [
+    "This study was approved by the Medical Ethics Committee of Kunming University of Science and Technology (approval number: KMUST-MEC-2023-029) and conducted in strict accordance with the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-025-06512-5",
+    "https://doi.org/10.6084/m9.figshare.30227503.v4"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.30227503.v4",
+      "URL": "https://doi.org/10.6084/m9.figshare.30227503.v4",
+      "Version": "4"
+    }
+  ],
+  "ingestion_fingerprint": "e6fd4e55e3ab93e2da57fa67ebc8634bdb4374a361185729801290c42af03d3b"
+}

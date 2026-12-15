@@ -1,0 +1,105 @@
+{
+  "dataset_id": "nm001644",
+  "name": "WSD4FEDSRM (Wearable sensor data for fatigue estimation during shoulder rotation movements)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001644-blue)](https://doi.org/10.82901/nemar.nm001644)\nThis conversion contains the raw surface EMG subset of WSD4FEDSRM: six muscles from all 34 participants during shoulder rotation and maximal voluntary isometric contraction tests.\n# WSD4FEDSRM (Wearable sensor data for fatigue estimation during shoulder rotation movements)\nPinned source release: https://doi.org/10.5281/zenodo.8415066. This is the immutable Zenodo record 8415066. License: CC-BY-4.0.\nScope\nThe source archive contains 8373 CSV files. Of 2040 EMG CSV files, 2034 were combined into 339 six-channel EDF recordings, retaining separate source participants and trials. Six EMG CSV files from one trial are omitted because two contain extreme numeric values that cannot be represented in EDF; all six concurrent channels are excluded together without clipping or interpolation. The other 6333 CSV files contain IMU, PPG, force, ratings, demographics and anthropometry and are omitted from this EMG-only conversion. The archive and its two documentation TXT files are also omitted. The source documentation describes five muscle locations in one paragraph but lists six EMG files; all six actual muscle channels, including pectoralis major, are retained here. Acquisition and deposited sampling rates are 1000 Hz, documented in description.txt. Each source column is labeled EMG(mV). The EDF headers and channel tables declare mV, matching the source EMG(mV) columns; the EDF encoding preserves physical voltage scaling. No filtering, rectification, normalization or resampling is performed. Total duration is 4.497419444 recording hours from sample counts, counting concurrent muscle channels once.\nChannel labels\nAntDeltoid = anterior deltoid, source anterior_deltoid.csv (dominant side).\nInfraspinatus = infraspinatus, source infraspinatus.csv (dominant side).\nLatDorsi = latissimus dorsi, source latissimus_dorsi.csv (dominant side).\nPectMajor = pectoralis major, source pectoralis_major.csv (dominant side).\nPostDeltoid = posterior deltoid, source posterior_deltoid.csv (dominant side).\nUpperTrapezius = upper trapezius, source upper_trapezius.csv (dominant side).\nTask labels\nexternal3040 = 30-40_ external rotation.\nexternal4050 = 40-50_ external rotation.\nexternal5060 = 50-60_ external rotation.\ninternal3040 = 30-40_ internal rotation.\ninternal4050 = 40-50_ internal rotation.\ninternal5060 = 50-60_ internal rotation.\nmvicexternal = MVIC force external rotation (run 1 = first, run 2 = second).\nmvicinternal = MVIC force internal rotation (run 1 = first, run 2 = second).\nThe numeric ranges in rotation tasks denote percent of maximal voluntary isometric contraction force. No within-recording event timestamps are supplied by the EMG CSV files.\nPrivacy\nSource demographic tables, measurement dates and free-text questionnaires are omitted. EDF dates are anonymization placeholders.\nEthics\nThe study was approved by the Clinical Research Ethics Committee (CREC) of the Cork Teaching Hospitals at the University College Cork under Reference ECM 4 (p) 6/7/2021 & ECM 3 (ww) 09/08/2022 and adhered to ethical regulations.\nSource: https://doi.org/10.1038/s41597-024-03254-8.\nOmitted EMG source files (relative to the extracted archive):\nWSD4FEDSRM.zip_unpacked/WSD4FEDSRM/EMG, IMU, and PPG data/40-50_ internal rotation/Subject 3/EMG data/anterior_deltoid.csv\nWSD4FEDSRM.zip_unpacked/WSD4FEDSRM/EMG, IMU, and PPG data/40-50_ internal rotation/Subject 3/EMG data/infraspinatus.csv\nWSD4FEDSRM.zip_unpacked/WSD4FEDSRM/EMG, IMU, and PPG data/40-50_ internal rotation/Subject 3/EMG data/latissimus_dorsi.csv\nWSD4FEDSRM.zip_unpacked/WSD4FEDSRM/EMG, IMU, and PPG data/40-50_ internal rotation/Subject 3/EMG data/pectoralis_major.csv\nWSD4FEDSRM.zip_unpacked/WSD4FEDSRM/EMG, IMU, and PPG data/40-50_ internal rotation/Subject 3/EMG data/posterior_deltoid.csv\nWSD4FEDSRM.zip_unpacked/WSD4FEDSRM/EMG, IMU, and PPG data/40-50_ internal rotation/Subject 3/EMG data/upper_trapezius.csv\nAcquisition equipment and placement\nBTS Bioengineering FREEEMG 300 surface EMG system. Standard pre-gelled 24 mm Covidien Kendall adhesive electrodes on the dominant-side pectoralis major, anterior deltoid, infraspinatus, posterior deltoid, upper trapezius and latissimus dorsi, using the reference areas in Crams Introduction to Surface Electromyography as described in the source paper. The study took place in Cork, Ireland; PowerLineFrequency is 50 Hz based on that acquisition location, not an estimate of signal interference.\nQuality-control outputs\nThe light-tier NeuralReport output consists of derivatives/neuralreport/dataset_description.json, derivatives/neuralreport/summary.json, derivatives/neuralreport/report.html and derivatives/neuralreport/README.md. The HTML is a compact rendering of the summary. These outputs do not establish task-related signal validity. The participant table contains identifiers only; no demographic measurements are included.",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Yasar, Merve Nur",
+    "Sica, Marco",
+    "O'Flynn, Brendan",
+    "Tedesco, Salvatore",
+    "Menolotto, Matteo"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001644",
+  "associated_paper_doi": null,
+  "tasks": [
+    "external3040",
+    "external4050",
+    "external5060",
+    "internal3040",
+    "internal4050",
+    "internal5060",
+    "mvicexternal",
+    "mvicinternal"
+  ],
+  "sessions": [],
+  "total_files": 339,
+  "size_bytes": 195368320,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 34,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Menolotto, Matteo",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:48:57.157803+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 06:13:51"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001644",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001644",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The study was approved by the Clinical Research Ethics Committee (CREC) of the Cork Teaching Hospitals at the University College Cork under Reference ECM 4 (p) 6/7/2021 & ECM 3 (ww) 09/08/2022 and adhered to ethical regulations."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-024-03254-8"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "Description": "Six source EMG channels combined per trial; CSV millivolts converted to EDF with no signal preprocessing."
+    },
+    {
+      "Name": "edfio",
+      "Version": "0.4.18",
+      "Description": "EDF serialization using exact source sample counts without trailing padding."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.8415066",
+      "URL": "https://zenodo.org/records/8415066",
+      "Version": "First version"
+    }
+  ],
+  "ingestion_fingerprint": "4484ac2ed92cfd6c6c9e9c19979abcfd9277ec3fc43edf14e20504daf78b3293"
+}

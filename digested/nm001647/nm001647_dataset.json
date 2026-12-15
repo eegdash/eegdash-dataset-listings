@@ -1,0 +1,99 @@
+{
+  "dataset_id": "nm001647",
+  "name": "The Effects of Cognitive\u2013Perceptual Style on the Multilevel  Organization of Postural Control During Motor Imagery and Immersive Virtual Reality",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001647-blue)](https://doi.org/10.82901/nemar.nm001647)\nThis derivative contains four-channel surface EMG time series from 54 participants during standing, motor imagery and virtual reality, converted to BDF from Zenodo record 22643845.\n# The Effects of Cognitive\u2013Perceptual Style on the Multilevel  Organization of Postural Control During Motor Imagery and Immersive Virtual Reality\nSource registry title: The Effects of Cognitive\u2013Perceptual Style on the Multilevel  Organization of Postural Control During Motor Imagery and Immersive Virtual Reality. Pinned release: https://doi.org/10.5281/zenodo.22643845, https://zenodo.org/records/22643845. Creators: Iskarevskii, Grigorii; Vinogradova, Elizaveta; Afanevich, Ivan; Ogarkov, Vladislav; Nikulina, Margarita; Zyuzya, Ekaterina; Fedianin, Artur; Onishchenko, Dmitry; Baltin, Maxim. License: CC-BY-4.0.\nThe source metadata lists 55 participants, but explicitly marks one participant as having no EMG; all 54 participants with deposited EMG are included. All 216 compressed EMG tables in extended-dataset.zip are converted, with four trials per participant. Source MIV identifiers retain identity across tasks. meta.xlsx and stability.xlsx are omitted; demographics, free-text notes and stabilometry summaries are not redistributed. The source identifies the omitted participant as MIV42 with no EMG; there is no missing source EMG file for that participant. The Unity project and compiled simulator archives (I fall in VR Unity Project.zip and build I fall in VR.zip) are not included. No EMG recording is omitted.\nTask key: OE maps to eyesopen (standing with eyes open); CE to eyesclosed (standing with eyes closed); MI to motorimagery (imagining free fall); VR to virtualreality (a virtual-reality fall simulation). Labels come from source filenames and the linked paper. No source experimental markers are supplied; the events tables identify conversion padding only.\nChannels preserve the source columns Sol, GM, GL and TA: soleus, gastrocnemius medialis, gastrocnemius lateralis and tibialis anterior, respectively, on the dominant leg. The acquisition and deposited sampling frequency is 2148 Hz, documented by both the record and paper. Physical units are not specified in the source tables or record, so units are n/a; numeric values are retained without assuming volts or microvolts. One participant has a disconnected TA channel filled with constant 1 by the source; those original values are retained and the channel is marked bad in each affected channels table.\nAll original samples are retained; recordings vary in length and are not truncated to the paper's 60-second analysis window. The source calls the deposited signals raw; this release is marked derivative because of conversion padding. Signals are stored in 24-bit BDF with the original unspecified physical units (n/a), without voltage scaling. Maximum absolute quantization error is 2.61382625e-07 in source numeric units.\nBDF data records span 0.25 seconds (537 samples). Each file's final record is zero-padded when necessary, adding less than 0.25 seconds. Padding intervals are explicitly marked conversionpadding in events.tsv and must be excluded from analysis. Original sample counts and padding counts are supplied in the sidecars. Header-measured total duration is 3.665208333 hours; subtracting the 0.004737353 padding hours gives 3.660470981 hours of real source signal. All 216 converted BDF files have distinct MD5 checksums.\nNo filtering, resampling or normalization is added. The paper's 30\u2013400 Hz filtering, notch filtering, rectification and smoothing describe downstream analysis; these analysis steps are not added by this conversion.\nEthics approval quoted exactly from the paper: \"The study was conducted in accordance with the Declaration of Helsinki and was approved by the local Bioethics Committee of the Sirius Science and Technology University at its meeting on 11 June 2025.\" The paper identifies this exact Zenodo record in its Data Availability Statement. Paper: https://doi.org/10.3390/bs16101907.\nA sanitized NeuralReport QC summary is provided under derivatives/neuralreport/. These describe conversion QC, not additional source measurements.\nThe generated NeuralReport HTML visualization is omitted from this release; the JSON QC summary and report metadata are retained.",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.11.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Iskarevskii, Grigorii",
+    "Vinogradova, Elizaveta",
+    "Afanevich, Ivan",
+    "Ogarkov, Vladislav",
+    "Nikulina, Margarita",
+    "Zyuzya, Ekaterina",
+    "Fedianin, Artur",
+    "Onishchenko, Dmitry",
+    "Baltin, Maxim"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001647",
+  "associated_paper_doi": null,
+  "tasks": [
+    "eyesclosed",
+    "eyesopen",
+    "motorimagery",
+    "virtualreality"
+  ],
+  "sessions": [],
+  "total_files": 216,
+  "size_bytes": 340592059,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 54,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Baltin, Maxim",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:04.223142+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 04:38:47"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001647",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "channels.json",
+      "events.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001647",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The study was conducted in accordance with the Declaration of Helsinki and was approved by the local Bioethics Committee of the Sirius Science and Technology University at its meeting on 11 June 2025."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3390/bs16101907"
+  ],
+  "generated_by": [
+    {
+      "Name": "edfio",
+      "Description": "24-bit BDF conversion with explicitly marked trailing zero padding to complete quarter-second BDF data records; no filtering or resampling."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.22643845",
+      "URL": "https://zenodo.org/records/22643845"
+    }
+  ],
+  "ingestion_fingerprint": "f08318b3b2a7dfcaa8a38aef7a3ce8f35aee613bfe061d962006e5b25ee456dc"
+}

@@ -1,0 +1,94 @@
+{
+  "dataset_id": "nm001662",
+  "name": "Lower complexity of motor primitives ensures robust control of high-speed human locomotion",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001662-blue)](https://doi.org/10.82901/nemar.nm001662)\n# Lower complexity of motor primitives ensures robust control of high-speed human locomotion\nThis derivative contains the device-filtered legacy RAW_EMG surface electromyography recordings from 30 participants performing treadmill walking and running: 180 recordings, 12 channels each, acquired at 2000 Hz according to the paper, with deposited timestamp grids at 2000 Hz (P01\u2013P15) and 1000 Hz (P16\u2013P30).\n## Source and scope\nPinned source: https://doi.org/10.5281/zenodo.6655814 (record 6655814, version index 3), licensed CC-BY-4.0. All 180 trials in RAW_EMG.RData are converted. The source documents this as its legacy 12-muscle representation, consistent with the linked paper. RAW_DATA.RData is omitted: it is an alternative representation documented with 13 muscles, including gluteus medius, and is not part of this conversion. CYCLE_TIMES.RData is omitted because a source stance interval extends beyond the corresponding legacy recording duration; no time alignment is inferred. FILT_EMG.RData, HFD.RData and SYNS.RData are omitted derived analysis products. metadata.RData and metadata.dat are omitted demographic tables. muscle_synergies.R is omitted analysis code. No native R archives are included.\nThe source states 30 participants and 180 trials; the converted tree contains 30 participant labels and 180 BDF recordings. The source's newer 13-muscle representation is distinct from the selected 12-muscle legacy file. No participant demographic values are redistributed.\n## Signals and labels\nThe upstream acquisition device band-pass filtered signals at 10\u2013500 Hz. The source time column documents seconds; its median sample intervals establish the deposited sampling rates. Timestamp rounding differs from the uniform sampling grid by less than 6 microseconds. The source does not explain the second cohort's difference from the paper's 2000 Hz acquisition rate. The deposited legacy raw signals were converted without further filtering or resampling to 24-bit BDF. Conversion quantizes values; original sample counts are preserved. Header-measured total duration is 1.342861111 hours. Amplitude units are undocumented in the inspected source record, code and paper, so BDF physical dimensions and channels.tsv units are n/a; source numeric values are preserved apart from BDF quantization.\nTask walking corresponds to upstream W; running corresponds to R. The acq-speed labels preserve upstream speed codes in tenths of metres per second. Subject labels preserve upstream participant codes. Each channel label is the upstream muscle abbreviation: MA gluteus maximus, FL tensor fasciae latae, RF rectus femoris, VM vastus medialis, VL vastus lateralis, ST semitendinosus, BF biceps femoris, TA tibialis anterior, PL peroneus longus, GM gastrocnemius medialis, GL gastrocnemius lateralis, SO soleus. All channels are right-side surface EMG. No gait-cycle events are included in this initial conversion.\n## Ethics and privacy\nThis study was reviewed and approved by the Ethics Committees of the Humboldt-Universit\u00e4t zu Berlin and Osaka University of Health and Sport Sciences.\nThis statement is quoted exactly from the dataset's paper: https://pmc.ncbi.nlm.nih.gov/articles/PMC7610320/. BDF patient and recording fields are unspecified; source calendar dates and participant demographics are not included.\n## License\nCreative Commons Attribution 4.0 International (CC-BY-4.0): https://creativecommons.org/licenses/by/4.0/legalcode",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.11.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Santuz, Alessandro",
+    "Ekizos, Antonis",
+    "Kunimasa, Yoko",
+    "Kijima, Kota",
+    "Ishikawa, Masaki",
+    "Arampatzis, Adamantios"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001662",
+  "associated_paper_doi": null,
+  "tasks": [
+    "running",
+    "walking"
+  ],
+  "sessions": [],
+  "total_files": 180,
+  "size_bytes": 280319879,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Arampatzis, Adamantios",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:19.457956+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 08:12:16"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001662",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001662",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "This study was reviewed and approved by the Ethics Committees of the Humboldt-Universit\u00e4t zu Berlin and Osaka University of Health and Sport Sciences."
+  ],
+  "references_and_links": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7610320/"
+  ],
+  "generated_by": [
+    {
+      "Name": "h2-r429-s0 EMG BDF converter",
+      "Version": "1.0.0",
+      "Description": "Conversion of deposited device-filtered legacy RAW_EMG time series to 24-bit BDF without resampling or additional filtering."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.6655814",
+      "URL": "https://zenodo.org/records/6655814",
+      "Version": "3"
+    }
+  ],
+  "ingestion_fingerprint": "183c37ccbb419179a980e381296f7e512d29dc6d4acda6f4f49ae93b2f6abb68"
+}

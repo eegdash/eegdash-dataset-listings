@@ -1,0 +1,84 @@
+{
+  "dataset_id": "nm001642",
+  "name": "EEG Dataset for RSVP and P300 Speller Brain-Computer Interfaces",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001642-blue)](https://doi.org/10.82901/nemar.nm001642)\n# EEG Dataset for RSVP and P300 Speller Brain-Computer Interfaces\nRaw EEG from the single-participant Figshare item, covering RSVP, P300 speller calibration and testing, and eyes-open/eyes-closed rest.\nThis item contains one MATLAB file, s04.mat; all 13 continuous signal arrays were converted to 32-channel BrainVision recordings at the deposited and acquisition rate of 512 Hz. The full study reports 55 participants, while this pinned item contains one person only; the other 54 participants are outside this item and are not included. The MATLAB container, questionnaire/keyboard response fields, letter-response text, and electrode-position arrays are not redistributed.\nLabels follow the deposited structure: task-rsvp is RSVP, task-p300speller is the speller, acq-calibration corresponds to train and acq-test to test. task-eyesopen and task-eyesclosed are the two rest conditions. Run numbers follow source cell order within each condition. Source target markers are included as events; the authors\u2019 analysis code defines code 1 as target and code 2 as nontarget. Event durations are zero because the marker vectors encode sample onsets. Source letter-sequence markers are omitted.\nThe source analysis code plots the unscaled arrays in microvolts; conversion preserves that scale in float32 BrainVision. No filtering, re-referencing, epoching or resampling was applied here. The paper describes CAR and filtering as analysis steps, not additional conversion steps. The acquisition reference is unspecified in the metadata.\nAssociated paper: https://doi.org/10.1038/s41597-022-01509-w. Units and event code provenance: https://github.com/Kyungho-Won/EEG-dataset-for-RSVP-P300-speller.\nSource: https://doi.org/10.6084/m9.figshare.17701079.v1. License: CC0-1.0.\nEthics approval quoted from the associated paper: \u201cThe Institutional Review Board at Gwangju Institute of Science and Technology approved this experiment(20171106-HR-31\u201301\u201302).\u201d",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.1",
+  "license": "CC0-1.0",
+  "authors": [
+    "Sung Chan Jun",
+    "Kyungho Won",
+    "Moonyoung Kwon",
+    "Minkyu Ahn"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001642",
+  "associated_paper_doi": null,
+  "tasks": [
+    "eyesclosed",
+    "eyesopen",
+    "p300speller",
+    "rsvp"
+  ],
+  "sessions": [],
+  "total_files": 13,
+  "size_bytes": 189146799,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Minkyu Ahn",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:48:55.118673+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 03:49:51"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001642",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001642",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The Institutional Review Board at Gwangju Institute of Science and Technology approved this experiment(20171106-HR-31\u201301\u201302)."
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.17701079.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17701079.v1"
+    }
+  ],
+  "ingestion_fingerprint": "a700d7bef132ba908b73900d2fe2b64d65db0f294bd9f57375b651406ba60897"
+}

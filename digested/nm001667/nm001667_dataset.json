@@ -1,0 +1,85 @@
+{
+  "dataset_id": "nm001667",
+  "name": "Replication Data for: \"The effect of stimulus saliency on the modulation of ongoing neural oscillations related to thermonociception: a Registered Report\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001667-blue)](https://doi.org/10.82901/nemar.nm001667)\n# Replication Data for: \"The effect of stimulus saliency on the modulation of ongoing neural oscillations related to thermonociception: a Registered Report\"\nRaw EEG thermonociception recordings converted from the complete set of deposited BDF recordings.\n## Scope\nDataverse release 1.0 contains 33 original BDF EEG recordings, and all 33 were converted to BrainVision BIDS. The release also contains MATLAB session and analysis files, Letswave analysis files, scripts, tabular outputs, and a workbook; those non-recording files (analysis, script, workbook and MATLAB/Letswave files) were not converted and are available from the source release. No source BDF recording was omitted.\nThe linked article reports 35 recruited adults, 33 participants with behavioral data used in analysis, and 31 participants with EEG data used in analysis. The source release deposits 33 distinct BDF recording files. This conversion represents the 33 deposited recording identities and does not infer which recordings were excluded from the article's EEG analysis.\n## BIDS labels and conversion\nThe `task-thermonociception` label comes from the source record and linked paper's thermonociceptive stimulation paradigm. Each source BDF subject number maps directly to one BIDS subject label; no cross-session or cross-study identity linkage was inferred. BDF signals and annotations were read with MNE and written as BrainVision by MNE-BIDS. Measurement dates were omitted. Sampling frequencies, channel names and physical calibration come from each source BDF header. The recordings were acquired with a 64-channel BioSemi ActiveTwo system (50 Hz mains) according to the linked article.\n## Events\nEvery trial is marked in the source Status channel with the same trigger value for both conditions. For 21 of the 33 recordings the Status channel holds exactly the initial status value plus 24 trial triggers, and `trial_type` for those 24 triggers is `highOddball` or `lowOddball`, taken in presentation order from the `trial_order` variable of the participant's MATLAB session file in the source release (the source's own `assign_event_names_EEG.m` uses the same variable to label trials). For the other 12 recordings the number of Status transitions does not match the 24 scheduled trials, so no condition labels were assigned and the raw Status code (prefixed `code`) is kept; its meaning is not documented upstream.\n## Participants\n`participants.tsv` lists handedness only for the two participants the source workbook marks as left-handed (sub-s15, sub-s17); age, sex and handedness of the others are not stated per participant in the source release (`n/a`).\n## Ethics\nThe linked article states exactly: \u201cThe local Research Ethics Committee approved all experimental procedures (Commission d\u2019Ethique hospitalo-facultaire, Saint-Luc Hospital & UCLouvain, B403201316436).\u201d\n## Source and licence\nSource: Dataverse release 1.0, https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/542CLY&version=1.0 (DOI 10.7910/DVN/542CLY). The source release is CC0 1.0.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.1",
+  "license": "CC0-1.0",
+  "authors": [
+    "Chiara Leu"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001667",
+  "associated_paper_doi": null,
+  "tasks": [
+    "thermonociception"
+  ],
+  "sessions": [],
+  "total_files": 33,
+  "size_bytes": 30260263832,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 33,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": {
+      "l": 2
+    }
+  },
+  "senior_author": "Chiara Leu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:21.539316+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 12:58:43"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001667",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001667",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the source dataset at https://doi.org/10.7910/DVN/542CLY and its linked article.",
+  "ethics_approvals": [
+    "The local Research Ethics Committee approved all experimental procedures (Commission d\u2019Ethique hospitalo-facultaire, Saint-Luc Hospital & UCLouvain, B403201316436)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.cortex.2025.02.009"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.7910/DVN/542CLY",
+      "URL": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/542CLY&version=1.0",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "e05c286779891b951a69a87413cf738d5c0147cc31ad2b0452a1c3419973923d"
+}

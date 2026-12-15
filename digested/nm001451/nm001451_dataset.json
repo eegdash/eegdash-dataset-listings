@@ -1,0 +1,90 @@
+{
+  "dataset_id": "nm001451",
+  "name": "Ultra high-density 255-channel EEG-AAD dataset",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001451-blue)](https://doi.org/10.82901/nemar.nm001451)\n# Ultra high-density 255-channel EEG-AAD dataset\n## Overview\nThis BIDS `raw` electroencephalography (`EEG`) dataset contains all **120** 256-channel (`255` active Ag/Cl scalp/external EEG channels + `1` `Trigger` channel at `1,000 Hz`, `50 Hz` line frequency) recordings across all **30** normal-hearing male participants (`S0`\u2013`S29`, ages `22\u201335`, **14.52 hours** total recording duration) from an auditory attention decoding (AAD) dichotic listening experiment at KU Leuven.\n## Upstream Source Citation & Rights\n- **Upstream Zenodo title**: Ultra high-density 255-channel EEG-AAD dataset\n- **Upstream creators**: Mundanad Narayanan, Abhijith, Zink, Rob, Bertrand, Alexander\n- **Pinned Zenodo deposit**: DOI `10.5281/zenodo.4518754`, Version `1.1.0` (https://zenodo.org/records/4518754; concept DOI `10.5281/zenodo.4518753`)\n- **Primary publication**: Mundanad Narayanan, A., Zink, R., & Bertrand, A. (2021). *EEG miniaturization limits for stimulus decoding with EEG sensor networks*. Journal of Neural Engineering, 18, 056042. https://doi.org/10.1088/1741-2552/ac2629\n- **License**: Creative Commons Attribution-NonCommercial 4.0 International (`CC-BY-NC-4.0`)\n## What Was Converted vs. Omitted\n- **Converted**: All **120** raw Compumedics Neuroscan Curry recordings (`S0_AAD_*`..`S29_AAD_*`, `.dat`/`.dap`/`.rs3`) across all **30** subjects converted into anonymized 24-bit `.bdf` files (with `StartYear`/`StartMonth`/`StartDay` Curry dates scrubbed to `Startdate X X X X` / `01.01.85`), `*_channels.tsv`, `*_eeg.json`, trigger-extracted `*_events.tsv`, `participants.tsv`, and regular-Git 4-file `derivatives/neuralreport/`.\n- **Omitted**: `stimuli.zip` (Dutch audiobook `.wav` stimuli), `scripts.zip` (MATLAB helper scripts), `misc.zip` (layout JPEG / spherical loc table), and outer `.tar.gz`/Curry containers, all available at `https://zenodo.org/records/4518754`.\n## Ethics Approval\nVerbatim from Zenodo `10.5281/zenodo.4518754` description:\n> \"All of them signed an informed consent form approved by the KU Leuven ethical committee.\"",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-NC-4.0",
+  "authors": [
+    "Mundanad Narayanan, Abhijith",
+    "Zink, Rob",
+    "Bertrand, Alexander"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001451",
+  "associated_paper_doi": null,
+  "tasks": [
+    "auditoryattention"
+  ],
+  "sessions": [],
+  "total_files": 120,
+  "size_bytes": 40167226243,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "m": 30
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Bertrand, Alexander",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:48:46.051139+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 00:14:27"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001451",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-auditoryattention_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001451",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite A. Mundanad Narayanan, R. Zink, and A. Bertrand, 'EEG miniaturization limits for stimulus decoding with EEG sensor networks', Journal of Neural Engineering, vol. 18, 2021 (https://doi.org/10.1088/1741-2552/ac2629) and the Zenodo dataset (https://doi.org/10.5281/zenodo.4518754).",
+  "ethics_approvals": [
+    "All of them signed an informed consent form approved by the KU Leuven ethical committee."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1088/1741-2552/ac2629",
+    "https://zenodo.org/records/4518754",
+    "https://doi.org/10.5281/zenodo.4518753"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.4518754",
+      "URL": "https://zenodo.org/records/4518754",
+      "Version": "1.1.0"
+    }
+  ],
+  "ingestion_fingerprint": "fb51f6550749c74b6309361099d27bd090fae9de155e47d20004940d878eae6f"
+}

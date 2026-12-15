@@ -1,0 +1,159 @@
+{
+  "dataset_id": "nm001382",
+  "name": "WBCIC-SHU Motor Imagery Dataset",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001382-blue)](https://doi.org/10.82901/nemar.nm001382)\n# WBCIC-SHU Motor Imagery Dataset\n## Overview\nThis BIDS `raw` dataset contains the continuous 64-channel Neuracle electroencephalography (EEG) recordings (**186** recordings across **62** healthy adult participants, 3 multi-day sessions per participant; **127.83 hours** total header-measured duration; **41,613** trigger events) from the **WBCIC-SHU Motor Imagery Dataset** (derived from the 2019 World Robot Conference Contest - BCI Robot Contest Motor Imagery benchmark), described in Yang et al. (*Scientific Data*, 2025).\nThe cohort comprises two disjoint motor-imagery sub-cohorts kept strictly distinct via `sub-2C*` and `sub-3C*` participant labels:\n- **Two-class cohort (`2C`, 51 participants, 153 recordings)**: left hand-grasping (`1`) and right hand-grasping (`2`) motor imagery across 3 sessions (`ses-01`, `ses-02`, `ses-03`). Note: upstream `participants_2C.tsv` lists 52 rows (`sub-001..sub-052`) and the archive README mentions 53, whereas `sourcedata/2C dataset/` and Table 3 / Fig. 8 of Yang et al. (2025) contain 51 two-class participants (`51 + 11 = 62` total participants).\n- **Three-class cohort (`3C`, 11 participants, 33 recordings)**: left hand-grasping (`1`), right hand-grasping (`2`), and dual foot-hooking (`3`) motor imagery across 3 sessions (`ses-01`, `ses-02`, `ses-03`).\n## Upstream Source Citation & Rights\n- **Upstream title**: WBCIC-SHU Motor Imagery Dataset\n- **Registered DataCite creators**: Banghua Yang, Fenqi Rong (companion *Scientific Data* 2025 article authors: Banghua Yang, Fenqi Rong, Yunlong Xie, Du Li, Jiayang Zhang, Fu Li, Guangming Shi, Xiaorong Gao)\n- **Pinned dataset release**: DOI `10.25452/figshare.plus.22671172.v5`, Version `5` (https://doi.org/10.25452/figshare.plus.22671172.v5)\n- **Companion publication**: Yang, B. et al. (2025). *A multi-day and high-quality EEG dataset for motor imagery brain-computer interface*. Scientific Data, 12, 488. https://doi.org/10.1038/s41597-025-04826-y\n- **License**: Creative Commons Attribution 4.0 International (`CC-BY-4.0`, registered in Figshare+ DataCite rights and `dataset_description.json`; note that a BIDS template paragraph inside the archive `README.md` mentions `ODC-BY` right above the `https://creativecommons.org/licenses/by/4.0/` URL).\n## What Is Included vs. Omitted in This BIDS Conversion\n- **Converted (`raw` continuous BDF subset)**: All **186** continuous 1,000 Hz 64-channel Neuracle `data.bdf` recordings (`59` scalp EEG channels `Fpz..O2`, `4` EOG channels `HEOR`, `HEOL`, `VEOU`, `VEOL`, and `1` `ECG` channel), with non-ASCII microvolt bytes repaired to ASCII `uV` in the 8-byte BDF physical-dimension header field; all **186** paired Neuracle `evt.bdf` trigger files converted into BIDS `*_task-motorimagery_events.tsv`; participant demographics from `participants_2C.tsv` / `participants_3C.tsv`; and `derivatives/neuralreport/` QC summary.\n- **Omitted**: Preprocessed epoched `.mat` files, deep-learning baseline scripts (`code/`), unscreened Neuracle `recordInformation.json` device sidecars (which contain raw operator/participant strings), and the redundant raw `evt.bdf` container files after event extraction.\n## De-identification & Ethics\n- All 256-byte BDF headers were scrubbed (`Local Patient Identification` = `X X X X`, `Local Recording Identification` = `Startdate 01-JAN-1985 X X X`, `startdate` = `01.01.85`), and `recordInformation.json` files were excluded prior to repository initialization.\n- **Ethics approval**: The study receives approval from the Tsinghua University Medical Ethics Committee (approval number: 20190002) and adhered to the Declaration of Helsinki principles.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Yang, Banghua",
+    "Rong, Fenqi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001382",
+  "associated_paper_doi": null,
+  "tasks": [
+    "motorimagery"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03"
+  ],
+  "total_files": 186,
+  "size_bytes": 88359656184,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 62,
+    "ages": [
+      22,
+      22,
+      27,
+      23,
+      24,
+      23,
+      24,
+      26,
+      23,
+      26,
+      22,
+      23,
+      23,
+      24,
+      21,
+      19,
+      23,
+      22,
+      22,
+      25,
+      25,
+      25,
+      25,
+      23,
+      24,
+      27,
+      25,
+      24,
+      22,
+      23,
+      30,
+      21,
+      21,
+      21,
+      21,
+      24,
+      23,
+      23,
+      21,
+      23,
+      20,
+      20,
+      20,
+      20,
+      24,
+      24,
+      17,
+      24,
+      23,
+      25,
+      23,
+      25,
+      23,
+      24,
+      22,
+      21,
+      24,
+      23,
+      21,
+      22,
+      23,
+      25
+    ],
+    "age_min": 17,
+    "age_max": 30,
+    "age_mean": 23.032258064516128,
+    "species": null,
+    "sex_distribution": {
+      "m": 44,
+      "f": 18
+    },
+    "handedness_distribution": {
+      "r": 62
+    }
+  },
+  "senior_author": "Rong, Fenqi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:47:39.521882+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 22:16:53"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001382",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-motorimagery_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001382",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "We thank Daniel Myklody for general guidance and help in setting up the recording site.",
+  "how_to_acknowledge": "Please cite Yang, B., Rong, F., Xie, Y., Li, D., Zhang, J., Li, F., Shi, G., & Gao, X. (2025). A multi-day and high-quality EEG dataset for motor imagery brain-computer interface. Scientific Data, 12, 488 (https://doi.org/10.1038/s41597-025-04826-y) and the Figshare+ release (https://doi.org/10.25452/figshare.plus.22671172.v5).",
+  "ethics_approvals": [
+    "The study receives approval from the Tsinghua University Medical Ethics Committee (approval number: 20190002) and adhered to the Declaration of Helsinki principles."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-025-04826-y",
+    "https://doi.org/10.25452/figshare.plus.22671172.v5"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.25452/figshare.plus.22671172.v5",
+      "URL": "https://doi.org/10.25452/figshare.plus.22671172.v5",
+      "Version": "5"
+    }
+  ],
+  "ingestion_fingerprint": "63b42573fa7d4e5948394ab78b0859dfb7960e92801816abd02c0d7effae7472"
+}

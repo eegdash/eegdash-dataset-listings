@@ -1,0 +1,86 @@
+{
+  "dataset_id": "nm001658",
+  "name": "Optimizing parameters for using the parallel auditory brainstem response (pABR) to quickly estimate hearing thresholds",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001658-blue)](https://doi.org/10.82901/nemar.nm001658)\n# Optimizing parameters for using the parallel auditory brainstem response (pABR) to quickly estimate hearing thresholds\nRaw two-channel EEG from all 20 participants in the pABR stimulation-rate experiment, with 20 continuous BrainVision recordings and source event timing. The separate behavioral experiment is excluded; the source paper explicitly describes different cohorts, and no cross-cohort identity link is made.\nPinned source: https://doi.org/10.5061/dryad.1c59zw3vm, Dryad version 5, immutable version resource https://datadryad.org/api/v2/versions/140525. Creators in registry order: Melissa Polonenko; Ross Maddox. License: CC0-1.0 (LICENSE). Associated paper: https://doi.org/10.1097/AUD.0000000000001128.\nAll 20 BrainVision recording triplets and all 20 event/channel table pairs from pABR-rates-eeg-dataset.zip were converted. Total duration measured from the recording headers and binary sample counts is 40.5566250000 hours. Each recording has two EEG channels (A1 and A2), acquired and deposited at 10,000 Hz, with microvolt scaling explicitly given in the source BrainVision headers. These are differential FCz-to-left/right-earlobe recordings with FPz ground. The source README warns that the first recording has an inverted first channel; the deposited samples retain that original polarity and require the source-described sign correction for analyses. No polarity correction, filtering, resampling or epoching was performed here. The paper reports a 0.1-Hz acquisition high-pass and a separate offline analysis filter of 30\u20132000 Hz; the latter was not applied here. Channel-specific filter cutoffs are n/a because the deposited channel tables originally contained generic DC/Nyquist limits, not verified channel filter specifications.\nThe upstream task label rates is retained. It denotes passive listening to parallel auditory brainstem response stimuli at six tone-pip rates (20, 40, 60, 80, 100 and 120 Hz) and two intensity levels (51 and 81 dB peak-equivalent SPL), interleaved across conditions. Subject labels preserve the native EEG participant labels. Source numeric event values denote rate-intensity conditions; rate, intensity, token, trial, sample and EEG_trigger columns are retained. All 144000 event-table rows remain unchanged. The upstream README states that event onset timing already corrects the insert-earphone tubing delay. Every original marker position, type, description, size and channel is preserved in readable TSV tables under sourcedata/markers/. Calendar timestamp fields were removed. The compact BrainVision marker files retain New Segment boundaries; the complete low-level trigger stream is available in the marker tables. The primary events.tsv files remain unchanged. Header comments containing acquisition times, impedance details and equipment serial numbers were removed. There are no day-level dates or source participant demographic values in release metadata.\nScope exclusions: pABR-rates-behavioral-dataset.zip is omitted in its entirety because it represents a separate behavioral cohort. From the EEG archive, the 27 HDF5 files, 21 PNG images and one Python analysis script are excluded, along with the upstream README and participant demographic columns. The HDF5 material includes stimuli and analysis material; it is accessible at the pinned source and not distributed here. The original README is replaced by this reconciled inventory, and metadata placeholders are replaced with the source registry title and creators. All native EEG binaries, sanitized headers, per-recording sidecars, channel tables and event tables are retained; marker files retain segment boundaries with full marker information in sourcedata/markers/. No audio, archives, documents, images or native HDF5 extras are shipped.\nEthics, verbatim from the associated paper: \u201cAll subjects gave informed consent before participating in the experiments, which were done under protocols approved by the University of Rochester Institutional Review Board (#3866).\u201d\nQuality-control output is under derivatives/neuralreport/: a light metadata and recording-timeline report (20 recordings, 20 participants), not full signal-artifact analysis.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Melissa Polonenko",
+    "Ross Maddox"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001658",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rates"
+  ],
+  "sessions": [],
+  "total_files": 20,
+  "size_bytes": 11738035264,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Ross Maddox",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:16.408555+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 07:00:41"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001658",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-rates_eeg.json",
+      "task-rates_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001658",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "All subjects gave informed consent before participating in the experiments, which were done under protocols approved by the University of Rochester Institutional Review Board (#3866)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5061/dryad.1c59zw3vm",
+    "https://doi.org/10.1097/AUD.0000000000001128"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5061/dryad.1c59zw3vm",
+      "URL": "https://datadryad.org/api/v2/versions/140525",
+      "Version": "5"
+    }
+  ],
+  "ingestion_fingerprint": "252a833cfb4cb70af54cebb06354df35a9e841b3610b361733bb4e60757afd0b"
+}

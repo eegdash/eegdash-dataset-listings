@@ -1,0 +1,95 @@
+{
+  "dataset_id": "nm001654",
+  "name": "EEG dataset for evaluation of a single-session SIT effect in healthy aging",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001654-blue)](https://doi.org/10.82901/nemar.nm001654)\nDerivative EEG from 24 young and elderly adults performing auditory-cued sensorimotor integration; all 96 deposited epoch files are converted to BrainVision.\n# EEG dataset for evaluation of a single-session SIT effect in healthy aging\nSource: EEG dataset for evaluation of a single-session SIT effect in healthy aging. https://doi.org/10.6084/m9.figshare.14695578.v1. CC-BY-4.0.\nCompanion paper: https://doi.org/10.3390/s23146420; its data availability statement cites this exact release.\nScope: 11 elderly and 13 young participants, four interval files each, 10 retained epochs per file (960 epochs). All 96 FIFF signal files are included as converted BrainVision recordings. The sole remaining upstream file, fig1.png, is omitted because it is a figure. Continuous unsegmented EEG and EMG are not deposited in this source and are not included. No source archives, images or participant crosswalks are distributed.\nThe task label sensorimotorintegration denotes the source task: auditory-duration discrimination followed by hand clenching. acq-intervalT1, intervalT2, intervalT3 and intervalT4 denote the four successive source training intervals. Elderly and young participant namespaces remain separate. Gaps in the source numbering are retained and do not imply missing deposited participants.\nUpstream processing: 50 Hz notch, fifth-order 1-100 Hz Butterworth filtering, ICA removal of ocular/cardiac artifacts, epoching, and manual artifact rejection. Acquisition and deposited sampling rates are both 250 Hz. All recordings have 31 EEG channels. FIFF headers declare volts; BrainVision stores the same values in microvolts using float32 encoding. The paper describes acquisition values in microvolts. No additional filtering, re-referencing or interpolation was performed.\nEpochs include -3 through +3 seconds inclusive: 1501 samples at 250 Hz, or 6.004 seconds of stored samples each. Epochs are concatenated only for storage and must not be treated as uninterrupted time series. RecordingType is epoched; events mark every epoch boundary and original time-zero stimulus. Original inter-epoch clock gaps are not reconstructed. Generic upstream event code 1 does not identify short versus long stimuli, so no condition labels are invented. Stored header-measured duration is 1.601066667 hours, excluding unretained intervals.\nEthics approval (verbatim from the companion paper): An\u00a0experimental study was approved by the local ethics committee of the Immanuel Kant Baltic Federal University and performed in accordance with the Declaration of\u00a0Helsinki.\nConversion omits source dates, personal metadata, free-text annotations and unnecessary extras. The BrainVision headers and markers contain no acquisition date. Participants metadata contain only participant labels. No private mapping is included.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.1",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Nikita Frolov",
+    "Elena Pitsik",
+    "Vadim V. Grubov",
+    "Artem Badarin",
+    "Vladimir Maksimenko",
+    "Alexander E. Hramov"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001654",
+  "associated_paper_doi": null,
+  "tasks": [
+    "sensorimotorintegration"
+  ],
+  "sessions": [],
+  "total_files": 96,
+  "size_bytes": 179238113,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 24,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Alexander E. Hramov",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:14.341797+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 05:24:39"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001654",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001654",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "An\u00a0experimental study was approved by the local ethics committee of the Immanuel Kant Baltic Federal University and performed in accordance with the Declaration of\u00a0Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3390/s23146420"
+  ],
+  "generated_by": [
+    {
+      "Name": "Upstream filtering, ICA and epoch selection",
+      "Description": "Processing described in the pinned source record"
+    },
+    {
+      "Name": "NEMAR format conversion",
+      "Description": "Epoch-preserving BrainVision representation; no additional signal processing"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.14695578.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.14695578.v1"
+    }
+  ],
+  "ingestion_fingerprint": "a5687a2427f56871633819fecf80fc49a320c53009d018a19a0da997ec86a9a7"
+}

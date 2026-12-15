@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm001676",
+  "name": "EEG latinus Model: An EEG Dataset of Face Perception in Autism Spectrum Disorder",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001676-blue)](https://doi.org/10.82901/nemar.nm001676)\nThis raw conversion contains all 44 deposited face-perception EEG recordings with their source event tables; participant descriptive data and experimental documents are omitted.\n# EEG latinus Model: An EEG Dataset of Face Perception in Autism Spectrum Disorder\nPinned source: https://doi.org/10.5281/zenodo.21643179. This conversion follows the CC-BY-4.0 license declared by this Zenodo release. The embedded original BIDS metadata instead says CC0; both declarations are permissive, and the registry version is cited here with attribution. Authors are all five registry creators in registry order.\nScope\nAll 44 EEGLAB SET recordings and their 43 external FDT companions are converted to 44 BrainVision triplets; one SET stores its signal internally. All 44 source event tables are retained as event rows. The 44 source participant folders remain 44 distinct participants, using replacement labels with no released crosswalk. The registry reports 10 ASD and 34 control participants, including seven recordings with poor quality; no participant is excluded here based on group or data quality. The 2018 paper analyzes ten ASD and sixteen controls selected from a measured control sample of 29, while the registry release includes 44 recordings. This conversion represents the complete deposited release rather than only either paper analysis sample. Group and clinical questionnaire information are omitted.\nNative SET/FDT containers, original participant tables, original coordinate tables/JSON, four PDF documents, two text documents, XLS/XLSX workbooks, the outer archive and two nested experimental-material ZIPs are omitted. The nested experimental-material contents are also omitted. Source channel names, hardware/reference metadata and event definitions are retained in sanitized sidecars. No native EEGLAB history, source computer paths, participant initials, dates, source subject labels or raw metadata objects are copied into the release.\nChannels and units\nEach recording has 40 channels: 36 scalp EEG and four ocular leads HEOL, HEOR, VEOU, VEOL classified as EOG. The original sidecars count all 40 as EEG, while source channel type entries are n/a; the conversion separates the four explicitly named ocular channels. Source channel tables declare n/a units. To avoid asserting undocumented calibration, source EEGLAB numeric values are stored as float32 with n/a units in both BrainVision headers and channel tables. The reader default microvolt assumption is undone before export. Acquisition and deposited sampling rates are taken from each SET header: [1000.0] Hz. Output durations are measured from sample counts, not copied from source JSON durations. Total: 14.994411111 recording hours. Source processing functions detected in EEGLAB histories: none beyond import and channel-location editing. No filtering, resampling, rereferencing or artifact correction is performed during conversion.\nTasks and events\nThe FacePerception task label is preserved from upstream. The task asks whether photographic, schematic and Mooney stimuli look like faces. All 39730 deposited event rows retain onset, duration, sample and value. trial_type names come from the supplied event dictionary: face/nonface responses and named stimulus categories; no meanings are invented for other codes. n/a durations remain n/a. No stimulus media are included or referenced as files.\nEthics\nThe associated 2018 study paper states verbatim:\nThe Ethics Committee of the University of Coimbra approved all\nprocedures which were in accordance with the declaration of Hel-\nsinki.\nSource: https://doi.org/10.1016/j.clinph.2018.01.072. The original 2016 article reports approval by local ethics committees without naming the board.\nQuality-control outputs\nThe light-tier NeuralReport output consists of derivatives/neuralreport/dataset_description.json, derivatives/neuralreport/summary.json, derivatives/neuralreport/report.html and derivatives/neuralreport/README.md. The HTML is a compact rendering of the summary. These outputs do not establish task-related signal validity; no per-channel good/bad assessments are asserted by this conversion.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Castelhano, Jo\u00e3o",
+    "Tavares, Paula",
+    "Mouga, Susana",
+    "Oliveira, Guiomar",
+    "Castelo-Branco, Miguel"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001676",
+  "associated_paper_doi": null,
+  "tasks": [
+    "FacePerception"
+  ],
+  "sessions": [],
+  "total_files": 44,
+  "size_bytes": 8638387457,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 44,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Castelo-Branco, Miguel",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:28.704022+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 16:13:54"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001676",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001676",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The Ethics Committee of the University of Coimbra approved all\nprocedures which were in accordance with the declaration of Hel-\nsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.clinph.2018.01.072",
+    "https://doi.org/10.1097/WNR.0000000000000576"
+  ],
+  "generated_by": [
+    {
+      "Name": "pybv / MNE-Python",
+      "Description": "EEGLAB signal conversion to BrainVision; source numeric samples retained with n/a physical units. Source participant labels replaced, without releasing a crosswalk. Identifying native metadata omitted."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.21643179",
+      "URL": "https://zenodo.org/records/21643179",
+      "Version": "rawdata 1.0"
+    }
+  ],
+  "ingestion_fingerprint": "7a26b84ddbd1a946f9592289829bece660a81b2509f7033660ca6ef9352b9083"
+}

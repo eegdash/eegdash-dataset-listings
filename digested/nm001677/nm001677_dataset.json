@@ -1,0 +1,142 @@
+{
+  "dataset_id": "nm001677",
+  "name": "EEG dataset of consumer- and research-grade systems",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001677-blue)](https://doi.org/10.82901/nemar.nm001677)\n# EEG dataset of consumer- and research-grade systems\nThis raw EEG dataset contains 574 recordings from 30 healthy adults acquired with four consumer systems and one research system. Deposited EDF signal bytes were retained while day/month acquisition-date precision was coarsened to year-only; the two EEG columns of each NeuroNicle FX2 text file were converted to BrainVision without filtering or resampling.\nSource and scope\n================\nThe exact source is Figshare version 1, https://doi.org/10.6084/m9.figshare.30162868.v1 (CC BY 4.0). The registry title and registry creators are retained verbatim. All 30 source participants and all 574 raw recording files were converted: 118 BrainLink Pro EDFs, 118 DSI-24 EDFs, 118 NeuroNicle FX2 text recordings, 102 Muse 2 EDFs, and 118 MindWave Mobile 2 EDFs. Participant 26 lacks MVC and MVO files for every device; participants 5, 6, 7, and 24 lack all Muse 2 files; participant 16 also lacks the Muse 2 MVC and MVO files. Those are source-release gaps and no recordings were invented.\nThe source derivative archive and MATLAB/Python examples, survey workbook, and other documents were omitted. The derivative MAT files were used only to recover their deposited event markers for the corresponding raw recordings. For FX2, the non-neural PPG, differentiated PPG, pulse, and peak-interval columns were omitted; EEG1 and EEG2 were retained. The source states that each recording comprises a pre-task rest, task performance, and post-task rest phase. No direct participant crosswalk is included.\nLabels and devices\n==================\nTask labels retain the source codes: `EB` is eye blinking, `BT` is jaw clenching, `MVO` is head movement with eyes open, and `MVC` is head movement with eyes closed. Acquisition labels retain the source device codes: `BLP` is BrainLink Pro, `DSI` is DSI-24, `FX2` is NeuroNicle FX2, `Muse2` is Muse 2, and `MW2` is MindWave Mobile 2. Sampling rates measured from the deposited headers are 512, 300, 250, 256, and 512 Hz respectively. Channel units in deposited EDF headers are microvolts; FX2 EEG values are documented in and retained as microvolts. Electrode reference and ground details were not found in the record and are recorded as n/a.\nEvents\n======\nThe 456 derivative MAT files corresponding to deposited EDF recordings supply structured one-based sample latencies and event codes for experiment start, task start, repeated task-performance beeps, task end, and experiment end. This conversion subtracts one sample before converting to seconds and retains both the numerical source code and source event string. The FX2 MAT files instead contain an opaque MATLAB table object without those documented event fields, so events are absent for the 118 FX2 recordings rather than inferred. No event meaning or duration was invented.\nParticipants and ethics\n=======================\nThe source participant table contains 30 adults (14 male, 16 female), ages 19\u201327, matching the 30 participant directories. The source README says all participants gave informed consent and were free from neurological disorders. No statement naming an approving committee, board, or IRB was found in the record, so EthicsApprovals is absent.\nLicense and citation\n====================\nThe source release states CC BY 4.0. Cite the versioned release 10.6084/m9.figshare.30162868.v1 and registry creators Minkyu Ahn and Yeeun Lee.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Minkyu Ahn",
+    "Yeeun Lee"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001677",
+  "associated_paper_doi": null,
+  "tasks": [
+    "BT",
+    "EB",
+    "MVC",
+    "MVO"
+  ],
+  "sessions": [],
+  "total_files": 574,
+  "size_bytes": 471329481,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [
+      20,
+      26,
+      24,
+      23,
+      27,
+      23,
+      23,
+      24,
+      24,
+      23,
+      24,
+      23,
+      24,
+      19,
+      21,
+      21,
+      25,
+      26,
+      24,
+      24,
+      23,
+      23,
+      23,
+      23,
+      20,
+      26,
+      25,
+      22,
+      22,
+      21
+    ],
+    "age_min": 19,
+    "age_max": 27,
+    "age_mean": 23.2,
+    "species": null,
+    "sex_distribution": {
+      "f": 16,
+      "m": 14
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Yeeun Lee",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:28.722512+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 17:01:52"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001677",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv",
+      "task-BT_acq-BLP_eeg.json",
+      "task-BT_acq-DSI_eeg.json",
+      "task-BT_acq-FX2_eeg.json",
+      "task-BT_acq-MW2_eeg.json",
+      "task-BT_acq-Muse2_eeg.json",
+      "task-EB_acq-BLP_eeg.json",
+      "task-EB_acq-DSI_eeg.json",
+      "task-EB_acq-FX2_eeg.json",
+      "task-EB_acq-MW2_eeg.json",
+      "task-EB_acq-Muse2_eeg.json",
+      "task-MVC_acq-BLP_eeg.json",
+      "task-MVC_acq-DSI_eeg.json",
+      "task-MVC_acq-FX2_eeg.json",
+      "task-MVC_acq-MW2_eeg.json",
+      "task-MVC_acq-Muse2_eeg.json",
+      "task-MVO_acq-BLP_eeg.json",
+      "task-MVO_acq-DSI_eeg.json",
+      "task-MVO_acq-FX2_eeg.json",
+      "task-MVO_acq-MW2_eeg.json",
+      "task-MVO_acq-Muse2_eeg.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001677",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the versioned Figshare source release 10.6084/m9.figshare.30162868.v1 and its registry creators Minkyu Ahn and Yeeun Lee.",
+  "generated_by": [
+    {
+      "Name": "NEMAR Digestion Framework",
+      "Description": "Retained deposited EDF signals while coarsening acquisition dates to year-only, converted only the two EEG columns of each FX2 text recording to BrainVision without filtering or resampling, and converted deposited derivative event latencies into BIDS event tables"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.6084/m9.figshare.30162868.v1",
+      "URL": "https://figshare.com/articles/dataset/EEG_dataset_of_consumer-_and_research-grade_systems/30162868/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "1e8b6cc5013108c8347a0462c000a914ac87007158eb588faa0d3c87deacac38"
+}

@@ -1,0 +1,162 @@
+{
+  "dataset_id": "nm001651",
+  "name": "Video-Guided Hand Gesture Dataset with Simultaneous sEMG and EEG from Consumer-Grade Dry-Electrode Wearables (61 Participants, Two Sites)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001651-blue)](https://doi.org/10.82901/nemar.nm001651)\n# Video-Guided Hand Gesture Dataset with Simultaneous sEMG and EEG from Consumer-Grade Dry-Electrode Wearables (61 Participants, Two Sites)\nThis is a raw BIDS conversion of the simultaneous EEG and surface electromyography recordings for all 61 participants and both acquisition sites in the pinned Zenodo release.\n## Scope and provenance\nThe source archive contains one EEG CSV and one sEMG/accelerometry/gyroscope CSV for each participant: 31 participants at UDIT in Madrid and 30 participants at Tecnol\u00f3gico de Monterrey in Puebla. All 122 signal files are converted. Site-prefixed labels (`sub-mad001` through `sub-mad031` and `sub-pue001` through `sub-pue030`) keep the two independently numbered site cohorts distinct. The sole source session and repetition labels are preserved as `ses-001` and `run-001`.\nThe source `participants_info.csv` is used for age, sex, acquisition site, and device metadata. Per-participant muscle-placement fields, paper-subset flags, and paper subject numbers are omitted so this release contains no participant crosswalk beyond the source participant identity already represented by each BIDS subject. The source ZIP and CSV files are not included; their signal content and documented samplewise labels are represented in BDF and `events.tsv` files. No documents, images, audio, or other unscreenable files are included.\nThe pinned source is Zenodo record `24046852`, DOI `10.5281/zenodo.24046852`, under CC-BY-4.0. The exact registered title and all four record creators in registry order are used here.\n## Acquisition and signals\nThe two source modality files remain separate BIDS recordings for the same participant because they have different native sampling rates; no signal was resampled or merged onto an invented time base.\n- Madrid EEG: eight Ultracortex Mark IV channels (`Fz`, `FC1`, `FC2`, `Cz`, `C3`, `C4`, `CP1`, `CP2`) at 250 Hz.\n- Puebla EEG: four Muse 2 channels (`TP9`, `AF7`, `AF8`, `TP10`) at 256 Hz.\n- Both sites: eight Mindrove ARB.210901 surface EMG channels plus three-axis accelerometry and three-axis gyroscope at 500 Hz. The Mindrove application's built-in notch filter was enabled upstream; its frequency is not stated, so no frequency is inferred.\n- Units documented by the source are microvolts for EEG and EMG, `g` for accelerometry, and degrees per second for gyroscope. Microvolt values were scaled to volts for BDF storage; channel tables retain the source physical units.\nThe source does not state EEG reference, mains frequency, or numerical filter cutoffs, so those values are `n/a`. The EEG and EMG files contain raw signals according to the source record.\n## Tasks and events\nTask `handgestures` is the upstream video-guided protocol. Each source sample has label `1` (Neutral), `2` (Ask), or `3` (Take). Contiguous label regions are preserved as events named `neutral`, `ask`, and `take`. The source states that the black-screen return period is also labeled Neutral, so it cannot be separated from the Neutral posture without inventing a distinction.\n## Ethics\nThe source record states verbatim: \"The study was approved by the Research Ethics Committee (CIEI) of Tecnol\u00f3gico de Monterrey, protocol P-EIC-202410-003, and the the UDIT Research Ethics Committee, protocol DC-EMG-EEG-86535. All participants gave informed consent.\"\nThe related article linked by the pinned record is `10.3390/bioengineering13091019`; it analyzes a 10-participant subset, while this conversion includes all 61 participants deposited in the dataset record.",
+  "recording_modality": [
+    "eeg",
+    "emg"
+  ],
+  "datatypes": [
+    "eeg",
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Elsa Concha-Perez",
+    "Hugo G. Gonzalez-Hernandez",
+    "Jorge Antonio Reyes-Avenda\u00f1o",
+    "Maricruz Concha-P\u00e9rez"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001651",
+  "associated_paper_doi": null,
+  "tasks": [
+    "handgestures"
+  ],
+  "sessions": [
+    "001"
+  ],
+  "total_files": 122,
+  "size_bytes": 164756185,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 61,
+    "ages": [
+      24,
+      23,
+      54,
+      42,
+      45,
+      25,
+      18,
+      22,
+      18,
+      34,
+      40,
+      42,
+      20,
+      20,
+      30,
+      56,
+      31,
+      55,
+      49,
+      28,
+      43,
+      22,
+      40,
+      21,
+      21,
+      20,
+      21,
+      39,
+      29,
+      24,
+      35,
+      21,
+      21,
+      21,
+      21,
+      25,
+      22,
+      18,
+      19,
+      18,
+      22,
+      19,
+      25,
+      20,
+      24,
+      20,
+      25,
+      21,
+      21,
+      21,
+      20,
+      18,
+      20,
+      21,
+      18,
+      18,
+      18,
+      20,
+      19,
+      19,
+      19
+    ],
+    "age_min": 18,
+    "age_max": 56,
+    "age_mean": 26.311475409836067,
+    "species": null,
+    "sex_distribution": {
+      "m": 33,
+      "f": 28
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Maricruz Concha-P\u00e9rez",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:09.272310+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 04:37:59"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001651",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001651",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The study was approved by the Research Ethics Committee (CIEI) of Tecnol\u00f3gico de Monterrey, protocol P-EIC-202410-003, and the the UDIT Research Ethics Committee, protocol DC-EMG-EEG-86535. All participants gave informed consent."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3390/bioengineering13091019"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/",
+      "Description": "Converted the raw samplewise CSV signals to BDF without resampling and converted documented microvolt EEG and EMG values to volts for BIDS storage."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.24046852",
+      "URL": "https://zenodo.org/records/24046852"
+    }
+  ],
+  "ingestion_fingerprint": "fbc49aa1950d4a0658fa95f3f2b35242ce1117cd948734dc5be7d2b35ce6f3bb"
+}

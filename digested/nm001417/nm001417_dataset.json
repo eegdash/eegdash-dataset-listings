@@ -1,0 +1,119 @@
+{
+  "dataset_id": "nm001417",
+  "name": "Data from: Gesture encoding in human left precentral gyrus neuronal ensembles",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001417-blue)](https://doi.org/10.82901/nemar.nm001417)\n# Data from: Gesture encoding in human left precentral gyrus neuronal ensembles\n## What this dataset is\nThis BIDS `ieeg` derivative dataset contains **8,249** pre-epoched and smoothed 20 ms binned intracortical neural trials recorded from left precentral gyrus Utah microelectrode arrays in two participants (`sub-T11` and `sub-T5`) enrolled in the BrainGate2 pilot clinical trial (NCT00912041), released on Dryad alongside Vargas-Irwin et al. (2025, *Communications Biology*, doi:10.1038/s42003-025-08557-z).\n## Source and license\n- **Upstream source**: https://datadryad.org/dataset/doi:10.5061/dryad.cvdncjtcq (`doi:10.5061/dryad.cvdncjtcq`, version `2`)\n- **License**: `CC0-1.0`\n- **Companion publication**: Vargas-Irwin, C. E., Hosman, T., Gusman, J. T., Pun, T. K., et al. (2025). *Gesture encoding in human left precentral gyrus neuronal ensembles*. Communications Biology, doi:10.1038/s42003-025-08557-z (preprint: doi:10.1101/2024.08.23.608325).\n## Converted vs. omitted upstream files\n- **Converted**: All 8 sessions from `Gesture_Encoding_processed_data.mat` (`dataMatOL` open-loop blocks and `dataMatCL` closed-loop blocks; 6 sessions for `sub-T11` on post-implant days 219, 227, 248, 854, 856, 861; 2 sessions for `sub-T5` on days 2084, 2255) were converted into 16 `IEEE_FLOAT_32` BrainVision `ieeg` recordings (`acq-openloop` and `acq-closedloop` per session, `50 Hz` / `20 ms` bins, concatenated 2.0 s epochs with `EpochLength=2.0`) and `*_events.tsv` encoding trial onset, `go_cue_onset`, `dendrogram_group`, `hand_laterality`, and `flexion_extension` across all `8,249` trials.\n- **Omitted**: The original `.mat` and `.zip` containers and derived 15-D aligned latent embeddings (`UNI_C`) were omitted from the BIDS raw/derivative recording tree.\n## Contents\n- **Participants**: `2` (`sub-T11`, `sub-T5`; `age` and `sex` set to `n/a` in `participants.tsv` to protect clinical trial cohort privacy).\n- **Sessions & recordings**: `8` sessions (`6` for `sub-T11`, `2` for `sub-T5`), `16` epoched BrainVision recordings (`8,249` trials x `2.0 s` = **4.5828 hours**).\n- **Channels**: Task-modulated Utah-array neural features (`FEAT001`-`FEATnnn`, varying per session as released upstream) at `50 Hz`.\n## Preprocessing & conversion\nUpstream preprocessing computed 20 ms binned threshold crossings and 250-5,000 Hz spike-band power (8th-order IIR Butterworth), smoothed with a 200 ms Gaussian kernel, retained task-modulated features, and epoched trials into 100 bins (1.0 s pre-go + 1.0 s post-go). During BIDS conversion, each session's `dataMatOL` and `dataMatCL` 3D arrays were concatenated along time into `IEEE_FLOAT_32` BrainVision `.vhdr`/`.vmrk`/`.eeg` files with corresponding 2.0 s epoch events in `*_events.tsv`.\n## Ethics\n> This study was performed with permissions of U.S. Food and Drug Administration (Investigational Device Exemption #G090003; CAUTION: Investigational Device. Limited by Federal Law to Investigational Use) and the Institutional Review Boards of Massachusetts General Hospital, VA Providence Healthcare System, Brown University, and Stanford University.\nSource: Vargas-Irwin et al. (2025), *Communications Biology*, doi:10.1038/s42003-025-08557-z.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Vargas-Irwin, Carlos E",
+    "Hosman, Tommy",
+    "Gusman, Jacob T",
+    "Pun, Tsam Kiu",
+    "Simeral, John D",
+    "Singer-Clark, Tyler",
+    "Kapitonava, Anastasia",
+    "Nicolas, Claire",
+    "Shah, Nishal P",
+    "Avansino, Donald",
+    "Kamdar, Foram",
+    "Williams, Ziv",
+    "Henderson, Jaimie M",
+    "Hochberg, Leigh R"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001417",
+  "associated_paper_doi": null,
+  "tasks": [
+    "gesture"
+  ],
+  "sessions": [
+    "day2084",
+    "day219",
+    "day2255",
+    "day227",
+    "day248",
+    "day854",
+    "day856",
+    "day861"
+  ],
+  "total_files": 16,
+  "size_bytes": 898834651,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 2,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Williams, Ziv",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:47:51.628766+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 20:11:10"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001417",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-gesture_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001417",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Vargas-Irwin et al. (2025), Communications Biology (doi:10.1038/s42003-025-08557-z) and Dryad doi:10.5061/dryad.cvdncjtcq.",
+  "ethics_approvals": [
+    "This study was performed with permissions of U.S. Food and Drug Administration (Investigational Device Exemption #G090003; CAUTION: Investigational Device. Limited by Federal Law to Investigational Use) and the Institutional Review Boards of Massachusetts General Hospital, VA Providence Healthcare System, Brown University, and Stanford University."
+  ],
+  "references_and_links": [
+    "https://datadryad.org/dataset/doi:10.5061/dryad.cvdncjtcq",
+    "https://doi.org/10.1038/s42003-025-08557-z",
+    "https://doi.org/10.1101/2024.08.23.608325",
+    "https://github.com/cvargasi/GestureEncoding/"
+  ],
+  "generated_by": [
+    {
+      "Name": "BrainGate Gesture Encoding Processing Pipeline (Vargas-Irwin et al., 2025)",
+      "Description": "20 ms binned threshold crossings and 250-5000 Hz spike-band power (8th-order IIR Butterworth), smoothed with a 200 ms Gaussian kernel, filtered to task-modulated features, and epoched into 2.0 s windows (50 bins pre-go + 50 bins post-go) as released in Dryad doi:10.5061/dryad.cvdncjtcq."
+    },
+    {
+      "Name": "NEMAR BIDS-iEEG Converter",
+      "Version": "1.0.0"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.cvdncjtcq",
+      "DOI": "10.5061/dryad.cvdncjtcq",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "db0939b898a76ba326abdb1a34c44198a5c6940faf5c59663052b29613df0de2"
+}

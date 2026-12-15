@@ -1,0 +1,86 @@
+{
+  "dataset_id": "nm001671",
+  "name": "Naturalistic Music EEG Dataset - Elgar (NMED-E)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001671-blue)](https://doi.org/10.82901/nemar.nm001671)\nRaw continuous EEG from all 24 participants in Naturalistic Music EEG Dataset - Elgar (NMED-E), source version 3, converted from the 24 RawEEG MATLAB files to BrainVision.\n# Naturalistic Music EEG Dataset - Elgar (NMED-E)\nSource release: https://purl.stanford.edu/pp371jh5722/version/3. Dataset DOI: https://doi.org/10.25740/pp371jh5722. Source creators: Kaneshiro, Blair; Nguyen, Duc T.; Norcia, Anthony M.; Dmochowski, Jacek P.; Berger, Jonathan. License: CC-BY-4.0. Related study: https://doi.org/10.1111/ejn.16324.\nScope: all 24 RawEEG_S01.mat through RawEEG_S24.mat recordings are converted. One upstream participant corresponds to one subject and one continuous recording; no participant is split or merged. The source includes the recording excluded from the paper analysis because of noise; it is retained here. No source EEG recording in this raw set is omitted. The four CleanEEG matrices are alternate processed versions, omitted to avoid duplicating signals. CleanRatings_All.mat and CleanCB_All.mat are omitted behavioral tables; RawCB.zip is omitted behavioral data; RawPhysio.zip is omitted because source documentation says its physiological files remain under preparation; NMED-E_v3_README.pdf is represented by this documentation and omitted from the release tree. The complete omitted source-file list is: CleanEEG_stim122.mat, CleanEEG_stim123.mat, CleanEEG_stim22.mat, CleanEEG_stim23.mat, CleanRatings_All.mat, RawCB.zip, CleanCB_All.mat, RawPhysio.zip, NMED-E_v3_README.pdf. Original MATLAB copies and archives are not redistributed alongside the converted files.\nThere are 24 BrainVision signal/header/marker sets, 24 EEG JSON sidecars, 24 channels TSV files and 24 events TSV files. Each recording has 129 stored EEG rows: 128 acquired channels plus the zero-valued vertex reference row E129. Electrode names E1-E129 express the documented EGI row order. Acquisition and deposited sampling rates are 1000 Hz. Total duration measured from source matrix dimensions and fs values is 8.278176944 hours. Each sidecar reports its recording duration. Source physical units for the deposited X matrix are not explicitly stated, so both channels TSV and BrainVision headers use n/a. Numeric values are retained without unit scaling, written as 32-bit floating point; no filtering, resampling, rereferencing or artifact rejection is added.\nThe source summary calls the RawEEG files minimally processed; its detailed file specification explicitly calls them unprocessed continuous recordings and distinguishes them from the CleanEEG processed matrices. This conversion uses only the RawEEG files and labels them raw on that basis. The software filters used in acquisition/export are not documented, so SoftwareFilters is n/a. The paper reports vertex reference and the GES 300 EGI system. PowerLineFrequency is 60 Hz for the Stanford acquisition site.\nThe task label musiclistening denotes the source intact Elgar excerpt and phase-scrambled control, including their preceding pink-noise baselines and intervening ratings/breaks. All 912 DIN_1 events are retained. Trigger 21 means pink-noise baseline; 22 intact music; 23 control; 128 audio timing click; 12/13 the respective stimulus ends; 1-9 response keys; 10 exit break; and 11 start/end session key. Onsets use original millisecond values divided by fs; no additional alignment shift is invented. Event durations are zero because these are point markers. No copyrighted stimulus audio is deposited.\nEthics approval quoted exactly from the retrieved study text: This research was approved by the Institutional Review Board of Stanford University (Protocol Number IRB-28863) .\nOnly coded source identifiers are retained. MATLAB header timestamps and additional DIN_1 metadata rows are omitted. Source and converted recordings each have 24 distinct MD5 checksums. No source documents, images, archives, voice recordings or participant demographics are included.\nNeuralReport light metadata/timeline QC is included under derivatives/neuralreport (compact HTML summary report, JSON summary, README and dataset description). The optional stimulus-embedding dependency was unavailable, so this is metadata/timeline QC rather than embedding analysis. Unknown source amplitude units limit physical-amplitude interpretation; the report does not resolve those units.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Kaneshiro, Blair",
+    "Nguyen, Duc T.",
+    "Norcia, Anthony M.",
+    "Dmochowski, Jacek P.",
+    "Berger, Jonathan"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001671",
+  "associated_paper_doi": null,
+  "tasks": [
+    "musiclistening"
+  ],
+  "sessions": [],
+  "total_files": 24,
+  "size_bytes": 15377840882,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 24,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Berger, Jonathan",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:25.612647+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 16:13:15"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001671",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv",
+      "task-musiclistening_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001671",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "This research was approved by the Institutional Review Board of Stanford University (Protocol Number IRB-28863) ."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1111/ejn.16324"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.25740/pp371jh5722",
+      "URL": "https://purl.stanford.edu/pp371jh5722/version/3",
+      "Version": "3"
+    }
+  ],
+  "ingestion_fingerprint": "b74f09adaf30aa843409de44ebb76d7f7afd032882a755d6454d4db3542c8457"
+}

@@ -1,0 +1,95 @@
+{
+  "dataset_id": "nm000552",
+  "name": "ExperimentalData (Matsumoto et al., fNIRS study)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000552-blue)](https://doi.org/10.82901/nemar.nm000552)\n# ExperimentalData (Matsumoto et al., fNIRS study)\n**Descriptive Study Title:** *Distinct bilateral prefrontal activity patterns associated with the qualitative aspect of working memory characterized by individual sensory modality dominance* (Matsumoto, Sakurada, & Yamamoto, 2020, *PLOS ONE*, https://doi.org/10.1371/journal.pone.0238235).\nSource: https://doi.org/10.6084/m9.figshare.12480314.v1 (Figshare v1, `CC-BY-4.0`). Authors as listed by the source record: Mayuko Matsumoto, Takeshi Sakurada, Shin-ichiroh Yamamoto.\nPrefrontal fNIRS (Hitachi ETG-7100, 3x5 holder at Fpz) during a cognitive-motor dual task in 24 healthy adults; block-averaged z-score time courses per participant, channel and session pair.\nThis BIDS-NIRS conversion holds 48 recording(s) (`0.466667` header-measured hours) from 24 participant label(s). Dataset type: `derivative`.\n## What the data are\n- Two recordings per participant (`48` SNIRF files total): `run-1` = mean profile over sessions 1-2, `run-2` = mean profile over sessions 7-8 (`scans.tsv` column `upstream_sessions_averaged`).\n- `350` frames per profile at `10.0 Hz` (`35.0 s` nominal window; `34.9 s` `RecordingDuration` from sample `0.0` to `34.9 s`). Channels `1-15` (`15` HbO + `15` HbR = `30` channels per file) as numbered in the paper's Table 1; HbO and HbR values are dimensionless z-scores (after multi-distance ICA in the upstream source).\n- Each session had seven 15-s rest/task block pairs (paper, Procedure).\n## Conversion and omitted files/signals\n- **Converted**: `Prefrontal_Z_profile.mat` (`OxyZ_Profile`, `DeoxyZ_Profile`; frame x channel x session pair x participant) from `ExperimentalData.zip` (`doi:10.6084/m9.figshare.12480314.v1`), written as one SNIRF file per participant and session pair (`48` files). All numerical z-score arrays were copied unchanged from `Prefrontal_Z_profile.mat` without filtering, resampling, or rescaling, with a `10.0 Hz` time axis matching the sampling rate stated in the paper.\n- **Omitted files**: `SearchingCost.mat` from `ExperimentalData.zip` (behavioral searching-cost arrays per trial, Tactile/Visual condition, and participant) is omitted because it contains behavioral trial outcomes rather than fNIRS time series.\n- **Omitted signals**: Un-averaged continuous/raw light-intensity recordings and the `7` remaining channels of the 22-channel 3x5 Hitachi ETG-7100 holder removed by the original authors' multi-distance ICA are not present in the upstream Figshare v1 release.\n## Not stated by the source (left n/a, NaN or nominal)\n- Where the task onset falls within the 35-s profile (no events written).\n- Optode positions per channel (`NaN`; the paper gives channel localisation probabilities, Table 1, not coordinates).\n- Source/detector identity of each channel: nominal `S<k>_D<k>` pairs, one per retained recording channel.\n## Reading the files\nThe SNIRF files open with `mne.io.read_raw_snirf` as `hbo`/`hbr` channels (numerical values are dimensionless z-scores, not molar concentrations).\n## Ethics\nEthics statement, verbatim from `10.1371/journal.pone.0238235` (`PMC7449398`):\n> This study was conducted in accordance with the Declaration of Helsinki and approved by the Institutional Review Board at Jichi Medical University.\n## Citation and contact\nMayuko Matsumoto, Takeshi Sakurada, Shin-ichiroh Yamamoto (2020). \"ExperimentalData (Matsumoto et al., fNIRS study)\". Figshare Dataset (version 1). https://doi.org/10.6084/m9.figshare.12480314.v1. Companion paper: \"Distinct bilateral prefrontal activity patterns associated with the qualitative aspect of working memory characterized by individual sensory modality dominance\", *PLOS ONE*, https://doi.org/10.1371/journal.pone.0238235.\n## Licence and ethics status (2026-12-14)\n- Licence recorded for this deposit: `CC-BY-4.0` (matching the open licence stated by the Figshare v1 source record).\n- Ethics approvals recorded in `dataset_description.json`: `This study was conducted in accordance with the Declaration of Helsinki and approved by the Institutional Review Board at Jichi Medical University.`\n## At a glance\n- 24 participant(s); 48 SNIRF recording(s); `0.466667` h; task(s): `dualtask`; device (sidecar): Hitachi; sampling `10.0 Hz` (`OxyZ_Profile`/`DeoxyZ_Profile` copied unchanged).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Mayuko Matsumoto",
+    "Takeshi Sakurada",
+    "Shin-ichiroh Yamamoto"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000552",
+  "associated_paper_doi": null,
+  "tasks": [
+    "dualtask"
+  ],
+  "sessions": [],
+  "total_files": 48,
+  "size_bytes": 9027809,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 24,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Shin-ichiroh Yamamoto",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:44:45.619393+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 17:11:45"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000552",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000552",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Mayuko Matsumoto, Takeshi Sakurada, Shin-ichiroh Yamamoto. \"ExperimentalData (Matsumoto et al., fNIRS study)\" (v1). https://doi.org/10.6084/m9.figshare.12480314.v1, the associated article https://doi.org/10.1371/journal.pone.0238235 (\"Distinct bilateral prefrontal activity patterns associated with the qualitative aspect of working memory characterized by individual sensory modality dominance\"), and this NEMAR deposit.",
+  "ethics_approvals": [
+    "This study was conducted in accordance with the Declaration of Helsinki and approved by the Institutional Review Board at Jichi Medical University."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0238235"
+  ],
+  "generated_by": [
+    {
+      "Name": "Original authors / acquisition device",
+      "Description": "Per participant and recording channel, temporal z-score profiles of oxy-Hb and deoxy-Hb averaged across the task blocks of fNIRS sessions 1-2 and of sessions 7-8 (paper: 'temporal z score profiles averaged across the task blocks'); signals after multi-distance ICA (15 recording channels remain), as published in Prefrontal_Z_profile.mat (OxyZ_Profile, DeoxyZ_Profile; frame x channel x session pair x participant)."
+    },
+    {
+      "Name": "nemar-digestion-framework fNIRS intake round 3 (claude-fnirs-intake3)",
+      "Description": "Format conversion of OxyZ_Profile / DeoxyZ_Profile to one SNIRF file per participant and session pair; values unchanged; time axis from the 10 Hz sampling stated in the paper."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.6084/m9.figshare.12480314.v1",
+      "DOI": "10.6084/m9.figshare.12480314.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "018090f786c0178ae994edaebae8eee8a9c6fc0b624946bfe2f53e5a6766aad8"
+}

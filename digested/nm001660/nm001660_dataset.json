@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm001660",
+  "name": "Indonesian Motor Imagery Dataset (InMID)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001660-blue)](https://doi.org/10.82901/nemar.nm001660)\n# Indonesian Motor Imagery Dataset (InMID)\nThis raw EEG BIDS conversion contains all 92 EDF recordings from the `Raw InMID` folder of Mendeley Data version 2 (doi:10.17632/rjx76wd5v6.2).\n## Scope and participants\nThe source record states that 23 participants contributed data, and this tree has one `sub-` label for each of those 23 people. Each source filename encodes participant, source phase (`1` or `2`), and source run (`1` or `2`). To avoid bare numeric session labels, source phase 1 is `ses-phase1` and source phase 2 is `ses-phase2`; the final source number is retained as the BIDS run. The task label `motorimagery` comes from the registered dataset title. No cross-session identity was inferred: the same explicit `Pxx` source identifier is used across phases.\nThe source contains 237 files. All 92 EDF recordings were converted. The 145 omitted original files are 138 derived MATLAB condition files, two XLSX summary files, two PDF documents, one MP4 stimulus, one RAR converter archive, and one MATLAB converter script. The RAR was recursively inspected and contained two MATLAB scripts; neither scripts nor the archive are shipped. No document, image, video, workbook, archive, or MATLAB file is included here.\n## Signals and events\nEach recording has 58 source channels sampled at 128 Hz: 14 named EEG electrodes and 44 source telemetry, quality, battery, timestamp, or marker channels. EEG channel units are `uV` as declared by the EDF headers. Non-EEG channel units are `n/a` because the source does not document physical units for those telemetry fields. Source measurement dates were shifted to before 1925 and empty patient header fields were cleared during lossless conversion to BrainVision. The signal sample counts and sampling rate were not changed.\nEvents were derived only from nonzero samples in the source `MarkerValueInt` channel. Raw values 1 and 3 are retained as `code1` and `code3`; their meanings are explicitly not documented upstream and were not guessed. Across the deposited recordings, the conversion found 26 code-1 and 26 code-3 marker samples.\nHeader-measured duration is 19.478133681 hours.\n## Ethics\nThe source release includes an Ethical Clearance document for the named motor-imagery proposal. Its English approval statement is quoted character-for-character in `dataset_description.json` as `EthicsApprovals`. The PDF itself is omitted from this BIDS tree.\n## Source and licence\n- Registry title: Indonesian Motor Imagery Dataset (InMID)\n- Immutable release: https://data.mendeley.com/datasets/rjx76wd5v6/2\n- Versioned DOI: doi:10.17632/rjx76wd5v6.2\n- Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)\n- Creators, in registry order: I Made Agus Wirawan; I Gede Mahendra Darmawiguna; Dechrit Maneetham; Padma Nyoman Crisnapati; Yamin Thwe",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "I Made Agus Wirawan",
+    "I Gede Mahendra Darmawiguna",
+    "Dechrit Maneetham",
+    "Padma Nyoman Crisnapati",
+    "Yamin Thwe"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001660",
+  "associated_paper_doi": null,
+  "tasks": [
+    "motorimagery"
+  ],
+  "sessions": [
+    "phase1",
+    "phase2"
+  ],
+  "total_files": 92,
+  "size_bytes": 2082951749,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 23,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Yamin Thwe",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:17.432639+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 12:58:01"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001660",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-motorimagery_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001660",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The Research Ethics Committee Faculty of Medicine Universitas Pendidikan Ganesha, in an effort to protect the basic right and welfare of the research subject and to ensure that research operates in accordance with International Conference on Harmonisation \u2013 Good Clinical Practice (ICH-GCP) guidelines and other applicable and regulations, has thoroughly reviewed and approved a research proposal entitled: \u201cEeg-Based Control For Imagery Motor Signal Of Exoskeleton\u201d"
+  ],
+  "generated_by": [
+    {
+      "Name": "NEMAR Digestion Framework",
+      "Description": "Lossless format conversion from source EDF to BrainVision; signal samples and sampling rate were not altered."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://data.mendeley.com/datasets/rjx76wd5v6/2",
+      "DOI": "doi:10.17632/rjx76wd5v6.2",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "cb63d1f1f886ac1b268e087563fccf714e9d40f85211ff5a1d7ba55f55618631"
+}

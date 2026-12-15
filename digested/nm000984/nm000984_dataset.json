@@ -1,0 +1,113 @@
+{
+  "dataset_id": "nm000984",
+  "name": "Dataset of Multi-Modal Physiological Signals (fNIRS, EEG, ECG, EMG) Recorded Across Different Emotional States (fNIRS-only subset)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000984-blue)](https://doi.org/10.82901/nemar.nm000984)\n# Dataset of Multi-Modal Physiological Signals (fNIRS, EEG, ECG, EMG) Recorded Across Different Emotional States (fNIRS-only subset)\nSource: IEEE DataPort DOI `10.21227/ny7b-tf07` (https://doi.org/10.21227/ny7b-tf07; CC-BY-4.0), distinguishing this record from the other same-title IEEE DataPort release. Authors as listed by the source (DataCite record 10.21227/ny7b-tf07): Charles Mcclary, Mohammad Y. M. Naser, Sumayyah Repole, Ben McKinney, Sylvia Bhattacharya.\nRelated record page: https://ieee-dataport.org/documents/dataset-multi-modal-physiological-signals-fnirs-eeg-ecg-emg-recorded-across-different\nThis deposit is the **fNIRS-only subset** of source record `10.21227/ny7b-tf07`, converted to BIDS-NIRS across 16 recording file(s) from 16 participant label(s). Upstream EEG, ECG, and EMG CSV files and `Documentation.pdf` are excluded.\nSubject, task and run labels are derived from the upstream file names; see participants.json for what each column means and how much the source documents it.\n## Conversion\n- For 15 of the 16 participants (all except `sub-003`), signal arrays, time vectors, wavelengths and optode positions are copied unchanged from the source SNIRF files.\n- For `sub-003`, the released `003/003.snirf` is byte-identical to `007/007.snirf`, so `sub-003` was rebuilt from the source CSV (`003/003_NIRS.csv`) with one trailing CSV row dropped, a reconstructed 16 Hz time axis (`sample index / 16 Hz`), and probe geometry and wavelengths borrowed from the other 15 SNIRF files (no device trigger events).\n- SNIRF metaDataTags were reduced to subject ID, units, measurement date/time and device tags; measurement date and time are removed (written as 'unknown'; scans.tsv acq_time n/a). Removed tags: none.\n- Upstream file names, which in some releases contain personal names, are replaced by BIDS names.\n## Optode positions\nPositions are kept inside each SNIRF file (probe group, units per LengthUnit) exactly as the source gives them (for `sub-003`, borrowed from the other 15 SNIRF files as noted above). No optodes.tsv/coordsystem.json is written because the source does not state the coordinate system.\n## Not stated by the source\n- The coordinate system of the optode positions: the SNIRF probe gives flat (z = 0) layout coordinates in mm, kept only inside the SNIRF files; source 7/detector 7 and source 8/detector 8 share a position.\n- What the device trigger values mean.\n## About this recording\n- Source documentation (Documentation.pdf on the record): 16 college students, Neuro-Interaction Innovation Lab, Kennesaw State University, August-November 2024. Each participant watched a relaxing baseline video (about 30 s) and then one emotion-eliciting video for one quadrant of the valence-arousal plane, then reported the emotion felt.\n- fNIRS device per the documentation: Biopac MEDELOPT-M EEG/fNIRS headset, 8 emitters and 8 detectors over the forehead, wavelengths 660 and 850 nm, 48 raw-intensity streams (arbitrary units) at 16 Hz. The SNIRF files' ManufacturerName tag reads 'SeenelImaging'.\n- sub-003: the released 003/003.snirf is byte-identical to 007/007.snirf and matches 007_fNIRS.csv, so it is not used. sub-003 is rebuilt from the released 003/003_NIRS.csv: for 14 of the other 15 participants the SNIRF data equal their CSV columns exactly in one fixed column order, with one extra trailing CSV row (sub-015, whose SNIRF is at 4 Hz, does not match its CSV); the same order is applied to 003_NIRS.csv, the trailing row dropped, time = sample index / 16 Hz, and probe/wavelengths taken from the other files. sub-003 has no device trigger events.\n- Only the fNIRS SNIRF files are converted. The release also has per-participant EEG (8 channels, 512 Hz), ECG and EMG (250 Hz) CSV files recorded with other devices; they are not included here.\n- events.tsv: the stimulus groups stored in each SNIRF file (names '1'..'5', 10-s durations as written by the device). The documentation does not say what the trigger values mean.\n- scans.tsv: marker_fnirs_sample_* are the fNIRS sample indices from the upstream <id>_MARKERS.csv for the beginning of the baseline video (t0), the start of the emotional video (t1) and its end (t2), copied as given. They do not always agree with the SNIRF triggers.\n- sub-015: its SNIRF file is sampled at 4 Hz (396 samples, 98.75 s), not the 16 Hz stated in the documentation, and its MARKERS indices (0, 123, 488) do not fit that file at either rate. Kept as released.\n- Several recordings contain samples at the 16-bit ceiling (65535), i.e. detector saturation, as released.\n## Ethics\nEthics statement, verbatim from the dataset's own Documentation.pdf on IEEE DataPort (doi:10.21227/ny7b-tf07), Section 1 Experimental Setup; the study ran at Kennesaw State University:\n> The study was approved by the Institutional Review Board (IRB) under protocol number FY24-391, and informed consent was obtained from all participants.\n## Citation and contact\nCharles Mcclary, Mohammad Y. M. Naser, Sumayyah Repole, Ben McKinney, Sylvia Bhattacharya. \"Dataset of Multi-Modal Physiological Signals (fNIRS, EEG, ECG, EMG) Recorded Across Different Emotional States\" (source DOI 10.21227/ny7b-tf07, https://doi.org/10.21227/ny7b-tf07). This deposit is a BIDS-NIRS conversion of the fNIRS-only subset of that release (15 of 16 SNIRF recordings copied unchanged; sub-003 rebuilt from CSV as documented in Conversion and About this recording).\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the upstream IEEE DataPort record doi:10.21227/ny7b-tf07, Creative Commons Attribution 4.0 International).\n- Ethics approvals recorded in dataset_description.json: The study was approved by the Institutional Review Board (IRB) under protocol number FY24-391, and informed consent was obtained from all participants.\n## At a glance\n- 16 participant(s); 16 SNIRF recording(s) (fNIRS-only subset of source DOI 10.21227/ny7b-tf07; EEG, ECG, and EMG excluded); task(s): emotion; device (sidecar): Biopac MEDELOPT-M; sampling 16.0 Hz (15 of 16 recordings copied unchanged; sub-003 rebuilt from CSV; see Conversion above).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Charles Mcclary",
+    "Mohammad Y. M. Naser",
+    "Sumayyah Repole",
+    "Ben McKinney",
+    "Sylvia Bhattacharya"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000984",
+  "associated_paper_doi": null,
+  "tasks": [
+    "emotion"
+  ],
+  "sessions": [],
+  "total_files": 16,
+  "size_bytes": 12263496,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 16,
+    "ages": [
+      29,
+      23,
+      24,
+      42,
+      32,
+      25,
+      28,
+      23,
+      23,
+      28,
+      21,
+      33,
+      28,
+      28,
+      27,
+      25
+    ],
+    "age_min": 21,
+    "age_max": 42,
+    "age_mean": 27.4375,
+    "species": null,
+    "sex_distribution": {
+      "m": 12,
+      "f": 4
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Sylvia Bhattacharya",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:44:57.965538+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 17:10:54"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000984",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000984",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Charles Mcclary, Mohammad Y. M. Naser, Sumayyah Repole, Ben McKinney, Sylvia Bhattacharya. \"Dataset of Multi-Modal Physiological Signals (fNIRS, EEG, ECG, EMG) Recorded Across Different Emotional States\" (source DOI 10.21227/ny7b-tf07, https://doi.org/10.21227/ny7b-tf07), and this NEMAR fNIRS-only BIDS deposit.",
+  "ethics_approvals": [
+    "The study was approved by the Institutional Review Board (IRB) under protocol number FY24-391, and informed consent was obtained from all participants."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.21227/ny7b-tf07",
+    "https://ieee-dataport.org/documents/dataset-multi-modal-physiological-signals-fnirs-eeg-ecg-emg-recorded-across-different"
+  ],
+  "generated_by": [
+    {
+      "Name": "nemar-digestion-framework fNIRS intake (claude-fnirs-intake)",
+      "Description": "Format conversion of the fNIRS-only subset from IEEE DataPort source DOI 10.21227/ny7b-tf07 to BIDS-NIRS (EEG, ECG, and EMG modalities excluded); 15 of 16 SNIRF recordings retain unchanged signal arrays, while sub-003 was rebuilt from 003/003_NIRS.csv with one dropped trailing row, a reconstructed 16 Hz time axis, and probe/wavelengths borrowed from the other files; identifying metadata removed (see README)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.21227/ny7b-tf07",
+      "DOI": "10.21227/ny7b-tf07"
+    }
+  ],
+  "ingestion_fingerprint": "1d624ce082f889e7f63ec77f9ad94c58c5ff4efc6467c87bf90c99468ba13c96"
+}

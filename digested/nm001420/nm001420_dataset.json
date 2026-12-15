@@ -1,0 +1,112 @@
+{
+  "dataset_id": "nm001420",
+  "name": "Data from: Encoding of speech modes and loudness in ventral precentral gyrus",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001420-blue)](https://doi.org/10.82901/nemar.nm001420)\n# Data from: Encoding of speech modes and loudness in ventral precentral gyrus\n## Overview\nProcessed derivative intracortical electrophysiological (`ieeg`) BIDS conversion of 10 ms binned spike-band power (`100 Hz`) recordings from two human BrainGate2 clinical trial participants (`sub-T15` and `sub-T16`; four 64-channel Utah microelectrode arrays, 256 channels in ventral precentral gyrus), converted from Dryad (`doi:10.5061/dryad.2547d7x5w`, version `4`, `CC0-1.0`), Srinivasan et al. (`doi:10.1101/2025.05.30.657105`, *Nature Communications* `doi:10.1038/s41467-026-71284-4`).\nUpstream Dryad `.mat` files store normalized and smoothed 10 ms binned `spikepow` trial epochs rather than raw 30 kHz broadband voltages. Each of the 16 task blocks (3.0807 header-measured hours total) is packaged as a discontinuous BrainVision iEEG recording (`RecordingType = \"discontinuous\"`) with trial boundaries and speech-mode cues in `*_events.tsv`.\n## Scope: Converted vs Omitted\n- **Converted**: All 16 task blocks (3.0807 h across 256 Utah-array channels `UTAH001`-`UTAH256` at 100 Hz): `sub-T15` (`ses-wordloudness` 5 runs, `ses-sentenceloudness` 2 runs) and `sub-T16` (`ses-wordloudness` 9 runs).\n- **Omitted**: Secondary `threshcross`, `raw_threshcross`, and online decoder predictions (`logits`, `predicted_amplitude`, `decoder_*`) remain at the pinned Dryad release (`doi:10.5061/dryad.2547d7x5w`); 0 audio or video files exist in this release.\n## Tasks and Labels\n- `task-wordloudness`: Instructed-delay single-word speech across four loudness modes (`MIME`, `WHISPER`, `NORMAL`, `LOUD`).\n- `task-sentenceloudness`: Closed-loop sentence-loudness evaluation blocks (`sub-T15`, blocks 11-12).\n## Ethics\n> This research was conducted as part of the BrainGate2 clinical trial (ClinicalTrials.gov: NCT00912041). Permission for the trial was granted by the U.S. Food and Drug Administration under an Investigational Device Exemption (Caution: Investigational device. Limited by U.S. federal law to investigational use) and approved by the Institutional Review Boards at Mass General Brigham (protocol #2009P000505), University of California, Davis (protocol #1843264), and Emory University (protocol #00003070).\nSource: Srinivasan et al. (`doi:10.1101/2025.05.30.657105`).\n## Limitations\n- Signals are normalized/smoothed 10 ms binned `spikepow` at `100 Hz` (`units = n/a`), concatenated per block across trial epochs (`RecordingType = \"discontinuous\"`). 3D electrode coordinates are not provided (`n/a`).\n## At a glance\n- 2 participants (`sub-T15`, `sub-T16`); 3 sessions; 16 BrainVision iEEG recordings; 256 channels at 100 Hz; 3.0807 h total.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Aparna Srinivasan",
+    "Maitreyee Wairagkar",
+    "Carrina Iacobacci",
+    "Xianda Hou",
+    "Nicholas Card",
+    "Brandon Jacques",
+    "Anna Pritchard",
+    "Payton Bechefsky",
+    "Leigh Hochberg",
+    "Nicholas AuYong",
+    "Chethan Pandarinath",
+    "David Brandman",
+    "Sergey Stavisky"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001420",
+  "associated_paper_doi": null,
+  "tasks": [
+    "sentenceloudness",
+    "wordloudness"
+  ],
+  "sessions": [
+    "sentenceloudness",
+    "wordloudness"
+  ],
+  "total_files": 16,
+  "size_bytes": 1136165489,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 2,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Sergey Stavisky",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:47:51.649658+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 20:12:49"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001420",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001420",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original Dryad data release in SourceDatasets and the primary publication in ReferencesAndLinks.",
+  "ethics_approvals": [
+    "This research was conducted as part of the BrainGate2 clinical trial (ClinicalTrials.gov: NCT00912041). Permission for the trial was granted by the U.S. Food and Drug Administration under an Investigational Device Exemption (Caution: Investigational device. Limited by U.S. federal law to investigational use) and approved by the Institutional Review Boards at Mass General Brigham (protocol #2009P000505), University of California, Davis (protocol #1843264), and Emory University (protocol #00003070)."
+  ],
+  "references_and_links": [
+    "https://datadryad.org/dataset/doi:10.5061/dryad.2547d7x5w",
+    "https://doi.org/10.1038/s41467-026-71284-4",
+    "https://doi.org/10.1101/2025.05.30.657105"
+  ],
+  "generated_by": [
+    {
+      "Name": "Upstream Dryad Preprocessing",
+      "Description": "250 Hz high-pass filtering and binned spike-band power / threshold-crossing extraction"
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "BIDS-iEEG BrainVision conversion and NeuralReport QC"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.2547d7x5w",
+      "DOI": "10.5061/dryad.2547d7x5w",
+      "Version": "4"
+    }
+  ],
+  "ingestion_fingerprint": "04d84e6abbb59df3a475ffe92d43f3fce49c2f573ea1c9aa472169928c7f7f15"
+}

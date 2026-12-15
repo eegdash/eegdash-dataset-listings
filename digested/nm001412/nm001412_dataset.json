@@ -1,0 +1,91 @@
+{
+  "dataset_id": "nm001412",
+  "name": "RITHM Dataset : Robotic Inductive Tasks to monitor Human Mental state",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001412-blue)](https://doi.org/10.82901/nemar.nm001412)\n# RITHM Dataset : Robotic Inductive Tasks to monitor Human Mental state\nContinuous, non-epoched, unfiltered scalp EEG BIDS recordings from the RITHM human-robot interaction dataset (`https://doi.org/10.5281/zenodo.18385846`, Version `1`, `CC-BY-4.0`).\n## Scope\n- 30 human participants across two experimental sessions (`ses-001`, `ses-002`), continuous EDF EEG recordings (`task-RITHM`) with event markers.\n- Directory entity prefixes harmonized (`sub-P001/ses-S001` -> `sub-001/ses-001`) to match the upstream BIDS filename entities.\n- Non-EEG LSL `.xdf` streams and separate `beh/`, `ecg/`, `eda/`, and `ppg/` modality folders omitted from this EEG-BIDS subset.\n## Ethics Approval\nThis protocol has received approval from the institutional ethics review board of the University of Toulouse (project n\u00b02024_839), as reported in the accompanying paper (`https://doi.org/10.1007/s12369-025-01353-z`).\n## Citation\n- Accompanying publication: Rihet et al. (2026), *International Journal of Social Robotics*, `https://doi.org/10.1007/s12369-025-01353-z`\n- Upstream dataset: `https://doi.org/10.5281/zenodo.18385846` (Version `1`, `CC-BY-4.0`)",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Mathias Rihet",
+    "Aur\u00e9lie Clodic",
+    "Guillaume Sarthou",
+    "Lisa Fredon",
+    "Rapha\u00eblle Roy"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001412",
+  "associated_paper_doi": null,
+  "tasks": [
+    "RITHM"
+  ],
+  "sessions": [
+    "001",
+    "002"
+  ],
+  "total_files": 60,
+  "size_bytes": 6801416724,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Rapha\u00eblle Roy",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:47:47.581956+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 07:03:04"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001412",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001412",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Rihet et al. (2026), International Journal of Social Robotics (https://doi.org/10.1007/s12369-025-01353-z) and Zenodo record https://doi.org/10.5281/zenodo.18385846.",
+  "ethics_approvals": [
+    "This protocol has received approval from the institutional ethics review board of the University of Toulouse (project n\u00b02024_839)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1007/s12369-025-01353-z",
+    "https://doi.org/10.5281/zenodo.18385846"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.18385846",
+      "URL": "https://zenodo.org/records/18385846",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "0a5199fc333da063fa31f1659f98dfab7328dc204e23a8fd7d2c51b7718dcec3"
+}

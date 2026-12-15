@@ -1,0 +1,134 @@
+{
+  "dataset_id": "nm001439",
+  "name": "Plug and play stability for intracortical brain-computer interfaces: A one-year demonstration of seamless brain-to-text communication",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001439-blue)](https://doi.org/10.82901/nemar.nm001439)\n# Plug and play stability for intracortical brain-computer interfaces: A one-year demonstration of seamless brain-to-text communication\n## What This Dataset Is\nThis BIDS `ieeg` derivative dataset contains preprocessed 20 ms (`50 Hz`) intracortical neural features from participant `sub-T5` (BrainGate2).\n## Source & License\n- **Dryad Upstream**: `10.5061/dryad.hqbzkh1p6` (Version `4`, https://datadryad.org/dataset/doi:10.5061/dryad.hqbzkh1p6) \u2014 **License: `CC0-1.0`**\n- **Companion Paper**: Fan et al. (2023), *NeurIPS 36*, `doi:10.52202/075280-1831` (https://arxiv.org/abs/2311.03611)\n## Converted vs. Omitted Files\n- **Converted**: All `31` session `.mat` files (`seed_model_training_data/mat`, `online_evaluation_data/recalibration/mat`, `online_evaluation_data/no_recalibration/mat`) for participant `sub-T5` exported as `50 Hz` `IEEE_FLOAT_32` BrainVision `ieeg` (`192` channels `UTAH001`-`UTAH192`, `1315` sentence trials, **`15.4950` hours**) with sentence cues and decoded outputs in `*_events.tsv`.\n- **Omitted**: TensorFlow checkpoints (`pretrained_seed_model/`), `.tfrecords`, and the `9.9 GB` n-gram WFST language model (`language_model/TLG.fst`) and original `.zip`/`.mat` containers were omitted.\n## Ethics\n> This study includes data from clinical trial participant T5, who is part of the BrainGate2 pilot clinical trial. This study was conducted under an FDA investigational device exemption, with institutional review board approval (see details in Supplement).",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Fan, Chaofei",
+    "Hahn, Nick",
+    "Kamdar, Foram",
+    "Avansino, Donald",
+    "Wilson, Guy",
+    "Hochberg, Leigh",
+    "Shenoy, Krishna",
+    "Henderson, Jaimie",
+    "Willett, Francis"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001439",
+  "associated_paper_doi": null,
+  "tasks": [
+    "handwriting"
+  ],
+  "sessions": [
+    "norecal01",
+    "norecal02",
+    "norecal03",
+    "norecal04",
+    "norecal05",
+    "norecal06",
+    "norecal07",
+    "norecal08",
+    "norecal09",
+    "norecal10",
+    "recal01",
+    "recal02",
+    "recal03",
+    "recal04",
+    "recal05",
+    "recal06",
+    "recal07",
+    "recal08",
+    "recal09",
+    "recal10",
+    "seed01",
+    "seed02",
+    "seed03",
+    "seed04",
+    "seed05",
+    "seed06",
+    "seed07",
+    "seed08",
+    "seed09",
+    "seed10",
+    "seed11"
+  ],
+  "total_files": 31,
+  "size_bytes": 2143090630,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Willett, Francis",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:48:27.976277+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 21:10:53"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001439",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-handwriting_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001439",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "We thank participant T5 and caregivers as part of the BrainGate2 clinical trial.",
+  "how_to_acknowledge": "Please cite Fan et al. (2023), NeurIPS (doi:10.52202/075280-1831) and Dryad doi:10.5061/dryad.hqbzkh1p6.",
+  "ethics_approvals": [
+    "This study includes data from clinical trial participant T5, who is part of the BrainGate2 pilot clinical trial. This study was conducted under an FDA investigational device exemption, with institutional review board approval (see details in Supplement)."
+  ],
+  "references_and_links": [
+    "https://datadryad.org/dataset/doi:10.5061/dryad.hqbzkh1p6",
+    "https://doi.org/10.52202/075280-1831",
+    "https://arxiv.org/abs/2311.03611",
+    "https://github.com/cffan/CORP"
+  ],
+  "generated_by": [
+    {
+      "Name": "CORP 192-channel Utah-array handwriting feature pipeline (Fan et al., 2023)",
+      "Description": "20 ms binned neural threshold-crossing features extracted from 30 kHz intracortical recordings of participant T5."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.hqbzkh1p6",
+      "DOI": "10.5061/dryad.hqbzkh1p6",
+      "Version": "4"
+    }
+  ],
+  "ingestion_fingerprint": "d0cec6369a1664abec52301db06185f8a3e48af892d8595a667c6f6ee767d6e9"
+}

@@ -1,0 +1,151 @@
+{
+  "dataset_id": "nm001684",
+  "name": "A Multimodal Physiological Dataset for Hand Gesture Classification for Prosthetic Control",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001684-blue)](https://doi.org/10.82901/nemar.nm001684)\n# A Multimodal Physiological Dataset for Hand Gesture Classification for Prosthetic Control\nRaw (unfiltered as deposited) 125 Hz BrainVision BIDS conversion of 1,365 forearm-gesture recordings from 40 participants: 840 simultaneous 13-channel EEG + 3-channel surface EMG motor-execution recordings and 525 13-channel EEG motor-imagery recordings (OpenBCI Cyton + Daisy), from Figshare record 10.6084/m9.figshare.34421721.v2 (CC-BY-4.0).\n## Source\n- Upstream: A Multimodal Physiological Dataset for Hand Gesture Classification for Prosthetic Control, Omar Faruk, Md. Abu Sayed, K M Talha Nahiyan, Muhammad Abdul Kadir, Md. Sharjis Ibne Wadud, Md. Ibrahim Al Imran; Figshare version 2, https://doi.org/10.6084/m9.figshare.34421721.v2, published 2026-10-15, licence CC-BY-4.0 (read from the DataCite record).\n- Related code repository named by the record: https://github.com/faruk-bmpt/EMG_EEG_BioZ_Dataset\n## Scope: converted vs not converted\n- Converted: all 840 motor-execution CSV recordings (40 participants x 7 gestures x 3 sets, 5,625 samples = 45 s at 125 Hz each) and all 525 motor-imagery CSV recordings (25 of those participants x 7 gestures x 3 sets). Total 1,365 recordings, 17.06 h by header (5,625 samples / 125 Hz each).\n- Not converted: the bioimpedance measurements (3,780 native `.spec` files, a frequency-domain impedance sweep, not a time series), the upstream processed signals (`.npz`; band-pass filtered, 1-40 Hz EEG, 10-45 Hz EMG), annotation manifests, documentation and integrity catalogs. They remain in the upstream record. One participant record excluded upstream for data quality is not included.\n- The deposited raw recordings are the ones converted. The upstream protocol states that no signal values were modified in the raw files; the amplitude unit is not documented upstream, so channel units are `n/a`.\n## Participants\n40 participants (`sub-01`..`sub-40`, the upstream canonical participant numbers), equal to the 40 retained participants in the upstream record. Motor-imagery recordings are stored under the same participant label, linked through the upstream's own subject crosswalk (not by numeric suffix). Age and sex come from the upstream participant table.\n## Tasks and labels\nTask labels are the gesture names used upstream, prefixed by the protocol: `execution<Gesture>` (EEG+EMG, 13 EEG + 3 EMG channels) and `imagery<Gesture>` (EEG only, 13 EEG channels); gestures: HandOpenClose, ThumbFingerMovement, IndexFingerMovement, MiddleFingerMovement, RingFingerMovement, LittleFingerMovement, PenHolding. `acq-setA/B/C` is the upstream recording set (each gesture was recorded in three sets). Each recording is one continuous 45 s segment with one recording-level gesture label; upstream provides no event or repetition markers, so each `events.tsv` holds one row spanning the recording.\n## Acquisition\nOpenBCI Cyton + Daisy, 16 channels, nominal 125 Hz. Channels EMG_ch-01..03 are surface EMG on the right forearm; EEG_ch-01..13 are EEG over sensorimotor scalp. Reference, filters and line frequency are not documented in the record (`n/a`). In 6 of the 1,365 source recordings the timestamp column spacing deviates from the nominal 8 ms (mean spacing differs); upstream documents timestamp irregularities rather than correcting them, and the 125 Hz nominal rate is kept.\n## Ethics\n> The research proposal entitled \u201cMulti-model signal-based hand gesture classification using DL for prosthetic hand control\u201d was reviewed and approved by the Ethical Review Committee of the Faculty of Biological Sciences, University of Dhaka, Bangladesh (Ref. No. 323/Biol. Scs.), on 12 October 2025.\nSource: the Figshare record description above.\n## Derivatives\n`derivatives/neuralreport/` holds an automated QC report generated during conversion.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Omar Faruk",
+    "Md. Abu Sayed",
+    "K M Talha Nahiyan",
+    "Muhammad Abdul Kadir",
+    "Md. Sharjis Ibne Wadud",
+    "Md. Ibrahim Al Imran"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001684",
+  "associated_paper_doi": null,
+  "tasks": [
+    "executionHandOpenClose",
+    "executionIndexFingerMovement",
+    "executionLittleFingerMovement",
+    "executionMiddleFingerMovement",
+    "executionPenHolding",
+    "executionRingFingerMovement",
+    "executionThumbFingerMovement",
+    "imageryHandOpenClose",
+    "imageryIndexFingerMovement",
+    "imageryLittleFingerMovement",
+    "imageryMiddleFingerMovement",
+    "imageryPenHolding",
+    "imageryRingFingerMovement",
+    "imageryThumbFingerMovement"
+  ],
+  "sessions": [],
+  "total_files": 1365,
+  "size_bytes": 459430143,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 40,
+    "ages": [
+      30,
+      25,
+      22,
+      25,
+      23,
+      22,
+      24,
+      22,
+      21,
+      26,
+      25,
+      18,
+      17,
+      20,
+      27,
+      27,
+      29,
+      24,
+      25,
+      21,
+      20,
+      17,
+      16,
+      21,
+      20,
+      21,
+      22,
+      45,
+      22,
+      17,
+      20,
+      20,
+      25,
+      18,
+      21,
+      21,
+      18,
+      24,
+      25,
+      25
+    ],
+    "age_min": 16,
+    "age_max": 45,
+    "age_mean": 22.775,
+    "species": null,
+    "sex_distribution": {
+      "m": 38,
+      "f": 2
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Md. Ibrahim Al Imran",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:31.782627+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 18:11:06"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001684",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001684",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Figshare dataset record listed in SourceDatasets.",
+  "ethics_approvals": [
+    "The research proposal entitled \u201cMulti-model signal-based hand gesture classification using DL for prosthetic hand control\u201d was reviewed and approved by the Ethical Review Committee of the Faculty of Biological Sciences, University of Dhaka, Bangladesh (Ref. No. 323/Biol. Scs.), on 12 October 2025."
+  ],
+  "references_and_links": [
+    "https://github.com/faruk-bmpt/EMG_EEG_BioZ_Dataset"
+  ],
+  "generated_by": [
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "BrainVision BIDS conversion of the upstream raw OpenBCI CSV recordings; no signal processing applied"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.6084/m9.figshare.34421721.v2",
+      "DOI": "10.6084/m9.figshare.34421721.v2",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "3b160ce512423a04d4d6708c79a22f9a2d40aa9991339293b81483a4130e7f8d"
+}

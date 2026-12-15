@@ -1,0 +1,121 @@
+{
+  "dataset_id": "nm001422",
+  "name": "Data from: Observation-related activity in the human motor cortex increases with effector anthropomorphicity",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001422-blue)](https://doi.org/10.82901/nemar.nm001422)\n# Data from: Observation-related activity in the human motor cortex increases with effector anthropomorphicity\n## What this dataset is\nThis BIDS `ieeg` derivative dataset contains intracortical single-unit firing-rate recordings (`20 ms` bins / `50 Hz`) from two participants (`sub-T11`, `sub-T17`) enrolled in the BrainGate2 pilot clinical trial (NCT00912041) during Jittered Dots, Naive Jittered Dots, and Virtual Effector observation/attempted-movement tasks, released on Dryad alongside Gusman et al. (2026, *PNAS*, doi:10.1073/pnas.2537457123).\n## Source and license\n- **Upstream source**: https://datadryad.org/dataset/doi:10.5061/dryad.37pvmcw08 (`doi:10.5061/dryad.37pvmcw08`, version `2`)\n- **License**: `CC0-1.0`\n- **Companion publication**: Gusman, J., Beckman, Z., Singer-Clark, T., et al. (2026). *Observation-related activity in the human motor cortex increases with effector anthropomorphicity*. PNAS, doi:10.1073/pnas.2537457123 (preprint: doi:10.64898/2026.04.24.720491).\n## Converted vs. omitted upstream files\n- **Converted**: All 7 `.mat` files (`sAs_JDTask_T11.mat`, `sAs_NaiveJDTask_T11.mat`, `sAs_VETask_T11.mat`, `sAs_JDTask_T17_6d.mat`, `sAs_JDTask_T17_6v.mat`, `sAs_VETask_T17_6d.mat`, `sAs_VETask_T17_6v.mat`) converted into 11 `50 Hz` `IEEE_FLOAT_32` BrainVision `ieeg` recordings across 9 sessions (`7` for `sub-T11`, `2` dual-area sessions `acq-area6d` + `acq-area6v` for `sub-T17`, totaling **15.5352 hours**) with trial presentation/go/hold events and ARS ratings in `*_events.tsv`.\n- **Omitted**: The original `.mat` containers and nested `spikeTrains` raw timestamp structures were omitted after exporting the 50 Hz firing-rate time series and trial events.\n## Contents\n- **Participants**: `2` (`sub-T11`, `sub-T17`; `age` and `sex` set to `n/a` in `participants.tsv`).\n- **Sessions & recordings**: `9` sessions, `11` BrainVision recordings totaling **15.5352 hours** at `50 Hz`.\n## Ethics\n> This research was conducted under an Investigational Device Exemption granted by the US Food and Drug Administration (IDE #G090003; CAUTION: Investigational device. Limited by Federal law to investigational use) and with approval from the Institutional Review Boards of Massachusetts General Hospital (#2009P000505), the Providence VA Medical Center, and Brown University.\nSource: Gusman et al. (2026) Dryad release README (https://datadryad.org/dataset/doi:10.5061/dryad.37pvmcw08).",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Gusman, Jacob",
+    "Beckman, Zoe",
+    "Singer-Clark, Tyler",
+    "Paulk, Angelique",
+    "Kapitonava, Anastasia",
+    "Hosman, Tommy",
+    "Allcroft, Shane",
+    "Acosta, Alexander",
+    "Nicolas, Claire",
+    "Rubin, Daniel",
+    "Donoghue, John",
+    "Vargas-Irwin, Carlos",
+    "Hochberg, Leigh"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001422",
+  "associated_paper_doi": null,
+  "tasks": [
+    "jittereddots",
+    "naivejittereddots",
+    "virtualeffector"
+  ],
+  "sessions": [
+    "jd01",
+    "jd02",
+    "jd03",
+    "naivejd01",
+    "ve01",
+    "ve02",
+    "ve03"
+  ],
+  "total_files": 11,
+  "size_bytes": 932709603,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 2,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Hochberg, Leigh",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:47:53.698873+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 19:12:25"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001422",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-jittereddots_events.json",
+      "task-naivejittereddots_events.json",
+      "task-virtualeffector_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001422",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Gusman et al. (2026), PNAS (doi:10.1073/pnas.2537457123) and Dryad doi:10.5061/dryad.37pvmcw08.",
+  "ethics_approvals": [
+    "This research was conducted under an Investigational Device Exemption granted by the US Food and Drug Administration (IDE #G090003; CAUTION: Investigational device. Limited by Federal law to investigational use) and with approval from the Institutional Review Boards of Massachusetts General Hospital (#2009P000505), the Providence VA Medical Center, and Brown University."
+  ],
+  "references_and_links": [
+    "https://datadryad.org/dataset/doi:10.5061/dryad.37pvmcw08",
+    "https://doi.org/10.1073/pnas.2537457123",
+    "https://doi.org/10.64898/2026.04.24.720491",
+    "https://github.com/jgusman/anthropomorphicity"
+  ],
+  "generated_by": [
+    {
+      "Name": "BrainGate2 Single-Unit Anthropomorphicity Pipeline (Gusman et al., 2026)",
+      "Description": "Offline spike-sorted single-unit firing rates binned at 20 ms (50 Hz) as released in Dryad doi:10.5061/dryad.37pvmcw08."
+    },
+    {
+      "Name": "NEMAR BIDS-iEEG Converter",
+      "Version": "1.0.0"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.37pvmcw08",
+      "DOI": "10.5061/dryad.37pvmcw08",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "11b75e89f9afbbf424201763a22b5633376f3776c93f47cb6f2586524e5998bf"
+}

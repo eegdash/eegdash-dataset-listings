@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001246",
+  "name": "Nocturnal Sleep Polysomnography and EEG in Children and Adolescents (DREAM De Gennaro Dataset)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001246-blue)](https://doi.org/10.82901/nemar.nm001246)\n# Nocturnal Sleep Polysomnography and EEG in Children and Adolescents (DREAM De Gennaro Dataset)\n## Overview\nThis BIDS `raw` dataset contains **30** full-night laboratory polysomnography and electroencephalography (`PSG+EEG`) EDF recordings (**200.79 hours** total header-measured duration; `250.0 Hz` sampling rate across `32` channels, `task-nocturnalsleep`) from **30** children and adolescents (aged 9-14 years; developmental dyslexia participants recruited at the Child and Adolescents Neuropsychiatric Unit of the Bambino Gesu Children's Hospital and age-matched community controls) contributed by Luigi De Gennaro and Serena Scarpelli (Sapienza University of Rome) to the **Dream EEG and Mentation (DREAM)** database.\n## Upstream Source Citation & Rights\n- **Upstream title (Figshare v1 registry string)**: `DeGennaro_Children&Adolescents` (expanded in BIDS `Name` to state modality, setting/task, and study population)\n- **Upstream creators**: Luigi De Gennaro, Serena Scarpelli\n- **Pinned dataset release**: DOI `10.6084/m9.figshare.22220701.v1`, Version `1` (https://figshare.com/articles/dataset/DeGennaro_Children_Adolescents/22220701/1)\n- **Originating study publication**: Scarpelli, S. et al. (2021). *Sleep-Dependent Memory Consolidation and Dream Recall in Children and Adolescents*. Brain Sciences, 11(1), 73. https://doi.org/10.3390/brainsci11010073\n- **DREAM database publication**: Wong, W. et al. (2025). *A dream EEG and mentation database*. Nature Communications. https://doi.org/10.1038/s41467-025-61945-1\n- **License**: Creative Commons Attribution 4.0 International (`CC-BY-4.0`, registered in DataCite rights for `10.6084/m9.figshare.22220701.v1`)\n## What Is Included vs. Omitted in This BIDS Conversion\n- **Converted**: All **30** nocturnal sleep PSG/EEG `.edf` recordings (`sub-*`, `task-nocturnalsleep`, `250.0 Hz`, `32` channels per recording) from the upstream `Data.zip` release, with 256-byte EDF header patient/recording/date fields anonymized (`01.01.85`), accompanied by BIDS channel/EEG JSON sidecars, `participants.tsv` (30 participant IDs), and `derivatives/neuralreport/` QC summary.\n- **Omitted**: Non-recording DREAM summary index spreadsheets (`Records.csv` / archive container `Data.zip`), available at the pinned Figshare Version 1 release (https://figshare.com/articles/dataset/DeGennaro_Children_Adolescents/22220701/1).\n## Ethics Approvals\n- **Originating Sapienza University of Rome study (`10.3390/brainsci11010073`)**: \"The study has been approved by the Institutional Review Board of the Department of Psychology (#0001266) and was conducted in accordance with the Declaration of Helsinki.\"\n- **DREAM database project (`10.1038/s41467-025-61945-1`)**: \"The Dream EEG and Mentation database project was approved by the Monash University Human Research Ethics Committee (Project ID 31269).\"",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Luigi De Gennaro",
+    "Serena Scarpelli"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001246",
+  "associated_paper_doi": null,
+  "tasks": [
+    "nocturnalsleep"
+  ],
+  "sessions": [],
+  "total_files": 30,
+  "size_bytes": 11565828286,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Serena Scarpelli",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:47:15.964551+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 18:20:12"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001246",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001246",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Figshare Version 1 dataset \"DeGennaro_Children&Adolescents\" (https://doi.org/10.6084/m9.figshare.22220701.v1, Version 1), Scarpelli, S. et al. (2021, Brain Sciences, https://doi.org/10.3390/brainsci11010073), and Wong, W. et al. (2025, Nature Communications, https://doi.org/10.1038/s41467-025-61945-1).",
+  "ethics_approvals": [
+    "The study has been approved by the Institutional Review Board of the Department of Psychology (#0001266) and was conducted in accordance with the Declaration of Helsinki.",
+    "The Dream EEG and Mentation database project was approved by the Monash University Human Research Ethics Committee (Project ID 31269)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3390/brainsci11010073",
+    "https://doi.org/10.1038/s41467-025-61945-1",
+    "https://figshare.com/articles/dataset/DeGennaro_Children_Adolescents/22220701/1"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.22220701.v1",
+      "URL": "https://figshare.com/articles/dataset/DeGennaro_Children_Adolescents/22220701/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "3081045bd5a4bfb63e29036039839aa49e0b62fb56aeedf20bd086ddb900cfb0"
+}

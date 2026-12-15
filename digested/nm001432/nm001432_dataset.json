@@ -1,0 +1,116 @@
+{
+  "dataset_id": "nm001432",
+  "name": "Data for: Brain control of bimanual movement enabled by recurrent neural networks",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001432-blue)](https://doi.org/10.82901/nemar.nm001432)\n# Data for: Brain control of bimanual movement enabled by recurrent neural networks\n## What this dataset is\nThis BIDS `ieeg` derivative dataset contains 13 research sessions of unimanual and bimanual dual-cursor control intracortical recordings from participant `sub-T5` enrolled in the BrainGate2 pilot clinical trial (NCT00912041), released on Dryad alongside Deo et al. (2024, *Scientific Reports*, doi:10.1038/s41598-024-51617-3).\n## Source and license\n- **Upstream source**: https://datadryad.org/dataset/doi:10.5061/dryad.sn02v6xbb (`doi:10.5061/dryad.sn02v6xbb`, version `7`)\n- **License**: `CC0-1.0`\n- **Companion publication**: Deo, D., Willett, F., Avansino, D., Hochberg, L., Henderson, J., & Shenoy, K. (2024). *Brain control of bimanual movement enabled by recurrent neural networks*. Scientific Reports, doi:10.1038/s41598-024-51617-3 (preprint: doi:10.1101/2023.04.21.537581).\n## Converted vs. omitted upstream files\n- **Converted**: All 13 session `.mat` files from `bimanualData.zip` (`ses-01`..`ses-13`) converted to continuous `50 Hz` `IEEE_FLOAT_32` BrainVision `ieeg` files (`acq-neural`: `192` Utah-array channels `UTAH001`-`UTAH192` of `-3.5*RMS` threshold crossings in 20 ms bins), 4-D dual-cursor and dual-target positions in companion `acq-kin` BrainVision `MISC` channels, and trial timing/effector conditions (`unimanual_right`, `unimanual_left`, `bimanual`) in `*_events.tsv`.\n- **Omitted**: The original `bimanualData.zip` and `.mat` containers were omitted after conversion; calendar dates were replaced by sequential session IDs (`ses-01`..`ses-13`) with `acq_time=n/a`.\n## Contents\n- **Participants**: `1` (`sub-T5`; `age` and `sex` set to `n/a` in `participants.tsv`).\n- **Sessions & recordings**: `13` sessions (`13` BrainVision recordings totaling **16.0908 hours**).\n- **Channels**: `192` `SEEG`-typed Utah-array channels at `50 Hz`.\n## Ethics\n> This pilot clinical trial was approved under an Investigational Device Exemption (IDE) by the US Food and Drug Administration (Investigational Device Exemption #G090003). Permission was also granted by the Stanford University Institutional Review Board (protocol #20804) and the Mass General Brigham IRB (protocol #2009P000505).\nSource: Deo et al. (2024), *Scientific Reports*, doi:10.1038/s41598-024-51617-3.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Deo, Darrel",
+    "Willett, Francis",
+    "Avansino, Donald",
+    "Hochberg, Leigh",
+    "Henderson, Jaimie",
+    "Shenoy, Krishna"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001432",
+  "associated_paper_doi": null,
+  "tasks": [
+    "bimanual"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13"
+  ],
+  "total_files": 26,
+  "size_bytes": 2329886870,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Shenoy, Krishna",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:48:16.858438+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 20:09:54"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001432",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-bimanual_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001432",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Deo et al. (2024), Scientific Reports (doi:10.1038/s41598-024-51617-3) and Dryad doi:10.5061/dryad.sn02v6xbb.",
+  "ethics_approvals": [
+    "This pilot clinical trial was approved under an Investigational Device Exemption (IDE) by the US Food and Drug Administration (Investigational Device Exemption #G090003). Permission was also granted by the Stanford University Institutional Review Board (protocol #20804) and the Mass General Brigham IRB (protocol #2009P000505)."
+  ],
+  "references_and_links": [
+    "https://datadryad.org/dataset/doi:10.5061/dryad.sn02v6xbb",
+    "https://doi.org/10.1038/s41598-024-51617-3",
+    "https://doi.org/10.1101/2023.04.21.537581",
+    "https://github.com/d-r-deo/bimanualBCI"
+  ],
+  "generated_by": [
+    {
+      "Name": "BrainGate2 Bimanual iBCI Processing Pipeline (Deo et al., 2024)",
+      "Description": "192-channel Utah-array threshold crossings (-3.5*RMS) binned at 20 ms (50 Hz) as released in Dryad doi:10.5061/dryad.sn02v6xbb."
+    },
+    {
+      "Name": "NEMAR BIDS-iEEG Converter",
+      "Version": "1.0.0"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.sn02v6xbb",
+      "DOI": "10.5061/dryad.sn02v6xbb",
+      "Version": "7"
+    }
+  ],
+  "ingestion_fingerprint": "dd80c5660a59d1555e8f17e460937fafc01b2b9897d443dbc16198ce28f91097"
+}

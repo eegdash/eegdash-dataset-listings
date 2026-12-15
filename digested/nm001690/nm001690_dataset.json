@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm001690",
+  "name": "EEG at wakeful rest (Karvat et al., 2025)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001690-blue)](https://doi.org/10.82901/nemar.nm001690)\n# EEG at wakeful rest (Karvat et al., 2025)\nProcessed (derivative) single-channel EEG: one continuous eyes-closed wakeful-rest recording of the Cz electrode from each of 37 volunteers, converted to BIDS from the figshare record \"EEG at wakeful rest\" by Golan Karvat, Nir Ofir and Ayelet Landau (version v1, https://doi.org/10.6084/m9.figshare.29519639.v1, CC-BY-4.0). The upstream record is \"Dataset II\" of Karvat, Crespo-Garcia, Vishne, Anderson and Landau, \"Universal rhythmic architecture uncovers distinct modes of neural dynamics\" (preprint https://doi.org/10.1101/2024.12.05.627113; published as \"Universal rhythmic architecture uncovers two modes of neural dynamics\", https://doi.org/10.1038/s41467-026-73553-8).\n## What is included\n- 37 recordings, `sub-S02` ... `sub-S45`, task `eyesclosedrest` (wakeful rest with eyes closed), 512 Hz, one channel (Cz), each about 136 s; total 1.398 h measured from the sample counts. The `S<number>` label is the participant number in the upstream file name (`S<number>.mat`); the upstream numbers run from 2 to 45 with gaps, and 37 files are present, matching the 37 participants the paper reports for Datasets I-II after exclusions (45 were originally recorded).\n- Every upstream file in the record was converted; none was omitted. The record holds no other files.\n- Data are BrainVision `.eeg/.vhdr/.vmrk`, binary float32, microvolts (the unit given in the upstream header). Samples are the upstream double-precision values written as float32; no resampling or filtering was applied by the conversion.\n- `derivatives/neuralreport/` holds an automated quality-control report generated during curation; it is not upstream data.\n## Processing state of the source (why this is a derivative)\nThe upstream files are FieldTrip `raw` structures holding only the Cz channel, already demeaned (the processing history stored in the file shows a demean step) and, per the paper's Methods for Datasets I-III, re-referenced offline to the average of the earlobe electrodes. The deposit does not state whether other filters were applied before export; the stored configuration lists no high-pass, low-pass, band-pass or notch filter at the export step. The original continuous 66-channel recordings are not in the record.\n## Acquisition (from the paper, Datasets I-III)\nSampled at 512 Hz with a g.tec g.GAMMAcap and g.HIamp amplifier (62 scalp electrodes plus two active earlobe electrodes). The deposited sampling rate is also 512 Hz. Power-line frequency, ground and hardware filters are not stated in the record and are marked n/a. The recordings contain no event markers, so there are no `events.tsv` files.\n## Participants\n37 participants (paper, Datasets I-II: 27 women, 10 men; age 22.9 +/- 2.6 years). The files carry no per-participant demographics, so `participants.tsv` lists only the participant label and source file name.\n## Ethics\nThe paper states for Datasets I-III: \"All procedures were approved by the institutional review board of the Hebrew University of Jerusalem, and participants provided informed consent.\" The same sentence is recorded in `EthicsApprovals`.\n## Licence\nCC-BY-4.0, as on the figshare record (DataCite rights: Creative Commons Attribution 4.0 International). See `LICENSE`.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Golan Karvat",
+    "Nir Ofir",
+    "Ayelet Landau"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001690",
+  "associated_paper_doi": null,
+  "tasks": [
+    "eyesclosedrest"
+  ],
+  "sessions": [],
+  "total_files": 37,
+  "size_bytes": 10518805,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 37,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Ayelet Landau",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:50.862738+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 10:10:56"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001690",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001690",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the figshare record (https://doi.org/10.6084/m9.figshare.29519639.v1) and the paper (https://doi.org/10.1038/s41467-026-73553-8).",
+  "ethics_approvals": [
+    "All procedures were approved by the institutional review board of the Hebrew University of Jerusalem, and participants provided informed consent."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41467-026-73553-8",
+    "https://doi.org/10.1101/2024.12.05.627113",
+    "https://doi.org/10.6084/m9.figshare.29519639.v1"
+  ],
+  "generated_by": [
+    {
+      "Name": "Upstream FieldTrip processing (Karvat, Ofir and Landau)",
+      "Description": "Single-channel (Cz) FieldTrip raw structure, demeaned (history in the .mat), with offline earlobe re-referencing described in the paper for Datasets I-III; deposited as processed data, not raw acquisition output."
+    },
+    {
+      "Name": "NEMAR conversion script (scipy + pybv)",
+      "Description": "Cz samples of each upstream .mat copied unchanged to BrainVision binary float32 (microvolts); no resampling, filtering or other signal change."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.29519639.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.29519639.v1",
+      "Version": "v1"
+    }
+  ],
+  "ingestion_fingerprint": "7e8f34218fb55b81493e8bdadb4cd88848b6a9eb5b5395aea4e4ec30c53fae9c"
+}

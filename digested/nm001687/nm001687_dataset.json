@@ -1,0 +1,119 @@
+{
+  "dataset_id": "nm001687",
+  "name": "A dataset for the investigation of upper limb torque prediction from EMG signals",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001687-blue)](https://doi.org/10.82901/nemar.nm001687)\n# A dataset for the investigation of upper limb torque prediction from EMG signals\nBIDS-EMG conversion of the raw 2 kHz surface EMG recordings (12 upper-limb muscles) of 17 participants. Raw, not preprocessed; this is a subset of the upstream record (see \"Scope\").\nSource: Quesada L, Verdel D, Bruneau O, Berret B, Amorim M-A, Vignais N. \"A dataset for the investigation of upper limb torque prediction from EMG signals\", Zenodo record 10.5281/zenodo.11209324 (https://zenodo.org/records/11209324, published 2024-05-17). Licence: CC-BY-SA-4.0 (same as upstream; full text in LICENSE). Described in the preprint https://doi.org/10.1101/2024.01.11.575155 (the record's related identifier).\n## Scope\nUpstream holds 17 participant folders (S01-S17) with 1,734 CSV files, 17 subject-metadata JSON files, 17 OpenSim model files and one Readme.md.\n- Converted: 374 raw EMG recordings = 340 trial files (`emgRaw.csv`; per participant 10 single-joint trials T0-T9 and 10 multi-joint trials T0-T9) and 34 maximal voluntary contraction files (`emgMVCElbow.csv`, `emgMVCShoulder.csv`, 2 per participant). Total duration 2.85 h, measured from the converted files.\n- Not converted: 340 `emgFilt.csv` files (upstream processed: 20-450 Hz band-pass, rectification, 3 Hz low-pass, MVC-normalised, 100 Hz), 1,020 kinematic/dynamic CSV files (`humanPositions`, `humanVelocities`, `muscleTorque`; OpenSim-derived joint angles, velocities and torques), the 17 OpenSim `scaledModel.osim` files and the upstream Readme.md. These are not EEG/EMG time series or are processed derivatives; get them from the source record.\n- Participant age, sex, weight and height come from the per-subject upstream metadata files and are in participants.tsv; the other fields of those files (segment masses and lengths) are not included.\n## Files and labels\n- `sub-S01` ... `sub-S17`: the upstream folder names; 17 participants, as stated upstream. One label per participant.\n- `task-singlejoint` (upstream folder SJ, elbow flexion/extension tracking), `task-multijoint` (upstream folder MJ, elbow and shoulder flexion/extension), `task-mvc` (upstream folder MVC; `acq-elbow` = emgMVCElbow.csv, `acq-shoulder` = emgMVCShoulder.csv).\n- `run-1` ... `run-10` = upstream trial folders T0 ... T9 (run = trial index + 1).\n- Each recording is a 12-channel BDF in `sub-*/emg/`: DELTAnt, DELTMed, DELTPost, PECT, LATI, TRILong, TRILat, TRIMed, BICLong, BICShort, BRA, BRD (anterior, median and posterior deltoid, pectoralis major, latissimus dorsi, long/lateral/median triceps, long and short biceps, brachioradialis, brachialis), in the order of the upstream CSV header.\n## Signal facts\n- Sampling rate 2000 Hz, stated upstream for `emgRaw.csv` and the MVC files and confirmed from the TIME column of every converted file (0.5 ms step).\n- Signal unit: not documented upstream. Channel units are recorded as n/a and the BDF holds the CSV numbers unchanged (no scaling). Filter cut-offs, reference, ground, electrode placement and manufacturer are not stated in the files and are recorded as n/a.\n- BDF stores whole one-second records, so the last partial second of each file is not written: 290,640 samples in total (145.3 s over 374 files, under 1 s per file, 0.04 h of the source). The CSV values were written to 24-bit BDF and decoded again at conversion; the round trip differed by at most half a quantisation step.\n- No events are included: the converted CSVs contain no markers.\n## Ethics\n`EthicsApprovals` is a verbatim sentence from the preprint of this dataset's own study (the record's related publication, 17 participants, same cohort), full-text copy at HAL hal-04448394 (version 2): \"The experimental protocol was approved by the ethics committee of Universit\u00e9 Paris-Saclay (CER-PS-2021-048/A1).\" The same passage states that participants signed a written informed consent form. The Zenodo record itself contains no ethics statement.",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-SA-4.0",
+  "authors": [
+    "Quesada, Lucas",
+    "Verdel, Dorian",
+    "Bruneau, Olivier",
+    "Berret, Bastien",
+    "Amorim, Michel-Ange",
+    "Vignais, Nicolas"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001687",
+  "associated_paper_doi": null,
+  "tasks": [
+    "multijoint",
+    "mvc",
+    "singlejoint"
+  ],
+  "sessions": [],
+  "total_files": 374,
+  "size_bytes": 741086034,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 17,
+    "ages": [
+      25,
+      25,
+      26,
+      28,
+      32,
+      43,
+      39,
+      26,
+      27,
+      23,
+      21,
+      41,
+      19,
+      22,
+      25,
+      33,
+      24
+    ],
+    "age_min": 19,
+    "age_max": 43,
+    "age_mean": 28.176470588235293,
+    "species": null,
+    "sex_distribution": {
+      "m": 11,
+      "f": 6
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Vignais, Nicolas",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:37.805101+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 15:05:14"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001687",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001687",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The experimental protocol was approved by the ethics committee of Universit\u00e9 Paris-Saclay (CER-PS-2021-048/A1)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1101/2024.01.11.575155"
+  ],
+  "generated_by": [
+    {
+      "Name": "mne-bids",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    },
+    {
+      "Name": "custom CSV-to-BDF conversion (stdlib+numpy 24-bit BDF writer, read back and compared)"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.5281/zenodo.11209324",
+      "URL": "https://zenodo.org/records/11209324",
+      "Version": "zenodo record 11209324 (published 2024-05-17)"
+    }
+  ],
+  "ingestion_fingerprint": "47940d11382cb161ab72c8ddd7dedd49d33bf71f9e6d4986c6c4e87d45cf7f4d"
+}

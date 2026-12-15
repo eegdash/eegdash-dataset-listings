@@ -1,0 +1,137 @@
+{
+  "dataset_id": "nm001095",
+  "name": "Motor BCI EEG Dataset - Dataset A (Calibration)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001095-blue)](https://doi.org/10.82901/nemar.nm001095)\n# Motor BCI EEG Dataset - Dataset A (Calibration)\n## What this dataset is\nBIDS (raw) EEG dataset: Motor BCI EEG Dataset - Dataset A (Calibration) (calibration subset `Dataset_A.zip` of Zenodo v2). This deposit contains 30 participant(s); 240 EEG recording(s); task(s): lower, upper. Source record: https://zenodo.org/records/23371567.\nEEG recordings from 30 healthy volunteers performing the **calibration** stage of a\nsimulated motor-rehabilitation BCI protocol, collected at the Centro de Ingenier\u00eda en\nRehabilitaci\u00f3n e Investigaci\u00f3n Neuromusculares y Sensoriales (CIRINS), Facultad de\nIngenier\u00eda, Universidad Nacional de Entre R\u00edos (FIUNER), Argentina.\nThis is one of three sibling BIDS datasets from the same participants and the same\n~2-hour recording session; the sibling open-loop (`Dataset_B`) and closed-loop (`Dataset_C`) tasks and top-level `README` remain on Zenodo v2 (`10.5281/zenodo.23371567`).\n## Participants\n30 healthy volunteers (16 female, 14 male; mean age 28.8 \u00b1 7.0 years, range 21\u201343) with no prior BCI\nexperience. Lateral dominance (hand and foot) was assessed with an adapted Harris\nTest of Lateral Dominance before the session. See `participants.tsv`.\n## Task\nBoth limbs were used. Visual cues instructed the participant to rest or to execute a\nbrief movement (hand for `task-upper`, foot for `task-lower`) on the left or right\nside. Each of the 4 runs contains 21 rest cues and 20 movement cues (10 left, 10\nright). Movement cues (left or right arrow) were displayed for 2.5 s and were\naccompanied by a 1,000 Hz, 100 ms tone (the movement cue of Datasets B and C); rest\ncues were silent and lasted a random interval between 5 and 6 s. The cue images are\nin `stimuli/`. See `task-lower_eeg.json` / `task-upper_eeg.json` for full details.\n## EEG acquisition\n32-channel EEG with passive Ag/AgCl electrodes (ANT Neuro waveguard cap, extended\n10-10 system), ANT Neuro eego amplifier (EE-212; 24-bit, DC-coupled),\n500 Hz sampling rate, CPz reference, AFz ground. An event-synchronisation system\ndetected on-screen cue changes and generated TTL-triggered markers on the amplifier,\npreserved as `_events.tsv` files (trial_type: rest / left / right) and the auxiliary\nTRIG/STATUS channels described in `channels.tsv`.\n## Directory structure\n- `sub-<id>/eeg/` \u2014 BIDS-formatted EEG data (BrainVision format, `.vhdr/.eeg/.vmrk`)\n  and their per-run `_events.tsv` sidecars, split into `task-lower` (4 runs) and\n  `task-upper` (4 runs).\n- `channels.tsv`, `events.json` \u2014 dataset-wide sidecars (BIDS inheritance principle):\n  the 34-channel montage and sampling rate never change across runs.\n## Acquisition order and session timeline\n- **Run numbers follow the source-file numbering, not necessarily the acquisition\n  order.** Within a session the protocol was lower limb (Dataset_A, then B, then C)\n  followed by upper limb (A, B, C), but in three participants one run 3 was recorded\n  later than its number suggests, most likely a repeated run: `sub-06`\n  (Dataset_B, task-upper, run-03: last run of the session), `sub-24` (Dataset_B,\n  task-lower, run-03: after Dataset_C task-lower) and `sub-26` (Dataset_C,\n  task-lower, run-03: last run of the session).\n- **The STATUS channel is the amplifier's running sample counter** (see\n  `channels.tsv`). It continues across consecutive runs, so for runs recorded\n  without restarting the amplifier it gives their order and the pauses between\n  them; it restarts when the amplifier is restarted, which happened within the\n  session of 14 of the 30 participants. The recovered order, start time and\n  pause of every run are listed in Zenodo v2 `derivatives/validation/09_session_runs.csv`.\n- Recorded EEG per participant totals ~50 min (Dataset_A ~25 min, B ~10 min,\n  C ~14 min); in the 16 participants with an uninterrupted counter, the first to\n  the last run spanned 60-119 min (median 70 min).\n## Known data-quality issues\n- **Bad channels.** `sub-11` (FC1, FC2, C3), `sub-12` (F3, Fz, F4, FC1, FC2) and\n  `sub-14` (Fz) have channels unusable for the whole session (gel bridges with\n  unstable contact, or high noise). They are marked `status=bad` in recording-level\n  `_channels.tsv` files (see `CHANGES`, 2.1.0); the EEG samples are unchanged.\n- **Borderline cases, not marked bad.** In `sub-11`, the channel pairs Fp1-Fpz and\n  Fz-F4, and the posterior group Pz/P4/POz/Oz/O2, are highly correlated at 30-45 Hz\n  but have normal amplitude; this participant shows strong, spatially broad muscle\n  (EMG) activity, the most likely cause. `sub-18` Fz has an elevated amplitude (~4.5x\n  the corpus median) without meeting either objective criterion. Several\n  participants show above-median high-frequency (EMG) activity.\n- **Narrowband ~18 Hz interference.** Most recordings (388/600, in 25/30\n  participants and all three datasets) contain a very narrow (<= 0.2 Hz wide)\n  spectral line between 16.6 and 19.9 Hz (median 18.4 Hz), stable within a\n  recording, without harmonics, and in phase on all channels (common mode entering\n  through the reference/ground). Its amplitude is small (median 0.42 uV, max 1.8 uV)\n  relative to the EEG, it is not locked to the 50 Hz mains, and its source is\n  instrumental/environmental. Per-recording frequency and amplitude are listed in\n  Zenodo v2 `derivatives/validation/06_line_interference_18hz.csv` so it can be removed\n  (e.g. by sinusoid fitting at that frequency) where relevant.\n## Earlier release\nThe same recordings were first released on Zenodo in December 2025\n(https://doi.org/10.5281/zenodo.17980608), as continuous 32-channel recordings of the\n30 participants in FIF format, together with a five-channel subset (Cz, C3, C4, Fz and\nPz) of 24 participants. Those files were derived from the same acquisition exports\nthat are hosted in Zenodo v2 `sourcedata/`. This BIDS release is a new version of that deposit:\nsame recordings, converted to BIDS directly from the original exports, with complete\nevent annotations, metadata, technical validation and code. For new analyses it\nsupersedes the earlier files.\n## License\nCreative Commons Attribution 4.0 International (CC BY 4.0). See Zenodo v2 `CITATION.cff`.\n## Ethics\nApproved by the Central Bioethics Committee of the Province of Entre R\u00edos, Argentina\n(Argentine National Registry of Health Research, IS004678). Registered at\nClinicalTrials.gov (NCT06861517).\n## Citation and contact\nQuiroga Forero, Alejandro, Acevedo, Rub\u00e9n Carlos, Rufiner, Hugo Leonardo. \"An annotated 32-channel EEG dataset of hand and ankle motor tasks for brain-computer interface feature-extraction benchmarking.\" (Zenodo Version 2, https://doi.org/10.5281/zenodo.23371567). This NEMAR release contains the calibration subset (`Dataset_A.zip`: `Motor BCI Dataset - Dataset A (Calibration)`); concept DOI `10.5281/zenodo.17980607` groups earlier releases as historical context.\n## Conversion\nConverted to BIDS EEG (`DatasetType`: `raw`) from the Zenodo v2 `Dataset_A.zip` CSV acquisition exports into BrainVision format.\n## Licence and ethics status (2026-12-04)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: Approved by the Central Bioethics Committee of the Province of Entre R\u00edos, Argentina. Listed in the Argentine National Registry of Health Research under number IS004678. Registered at ClinicalTrials.gov under identifier NCT06861517.\n## At a glance\n- 30 participant(s); 240 EEG recording(s); task(s): lower, upper.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Quiroga Forero, Alejandro",
+    "Acevedo, Rub\u00e9n Carlos",
+    "Rufiner, Hugo Leonardo"
+  ],
+  "funding": [
+    "Universidad Nacional de Entre R\u00edos (UNER), PID-UNER 6235",
+    "Agencia Nacional de Promoci\u00f3n Cient\u00edfica y Tecnol\u00f3gica (ANPCyT), PICT 2017-4596"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001095",
+  "associated_paper_doi": null,
+  "tasks": [
+    "lower",
+    "upper"
+  ],
+  "sessions": [],
+  "total_files": 240,
+  "size_bytes": 3103912123,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [
+      32,
+      29,
+      33,
+      37,
+      27,
+      31,
+      27,
+      24,
+      24,
+      24,
+      22,
+      38,
+      43,
+      42,
+      23,
+      26,
+      22,
+      22,
+      26,
+      28,
+      22,
+      25,
+      38,
+      26,
+      24,
+      22,
+      24,
+      21,
+      39,
+      42
+    ],
+    "age_min": 21,
+    "age_max": 43,
+    "age_mean": 28.766666666666666,
+    "species": null,
+    "sex_distribution": {
+      "f": 16,
+      "m": 14
+    },
+    "handedness_distribution": {
+      "r": 26,
+      "l": 4
+    }
+  },
+  "senior_author": "Rufiner, Hugo Leonardo",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:46:05.699480+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 18:23:42"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001095",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "channels.tsv",
+      "events.json",
+      "participants.json",
+      "participants.tsv",
+      "task-lower_eeg.json",
+      "task-upper_eeg.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001095",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Zenodo v2 \"An annotated 32-channel EEG dataset of hand and ankle motor tasks for brain-computer interface feature-extraction benchmarking.\" (Quiroga Forero, A., Acevedo, R.C., & Rufiner, H.L., https://doi.org/10.5281/zenodo.23371567, Version 2); this NEMAR deposit is the calibration subset (Dataset_A.zip).",
+  "ethics_approvals": [
+    "Approved by the Central Bioethics Committee of the Province of Entre R\u00edos, Argentina. Listed in the Argentine National Registry of Health Research under number IS004678. Registered at ClinicalTrials.gov under identifier NCT06861517."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.23371567",
+    "https://zenodo.org/records/23371567"
+  ],
+  "generated_by": [
+    {
+      "Name": "Manual BIDS conversion",
+      "Description": "Raw per-run CSV exports from OpenViBE/custom Python acquisition software (Dataset_A.zip in Zenodo v2 10.5281/zenodo.23371567) were converted to BrainVision format and reorganized into BIDS. Conversion scripts and raw CSV exports are hosted on Zenodo v2."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.23371567",
+      "Version": "2",
+      "URL": "https://zenodo.org/records/23371567"
+    }
+  ],
+  "ingestion_fingerprint": "35fee9395a423b8d60a02db8c1ae6e0c0d504a2fd2183a47b26117b345fd795e"
+}

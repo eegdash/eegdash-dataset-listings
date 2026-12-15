@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm001470",
+  "name": "The Role of Anterior Nuclei of the Thalamus: a Subcortical Gate in Memory Processing. An Intracerebral Recording Study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001470-blue)](https://doi.org/10.82901/nemar.nm001470)\n# The Role of Anterior Nuclei of the Thalamus: a Subcortical Gate in Memory Processing. An Intracerebral Recording Study\n## What this dataset is\nBIDS (raw) iEEG dataset: The Role of Anterior Nuclei of the Thalamus: a Subcortical Gate in Memory Processing. An Intracerebral Recording Study. This deposit contains 6 participant(s); 24 iEEG recording(s); task(s): verbalenc, verbalrec, visualenc, visualrec. Source record: https://figshare.com/articles/dataset/1579238.\nNEMAR BIDS release of figshare record 10.6084/m9.figshare.1579238.v1. The record is openly released under CC-BY-4.0 (figshare licence field: \"CC BY 4.0\").\n## Citation and contact\nKl\u00e1ra \u0160tillov\u00e1, Pavel Jur\u00e1k, Jan Chl\u00e1dek, Jan Chrastina, Josef Hal\u00e1mek, Martina Bo\u010dkov\u00e1, Silvie Goldemundov\u00e1, Ivo \u0158\u00edha, Ivan Rektor. \"The Role of Anterior Nuclei of the Thalamus: a Subcortical Gate in Memory Processing. An Intracerebral Recording Study\". https://figshare.com/articles/dataset/1579238. This deposit is a preserving BIDS structure BIDS conversion of that release.\n## Source and licence\n- figshare: Kl\u00e1ra \u0160tillov\u00e1, \"The Role of Anterior Nuclei of the Thalamus: a Subcortical Gate in Memory Processing. An\n  Intracerebral Recording Study\" (2015), doi:10.6084/m9.figshare.1579238.v1. Licence field of the record: \"CC BY 4.0\".\n- Paper: \u0160tillov\u00e1 K, Jur\u00e1k P, Chl\u00e1dek J, Chrastina J, Hal\u00e1mek J, Bo\u010dkov\u00e1 M, Goldemundov\u00e1 S, \u0158\u00edha I, Rektor I, PLoS One 2015,\n  doi:10.1371/journal.pone.0140778 (St. Anne's University Hospital / CEITEC, Brno).\n## Contents\n- 6 patients (`sub-0N` = release `Pat.N`), 24 continuous recordings, 2.1560 h in total. One recording per\n  patient and task block: `visualenc` / `visualrec` (visual memory, encoding / recognition) and `verbalenc` / `verbalrec`\n  (verbal memory with auditory words, encoding / recognition). The release names recognition blocks with `-rec`.\n- Patients 1-3: bilateral DBS leads in the anterior nuclei of the thalamus (channel type DBS; `L0`-`L3` left, `P0`-`P3`\n  or `R0`-`R3` right; `P` = Czech \"prav\u00fd\", right). Patients 4-6: depth (SEEG) contacts as labelled in the release (`B'2`,\n  `C3`, ...; the release writes the prime as \u00b4, here as '). Each recording has one stimulus trigger channel as released\n  (`EVT` or `Foto`, type TRIG).\n- Sampling rates as in the release (EEG.srate: 1000 Hz or 5000 Hz for patients 1-3, written with the release's exact\n  floating-point values, and 1024 Hz for patients 4-6).\n- Values: exactly the release float32 values (BrainVision IEEE_FLOAT_32, every recording read back and compared). Units,\n  reference and any filtering are not stated in the release (`n/a`); see the paper. `PowerLineFrequency` 50 (Czech site).\n- `events.tsv`: one `trigger` row per run of trigger-channel samples that differ from the channel's most common value (onset,\n  duration, the most deviant value of the run). The meaning of the trigger values (stimulus types) is not documented in the\n  release; see the paper for the task design.\n- No electrode coordinates, demographic data or behavioural responses are in the release (electrodes.tsv x, y, z = n/a).\n  MAT text-header creation day set to 01, data bytes identical).\n- The figshare record describes event-related potentials; the files themselves hold the continuous task recordings\n  (not averages), which is why this copy is a raw dataset.\n## Ethics\nSt. Anne's University Hospital Ethics Committee (Brno, Czech Republic); written informed consent from all participants (doi:10.1371/journal.pone.0140778).\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: St. Anne's University Hospital Ethics Committee (Brno, Czech Republic); written informed consent from all participants (doi:10.1371/journal.pone.0140778)..\n## At a glance\n- 6 participant(s); task(s): verbalenc, verbalrec, visualenc, visualrec (conversion is preserving BIDS structure; details in Conversion below).\n## Conversion\nConverted to BIDS iEEG (`DatasetType`: `raw`) using dep1023e_conv.py preserving BIDS structure. Sidecar sampling frequency: 999.999952502551 Hz.\n## Source files not included in this release\nThe original upstream files that the BIDS conversion was made from (24 x .mat) are not part of this release; only the converted BIDS data are. The exact upstream source is cited in SourceDatasets and in the Source section above.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Kl\u00e1ra \u0160tillov\u00e1",
+    "Pavel Jur\u00e1k",
+    "Jan Chl\u00e1dek",
+    "Jan Chrastina",
+    "Josef Hal\u00e1mek",
+    "Martina Bo\u010dkov\u00e1",
+    "Silvie Goldemundov\u00e1",
+    "Ivo \u0158\u00edha",
+    "Ivan Rektor"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001470",
+  "associated_paper_doi": null,
+  "tasks": [
+    "verbalenc",
+    "verbalrec",
+    "visualenc",
+    "visualrec"
+  ],
+  "sessions": [],
+  "total_files": 24,
+  "size_bytes": 641469261,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 6,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Ivan Rektor",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:48:54.077888+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 19:07:10"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001470",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001470",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the figshare record doi:10.6084/m9.figshare.1579238.v1 (\u0160tillov\u00e1 K, 2015) and \u0160tillov\u00e1 K et al., 'The Role of Anterior Nuclei of the Thalamus: A Subcortical Gate in Memory Processing: An Intracerebral Recording Study', PLoS One 2015, doi:10.1371/journal.pone.0140778.",
+  "ethics_approvals": [
+    "St. Anne's University Hospital Ethics Committee (Brno, Czech Republic); written informed consent from all participants (doi:10.1371/journal.pone.0140778)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.1579238.v1",
+    "https://doi.org/10.1371/journal.pone.0140778"
+  ],
+  "generated_by": [
+    {
+      "Name": "dep1023e_conv.py",
+      "Description": "EEGLAB-style MAT (EEG.data/srate/label) -> BrainVision float32 (values unchanged); trigger runs -> events.tsv; release files in sourcedata/. Code in code/."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://figshare.com/articles/dataset/1579238",
+      "DOI": "10.6084/m9.figshare.1579238.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "fc97fcbf870e5b7ccc2c88cc2e887258e5ae9bf7069d0b2d45e0c6346f391fdf"
+}

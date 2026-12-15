@@ -1,0 +1,88 @@
+{
+  "dataset_id": "nm001730",
+  "name": "The somatosensory side of the affordance: How seeing an object influences touch",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001730-blue)](https://doi.org/10.82901/nemar.nm001730)\n# The somatosensory side of the affordance: How seeing an object influences touch\nEEG recordings from 18 healthy adult participants performing a visual/visuotactile affordance\ntask. Converted from Mendeley Data version 1 (DOI 10.17632/7ftpfv9s7j.1, CC-BY-4.0) to BIDS.\n## Scope\nSource: 143 EEGLAB .set/.fdt file pairs for 18 subjects across up to 8 runs (blocks).\nConverted: 138 recordings (all with complete .set and .fdt files present in the source).\nOmitted: 6 source files absent from version 1 of the Mendeley deposit \u2014\n  sub-07 run-07 (.set header missing; only .fdt data file present),\n  sub-08 runs 02, 04, 06, 07, 08 (.fdt data file missing for each; only .set header present).\nNo other files (trigger.rtf code list) were included in the BIDS dataset.\n## Task\ntask-affordance: Participants viewed photographs of cups or houses in one of two colours while\nreceiving (or not) vibrotactile stimulation to the right palm. Responses were not collected; the\nparadigm measured EEG correlates of visuotactile affordance processing.\n## Event label key\n| BIDS label        | Trigger code | Condition                               |\n|-------------------|--------------|-----------------------------------------|\n| fixation          | 1            | Fixation / rest                         |\n| cup_visual_blue   | 3            | Cup, visual only, blue                  |\n| house_visual_red  | 5            | House, visual only, red                 |\n| house_visual_blue | 7            | House, visual only, blue                |\n| cup_vistac_red    | 9            | Cup, visual + tactile, red              |\n| cup_vistac_blue   | 11           | Cup, visual + tactile, blue             |\n| house_vistac_red  | 13           | House, visual + tactile, red            |\n| house_vistac_blue | 15           | House, visual + tactile, blue           |\n| boundary          | 255          | Hardware sync pulse (not in trigger.rtf)|\n## Acquisition\nEEG: 32 active EEG channels + 1 EOG channel (ep1p) + 1 STIM channel (MKR), 1024 Hz.\nChannel names follow standard 10\u201320 nomenclature after renaming from EEGLAB dot-notation\n(e.g. C.3 \u2192 C3, F.Cz \u2192 FCz). No digital reference information was provided in the source.\nData format: BrainVision (.vhdr/.vmrk/.eeg), converted from EEGLAB (.set/.fdt).\nRecording hours: 16.67 h measured from file headers.\n## Ethics\nAll participants signed the informed consent, and the studied conformed to the standards\nrequired by the Declaration of Helsinki and was approved by the Ethics Committee of the\nUniversity of Torino (prot. n. 122,572).\n(Verbatim from: Galigani et al. (2025) NeuroImage, https://doi.org/10.1016/j.neuroimage.2025.121427)\n## Source\nGaligani M, Romeo Z, Bruno V, Forster B, Garbarini F (2025). The somatosensory side of the\naffordance: How seeing an object influences touch. Mendeley Data, V1.\nDOI: 10.17632/7ftpfv9s7j.1\nURL: https://data.mendeley.com/datasets/7ftpfv9s7j/1\nLicense: CC-BY-4.0\nPaper: Galigani et al. (2025). NeuroImage. https://doi.org/10.1016/j.neuroimage.2025.121427\n## License\nCC-BY-4.0 (Creative Commons Attribution 4.0 International).\nSee LICENSE file.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Galigani, Mattia",
+    "Romeo, Zoe",
+    "Bruno, Valentina",
+    "Forster, Bettina",
+    "Garbarini, Francesca"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001730",
+  "associated_paper_doi": null,
+  "tasks": [
+    "affordance"
+  ],
+  "sessions": [],
+  "total_files": 138,
+  "size_bytes": 8114511105,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 18,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Garbarini, Francesca",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:53.936414+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 10:11:37"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001730",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001730",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Galigani et al. (2025). The somatosensory side of the affordance: How seeing an object influences touch. NeuroImage. https://doi.org/10.1016/j.neuroimage.2025.121427",
+  "ethics_approvals": [
+    "All participants signed the informed consent, and the studied conformed to the standards required by the Declaration of Helsinki and was approved by the Ethics Committee of the University of Torino (prot. n. 122,572)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.neuroimage.2025.121427",
+    "https://doi.org/10.17632/7ftpfv9s7j.1"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://data.mendeley.com/datasets/7ftpfv9s7j/1",
+      "DOI": "10.17632/7ftpfv9s7j.1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "be935066cdd806dc1772c3fb0571ed5c3931fba95349ff1fac85b861a792dd18"
+}

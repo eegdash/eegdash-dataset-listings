@@ -1,0 +1,144 @@
+{
+  "dataset_id": "nm001429",
+  "name": "Data for: An instantaneous voice synthesis neuroprosthesis",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001429-blue)](https://doi.org/10.82901/nemar.nm001429)\n# Data for: An instantaneous voice synthesis neuroprosthesis\n## Overview\nProcessed derivative intracortical electrophysiological (`ieeg`) BIDS conversion of normalized 10 ms binned spike-band power (`100 Hz`) recordings from human BrainGate2 clinical trial participant `sub-T15` (4 x 64-channel Utah microelectrode arrays, 256 channels ordered `v6v`, `M1`, `55b`, `d6v` in left ventral precentral gyrus), converted from Dryad (`doi:10.5061/dryad.2280gb64f`, version `7`, `CC0-1.0`) and Wairagkar et al. (2025, *Nature*, `doi:10.1038/s41586-025-09127-3`).\nUpstream Dryad files store per-trial processed 100 Hz `spikepow_trials` arrays alongside behavioral and synthesis outputs. This NEMAR derivative conversion packages all 47 session/block `spikepow_trials` recordings (38.7705 header-measured hours across 38 post-implant day sessions) as discontinuous BrainVision BIDS-iEEG runs.\n## Scope: Converted vs Omitted\n- **Converted**:\n  - `task-voicesynth`: 37 main-session `*_neural_data.mat` files containing concatenated `spikepow_trials` (`100 Hz`, 256 Utah-array channels `UTAH001`-`UTAH256`) and text cue `*_events.tsv`.\n  - `task-voicesynthctrl`: 10 day 482 vocalization control experiment block files (`spikepow_trials`, `100 Hz`, 256 channels) with prompted sentence `*_events.tsv`.\n- **Omitted for Privacy and Artifact Exclusion**:\n  - `stethoscope_trials` (30 kHz residual speech stethoscopic microphone audio), `brain2voice_pred_audio_16kHz` (synthesized speech audio), `imu_trials`, `target_speech_feats.mat` (LPCNet acoustic targets), `speech_indices.mat`, `threshcross_trials`, and pretrained Keras `.h5` decoder weights were excluded; only anonymized cortical Utah-array spike-band power and task text cues are included here.\n## Ethics\n> A participant with amyotrophic lateral sclerosis (ALS) and severe dysarthria (referred to as 'T15'), who gave informed consent, was enrolled in the BrainGate2 clinical trial (ClinicalTrials.gov Identifier: NCT00912041). This pilot clinical trial was approved under an Investigational Device Exemption (IDE) by the US Food and Drug Administration (Investigational Device Exemption #G090003). Permission was also granted by the Institutional Review Boards at the University of California, Davis (protocol #1843264) and Mass General Brigham (#2009P000505).\nSource: Wairagkar et al. (`doi:10.1101/2024.08.14.607690` / `doi:10.1038/s41586-025-09127-3`).\n## Limitations\n- Upstream signals are log-transformed, normalized, and causally smoothed 10 ms `spikepow_trials` (`units = n/a`); concatenated trial runs carry `RecordingType = discontinuous`. 3D stereotactic coordinates are not released (`x/y/z = n/a`), with array region assignments (`v6v`, `M1`, `55b`, `d6v`) preserved in `*_electrodes.tsv`.\n## At a glance\n- 1 participant (`sub-T15`); 38 day sessions; 47 discontinuous BrainVision iEEG recordings; 256 channels at 100 Hz; 38.7705 h total.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Maitreyee Wairagkar",
+    "Nicholas Card",
+    "Tyler Singer-Clark",
+    "Xianda Hou",
+    "Carrina Iacobacci",
+    "Lee Miller",
+    "Leigh Hochberg",
+    "David Brandman",
+    "Sergey Stavisky"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001429",
+  "associated_paper_doi": null,
+  "tasks": [
+    "voicesynth",
+    "voicesynthctrl"
+  ],
+  "sessions": [
+    "day00025",
+    "day00027",
+    "day00032",
+    "day00034",
+    "day00039",
+    "day00041",
+    "day00046",
+    "day00048",
+    "day00067",
+    "day00069",
+    "day00074",
+    "day00076",
+    "day00081",
+    "day00088",
+    "day00090",
+    "day00095",
+    "day00097",
+    "day00102",
+    "day00104",
+    "day00109",
+    "day00110",
+    "day00123",
+    "day00132",
+    "day00137",
+    "day00139",
+    "day00144",
+    "day00146",
+    "day00153",
+    "day00165",
+    "day00172",
+    "day00174",
+    "day00179",
+    "day00181",
+    "day00186",
+    "day00188",
+    "day00193",
+    "day00195",
+    "day00482"
+  ],
+  "total_files": 47,
+  "size_bytes": 14294151908,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Sergey Stavisky",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:48:02.782106+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 21:14:37"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001429",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001429",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original Dryad data release in SourceDatasets and the primary publication in ReferencesAndLinks.",
+  "ethics_approvals": [
+    "A participant with amyotrophic lateral sclerosis (ALS) and severe dysarthria (referred to as 'T15'), who gave informed consent, was enrolled in the BrainGate2 clinical trial (ClinicalTrials.gov Identifier: NCT00912041). This pilot clinical trial was approved under an Investigational Device Exemption (IDE) by the US Food and Drug Administration (Investigational Device Exemption #G090003). Permission was also granted by the Institutional Review Boards at the University of California, Davis (protocol #1843264) and Mass General Brigham (#2009P000505)."
+  ],
+  "references_and_links": [
+    "https://datadryad.org/dataset/doi:10.5061/dryad.2280gb64f",
+    "https://doi.org/10.1038/s41586-025-09127-3",
+    "https://doi.org/10.1101/2024.08.14.607690"
+  ],
+  "generated_by": [
+    {
+      "Name": "Upstream Dryad Preprocessing",
+      "Description": "250 Hz high-pass filtering and binned spike-band power / threshold-crossing extraction"
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "BIDS-iEEG BrainVision conversion and NeuralReport QC"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.2280gb64f",
+      "DOI": "10.5061/dryad.2280gb64f",
+      "Version": "7"
+    }
+  ],
+  "ingestion_fingerprint": "f3cc4d214e0ab800c9f428dc608d1039e864fd55acf4331e8ef3a1db92f0779e"
+}

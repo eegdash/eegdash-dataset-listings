@@ -1,0 +1,86 @@
+{
+  "dataset_id": "nm001052",
+  "name": "Stroop-task fNIRS in a Tai Chi and brisk walking study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001052-blue)](https://doi.org/10.82901/nemar.nm001052)\n# Stroop-task fNIRS in a Tai Chi and brisk walking study\n## What this dataset is\nPrefrontal functional near-infrared spectroscopy (fNIRS) hemoglobin recordings from 6 older-adult participants (`sub-A` through `sub-F`) performing the Word-Color Stroop Test (WCST) at baseline and following rest control, Tai Chi, and brisk walking interventions, released on Mendeley Data (`doi:10.17632/wrmdw82nzr.1`) with Qi et al. (2024, *Physiology & Behavior*, doi:10.1016/j.physbeh.2023.114390).\nEach recording stores continuous 24-channel oxygenated (`HbO2`) and deoxygenated (`HHb`) hemoglobin signals (48 BIDS channels; Artinis Medical Systems Brite 24, 10 sources x 8 detectors) sampled at 50.0 Hz across ~6-minute WCST sessions.\n## Source and license\n- Upstream dataset title: `\"fNIRS data\"` (replaced in `Name` with `\"Stroop-task fNIRS in a Tai Chi and brisk walking study\"` to describe the complete deposited Mendeley v1 release while keeping the upstream record title here in the citation)\n- Source record (Version 1): https://data.mendeley.com/datasets/wrmdw82nzr/1 (`https://doi.org/10.17632/wrmdw82nzr.1`, `DOI: 10.17632/wrmdw82nzr.1`, `Version: 1`; all 24 released `.xlsx` recordings across the 6 participants in the Mendeley v1 record are included)\n- Creator: Liping Qi\n- License on the source record: CC-BY-4.0 (Creative Commons Attribution 4.0 International)\n- Primary publication: Qi L et al. *Positive effects of brisk walking and Tai Chi on cognitive function in older adults: An fNIRS study.* Physiology & Behavior (2024), https://doi.org/10.1016/j.physbeh.2023.114390\n## Contents\n- Participants: 6 (`sub-A`, `sub-B`, `sub-C`, `sub-D`, `sub-E`, `sub-F`; `participants.tsv` lists `participant_id`).\n- Recordings: 24 continuous SNIRF recordings (`nirs/`, 6 participants x 4 tasks: `baseline`, `control`, `taichi`, `briskwalking`), totaling 2.412 h (361.00-364.00 s per recording).\n- Device and sampling: Artinis Medical Systems Brite 24, 50.0 Hz (`RecordingType`: `continuous`).\n- Channels and optodes: 48 channels per recording (24 `NIRSCWHBO` + 24 `NIRSCWHBR`; 10 sources, 8 detectors; source units `mM*mm`, `channels.tsv` `units` = `n/a`, `wavelength_nominal` = `n/a`, `status` = `good`).\n## Conversion\nThe 24 Excel (`.xlsx`) hemoglobin recordings from Mendeley Data (`doi:10.17632/wrmdw82nzr.1`) were converted into BIDS-NIRS SNIRF format (`sub-*/nirs/`) without filtering, resampling, or rescaling the signal values. `SamplingFrequency` is set to 50.0 Hz matching the 6-minute WCST duration (18,050-18,200 samples), 12 s trial periodicity (0.083 Hz peak), and ~85.8 BPM cardiac peak (1.39-1.55 Hz) verified in the data (the companion paper Methods Sec 2.3 states 10 Hz for NIRS-SPM analysis).\n## Known limitations\n- Signal representation: the source release provides continuous `HbO2` and `HHb` concentration signals (`mM*mm`) rather than raw optical intensities; `DatasetType` is kept as `raw` for BIDS-NIRS compatibility with the initial deposit.\n- Upstream source quirks preserved verbatim: `subD_BW` `HbO2` (18,100 samples) vs `HHb` (18,054 samples) was trimmed to the common 18,054 samples; `subE_control` and `subE_BW` contain identical `HHb` sheets in the source archive (`HbO2` differs).\n- Optode coordinates and exact channel wiring are unstated in the source release and are recorded as `n/a` / logical 10x8 pairing (`NIRSCoordinateSystem`: `Other`, `NIRSCoordinateUnits`: `n/a`).\n- No `*_events.tsv` files or per-participant demographic columns are included in this deposit. Because the SNIRF files store hemoglobin concentration channels with 0 optical wavelengths, MNE-Python `read_raw_snirf` (which requires >=2 optical wavelengths for continuous-wave amplitude SNIRF) cannot load them for `derivatives/neuralreport/`.\n## Ethics\n> They all gave their informed consent in writing. Ethical approval for the study was obtained from the University Ethics Committee. The study conformed to the ethical requirements of the latest version of the Helsinki Declaration.\nSource: Qi et al. (2024), *Physiology & Behavior*, https://doi.org/10.1016/j.physbeh.2023.114390.\n## Citation and contact\nLiping Qi (2019). \"fNIRS data\" (upstream Mendeley Data record title, Version 1). Mendeley Data, https://data.mendeley.com/datasets/wrmdw82nzr/1 (`https://doi.org/10.17632/wrmdw82nzr.1`, CC-BY-4.0), and Qi et al. (2024), *Physiology & Behavior*, https://doi.org/10.1016/j.physbeh.2023.114390.\n## At a glance\n- 6 participant(s); 24 SNIRF recording(s); 48 channels (24 HbO2 + 24 HHb; 10 sources, 8 detectors); device (sidecar): Artinis Medical Systems Brite 24; sampling 50.0 Hz; 2.412 h total; task(s): baseline, briskwalking, control, taichi (complete conversion of Mendeley Data 10.17632/wrmdw82nzr.1 Version 1; details in Conversion above).\n## Licence and ethics status (2026-12-11)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: They all gave their informed consent in writing. Ethical approval for the study was obtained from the University Ethics Committee. The study conformed to the ethical requirements of the latest version of the Helsinki Declaration..",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Liping Qi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001052",
+  "associated_paper_doi": null,
+  "tasks": [
+    "baseline",
+    "briskwalking",
+    "control",
+    "taichi"
+  ],
+  "sessions": [],
+  "total_files": 24,
+  "size_bytes": 174166530,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 6,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Liping Qi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:45:40.564460+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 18:19:00"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001052",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001052",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Liping Qi (2019). \"fNIRS data\" (upstream Mendeley Data record title, Version 1), https://doi.org/10.17632/wrmdw82nzr.1 (https://data.mendeley.com/datasets/wrmdw82nzr/1, CC-BY-4.0), and Qi et al. (2024), Physiology & Behavior, https://doi.org/10.1016/j.physbeh.2023.114390.",
+  "ethics_approvals": [
+    "They all gave their informed consent in writing. Ethical approval for the study was obtained from the University Ethics Committee. The study conformed to the ethical requirements of the latest version of the Helsinki Declaration."
+  ],
+  "references_and_links": [
+    "https://data.mendeley.com/datasets/wrmdw82nzr/1",
+    "https://doi.org/10.1016/j.physbeh.2023.114390"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/wrmdw82nzr.1",
+      "URL": "https://data.mendeley.com/datasets/wrmdw82nzr/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "ea406cdb49fde57c86934bae2bb82a2a2e502d954160019397eb1eafdc83d776"
+}

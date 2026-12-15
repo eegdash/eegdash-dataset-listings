@@ -1,0 +1,129 @@
+{
+  "dataset_id": "nm001425",
+  "name": "Data from: A mosaic of whole-body representations on the human precentral gyrus",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001425-blue)](https://doi.org/10.82901/nemar.nm001425)\n# Data from: A mosaic of whole-body representations on the human precentral gyrus\n## What this dataset is\nThis BIDS `ieeg` derivative dataset contains intracortical neural recordings (`20 ms` binned threshold crossings and sorted single-unit features at `50 Hz`) from six BrainGate2 pilot clinical trial (NCT00912041) participants (`sub-T5`, `sub-T11`, `sub-T12`, `sub-T15`, `sub-T16`, `sub-T17`) performing an instructed-delay attempted whole-body movement mosaic task (face, head, upper limbs, lower limbs, speech/vocal tract), released on Dryad alongside Deo et al. (2026, *Nature*, doi:10.1038/s41586-026-10653-x). Note that participants C1 and C2 from the companion paper are hosted separately on DABI and are not part of this Dryad release.\n## Source and license\n- **Upstream source**: https://datadryad.org/dataset/doi:10.5061/dryad.mpg4f4rg5 (`doi:10.5061/dryad.mpg4f4rg5`, version `5`)\n- **License**: `CC0-1.0`\n- **Companion publication**: Deo, D., Okorokova, E., Pritchard, A., et al. (2026). *A mosaic of whole-body representations on the human precentral gyrus*. Nature, doi:10.1038/s41586-026-10653-x (preprint: doi:10.1101/2024.09.14.613041).\n## Converted vs. omitted upstream files\n- **Converted**: All 7 `.mat` files in the Dryad release (`T5.mat`, `T11.mat`, `T12.mat`, `T12_control.mat`, `T15.mat`, `T16.mat`, `T17.mat`) were converted into 7 `50 Hz` `IEEE_FLOAT_32` BrainVision `ieeg` recordings across 6 participants (totaling **7.7416 hours**), with instructed movement cue events in `*_events.tsv`.\n- **Omitted**: The original `.mat` containers, derived block-mean-subtracted matrix `tx_blkMeanSub`, and `T12_control` video `opticalFlow` features (sampled at a different video frame rate) were omitted.\n## Contents\n- **Participants**: `6` (`sub-T5`, `sub-T11`, `sub-T12`, `sub-T15`, `sub-T16`, `sub-T17`; `age` and `sex` set to `n/a` in `participants.tsv`).\n- **Sessions & recordings**: `7` sessions (`2` for `sub-T12`, `1` each for the other 5 participants), totaling **7.7416 hours** at `50 Hz`.\n## Ethics\n> This pilot clinical trial was approved under an Investigational Device Exemption (IDE) by the US Food and Drug Administration (FDA; Investigational Device Exemption #G090003). Permission was also granted by the Stanford University Institutional Review Board (IRB; protocol #20804), the Mass General Brigham IRB (protocol #2009P000505), the University of California, Davis IRB (protocol #1843264), the Emory University IRB (protocol #00003070) and the Providence VA Healthcare IRB.\nSource: Deo et al. (2026), *Nature*, doi:10.1038/s41586-026-10653-x.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Deo, Darrel",
+    "Okorokova, Elizaveta",
+    "Pritchard, Anna",
+    "Hahn, Nick",
+    "Card, Nicholas",
+    "Nason-Tomaszewski, Samuel",
+    "Jude, Justin",
+    "Hosman, Thomas",
+    "Choi, Eun Young",
+    "Qiu, Deqiang",
+    "Meng, Yuguang",
+    "Wairagkar, Maitreyee",
+    "Nicolas, Claire",
+    "Kamdar, Foram",
+    "Iacobacci, Carrina",
+    "Acosta, Alexander",
+    "Hochberg, Leigh",
+    "Cash, Sydney",
+    "Williams, Ziv",
+    "Rubin, Daniel",
+    "Brandman, David",
+    "Stavisky, Sergey",
+    "AuYong, Nicholas",
+    "Pandarinath, Chethan",
+    "Downey, John",
+    "Bensmaia, Sliman",
+    "Henderson, Jaimie",
+    "Willett, Francis"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001425",
+  "associated_paper_doi": null,
+  "tasks": [
+    "mosaic",
+    "mosaiccontrol"
+  ],
+  "sessions": [
+    "01",
+    "02"
+  ],
+  "total_files": 7,
+  "size_bytes": 1589721042,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 6,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Willett, Francis",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:47:55.741171+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 19:13:55"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001425",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-mosaic_events.json",
+      "task-mosaiccontrol_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001425",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Deo et al. (2026), Nature (doi:10.1038/s41586-026-10653-x) and Dryad doi:10.5061/dryad.mpg4f4rg5.",
+  "ethics_approvals": [
+    "This pilot clinical trial was approved under an Investigational Device Exemption (IDE) by the US Food and Drug Administration (FDA; Investigational Device Exemption #G090003). Permission was also granted by the Stanford University Institutional Review Board (IRB; protocol #20804), the Mass General Brigham IRB (protocol #2009P000505), the University of California, Davis IRB (protocol #1843264), the Emory University IRB (protocol #00003070) and the Providence VA Healthcare IRB."
+  ],
+  "references_and_links": [
+    "https://datadryad.org/dataset/doi:10.5061/dryad.mpg4f4rg5",
+    "https://doi.org/10.1038/s41586-026-10653-x",
+    "https://doi.org/10.1101/2024.09.14.613041",
+    "https://github.com/d-r-deo/pcg-mosaic"
+  ],
+  "generated_by": [
+    {
+      "Name": "BrainGate2 Whole-Body Mosaic Processing Pipeline (Deo et al., 2026)",
+      "Description": "20 ms binned threshold crossings and sorted single-unit spike counts (50 Hz) as released in Dryad doi:10.5061/dryad.mpg4f4rg5."
+    },
+    {
+      "Name": "NEMAR BIDS-iEEG Converter",
+      "Version": "1.0.0"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.mpg4f4rg5",
+      "DOI": "10.5061/dryad.mpg4f4rg5",
+      "Version": "5"
+    }
+  ],
+  "ingestion_fingerprint": "262a216f8f21ada202fe398183bc7fe43bd0c3490b750d9baa09a475415254f9"
+}

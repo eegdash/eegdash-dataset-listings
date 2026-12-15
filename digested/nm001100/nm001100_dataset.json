@@ -1,0 +1,140 @@
+{
+  "dataset_id": "nm001100",
+  "name": "Tononi Serial Awakenings: High-Density Sleep EEG and Dream Mentation",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001100-blue)](https://doi.org/10.82901/nemar.nm001100)\n# Tononi Serial Awakenings: High-Density Sleep EEG and Dream Mentation\n## What this dataset is\nBIDS (raw) EEG dataset: Tononi Serial Awakenings: High-Density Sleep EEG and Dream Mentation. This deposit contains 39 participant(s); 287 EEG recording(s); task(s): sleep. Source record: https://doi.org/10.26180/23306054.v4 (Version 4; https://bridges.monash.edu/articles/dataset/Tononi_Serial_Awakenings/23306054/4).\nDream EEG and Mentation (DREAM) database package: 287 high-density (256-channel HydroCel GSN + Cz, 500 Hz) serial-awakening sleep EEG recordings from 39 participants (9.57 hours), paired with dream experience reports.\nDream EEG and Mentation (DREAM) dataset\n=======================================\nDataset information\n-------------------\n- Common name: Tononi Serial Awakenings\n- Full name: N/A\n- Authors: Francesca Siclari, Benjamin Baird, Lampros Perogamvros, Melanie Boly, Joshua LaRocque, Giulio Tononi\n- Location: Madison, WI\n- Year: 2016\n- Set ID: 13\n- Amendment: 3\n- Corresponding author ID: 17\nPrevious publications:\nSiclari et al Nature Neuroscience 2017\nCorrespondence:\nLampros Perogamvros (email: lampros.perogamvros@unige.ch)\nMetadata\n--------\n- Key ID: 25\n- Date entered: 2026-11-19T03:23:07+00:00\n- Number of samples: 287\n- Number of subjects: 39\n- Proportion REM: 0%\n- Proportion N1: 0%\n- Proportion N2: 100%\n- Proportion W: 0%\n- Proportion experience: 43%\n- Proportion no-experience: 37%\n- Proportion healthy: 100%\n- Provoked awakening: Yes\n- Time of awakening: Night\n- Form of response: Free\n- Date approved: 2026-11-19T03:27:02+00:00\nHow to decode data files\n------------------------\nFile \"Data/HydroCelGSN256v10.sfp\" gives the channel locations for all PSGs. It is a BESA surface point coordinate or EGI-xyz Cartesian coordinate file (.sfp); details about this format may be found at http://wiki.besa.de/index.php?title=Working_With_Additional_Files&oldid=5145.\nFile \"Data/AdditionalData.csv\" contains data on \"Perception (0=no perception, 5=maximum perception)\", \"Thought (0=no thought, 5=maximum thought)\" and \"Subjective duration of experience (1=0-5s, 2=>5-10s, 3=>10s-1min, 4=>1-10min, 5=>10min-1h, 6=>1h)\".\n### Treatment group codes ###\nN/A\nExperimental description\n------------------------\n**Amendment 3 Note**\n- Updated and added data to \"Data/AdditionalData.csv\".\n- PSG durations corrected from 121 seconds to 120.\n**Amendment 2 Note**\nSubjects 37-39 were added.\n**Original Description**\nProcedure. The procedure used in this study has been described in detail in a previous publication9. Awakenings in the sleep laboratory were performed at pseudorandom intervals, irrespective of sleep stage, using a computerized sound that lasted 1.5 s, which was administered through E-Prime (Psychology Software Tools, Pittsburgh, PA). Subjects were instructed to signal that they had heard the alarm sound and to lie quietly on their back. They then underwent a structured interview via intercom about their mental activity that lasted between 20 s and 3.5 min, depending on whether the subject reported a conscious experience and had to answer additional questions related to the content. Signed informed consent was obtained from all participants before the experiment, and ethical approval for the study was obtained from the University of Wisconsin\u2013Madison Institutional Review Board. Data collection and analysis were not performed blind to the conditions of the experiments.\nStudy participants in experiment 1. Thirty-two healthy subjects (12 males, age 46 \u00b1 13.3 years (mean \u00b1 s.d.), range 24\u201365 years), selected from a group of 69 subjects participating in a larger research project in our laboratory, were included in this experiment. Subjects were randomly selected from the subset of all participants that had at least one DE and NE report in NREM sleep during the same night. Among the 240 awakenings performed in these 32 subjects, 5 had to be excluded for technical problems and 2 because subjects were too somnolent upon awakening to answer questions reliably. Comparisons between DEWR\u2013NE conditions and DE\u2013DEWR conditions were performed in the subset of these participants (N = 20) that had all three types (DE, DEWR, NE) of report during the same night. In REM sleep, only 6 of the 69 participants presented both DE and NE. They were all included in the analysis.\nSleep recordings. Recordings were made at the Wisconsin Center for Sleep and Consciousness. They were performed using a 256-channel high-density EEG (hd-EEG) system (Electrical Geodesics, Inc., Eugene, Ore.). Four of the 256 electrodes placed at the outer canthi of the eyes were used to monitor eye movements; additional polysomnography channels were used to record submental electromyography. Sleep scoring was performed over 30-s epochs, according to standard criteria.\n### DREAM categorization procedure ###\nWe have converted dream categories in Records.csv as DE = Experience, DEWR = Experience without recall, NE = No Experience.\nTechnical details\n-----------------\nN/A\n### Data acquisition ###\nEGI Geodesic with concurrent Alice PSG\n### Data preprocessing ###\nRaw data (no preprocessing)\n## Citation and contact\nFrancesca Siclari, Benjamin Baird, Lampros Perogamvros, Melanie Boly, Joshua LaRocque, Giulio Tononi. \"Tononi Serial Awakenings\". https://doi.org/10.26180/23306054.v4 (Version 4; https://bridges.monash.edu/articles/dataset/Tononi_Serial_Awakenings/23306054/4).\n## Conversion\nConverted to BIDS EEG (`DatasetType`: `raw`) using MNE-BIDS without altering the underlying signal values. Sidecar sampling frequency: 500.0 Hz.\n## Licence and ethics status (2026-12-04)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: Signed informed consent was obtained from all participants before the experiment, and ethical approval for the study was obtained from the University of Wisconsin - Madison Institutional Review Board. Signed informed consent was obtained from all participants before the experiment, and ethical approval for the study was obtained from the University of Wisconsin-Madison Institutional Review Board. (PMC5462120, Ethics statement).\n## At a glance\n- 39 participant(s); 287 EEG recording(s); task(s): sleep; device (sidecar): n/a; sampling 500.0 Hz.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Francesca Siclari",
+    "Benjamin Baird",
+    "Lampros Perogamvros",
+    "Melanie Boly",
+    "Joshua LaRocque",
+    "Giulio Tononi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001100",
+  "associated_paper_doi": null,
+  "tasks": [
+    "sleep"
+  ],
+  "sessions": [],
+  "total_files": 287,
+  "size_bytes": 8874620339,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 39,
+    "ages": [
+      30,
+      31,
+      58,
+      45,
+      55,
+      49,
+      61,
+      30,
+      43,
+      34,
+      40,
+      63,
+      26,
+      40,
+      57,
+      61,
+      56,
+      24,
+      41,
+      60,
+      25,
+      56,
+      46,
+      60,
+      25,
+      65,
+      28,
+      39,
+      30,
+      63,
+      35,
+      50,
+      37,
+      45,
+      55,
+      63,
+      25,
+      37,
+      40
+    ],
+    "age_min": 24,
+    "age_max": 65,
+    "age_mean": 44.30769230769231,
+    "species": null,
+    "sex_distribution": {
+      "m": 14,
+      "f": 25
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Giulio Tononi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:46:22.749450+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 18:21:43"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001100",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-sleep_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001100",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Monash Bridges v4 data release (https://doi.org/10.26180/23306054.v4, Version 4) and Siclari et al. (2017, Nature Neuroscience, https://doi.org/10.1038/nn.4545).",
+  "ethics_approvals": [
+    "Signed informed consent was obtained from all participants before the experiment, and ethical approval for the study was obtained from the University of Wisconsin - Madison Institutional Review Board. Signed informed consent was obtained from all participants before the experiment, and ethical approval for the study was obtained from the University of Wisconsin-Madison Institutional Review Board. (PMC5462120, Ethics statement)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/nn.4545",
+    "https://doi.org/10.26180/23306054.v4"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.26180/23306054.v4",
+      "Version": "4",
+      "URL": "https://bridges.monash.edu/articles/dataset/Tononi_Serial_Awakenings/23306054/4"
+    }
+  ],
+  "ingestion_fingerprint": "2c1d6eabe549af83fbbb4da0962eabd81d2b464177ed6fb8ecf3f170b808a92b"
+}

@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm001675",
+  "name": "ear-EEG dataset for AAD task in Multiple-speaker environment",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001675-blue)](https://doi.org/10.82901/nemar.nm001675)\n# ear-EEG dataset for AAD task in Multiple-speaker environment\nThis derivative contains continuous 20-channel ear-EEG from 16 participants attending to speech in a four-speaker environment. The source paper describes common-average rereferencing; this conversion applies no additional rereferencing, filtering or resampling.\n## Source, scope and reconciliation\nPinned source: https://doi.org/10.5281/zenodo.10803261, CC-BY-4.0. All 16 source Poly5 recordings are converted at their header sampling rate of 500 Hz. Each source file has 52 channels. The first 20 UNI channels are selected exactly as the authors' cuteeg.m does (EEG.data(21:end,:)=[]). The remaining 32 channels, including unused UNI, bipolar, auxiliary and device-status channels, are omitted from the signal files; the TRIGGERS channel is represented by event transitions. This channel selection follows the source code at commit 0c51a761af1eef987fbf5868b195fcbf688dd8f1, https://github.com/zhl486/Ear_EEG_code/tree/0c51a761af1eef987fbf5868b195fcbf688dd8f1.\nThe paper reports 16 participants; the tree contains 16 participant labels and 16 BrainVision recordings. All native Poly5 files and 16 Record.xses session metadata files are excluded from the release. No source archive, code archive or speech audio is included. The referenced scalp-EEG dataset is a separate source and is not included.\n## Signals and events\nAcquisition and deposited sampling rates are 500 Hz. Source channel names UNI 01\u2013UNI 20 are retained without assigning undocumented electrode-position labels. Units are \u00b5V, verified from each Poly5 channel header. Numeric signal values and sample counts are preserved exactly in float32 BrainVision data. Total duration measured from the converted signal headers is 19.657083333 hours. These are full continuous files, including time outside experimental trials; this differs from the paper's analyzed 40 one-minute trials per participant.\nTask auditoryattention denotes selective attention to speech from one of four directions as described in the paper. The 2602 event rows preserve raw TRIGGERS values at transitions and the initial state. Values have not been mapped to attention directions, and the source analysis code's manual event corrections are not applied. No behavioral label or event meaning is inferred.\n## Ethics and privacy\nBefore the experiments, subjects were briefed on the procedure and the objectives, given informed consent in accordance with a protocol approved by the Peking University Institutional Review Board.\nThe statement is quoted from the dataset's own paper, https://arxiv.org/abs/2409.08710 (published as https://doi.org/10.1109/ICASSP49660.2025.10890810). Source recording timestamps, device session identifiers and native session XML are omitted. BrainVision files contain no recording date or participant metadata.\n## License\nCreative Commons Attribution 4.0 International (CC-BY-4.0): https://creativecommons.org/licenses/by/4.0/legalcode",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.11.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Haolin, Zhu",
+    "Yujie, Yan",
+    "Xiran, Xu",
+    "Pei, Tian",
+    "Zhongshu, Ge",
+    "Xionghong, Wu",
+    "Jing, Chen"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001675",
+  "associated_paper_doi": null,
+  "tasks": [
+    "auditoryattention"
+  ],
+  "sessions": [],
+  "total_files": 16,
+  "size_bytes": 2830876804,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 16,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Jing, Chen",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:49:27.691846+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-15 07:02:04"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001675",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001675",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Before the experiments, subjects were briefed on the procedure and the objectives, given informed consent in accordance with a protocol approved by the Peking University Institutional Review Board."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1109/ICASSP49660.2025.10890810",
+    "https://arxiv.org/abs/2409.08710",
+    "https://github.com/zhl486/Ear_EEG_code/tree/0c51a761af1eef987fbf5868b195fcbf688dd8f1"
+  ],
+  "generated_by": [
+    {
+      "Name": "h2-r429-s0 Poly5 BrainVision converter",
+      "Version": "1.0.0",
+      "Description": "Conversion of deposited continuous ear-EEG; the source paper describes common-average rereferencing. No additional filtering, rereferencing or resampling is applied."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.10803261",
+      "URL": "https://zenodo.org/records/10803261",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "1f8d8efb8bca96efca339efa04e7ee526643e1de98f8610c93e16b1996f98731"
+}

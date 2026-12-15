@@ -1,0 +1,111 @@
+{
+  "dataset_id": "nm001431",
+  "name": "Data from: Stabilizing brain-computer interfaces through alignment of latent dynamics",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001431-blue)](https://doi.org/10.82901/nemar.nm001431)\n# Data from: Stabilizing brain-computer interfaces through alignment of latent dynamics\n## What this dataset is\nThis BIDS `ieeg` derivative dataset contains human intracortical brain-computer interface (iBCI) recordings from participant `sub-T11` enrolled in the BrainGate2 pilot clinical trial (NCT00912041), released on Dryad alongside Karpowicz et al. (2025, *Nature Communications*, doi:10.1038/s41467-025-59652-y).\nDuring two research sessions (`ses-01` and `ses-02`), the participant performed a 2D center-out cursor control task to four targets using 192-channel dual Utah microelectrode arrays.\n## Source and license\n- **Upstream source**: https://datadryad.org/dataset/doi:10.5061/dryad.q83bk3jtp (`doi:10.5061/dryad.q83bk3jtp`, version `5`)\n- **License**: `CC0-1.0`\n- **Companion publication**: Karpowicz, B. M., Ali, Y. H., Wimalasena, L. N., et al. (2025). *Stabilizing brain-computer interfaces through alignment of latent dynamics*. Nature Communications, doi:10.1038/s41467-025-59652-y (preprint: doi:10.1101/2022.04.06.487388).\n## Converted vs. omitted upstream files\n- **Converted**: Both human NWB sessions in the Dryad release (`session1.nwb` -> `ses-01`, `session2.nwb` -> `ses-02`) were converted into continuous 50 Hz `IEEE_FLOAT_32` BrainVision `ieeg` recordings (`acq-neural`: `192` channels `UTAH001`-`UTAH192` of 20 ms binned threshold crossings `spk/20ms`), companion 50 Hz behavioral kinematics in `acq-kin` BrainVision `MISC` channels (`cursor_pos`, `target_pos`, `cursor_vel`, `block_num`, `cond_id`), and `1,116` trial events (`472` in `ses-01`, `644` in `ses-02`) in `*_events.tsv`.\n- **Omitted**: The original `.nwb` containers were omitted after extracting all neural, behavioral, and trial arrays into BIDS-iEEG/BrainVision (and synthetic `1900-*` NWB reference timestamps were not carried into `scans.tsv`, where `acq_time` is `n/a`). No non-human primate data are present in this Dryad release.\n## Contents\n- **Participants**: `1` (`sub-T11`; `age` and `sex` set to `n/a` in `participants.tsv` to protect clinical trial cohort privacy).\n- **Sessions & duration**: `2` sessions (`ses-01`: `63,157` samples / `1,263.14 s` / `472` trials; `ses-02`: `86,531` samples / `1,730.62 s` / `644` trials), totaling **0.8316 hours**.\n- **Channels**: `192` `SEEG`-typed Utah-array binned threshold-crossing channels per session at `50 Hz` (`20 ms` bins).\n## Preprocessing & conversion\nUpstream preprocessing downsampled 30 kHz recordings and extracted threshold-crossing spike counts in 20 ms bins (`50 Hz`). During BIDS conversion, `binned_spikes` matrices were written as `IEEE_FLOAT_32` BrainVision `acq-neural` `.vhdr`/`.vmrk`/`.eeg` files, continuous cursor/target kinematics were exported to companion `acq-kin` BrainVision `MISC` channels, and `intervals/trials` were exported to `*_events.tsv`.\n## Ethics\n> Permission for this study was granted by the U.S. FDA (Investigational Device Exemption #G090003) and the IRBs of Massachusetts General Hospital, Providence VA Medical Center, and Brown University. The participant gave informed consent to the study and the resulting publications. Every experiment involving animals, human participants, or clinical samples have been carried out following a protocol approved by an ethical commission. Each human participant gave informed written consent.\nSource: Karpowicz et al. (2025), *Nature Communications*, doi:10.1038/s41467-025-59652-y.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Karpowicz, Brianna M.",
+    "Ali, Yahia H.",
+    "Wimalasena, Lahiru N.",
+    "Sedler, Andrew R.",
+    "Keshtkaran, Mohammad Reza",
+    "Bodkin, Kevin",
+    "Ma, Xuan",
+    "Rubin, Daniel B.",
+    "Williams, Ziv M.",
+    "Cash, Sydney S.",
+    "Hochberg, Leigh R.",
+    "Miller, Lee E.",
+    "Pandarinath, Chethan"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001431",
+  "associated_paper_doi": null,
+  "tasks": [
+    "centerout"
+  ],
+  "sessions": [
+    "01",
+    "02"
+  ],
+  "total_files": 4,
+  "size_bytes": 120012502,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Pandarinath, Chethan",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:48:15.836807+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 19:16:06"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001431",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-centerout_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001431",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Karpowicz et al. (2025), Nature Communications (doi:10.1038/s41467-025-59652-y) and the Dryad dataset release (doi:10.5061/dryad.q83bk3jtp).",
+  "ethics_approvals": [
+    "Permission for this study was granted by the U.S. FDA (Investigational Device Exemption #G090003) and the IRBs of Massachusetts General Hospital, Providence VA Medical Center, and Brown University. The participant gave informed consent to the study and the resulting publications. Every experiment involving animals, human participants, or clinical samples have been carried out following a protocol approved by an ethical commission. Each human participant gave informed written consent."
+  ],
+  "references_and_links": [
+    "https://datadryad.org/dataset/doi:10.5061/dryad.q83bk3jtp",
+    "https://doi.org/10.1038/s41467-025-59652-y",
+    "https://doi.org/10.1101/2022.04.06.487388"
+  ],
+  "generated_by": [
+    {
+      "Name": "BrainGate / NOMAD 20 ms Binned Threshold-Crossing Pipeline",
+      "Description": "30 kHz intracortical recordings were digitally downsampled and threshold crossings were aggregated into 20 ms bins (50 Hz) as released in Dryad doi:10.5061/dryad.q83bk3jtp."
+    },
+    {
+      "Name": "NEMAR BIDS-iEEG Converter",
+      "Version": "1.0.0"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.q83bk3jtp",
+      "DOI": "10.5061/dryad.q83bk3jtp",
+      "Version": "5"
+    }
+  ],
+  "ingestion_fingerprint": "a3edceb02761f9e6b68b13835ea67afc9adefa1ef89562d3f1e2790d03980c80"
+}

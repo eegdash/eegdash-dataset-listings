@@ -1,0 +1,122 @@
+{
+  "dataset_id": "nm001433",
+  "name": "Data from: Preparatory encoding of intended movement in human motor cortex and implications for brain-computer interfaces",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001433-blue)](https://doi.org/10.82901/nemar.nm001433)\n# Data from: Preparatory encoding of intended movement in human motor cortex and implications for brain-computer interfaces\n## What This Dataset Is\nThis BIDS `ieeg` derivative dataset contains preprocessed intracortical Utah-array neural features and cursor trajectories across BrainGate2 participants.\n## Source & License\n- **Dryad Upstream**: `10.5061/dryad.brv15dvr9` (Version `3`, https://datadryad.org/dataset/doi:10.5061/dryad.brv15dvr9) \u2014 **License: `CC0-1.0`**\n- **Companion Paper**: Rigotti-Thompson et al. (2026), *Current Biology*, `doi:10.1016/j.cub.2026.07.040` (preprint `doi:10.1101/2025.09.24.678356`)\n## Converted vs. Omitted Files\n- **Converted**: Intracortical Utah-array neural + cursor HDF5 recordings for all `3` BrainGate2 participants (`sub-T11, sub-T16, sub-T5`) exported to BrainVision `ieeg` (`acq-sbp` / `acq-tx` / `acq-neural` + `acq-kin` `MISC` cursor trajectories, `42` neural recordings, **`7.8966` unique hours**).\n- **Omitted**: Pure behavior/start cursor-only `.h5` summaries (`fig5_*_start*.h5`), duplicate neural matrix re-exports across figures, and raw `.h5` containers were omitted.\n## Ethics\n> This study includes data from three participants, referred to as T16, T11, and T5, who each gave informed consent and were enrolled in the BrainGate2 Neural Interface System clinical trial (ClinicalTrials.gov Identifier: NCT00912041, registered June 3, 2009). This pilot clinical trial was approved under an Investigational Device Exemption (IDE) by the US Food and Drug Administration (Investigational Device Exemption #G090003; CAUTION: Investigational device. Limited by federal law to investigational use), as well as granted approval by the Emory University IRB (protocol #00003070), the Mass General Brigham IRB (protocol #2009P000505), the Providence VA Medical Center, and the Stanford University IRB (protocol #20804). All research was performed in accordance with relevant guidelines and protocols.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Rigotti-Thompson, Mattia",
+    "Nason-Tomaszewski, Samuel",
+    "Bechefsky, Payton",
+    "Acosta, Alexander",
+    "Hahn, Nick",
+    "Avansino, Donald",
+    "Richards, Brice",
+    "Nicolas, Claire",
+    "Ali, Yahia",
+    "Henderson, Jaimie",
+    "Hochberg, Leigh",
+    "AuYong, Nicholas",
+    "Pandarinath, Chethan"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001433",
+  "associated_paper_doi": null,
+  "tasks": [
+    "fig1cdelay",
+    "fig1cmove",
+    "fig1delay",
+    "fig1move",
+    "fig2delay",
+    "fig2move",
+    "fig3delay",
+    "fig3move",
+    "fig4delay",
+    "fig4move",
+    "fig5continuous"
+  ],
+  "sessions": [
+    "fig1",
+    "fig1c",
+    "fig2",
+    "fig3",
+    "fig4",
+    "fig5"
+  ],
+  "total_files": 64,
+  "size_bytes": 717264803,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 3,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Pandarinath, Chethan",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-15T21:48:18.880740+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-14 22:18:07"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001433",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001433",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "We thank participants T5, T11, and T16 and caregivers in the BrainGate2 clinical trial.",
+  "how_to_acknowledge": "Please cite Rigotti-Thompson et al. (2026), Current Biology (doi:10.1016/j.cub.2026.07.040) and Dryad doi:10.5061/dryad.brv15dvr9.",
+  "ethics_approvals": [
+    "This study includes data from three participants, referred to as T16, T11, and T5, who each gave informed consent and were enrolled in the BrainGate2 Neural Interface System clinical trial (ClinicalTrials.gov Identifier: NCT00912041, registered June 3, 2009). This pilot clinical trial was approved under an Investigational Device Exemption (IDE) by the US Food and Drug Administration (Investigational Device Exemption #G090003; CAUTION: Investigational device. Limited by federal law to investigational use), as well as granted approval by the Emory University IRB (protocol #00003070), the Mass General Brigham IRB (protocol #2009P000505), the Providence VA Medical Center, and the Stanford University IRB (protocol #20804). All research was performed in accordance with relevant guidelines and protocols."
+  ],
+  "references_and_links": [
+    "https://datadryad.org/dataset/doi:10.5061/dryad.brv15dvr9",
+    "https://doi.org/10.1016/j.cub.2026.07.040",
+    "https://doi.org/10.1101/2025.09.24.678356",
+    "https://github.com/snel-repo/human-preparatory-activity-paper"
+  ],
+  "generated_by": [
+    {
+      "Name": "BrainGate2 Motor Preparatory Encoding Pipeline (Rigotti-Thompson et al., 2026)",
+      "Description": "Binned intracortical Utah-array spike-band power and threshold crossings during delayed/continuous attempted movement tasks."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.brv15dvr9",
+      "DOI": "10.5061/dryad.brv15dvr9",
+      "Version": "3"
+    }
+  ],
+  "ingestion_fingerprint": "f8fad21f08302cc600cb763ab41cc4628e3557f396e41f5ec491334b863f6ff5"
+}
