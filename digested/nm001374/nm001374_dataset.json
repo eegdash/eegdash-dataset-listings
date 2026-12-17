@@ -1,0 +1,90 @@
+{
+  "dataset_id": "nm001374",
+  "name": "Event-based Auditory Attention Decoding Dataset Aarhus University",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001374-blue)](https://doi.org/10.82901/nemar.nm001374)\n# Event-based Auditory Attention Decoding Dataset Aarhus University\n## What this dataset is\nScalp and in-ear EEG BIDS dataset (`DatasetType: \"raw\"`) recorded at the Center for Ear-EEG, Department of Electrical and Computer Engineering, Aarhus University, for event-based auditory attention decoding (EventAAD). This deposit contains 120 BrainVision EEG recordings (`.vhdr`/`.vmrk`/`.eeg`, IEEE float32, `30.63 h` total measured from recording headers) converted from 120 upstream EEGLAB `.set` files across 24 participants (5 recordings per participant: 4 auditory attention experimental paradigms of increasing natural-speech complexity plus 1 inter-paradigm spontaneous EEG recording).\n## Source and upstream citation\n- Upstream dataset title: `Event-based Auditory Attention Decoding Dataset Aarhus University`\n- Pinned source release: Nguyen, Nhan Duc Thanh; Mikkelsen, Kaare; Kidmose, Preben (2025). Zenodo, version `1.0.0` (published `2025-08-29`), https://doi.org/10.5281/zenodo.8082867 (`https://zenodo.org/records/8082867`).\n- Registered licence: `CC-BY-4.0` (Creative Commons Attribution 4.0 International; covers the converted BIDS recordings and `derivatives/neuralreport/`). Although the earlier January 2025 journal article noted that data analysis was still ongoing at press time, the authors subsequently completed their follow-up study and publicly released version `1.0.0` of the full 24-participant dataset on Zenodo (`2025-08-29`) under `CC-BY-4.0`.\n- Associated publications:\n  - Nguyen, N. D. T., Mikkelsen, K., & Kidmose, P. (2025). Cognitive component of auditory attention to natural speech events. *Frontiers in Human Neuroscience*, 18, 1460139. https://doi.org/10.3389/fnhum.2024.1460139\n  - Nguyen, N. D. T., Mikkelsen, K., & Kidmose, P. (2025). AADNet: End-to-end deep learning for auditory attention decoding. *IEEE Transactions on Neural Systems and Rehabilitation Engineering*. https://doi.org/10.1109/TNSRE.2025.3587637\n## Participants, BIDS task/run -> upstream paradigm key, hardware, and upstream processing\n- Participants: 24 (`sub-001` to `sub-012` and `sub-014` to `sub-025`, matching both the 24 participants in upstream `participants.tsv` and the 24 participants reported in `10.3389/fnhum.2024.1460139`). `participants.tsv` in this deposit retains subject labels only.\n- BIDS task/run labels -> upstream paradigm key (5 recordings per participant = 120 recordings total):\n  1. `task-multit` (24 recordings): upstream Paradigm 1 (`multiT~spoken~count`; 16 multi-talker spoken-word target-counting trials per participant).\n  2. `task-discrete` (24 recordings): upstream Paradigm 2 (`discrete~discrete~count`; 20 discrete competing-stream word-counting trials per participant).\n  3. `task-speech_run-2` (24 recordings): upstream Paradigm 3 (`speech~speech~focus`; 20 competing story-snippet trials WITH predefined target word categories `1`/`2`/`4`/`5`/`6`).\n  4. `task-speech` [no `run` entity] (24 recordings): upstream Paradigm 4 (`speech~speech~attend`; 40 competing single-speaker narrative trials WITHOUT predefined target words).\n  5. `task-spontaneous` (24 recordings): inter-paradigm spontaneous EEG recorded between experimental paradigms (`spontaneous`, `\"recorded between different paradigms for further analyses\"`, not one of the four speech/word paradigms).\n- Event marker dictionary (`*_events.tsv` `trial_type` & `*_events.json`, from upstream `event_description.json`):\n  - `Comment/-1`: `invalid` (or non-target normal spoken word in speech paradigms; code `-1`)\n  - `Comment/0`: `non-target` stimulus/word (code `0`)\n  - `Comment/1`: `human_name` word class (code `1`, speech paradigms)\n  - `Comment/2`: `animal_name` word class (code `2`)\n  - `Comment/4`: `number` word class (code `4`, speech paradigms)\n  - `Comment/5`: `color` word class (code `5`)\n  - `Comment/6`: `plant` word class (code `6`, speech paradigms)\n  - `Comment/7`: `spoken word` event (code `7`, `speech~speech~attend`)\n  - `Comment/8`: `trial start` (code `8`)\n  - `Comment/9`: `trial end` (code `9`)\n- Acquisition hardware and channels: Recorded at `1000 Hz` using two **TMSi Mobita** amplifiers (one for 32 Ag/AgCl scalp electrodes and one for 12 IrO2 in-ear ear-EEG electrodes `ELA`-`ELT` and `ERA`-`ERT`, sharing a combined `Fpz` electrode). Each recording contains 46 channels (`uV`): 45 `EEG` channels (32 scalp + 12 ear-EEG + `cRef` common reference channel) and 1 `EOG` channel.\n- Upstream processing vs. conversion: As described in `10.3389/fnhum.2024.1460139`, the upstream authors offline re-referenced each amplifier stream to its common reference electrode, segmented trial blocks, and concatenated trial blocks before releasing the BIDS EEGLAB `.set` files. During NEMAR BIDS conversion, all 120 EEGLAB `.set` recordings were rewritten to IEEE float32 BrainVision (`.vhdr`/`.vmrk`/`.eeg`) via MNE-Python and `pybv` (maximum relative float32 sample difference `6.0e-08`), preserving all `248,280` embedded `.set` event markers without additional filtering or resampling.\n## What was omitted\nThe 24 upstream `sub-*.zip` archive wrappers, `stimuli.zip` (audio stimuli), `sample_code.zip` (analysis code), `eventaad_chan32.locs`, native EEGLAB `.set`/`.fdt` containers, and the extended trial/word-level metadata columns in the upstream `*_events.tsv`/`*_events.json` sidecars (`attended_spk`, `attended_stimulus`, `attended_event`, `stimuli_idx`, `epoch`, `word`) are not duplicated in the BrainVision marker-derived `*_events.tsv` tables here and remain available in the cited `sub-*.zip` archives at https://zenodo.org/records/8082867.\n## Ethics\n`EthicsApprovals` quotes *Frontiers in Human Neuroscience* (`10.3389/fnhum.2024.1460139`, Ethics statement) verbatim:\n\"The studies involving humans were approved by Research Ethics Committee (Institutional Review Board) at Aarhus University, approval number TECH-2022-007.\"\n(The Methods section of the same article also notes protocol approval number `2021-79` by the Research Ethics Committee (Institutional Review Board) at Aarhus University.)",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Nguyen, Nhan Duc Thanh",
+    "Mikkelsen, Kaare",
+    "Kidmose, Preben"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001374",
+  "associated_paper_doi": null,
+  "tasks": [
+    "discrete",
+    "multit",
+    "speech",
+    "spontaneous"
+  ],
+  "sessions": [],
+  "total_files": 120,
+  "size_bytes": 20309089342,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 24,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Kidmose, Preben",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:31:43.388877+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:13:29"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001374",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001374",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the upstream dataset release (Nguyen, Mikkelsen, & Kidmose, 2025, Zenodo v1.0.0, https://doi.org/10.5281/zenodo.8082867) and the associated publications in Frontiers in Human Neuroscience (https://doi.org/10.3389/fnhum.2024.1460139) and IEEE TNSRE (https://doi.org/10.1109/TNSRE.2025.3587637).",
+  "ethics_approvals": [
+    "The studies involving humans were approved by Research Ethics Committee (Institutional Review Board) at Aarhus University, approval number TECH-2022-007."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3389/fnhum.2024.1460139",
+    "https://zenodo.org/records/8082867",
+    "https://doi.org/10.1109/tnsre.2025.3587637"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.8082867",
+      "URL": "https://zenodo.org/records/8082867",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "c960cef09f9945789152a3ea01340cad9e55aa6b03c889c5840397bb20e8f746"
+}

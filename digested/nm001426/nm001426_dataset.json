@@ -1,0 +1,114 @@
+{
+  "dataset_id": "nm001426",
+  "name": "Data from: High-performance brain-to-text communication via handwriting",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001426-blue)](https://doi.org/10.82901/nemar.nm001426)\n# Data from: High-performance brain-to-text communication via handwriting\n## Overview\nProcessed derivative intracortical electrophysiological (`ieeg`) BIDS conversion of 10 ms binned threshold-crossing neural activity (`100 Hz`) from BrainGate clinical trial participant `sub-T5` (two 96-channel Utah microelectrode arrays, 192 electrodes in hand knob precentral gyrus), converted from Dryad (`doi:10.5061/dryad.wh70rxwmv`, version `5`, `CC0-1.0`) and Willett et al. (2021, *Nature*, `doi:10.1038/s41586-021-03506-2`).\nUpstream `Datasets/` `.mat` files store continuous multi-block `neuralActivityTimeSeries` (`T x 192` at `100 Hz` across `clockTimeSeries`) rather than 30 kHz broadband voltages. Splitting along contiguous `blockNumsTimeSeries` segments yields **130 continuous BrainVision iEEG recordings** totaling **17.4917 header-measured hours** across 11 session dates.\n## Scope: Converted vs Omitted\n- **Converted**: All 21 neural `.mat` files under `Datasets/` across `11` sessions (`task-sentences`: 95 blocks, `task-singleletters`: 27 blocks, `task-straightlines`: 8 blocks; 17.4917 h at `100 Hz`, 192 channels `UTAH001`-`UTAH192`) with trial `*_events.tsv` cues/timings.\n- **Omitted**: `Datasets/computerMouseTemplates.mat` (2D computer mouse velocity templates), `BigramLM/` language model FST/ARPA files, `RNNTrainingSteps/` time-warped/HMM/checkpoint/Kaldi intermediate ML artifacts, and PDF readme/guide documents remain at Dryad (`doi:10.5061/dryad.wh70rxwmv`); 0 audio or video files exist in this release.\n## Limitations\n- Signals are binned 10 ms multiunit threshold-crossing counts (`100 Hz`, `units = n/a`), and 3D electrode coordinates are not provided (`x/y/z = n/a`).\n## At a glance\n- 1 participant (`sub-T5`); 11 sessions; 130 continuous BrainVision iEEG recordings; 192 channels at 100 Hz; 17.4917 h total.\n## Ethics & Regulatory Approval\n> Participant T5 gave informed consent and was enrolled in the BrainGate2 Neural Interface System clinical trial (ClinicalTrials.gov Identifier: NCT00912041), approved under an Investigational Device Exemption (IDE #G090003) by the US Food and Drug Administration, with permission granted by the Institutional Review Board of Stanford University (protocol #20804).\nSource: Willett et al. (2021), Nature doi:10.1038/s41586-021-03506-2; bioRxiv doi:10.1101/2020.07.01.183384 (NCT00912041).",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Francis Willett",
+    "Donald Avansino",
+    "Leigh Hochberg",
+    "Jaimie Henderson",
+    "Krishna Shenoy"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001426",
+  "associated_paper_doi": null,
+  "tasks": [
+    "sentences",
+    "singleletters",
+    "straightlines"
+  ],
+  "sessions": [
+    "20190508",
+    "20190603",
+    "20191125",
+    "20191209",
+    "20191211",
+    "20191218",
+    "20191220",
+    "20200106",
+    "20200108",
+    "20200113",
+    "20200115"
+  ],
+  "total_files": 130,
+  "size_bytes": 4839142674,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Krishna Shenoy",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:31:50.677588+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:07:46"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001426",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001426",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original Dryad data release in SourceDatasets and the primary publication in ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Participant T5 gave informed consent and was enrolled in the BrainGate2 Neural Interface System clinical trial (ClinicalTrials.gov Identifier: NCT00912041), approved under an Investigational Device Exemption (IDE #G090003) by the US Food and Drug Administration, with permission granted by the Institutional Review Board of Stanford University (protocol #20804)."
+  ],
+  "references_and_links": [
+    "https://datadryad.org/dataset/doi:10.5061/dryad.wh70rxwmv",
+    "https://doi.org/10.1038/s41586-021-03506-2",
+    "https://doi.org/10.1101/2020.07.01.183384"
+  ],
+  "generated_by": [
+    {
+      "Name": "Upstream Dryad Preprocessing",
+      "Description": "250 Hz high-pass filtering and binned spike-band power / threshold-crossing extraction"
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "BIDS-iEEG BrainVision conversion and NeuralReport QC"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.wh70rxwmv",
+      "DOI": "10.5061/dryad.wh70rxwmv",
+      "Version": "5"
+    }
+  ],
+  "ingestion_fingerprint": "6a1dc92ca93478f5b3eed4f1a853480f0b97a2ec9838711a13e2457803e216dc"
+}

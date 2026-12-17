@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm001129",
+  "name": "Dataset for \"Fixation-related potentials reveal that confusing program code elicits a late frontal positivity\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001129-blue)](https://doi.org/10.82901/nemar.nm001129)\n# Dataset for \"Fixation-related potentials reveal that confusing program code elicits a late frontal positivity\"\n## Overview\nRaw BIDS-EEG conversion (`BIDS 1.10.0`, `DatasetType: raw`, BrainVision `.vhdr`/`.vmrk`/`.eeg` at `500.0 Hz`) of **Dataset for \"Fixation-related potentials reveal that confusing program code elicits a late frontal positivity\"** (`https://doi.org/10.5281/zenodo.14229849`, Version `1.0.0`, `CC-BY-4.0`), accompanying Bergum, Maurer, Peitek, Bader, Mecklinger, Demberg, Siegmund, & Apel (2026, *Scientific Reports*, `https://doi.org/10.1038/s41598-026-50946-9`).\n- **Participants (`24` of `24` deposited subjects):** `24` right-handed programmers (`9` female, `15` male, aged `21`\u2013`45` years; `sub-003` through `sub-106`, matching all `24` included participants in Bergum et al. 2026 after `2` of `26` invited participants were excluded upstream due to hardware malfunctions or excessive EEG artifacts).\n- **Recordings and duration:** `24` continuous `500.0 Hz` BrainVision EEG+EOG recordings (`task-aocfrp`, all `24` with `*_events.tsv`), totaling **`20.70607` hours**.\n## Experimental paradigm and acquisition\n- **Task (`task-aocfrp`):** Across `3` blocks of `24` trials (`72` Java code snippets per participant: `36` containing an *atom of confusion* and `36` semantically equivalent clean snippets), participants read each snippet at their own pace (`3`\u2013`30 s`), reported the program output (`R`), and rated perceived difficulty while EEG and Tobii Pro Spectrum (`1,200 Hz`) eye-tracking were recorded.\n- **EEG acquisition (`500.0 Hz`, Saarland University, `50 Hz` mains):** Continuous EEG was recorded using a `16`-bit **Brain Products BrainAmp DC** amplifier (`0.016`\u2013`250 Hz` hardware bandpass filter) from `28` scalp `EEG` electrodes (`Fp1`\u2013`O2`, `A2`; International `10-20` system, online reference at left mastoid, ground at `AFz`) and `4` bipolar `EOG` electrodes (`VEOGP`, `VEOGM`, `HEOGP`, `HEOGM`).\n- **Header anonymization and repository scope:** The free-text `[Comment]` amplifier/impedance block in the `24` `.vhdr` files was replaced with a one-line note during BIDS packaging while preserving the channel table, `.vmrk` markers, and raw `.eeg` samples unchanged. All `24` BrainVision EEG recordings from Zenodo `10.5281/zenodo.14229849` are converted here; eye-tracking tables, behavioral CSVs, stimulus snippets, and analysis scripts remain at the upstream Zenodo record and GitHub repository (`https://github.com/brains-on-upstream source (10.5281/zenodo.14229849, not bundled here)\n## Citation, licence, and ethics (`2026-12-06`)\n- **Source dataset (`SourceDatasets`):** Bergum et al. (2026). *Dataset for \"Fixation-related potentials reveal that confusing program code elicits a late frontal positivity\"* (`v1.0.0`). Zenodo, `https://doi.org/10.5281/zenodo.14229849`.\n- **Associated publication:** Bergum et al. (2026, *Scientific Reports*, `https://doi.org/10.1038/s41598-026-50946-9`).\n- **Licence:** `CC-BY-4.0` (Creative Commons Attribution 4.0 International; see `LICENSE`).\n- **Ethics approvals (`EthicsApprovals`):** `\"Our study was approved by the ethics committee of the Faculty of Human and Business Sciences at Saarland University. The experiment was conducted according to the relevant guidelines and regulations provided by the ethical review board.\"` (verbatim from Bergum et al., 2026, `https://doi.org/10.1038/s41598-026-50946-9`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Annabelle Bergum",
+    "Anna-Maria Maurer",
+    "Norman Peitek",
+    "Regine Bader",
+    "Axel Mecklinger",
+    "Vera Demberg",
+    "Janet Siegmund",
+    "Sven Apel"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001129",
+  "associated_paper_doi": null,
+  "tasks": [
+    "aocfrp"
+  ],
+  "sessions": [],
+  "total_files": 24,
+  "size_bytes": 2386042695,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 24,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Sven Apel",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:31:38.542146+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:36:39"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001129",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001129",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Our study was approved by the ethics committee of the Faculty of Human and Business Sciences at Saarland University. The experiment was conducted according to the relevant guidelines and regulations provided by the ethical review board."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41598-026-50946-9",
+    "https://doi.org/10.5281/zenodo.14229849",
+    "https://doi.org/10.5281/zenodo.14229848",
+    "https://github.com/brains-on-code/AoC-FRP-Code"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.14229849",
+      "URL": "https://doi.org/10.5281/zenodo.14229849",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "1c8b0f1093645105cbbc43d1f8dfd957e9c66dc53c7b862fbb6eb54a6e4bf6ea"
+}

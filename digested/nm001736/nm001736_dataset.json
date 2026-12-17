@@ -1,0 +1,149 @@
+{
+  "dataset_id": "nm001736",
+  "name": "A multimodal dataset of human gait at different walking speeds established on injury-free adult participants.",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001736-blue)](https://doi.org/10.82901/nemar.nm001736)\n# A multimodal dataset of human gait at different walking speeds established on injury-free adult participants.\nProcessed (band-pass filtered, cropped) surface EMG of 8 right-leg muscles from 50 injury-free adults walking at five speeds, 0.77 hours in total (1131 trials), converted to BIDS-EMG. This is a derivative of the source recordings: the source authors filtered and cropped the signals before publication.\n## Source\nSchreiber, C. & Moissenet, F. A multimodal dataset of human gait at different walking speeds established on injury-free adult participants. Figshare, doi:10.6084/m9.figshare.7734767.v8, https://figshare.com/articles/dataset/7734767/8 (version 8), licence CC-BY-4.0. Described in Schreiber & Moissenet, Scientific Data 6, 111 (2019), doi:10.1038/s41597-019-0124-4.\n## Contents\n- 50 participants (sub-YYYYNNN = upstream folder names, acquisition year + passage number).\n- 1131 walking trials, `task-walking`. `acq-c1`..`acq-c5` are the paper's speed conditions: C1 0-0.4 m/s, C2 0.4-0.8 m/s, C3 0.8-1.2 m/s (these three paced by a metronome), C4 self-selected spontaneous speed, C5 self-selected fast speed (\"fast but not running\"). `run-NN` is the trial number in the upstream file name.\n- Per trial 8 EMG channels at 1500 Hz (Noraxon Desktop DTS, Ambu Neuroline 720 electrodes, 20 mm inter-electrode distance, SENIAM recommendations): tibialis anterior, soleus, gastrocnemius medialis, vastus medialis, rectus femoris, semitendinosus, gluteus maximus, gluteus medius of the right leg.\n- Upstream processing (paper): EMG band-pass filtered 30-300 Hz (4th order Butterworth), data cropped a few frames before the first and after the last event. Source values are in volts; they are stored here in uV (multiplied by 1e6) in 24-bit BDF with a per-channel physical range from the data.\n- Channel names are the upstream analog labels truncated to the 16 characters allowed by the BDF format; the description column gives the muscle.\n- Reconciliation: 1143 upstream trial files = 1131 converted + 2 NaN + 10 duplicate-signal trials.\n- Events: foot strike and foot off events with side, taken from the c3d EVENT group (time in seconds from the first sample of the cropped trial).\n- Participant age, sex (0 = woman, 1 = man in the files), weight and height come from the SUBJECT group of the c3d files.\n## Not converted\nThe 3D marker trajectories (52 markers, 100 Hz), ground reaction forces and moments (two force plates, 1500 Hz), the 50 static trials (no EMG channels), the PDF documents (stored data details, anthropometric information) and the upstream licence file; the original c3d files are available from the source record. 2 trial files were not converted because their EMG channels contain no valid samples (NaN): 2015027_C1_02.c3d, 2015027_C1_03.c3d. A further 10 trial files were excluded because their EMG signals are identical (to 0.001 uV) to those of another trial of the same participant and condition (five pairs, the genuine trial cannot be identified): 2014004_C1_01.c3d, 2014004_C1_02.c3d, 2014030_C1_02.c3d, 2014030_C1_03.c3d, 2014040_C1_01.c3d, 2014040_C1_02.c3d, 2015020_C1_02.c3d, 2015020_C1_03.c3d, 2015021_C1_03.c3d, 2015021_C1_04.c3d.\n## Ethics\nFrom the paper (Schreiber & Moissenet 2019, Methods, Participants): \"The study was approved by the institutional medical ethic committee of the Rehazenter and follows the recommendations of the declaration of Helsinki.\"",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Schreiber, C\u00e9line",
+    "Moissenet, Florent"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001736",
+  "associated_paper_doi": null,
+  "tasks": [
+    "walking"
+  ],
+  "sessions": [],
+  "total_files": 1131,
+  "size_bytes": 105050373,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 50,
+    "ages": [
+      30,
+      49,
+      29,
+      24,
+      25,
+      23,
+      54,
+      30,
+      58,
+      60,
+      27,
+      29,
+      23,
+      47,
+      26,
+      48,
+      34,
+      32,
+      38,
+      62,
+      21,
+      24,
+      21,
+      19,
+      40,
+      40,
+      40,
+      38,
+      25,
+      25,
+      21,
+      40,
+      53,
+      36,
+      49,
+      64,
+      59,
+      51,
+      42,
+      44,
+      30,
+      64,
+      52,
+      24,
+      27,
+      38,
+      43,
+      31,
+      67,
+      23
+    ],
+    "age_min": 19,
+    "age_max": 67,
+    "age_mean": 37.98,
+    "species": null,
+    "sex_distribution": {
+      "m": 27,
+      "f": 23
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Moissenet, Florent",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:33:29.080954+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:17:15"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001736",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001736",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite doi:10.6084/m9.figshare.7734767.v8 and Schreiber & Moissenet, Sci Data 6, 111 (2019), doi:10.1038/s41597-019-0124-4",
+  "ethics_approvals": [
+    "The study was approved by the institutional medical ethic committee of the Rehazenter and follows the recommendations of the declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-019-0124-4"
+  ],
+  "generated_by": [
+    {
+      "Name": "Rehazenter Adult Walking Dataset processing (upstream)",
+      "Description": "EMG band-pass filtered 30-300 Hz (4th order Butterworth) and trials cropped around the gait events, as described by the source paper"
+    },
+    {
+      "Name": "custom Python script (ezc3d, numpy, edfio)",
+      "Description": "c3d analog EMG channels converted V to uV and written to BDF; no further processing"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.7734767.v8",
+      "URL": "https://figshare.com/articles/dataset/7734767/8",
+      "Version": "8"
+    }
+  ],
+  "ingestion_fingerprint": "4509c25c15bc124f5afc5b56ca57e6be839b3976f8ba028a198b7a3642dbfaa0"
+}

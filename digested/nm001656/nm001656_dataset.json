@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm001656",
+  "name": "Surface EMG signals in very late-stage of Duchenne muscular dystrophy: a case study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001656-blue)](https://doi.org/10.82901/nemar.nm001656)\n# Surface EMG signals in very late-stage of Duchenne muscular dystrophy: a case study\nThis is a raw BIDS-EMG conversion of the four deposited sEMG MAT recordings in Figshare collection version 1 (10.6084/m9.figshare.c.3866554.v1).\n## Scope\nThe versioned collection contains five supplemental files. All four MAT files containing time-series recordings were converted: biceps MVIC, triceps MVIC, biceps SVIC, and triceps SVIC. The fifth file, `12984_2017_292_MOESM5_ESM.pdf`, contains simulation figures rather than time-series recordings and is omitted. No source MAT file or PDF is included in this BIDS tree.\nThe source paper describes one participant, represented here by one BIDS participant label (`sub-01`). The four BDF recordings contain two channels each, Biceps Brachii (`EMGb` upstream) and Triceps Brachii (`EMGt` upstream). The deposited arrays were sampled at 1 kHz. Their values are preserved numerically apart from 24-bit BDF quantization. The source does not document a physical unit for the deposited MAT values, so channel units are `n/a` rather than inferred.\n## Label key\n- `task-maximumcontraction`: maximal voluntary isometric contractions (MVICs).\n- `task-submaximumcontraction`: sub-maximal voluntary isometric contractions (SVICs).\n- `acq-biceps`: the upstream file identifies the biceps as the instructed agonist.\n- `acq-triceps`: the upstream file identifies the triceps as the instructed agonist.\nThe linked paper reports a Delsys Bagnoli-16 amplifier bandwidth of 20\u2013450 Hz, gain 1000, 1 kHz sampling, 16-bit acquisition, and an online fourth-order Butterworth high-pass filter at 20 Hz. Conversion added no filtering, resampling, event timing, or physical-unit assumption.\n## Ethics\nThe linked paper states: \"The Medical Ethics Committee of the Radboud University Nijmegen Medical Center approved the study design, protocols and procedures, and written informed consent was obtained from each subject.\"\n## Source and rights\n- Versioned dataset record: https://figshare.com/collections/Surface_EMG_signals_in_very_late-stage_of_Duchenne_muscular_dystrophy_a_case_study/3866554/1\n- Dataset DOI: https://doi.org/10.6084/m9.figshare.c.3866554.v1\n- Linked paper: https://doi.org/10.1186/s12984-017-0292-4\n- Registry rights for the versioned collection: Creative Commons Attribution 4.0 International (`CC-BY-4.0`). The linked paper additionally states that its CC0 waiver applies to data unless otherwise stated.",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.1",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Joan Lobo-Prat",
+    "Mariska Janssen",
+    "Bart Koopman",
+    "Arno Stienen",
+    "Imelda de Groot"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001656",
+  "associated_paper_doi": null,
+  "tasks": [
+    "maximumcontraction",
+    "submaximumcontraction"
+  ],
+  "sessions": [],
+  "total_files": 4,
+  "size_bytes": 1196630,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Imelda de Groot",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:33:23.525648+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 16:40:18"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001656",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001656",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The Medical Ethics Committee of the Radboud University Nijmegen Medical Center approved the study design, protocols and procedures, and written informed consent was obtained from each subject."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1186/s12984-017-0292-4"
+  ],
+  "generated_by": [
+    {
+      "Name": "NEMAR Digestion Framework",
+      "Description": "Numeric MAT vectors were converted to anonymized 24-bit BDF without filtering or resampling."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.c.3866554.v1",
+      "URL": "https://figshare.com/collections/Surface_EMG_signals_in_very_late-stage_of_Duchenne_muscular_dystrophy_a_case_study/3866554/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "416cb57c1da85b64aa581dbfe042586e6a68d1af91819462276923c5fd5256b1"
+}

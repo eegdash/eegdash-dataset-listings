@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm001485",
+  "name": "Dataset For: Shedding light on the prefrontal correlates of mental workload in simulated driving: A functional near-infrared spectroscopy study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001485-blue)](https://doi.org/10.82901/nemar.nm001485)\n# Dataset For: Shedding light on the prefrontal correlates of mental workload in simulated driving: A functional near-infrared spectroscopy study\n## What this dataset is\nBIDS (raw) fNIRS dataset: Dataset For: Shedding light on the prefrontal correlates of mental workload in simulated driving: A functional near-infrared spectroscopy study. This deposit contains 20 participant(s); 20 SNIRF recording(s); task(s): driving. Source record: https://www.psycharchives.org/handle/20.500.12034/4003.\nIn short: Prefrontal fNIRS of mental workload during simulated country and city driving in adults (Geissler et al. 2021).\n[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1038%2Fs41598--020--80477--w-blue)](https://doi.org/10.1038/s41598-020-80477-w)\nNEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.\n## Citation and contact\nGei\u00dfler, Christoph, Schneider, J\u00f6rn, Frings, Christian. \"Dataset For: Shedding light on the prefrontal correlates of mental workload in simulated driving: A functional near-infrared spectroscopy study\". https://www.psycharchives.org/handle/20.500.12034/4003. This deposit is a preserving BIDS structure BIDS conversion of that release.\n## Source\n- Repository: psycharchives (doi:10.23668/psycharchives.4424)\n- Dataset DOI: https://doi.org/10.23668/psycharchives.4424\n- URL: https://www.psycharchives.org/handle/20.500.12034/4003\n- Creators (repository metadata): Gei\u00dfler, Christoph; Schneider, J\u00f6rn; Frings, Christian\n- Publication year: 2020\n- Licence stated by the source: CC-BY-4.0\n- Associated paper: doi:10.1038/s41598-020-80477-w (Shedding light on the prefrontal correlates of mental workload in simulated driving: a functional near-infrared spectroscopy study) [repository metadata (unknown)]\n## Licence and ethics status (2026-12-01)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: Furthermore, the local ethical review committee at the University of Trier evaluated and approved the study..\n## At a glance\n- 20 participant(s); 20 SNIRF recording(s); task(s): driving; device (sidecar): NIRx NIRSport; sampling 7.8125 Hz (conversion is preserving BIDS structure; details in Conversion below).\n## Contents of this copy\n- Recordings converted: 20 of 20 selected (table files in the release); subjects: 20; total duration: 14.073 h.\n- fNIRS recording files found by the census, by format: {}. Only the table files were converted.\n- Other files in the release, not converted (file type: count, from the census inventory): {'': 1, 'csv': 1}. They stay available from the source repository.\n- Not converted: 'Difficulty Ratings.csv' (per-participant ISA ratings for the 12 country and 12 city courses and NASA RTLX dimensions, subjects 1-22; it stays in the source release), objects 17 and 18 of the raw array (identical data but different markers, neither pairing verifiable; see subjects_evidence), the auxiliary channel dictionary of each object, and the probe optode coordinates. The object description field (the authors' local file path) is not carried. The authors' code (NIRS toolbox pipeline, SPSS syntax) is a separate PsychArchives record (doi:10.23668/psycharchives.4423).\n- Tasks (BIDS task labels): driving.\n- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWAMPLITUDE': 720}. channels.tsv units are n/a unless the SNIRF file states a dataUnit.\n## Participants\n- participants.tsv lists the 20 converted subjects. No per-subject demographic table was found in the release, so only participant_id is given.\n## Conversion\n- NIRS toolbox nirs.core.Data objects (MATLAB .mat, one object per recording, read with mat-io) were written to SNIRF 1.1. Raw light-intensity columns became CW amplitude channels (SNIRF dataType 1, one channel per source-detector pair and wavelength); values are unchanged. 8 sources x 8 detectors, 18 source-detector pairs x 2 wavelengths = 36 channels per recording (probe.link of every object). Source/detector indices are those of the NIRS toolbox probe link table. Paper: \"AF3, AF4, AF7, AF8, F3, F4, FC1 and FC2 were chosen as source positions. FP1, FP2, F1, F2, F5, F6, FC3 and FC4 were chosen as detector positions ... and resulted in eighteen channels.\"; no positions are stored (optodes n/a). Events are the stimulus groups stored in each object (onset, duration, amplitude).\n- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.\n- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.\n- 20 of 20 converted files open with mne.io.read_raw_snirf (MNE-Python).\n- Notes from the readers: stimulus names mapped to one spelling per trigger code (dataset config trial_type_map); wavelength channels (link types [760.0, 850.0] nm) as released by the NIRS toolbox.\n## Data provenance\nAcquisition facts that the recording files do not state, with where each value comes from. Confidence: stated (the release), paper (associated paper), device-spec (manufacturer specification of the named model), software-convention (documented export convention of the software that wrote the files), derived-from-data (a test on the data).\n| Fact | Value | Source | Quote | Confidence |\n|---|---|---|---|---|\n| Device | NIRx NIRSport | Geissler, Schneider & Frings 2021, Sci Rep 11:705, doi:10.1038/s41598-020-80477-w (Europe PMC PMC7804012 full text, Methods > fNIRS measurement) | Hemodynamic changes were recorded with an eight source, eight detector, portable, time-multiplexed, two wavelengths NIRSport (NIRx Medical Technologies LLC, USA) fNIRS device. | paper |\n| Wavelengths (nm) | 760, 850 | release data: probe.link 'type' column of every nirs.core.Data object in SimulatedDriving.mat (variable raw; inspection Job g3c-pa4424-insp3); the paper stat... | link types ['760.0', '850.0'] in all 22 objects, 36 link rows (18 source-detector pairs x 2 wavelengths) | stated |\n| Sampling frequency (Hz) | 7.8125 | release data: time vector of every nirs.core.Data object (inspection Job g3c-pa4424-insp3); Geissler, Schneider & Frings 2021, Sci Rep 11:705 (PMC7804012, Me... | time step 0.128000 s in all 22 objects (1/0.128 = 7.8125 Hz) // \"Signals were recorded with NIRStar (NIRx Medical Technologies LLC, USA) recording software with a frequency of 7.81 Hz.\" | stated |\n| Channel kinds | raw CW light intensity at 760 and 850 nm (SNIRF dataType 1), unit not stated | release data (probe.link types are wavelengths; values 1.8e-6 to 1.76, all positive) and the authors' pipeline psycharchives.4423 'NIRS Toolbox Processing Pi... | %Convert raw electrical data into optical density j = nirs.modules.OpticalDensity(j); ... j = nirs.modules.BeerLambertLaw(j); %Create object with blood types hb = j.run(raw); | stated |\n| Channel layout | 8 sources, 8 detectors, 18 channels (source-detector pairs) over bilateral mi... | Geissler, Schneider & Frings 2021, Sci Rep 11:705 (PMC7804012, Methods); release data probe.link (18 pairs, sources 1-8, detectors 1-8) | For optimal coverage of the MFG AF3, AF4, AF7, AF8, F3, F4, FC1 and FC2 were computed as source positions and FP1, FP2, F1, F2, F5, F6, FC3 and FC4 were computed as detector positions. This resulted in eighteen different channels | paper |\n## Known issues\n- Objects 17 and 18 of SimulatedDriving.mat contain identical fNIRS data (different markers); a group analysis of the released array as is would use one recording twice.\n- Paper/report check, participants.n: the paper states 22 (doi:10.1038/s41598-020-80477-w, Methods > Participants, paragraph 17); the deposited data show 20 (match note: 24 completed, 2 excluded for technical problems, 22 analysed). The data were kept as released (raw data are the reference).\n## Optode positions\n- The recording files now carry optode positions (SNIRF probe/sourcePos3D and detectorPos3D, millimetres) and optodes.tsv lists the same coordinates.\n- Source: the probe.optodes table of the NIRS-toolbox objects in the release file 'SimulatedDriving.mat' (Name Source-0001..0008 / Detector-0001..0008, X, Y, Z, Units 'mm'). Values are written as stored; nothing was fitted, scaled or re-referenced.\n- All 22 objects of the file hold identical coordinates: this is the montage layout of the probe, not per-participant digitised positions.\n- The release does not name the coordinate frame, so coordsystem.json says 'Other'. The coordinates give the arrangement of the optodes and their source-detector distances; they are not stated to be head, MNI or 10-20 coordinates.\n- Source-detector distances computed from these positions: 29.8-41.9 mm (median 35.8 mm) over the 18 measured pairs.\n- Added on 2026-11-28; signal samples, time vectors, channel lists, wavelengths and events are unchanged.\n## Events\n- 1362 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.\n- Events are the NIRS toolbox stimulus groups stored in each object (onset and duration in seconds on the recording time axis, as stored). Names follow the authors' analysis script (psycharchives.4423, 'NIRS Toolbox Processing Pipeline for Neuro Data of SimulatedDriving', RenameStims): stim_channel1 = A_Mistakes, stim_channel2 = B_CountryCourse, stim_channel3 = C_Transition, stim_channel4 = D_CityCourse, stim_channel5 = E_Event (written as driving_mistake, country_course, transition, city_course, event). Paper (Geissler, Schneider & Frings 2021, Sci Rep 11:705, Methods): \"triggers for city, country and intermission tracks were automatically set when participants crossed specific waypoints at the beginning of each course, triggers for driving mistakes were manually set by the experimenters\"; 12 country and 12 city courses, each followed by the transition track. Every recording has 12 country_course, 12 city_course and 24 transition events; country/city/transition durations (0.01-167.6 s) are the stored course durations (the source folder 'NIRS-Dateien und Durs' and the paper's course durations: city median 80.05 s, country 63.12 s). driving_mistake and event durations are n/a: driving_mistake has stored duration 0.5 s (a placeholder), with a mismatch in array lengths for object 4 (4 onsets, 5 durations; these durations cannot be assigned); event (13 or 14 per recording) has a stored duration of 0.128 s (one sample), not used in the authors' analysis and not defined by the release. The script comment 'Remove Short Stimuli (mainly 2 und 3 Dummies)' notes dummy markers; transition includes a 0.01-s marker.\n## Known gaps\n- raw continuous-wave light intensities at 760 and 850 nm as stored in the NIRS toolbox objects (unit not stated; NIRSport raw values); no optical density or hemoglobin.\n- Optode positions were added on 2026-11-28 from files of the release (see Optode positions).\n- objects 17 and 18 contain identical data with different markers; both are omitted because the release does not say which pairing is correct; 20 of the paper's 22 participants are converted.\n- participant demographics are not in the release (object demographics hold only a subject number; paper: 12 female, mean age 22.23 years, range 19-31).\n- driving_mistake and event durations n/a (placeholders; mismatched onset/duration array lengths for driving_mistake of subject 4).\n## Source data, code and quality checks (version 1.0.1)\n## Paper and verification\n- Paper: Christoph Felix Geissler (first author) (2021). Shedding light on the prefrontal correlates of mental workload in simulated driving: a functional near-infrared spectroscopy study. Scientific Reports. https://doi.org/10.1038/s41598-020-80477-w\n- Association with this dataset: confirmed (data statement: PsychArchives record 'Dataset For: Shedding light on the prefrontal correlates of mental workload in simulated driving' / deposit ReferencesAndL [...]; N: 24 completed, 22 analysed / deposit 20 sub-* folders; task: simulated country and city driving / deposit TaskName driving; device: NIRSport 8 sources x 8 detectors, 7.81 Hz, 18 channels, 10-10 NIRScap / deposit NIRx NIRSport, 7.8125 Hz, 8 src, 8 det, 18 pairs, 760/850; authors: Geissler C.F., Schneider J., Frings C. (Sci Rep 2021) / deposit Authors: Gei\u00dfler, Christoph; Schneider, J\u00f6rn; Frings, Christian).\n- Agrees (6): device.make (NIRx); device.model (NIRSport); device.sampling_rate_hz (7.81); placement.n_sources (8); placement.n_detectors (8); placement.n_channels (18).\n- Filled in from the paper (3): CapManufacturersModelName = NIRScap in *_nirs.json (20 files) (doi:10.1038/s41598-020-80477-w, Methods > fNIRS measurement, paragraph 27); NIRSPlacementScheme = montage relative to the 10-10 system, with reference to AF3, AF4, AF7, AF8, F3, F4, over middle frontal gyrus, superior [...] in *_nirs.json (20 files) (doi:10.1038/s41598-020-80477-w, Methods > fNIRS measurement, paragraph 27; rule: descriptive); EthicsApprovals = Furthermore, the local ethical review committee at the University of Trier evaluated and approved the study. in dataset_description.json (doi:10.1038/s41598-020-80477-w, Methods > Participants, paragraph 17).\n- Stated by the paper, not in the BIDS metadata of this deposit (documented in MATCH.md, not written into data or participant files) (6): placement.regions (middle frontal gyrus, superior frontal gyrus, dorsolateral prefrontal cortex); participants.age_mean (22.23); participants.age_sd (2.72); participants.age_range (19, 31); participants.age_unit (years); participants.population (adults).\n- Disagrees (1): participants.n: deposit 20, paper 22. The data were kept; see Known issues.\n- Ethics (paper): \"Furthermore, the local ethical review committee at the University of Trier evaluated and approved the study.\" (doi:10.1038/s41598-020-80477-w, Methods > Participants, paragraph 17); consent: \"Participants gave written informed consent to participation as well as publication of anonymized data before examination\".\n## Source files not included in this release\nThe original upstream files that the BIDS conversion was made from (1 x (none)) are not part of this release; only the converted BIDS data are. The exact upstream source is cited in SourceDatasets and in the Source section above.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Gei\u00dfler, Christoph",
+    "Schneider, J\u00f6rn",
+    "Frings, Christian"
+  ],
+  "funding": [
+    "Projekt DEAL"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001485",
+  "associated_paper_doi": "10.1038/s41598-020-80477-w",
+  "tasks": [
+    "driving"
+  ],
+  "sessions": [],
+  "total_files": 20,
+  "size_bytes": 119896672,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Frings, Christian",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:33:15.210869+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:56:16"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001485",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-driving_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001485",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1038/s41598-020-80477-w).",
+  "ethics_approvals": [
+    "Furthermore, the local ethical review committee at the University of Trier evaluated and approved the study."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.23668/psycharchives.4424",
+    "https://www.psycharchives.org/handle/20.500.12034/4003",
+    "https://doi.org/10.1038/s41598-020-80477-w"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "7de35f009a",
+      "CodeURL": "https://github.com/nemarDatasets/nm000923/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://www.psycharchives.org/handle/20.500.12034/4003",
+      "DOI": "10.23668/psycharchives.4424",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "381a072207455ebb35d07338f01e007ed498484af1c7e0ffffa8a03fe23e2985"
+}

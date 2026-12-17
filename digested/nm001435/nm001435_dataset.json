@@ -1,0 +1,126 @@
+{
+  "dataset_id": "nm001435",
+  "name": "Data from: Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001435-blue)](https://doi.org/10.82901/nemar.nm001435)\n# Data from: Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome\n## Overview\nProcessed derivative intracortical electrophysiological (`ieeg`) BIDS conversion of binned spike-band power (`100 Hz`) recordings from one human BrainGate2 clinical trial participant (`sub-T17`) with longstanding anarthria and locked-in syndrome, converted from Dryad (`doi:10.5061/dryad.vq83bk481`, version `8`, `CC0-1.0`), Jude et al. (2026, *Cell Reports*, `doi:10.1016/j.celrep.2026.117162`, `PMC13335209`; preprint `doi:10.1101/2025.08.12.668516`).\nUpstream Dryad `.mat` files store continuous block-level `binned_neural_spike_band_power` and `binned_neural_threshold_crossings` (`256` or `384` Utah-array channels across `6` or `4` arrays depending on active session array configuration) rather than raw 30 kHz broadband voltages. This NEMAR conversion packages **139 continuous BrainVision iEEG block recordings** totaling **20.3860 header-measured hours** across 14 session dates.\n## Scope: Converted vs Omitted\n- **Converted**: 139 valid continuous `binned_neural_spike_band_power` block recordings (20.3860 h at 100 Hz, 256, 384 channels `UTAH001`-`UTAH384`) under `sub-T17/ses-*/ieeg/`.\n- **Omitted**: Secondary `binned_neural_threshold_crossings`, diagnostic `.png` plots (140 images), `.db` metadata, and online decoder logit/status fields remain at the pinned Dryad release (`doi:10.5061/dryad.vq83bk481`); 1 empty/truncated source `.mat` files skipped (20240523_184141_(7).mat (480186208B: ValueError)); 0 audio or video files exist in this release.\n## Tasks and Labels\n- Tasks derived from upstream `graph_name`: `task-braintotextclosedloop`, `task-braintotextopenloop`, `task-diagnostic`, `task-t17readingtask`.\n## Ethics\n> Permission for this study was granted by the U.S. Food and Drug Administration and the Institutional Review Boards of Massachusetts General Hospital, Brown University, and the VA Providence Healthcare System. Research sessions were conducted with participant T17 who is enrolled in the BrainGate2 clinical trial (ClinicalTrials.gov ID: NCT00912041).\nSource: Jude et al. (2026), *Cell Reports*, `doi:10.1016/j.celrep.2026.117162` (`PMC13335209`).\n## Limitations\n- Signals are binned `binned_neural_spike_band_power` (`units = n/a`) at `100 Hz`. Upstream `.mat` blocks list trial `cue` arrays without explicit trial-onset bin indices, so `*_events.tsv` is omitted rather than fabricating trial timestamps. 3D electrode coordinates are not provided (`n/a`).\n## At a glance\n- 1 participant (`sub-T17`); 14 sessions; 139 continuous BrainVision iEEG recordings; 256, 384 channels at 100 Hz; 20.3860 h total.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Justin Jude",
+    "Stephanie Haro",
+    "Hadar Levi-Aharoni",
+    "Hiroaki Hashimoto",
+    "Alexander J. Acosta",
+    "Nicholas S. Card",
+    "Maitreyee Wairagkar",
+    "David M. Brandman",
+    "Sergey D. Stavisky",
+    "Ziv M. Williams",
+    "Sydney S. Cash",
+    "John D. Simeral",
+    "Leigh R. Hochberg",
+    "Daniel B. Rubin"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001435",
+  "associated_paper_doi": null,
+  "tasks": [
+    "braintotextclosedloop",
+    "braintotextopenloop",
+    "diagnostic",
+    "t17readingtask"
+  ],
+  "sessions": [
+    "20240325",
+    "20240326",
+    "20240402",
+    "20240415",
+    "20240416",
+    "20240417",
+    "20240506",
+    "20240507",
+    "20240513",
+    "20240514",
+    "20240523",
+    "20240528",
+    "20240812",
+    "20240813"
+  ],
+  "total_files": 139,
+  "size_bytes": 10579231421,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Daniel B. Rubin",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:31:52.832516+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:19:15"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001435",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001435",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original Dryad data release in SourceDatasets and the primary publication in ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Permission for this study was granted by the U.S. Food and Drug Administration and the Institutional Review Boards of Massachusetts General Hospital, Brown University, and the VA Providence Healthcare System. Research sessions were conducted with participant T17 who is enrolled in the BrainGate2 clinical trial (ClinicalTrials.gov ID: NCT00912041)."
+  ],
+  "references_and_links": [
+    "https://datadryad.org/dataset/doi:10.5061/dryad.vq83bk481",
+    "https://doi.org/10.1016/j.celrep.2026.117162",
+    "https://doi.org/10.1101/2025.08.12.668516"
+  ],
+  "generated_by": [
+    {
+      "Name": "Upstream Dryad Preprocessing",
+      "Description": "250 Hz high-pass filtering and binned spike-band power / threshold-crossing extraction"
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "BIDS-iEEG BrainVision conversion and NeuralReport QC"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.vq83bk481",
+      "DOI": "10.5061/dryad.vq83bk481",
+      "Version": "8"
+    }
+  ],
+  "ingestion_fingerprint": "75145a07c66c17a958bc91a84b2c776e8e30fa4da897dee0c96c7f010fc2a629"
+}

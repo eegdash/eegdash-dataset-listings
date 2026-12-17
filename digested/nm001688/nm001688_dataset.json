@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001688",
+  "name": "Multi-channel Surface EMG Dataset for Fatigue analysis",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001688-blue)](https://doi.org/10.82901/nemar.nm001688)\n# Multi-channel Surface EMG Dataset for Fatigue analysis\nEight-channel surface EMG recordings (200 Hz, 120 s each) from 15 healthy young adult males holding a 6 kg load with the elbow flexed at 90 degrees, converted to BIDS (`emg` datatype). Recordings are raw as deposited, with one device-level note: the Myo armband applies a 50 Hz notch filter before streaming (per the source record and paper).\n## Source\n- Record: Ebied, A., Awadallah, A. M., Abbass, M. A., El-Sharkawy, Y., \"Multi-channel Surface EMG Dataset for Fatigue analysis\", Zenodo, 2021-08-12, https://doi.org/10.5281/zenodo.5189275 (version-specific record DOI; licence CC-BY-4.0).\n- Companion paper: Ebied et al., \"Upper Limb Muscle Fatigue Analysis Using Multi-channel Surface EMG\", NILES 2020, https://doi.org/10.1109/NILES50944.2020.9257909.\n## Contents\n- 15 participants (`sub-01` to `sub-15`, matching upstream `sub1.txt` to `sub15.txt`), one recording each: `sub-NN/emg/sub-NN_task-fatigue_emg.edf`, 8 channels (`EMG1` to `EMG8`), 200 Hz, about 120 s each (24,058 to 24,112 samples, one EDF data record per sample; 0.50 h in total, measured from the files).\n- Task `fatigue`: the participant holds a 6 kg load with the elbow flexed at 90 degrees for 120 s (source record and paper).\n- Channels: 8 single-differential stainless-steel electrodes of a Myo armband around the forearm, electrode 4 over the pronator teres. The numbering is the same for all participants. `EMG1` to `EMG8` follow the column order of the upstream files.\n- Sample values are the integers of the upstream text files (8-bit signed device resolution, stored as 16-bit integers). The source does not document a physical unit, so units are `n/a` in `*_channels.tsv` and the EDF headers (physical dimension left blank); do not read the values as microvolts.\n- Participants: the paper states all 15 are healthy males (mean age 21.56 years); only sex is listed in `participants.tsv`.\n## What was converted and what was not\nConverted: the 15 per-subject text files. Not included: `All_15sub_Data.mat` (the same recordings as one MATLAB file), the paper PDF and the upstream Read ME. All are in the Zenodo record.\n## Ethics\nOriginal ethics approval or exemption status is not documented in the sources reviewed (upstream Zenodo record https://doi.org/10.5281/zenodo.5189275 and companion paper Ebied et al., NILES 2020, https://doi.org/10.1109/NILES50944.2020.9257909).\n## Licence\nCC-BY-4.0, as given by the Zenodo record. See `LICENSE`.",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Ahmed Ebied",
+    "Ahmed M. Awadallah",
+    "Mohamed A. Abbass",
+    "Yasser El-Sharkawy"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001688",
+  "associated_paper_doi": null,
+  "tasks": [
+    "fatigue"
+  ],
+  "sessions": [],
+  "total_files": 15,
+  "size_bytes": 5979386,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 15,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "m": 15
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Yasser El-Sharkawy",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:33:26.913641+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:33:07"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001688",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001688",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the source record (doi:10.5281/zenodo.5189275) and Ebied et al., 2020, doi:10.1109/NILES50944.2020.9257909.",
+  "ethics_approvals": [
+    "Original ethics approval or exemption status is not documented in the sources reviewed (Zenodo record 10.5281/zenodo.5189275 and companion paper Ebied et al., NILES 2020, 10.1109/NILES50944.2020.9257909)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1109/NILES50944.2020.9257909"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.5189275",
+      "Version": "2021-08-12"
+    }
+  ],
+  "ingestion_fingerprint": "74456df12d99b4dc564dbeb9718f4178e33581c736039db2b0c42e87e1a71a3e"
+}

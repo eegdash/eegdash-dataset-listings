@@ -1,0 +1,95 @@
+{
+  "dataset_id": "nm001473",
+  "name": "Visually Validated Semi-Automatic High-Frequency Oscillation Detection Aides The Delineation Of Epileptogenic Regions During Intra-Operative Electrocorticography.",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001473-blue)](https://doi.org/10.82901/nemar.nm001473)\n# Visually Validated Semi-Automatic High-Frequency Oscillation Detection Aides The Delineation Of Epileptogenic Regions During Intra-Operative Electrocorticography.\n## What this dataset is\nBIDS (derivative) iEEG dataset: Visually Validated Semi-Automatic High-Frequency Oscillation Detection Aides The Delineation Of Epileptogenic Regions During Intra-Operative Electrocorticography.. This deposit contains 17 participant(s); 325 iEEG recording(s); task(s): intraop. Source record: https://zenodo.org/records/1242647.\nNEMAR BIDS release of Zenodo record 10.5281/zenodo.1242647. The record is openly released under CC-BY-4.0.\n## THESE ARE HFO-CENTRED CLIPS, NOT CONTINUOUS RECORDINGS\nThe upstream Zenodo release contains only short single-channel clips (median about 0.6 s; 2000 Hz) cut around automatically detected\nhigh-frequency oscillations (ripples and fast ripples), plus detection tables and MATLAB analysis code. This NEMAR BIDS\nrevision distributes only the converted float32 BrainVision iEEG clips and per-clip event tables (`upstream source (10.5281/zenodo.1242647, not bundled here) and `upstream source (10.5281/zenodo.1242647, not bundled here)\nare not bundled). The intra-operative block recordings the clips were cut from (blocks of 111-600 s) are NOT in the\nupstream release and are NOT in this dataset. Each run\nhere is one bipolar channel of one block: that channel's clips concatenated one after another, so every run is\ndiscontinuous at every clip boundary (`RecordingType` = epoched); clips of one channel can overlap in time in the block (for\nexample a ripple clip and a fast-ripple clip of the same event), and the gaps between clips are not recorded anywhere. Do\nnot analyse a run as a continuous signal, and do not compute rates, background statistics or connectivity from it.\n## Citation and contact\nShennan Weiss. \"Visually Validated Semi-Automatic High-Frequency Oscillation Detection Aides The Delineation Of Epileptogenic Regions During Intra-Operative Electrocorticography.\". https://zenodo.org/records/1242647. This deposit is a preserving BIDS structure BIDS conversion of that release.\n## Source and licence\n- Zenodo: Shennan Weiss (Thomas Jefferson University), \"Visually validated semi-automatic high-frequency oscillation\n  detection aides the delineation of epileptogenic regions during intra-operative electrocorticography.\" (2018),\n  doi:10.5281/zenodo.1242647. Record text: \"Processed data necessary and sufficient to reproduce manuscript findings.\"\n- Licence stated by the record: \"Creative Commons Attribution 4.0 International\" (CC-BY-4.0).\n- Paper: Weiss SA et al., Clinical Neurophysiology 2018, doi:10.1016/j.clinph.2018.06.030.\n## Contents\n- 17 patients (`sub-MSEL<number>` = release `MSEL_<number>_OR`), 25 distinct clip sets (patient x block),\n  325 runs (one per block and bipolar channel with at least one clip), 13605 clips, 2.3702 h of clip signal in\n  total (sum of clip durations). The clips cover 0.8399 h of block time (union of clip windows over all channels);\n  the released blocks lasted 2.800 h in total, but only the clips are available.\n- File names: `sub-<pt>_task-intraop_acq-<channel>_run-<block>_ieeg`; `<channel>` = release bipolar channel label without\n  the underscore; `<block>` = release `file_block`. Where the dsp_ and meta_dsp_ copies of one block hold DIFFERENT clip sets\n  (MSEL_00792 block 2, MSEL_00962 block 1), both are written, with `dsp` or `meta` appended to the acq label. Identical copies\n  (20 files) were deduplicated and written once during conversion.\n- Values and precision: distributed signals are IEEE **float32** BrainVision files. Each written value equals the float32\n  cast of the upstream float64 value (verified by read-back for every run). Because the upstream float64 values are not\n  exact float32 values and are not ADC-quantized, the distributed float32 runs differ from the upstream values by at most\n  5.96e-08 relative (standard float32 rounding).\n- Original float64 files and conversion/precision reports (not bundled): neither `upstream source (10.5281/zenodo.1242647, not bundled here) nor `upstream source (10.5281/zenodo.1242647, not bundled here) is present in\n  this revision. The original float64 `.mat` files, event detection tables (`cMSEL_*`, `ezTop_*`), SVM models,\n  resected/unresected CSV tables, and MATLAB analysis code are not bundled here and remain available from the pinned Zenodo\n  v1 source record (`https://zenodo.org/records/1242647`, `doi:10.5281/zenodo.1242647`, version 1). The internal conversion\n  and precision reports (`conversion_report.json`, `precision_report.json`) and conversion script (`dep1023d_conv.py`)\n  generated during packaging are not bundled in this release and are not separately published.\n- `events.tsv`: one row per clip: `ripple_clip` / `fast_ripple_clip`, release clip index, channel, the release\n  `*_clip_abs_t` (time of the first and last clip sample in the block, s) and the two `*_clip_event_t` values as released.\n- No electrode coordinates and no demographic data are in the release. `PowerLineFrequency` is not stated (`n/a`).\n## Review notes (Julien Gadonneix report, Oct 2026)\n- `meta_dsp_MSEL_01132_OR_bp_2.mat` is a content copy of `bp_3` (identical to `dsp_MSEL_01132_OR_bp_3.mat`); it was deduplicated\n  and written once, as block 3 (internal conversion report not bundled in this release). Block 2 of MSEL_01132 comes from\n  `dsp_MSEL_01132_OR_bp_2.mat` only.\n- **Count once:** for MSEL_00792 block 2 and MSEL_00962 block 1 both clip sets are written (`<channel>` and `<channel>meta`); they come\n  from the same block and their clips may overlap in time, so durations of the two versions must not be added.\n## Ethics\nMayo Clinic Institutional Review Board (retrospective study with informed consent waived; Weiss et al. 2018, Clinical Neurophysiology, doi:10.1016/j.clinph.2018.06.030).\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: Mayo Clinic Institutional Review Board (retrospective study with informed consent waived; Weiss et al. 2018, Clinical Neurophysiology, doi:10.1016/j.clinph.2018.06.030)..\n## At a glance\n- 17 participant(s); task(s): intraop (conversion is preserving BIDS structure; details in Conversion below).\n## Conversion\nConverted to BIDS iEEG (`DatasetType`: `derivative`) using Authors' HFO detection pipeline (release DSP_data_bp structs), dep1023d_conv.py preserving BIDS structure. Sidecar sampling frequency: 2000.0 Hz.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Shennan Weiss"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001473",
+  "associated_paper_doi": null,
+  "tasks": [
+    "intraop"
+  ],
+  "sessions": [],
+  "total_files": 325,
+  "size_bytes": 70078486,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 17,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Shennan Weiss",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:31:56.050799+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:51:35"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001473",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-intraop_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001473",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the Zenodo record doi:10.5281/zenodo.1242647 (Weiss S, 2018) and Weiss SA et al., 'Visually validated semi-automatic high-frequency oscillation detection aides the delineation of epileptogenic regions during intra-operative electrocorticography', Clinical Neurophysiology 2018, doi:10.1016/j.clinph.2018.06.030.",
+  "ethics_approvals": [
+    "Mayo Clinic Institutional Review Board (retrospective study with informed consent waived; Weiss et al. 2018, Clinical Neurophysiology, doi:10.1016/j.clinph.2018.06.030)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.1242647",
+    "https://doi.org/10.1016/j.clinph.2018.06.030"
+  ],
+  "generated_by": [
+    {
+      "Name": "Authors' HFO detection pipeline (release DSP_data_bp structs)",
+      "Description": "Single-channel clips around detected ripples and fast ripples, bipolar montage, 2000 Hz, as released."
+    },
+    {
+      "Name": "dep1023d_conv.py",
+      "Description": "Clips concatenated per (patient, block, channel) into BrainVision float32 runs (float32 cast of upstream float64 values). Original float64 MAT files are not bundled in this release (available from the pinned Zenodo v1 record doi:10.5281/zenodo.1242647); conversion scripts and conversion/precision reports are not bundled."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/1242647",
+      "DOI": "10.5281/zenodo.1242647",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "ba4fbef4876158f501159f1c2260a43a0a94740a8aba9de7dba547a0a1be69a3"
+}

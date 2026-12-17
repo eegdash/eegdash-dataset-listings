@@ -1,0 +1,149 @@
+{
+  "dataset_id": "nm001428",
+  "name": "Inner speech in motor cortex and implications for speech neuroprostheses",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001428-blue)](https://doi.org/10.82901/nemar.nm001428)\n# Inner speech in motor cortex and implications for speech neuroprostheses\n## Overview\nProcessed derivative intracortical electrophysiological (`ieeg`) BIDS conversion of binned spike-band power recordings (`30.303 Hz, 40 Hz, 50 Hz, 100 Hz`) from four human BrainGate2 clinical trial participants (`sub-T12`, `sub-T15`, `sub-T16`, `sub-T17`), converted from Dryad (`doi:10.5061/dryad.gf1vhhn1j`, version `2`, `CC0-1.0`) and Kunz et al. (2025, *Cell*, `doi:10.1016/j.cell.2025.06.015`; preprint `doi:10.1101/2024.10.04.616375`).\nUpstream Dryad `.mat` archives provide denoised, binned `spikePow` (`250 Hz` high-pass filtered spike-band power at `10 ms` / `100 Hz` or `20 ms` / `50 Hz`) and `binnedTX` threshold crossings rather than raw 30 kHz broadband voltages. Across all 69 `.mat` files (split by contiguous `blockNum` segments where present), this conversion packages **174 continuous BrainVision iEEG recordings** totaling **27.6143 header-measured hours** across 4 participants and 21 session dates.\n## Scope: Converted vs Omitted\n- **Converted**: All 69 neural `.mat` files across all 11 tasks (chittychittybangbang, conjunctiveCounting, interleavedVerbalBehaviors, isolatedVerbalBehaviors, sentenceData, seqRecallSpeech, seqRecallUninstructed3ElementArrow, seqRecallUninstructed3ElementLines, seqRecallUninstructedSingleArrow, seqRecallVerbalMemory, seqRecallVisualMemory), yielding 174 continuous `spikePow` BrainVision recordings (27.6143 h, 128, 256 Utah-array channels at 30.303 Hz, 40 Hz, 50 Hz, 100 Hz) with cortical array labels (`*_electrodes.tsv` `group`) and trial timing/cue `*_events.tsv`.\n- **Omitted**: Secondary `binnedTX` threshold crossings, redundant per-trial `sentenceFeatures` snippets, `__MACOSX` resource-fork files, and the single example stimulus image (`example_image_cue_right_up_right.png`); 0 audio or video files exist in this release.\n## Ethics\n> Data from four participants, referred to as T12, T15, T16, and T17, are reported in this study, all of whom gave informed consent and were enrolled in the BrainGate2 Neural Interface System pilot clinical trial (ClinicalTrials.gov Identifier: NCT00912041, registered June 3, 2009). Approval for this pilot clinical trial was granted under an Investigational Device Exemption (IDE) by the US Food and Drug Administration (Investigational Device Exemption #G090003), as well as the Institutional Review Boards of Stanford University (protocol #52060), University of California Davis, Emory University (protocol #STUDY00003070), and VA Providence Healthcare System (IRB-2011-009).\nSource: Kunz et al. (2025), *Cell*, `doi:10.1016/j.cell.2025.06.015` (`PMC`).\n## Limitations\n- Signals are binned `spikePow` (`units = n/a`) at `30.303 Hz, 40 Hz, 50 Hz, 100 Hz` (`10 ms` or `20 ms` bins depending on participant/session as stored in `binSize`). 3D stereotactic electrode coordinates are not provided (`x/y/z = n/a`), with array region names recorded in `*_electrodes.tsv`.\n## At a glance\n- 4 participants (`T12, T15, T16, T17`); 21 sessions; 174 continuous BrainVision iEEG recordings; 128, 256 channels at 30.303 Hz, 40 Hz, 50 Hz, 100 Hz; 27.6143 h total.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Erin Kunz",
+    "Benyamin Abramovich Krasa",
+    "Foram Kamdar",
+    "Donald Avansino",
+    "Nick Hahn",
+    "Seonghyun Yoon",
+    "Akansha Singh",
+    "Samuel Nason-Tomaszewski",
+    "Nicholas Card",
+    "Justin Jude",
+    "Brandon Jacques",
+    "Payton Bechefsky",
+    "Carrina Iacobacci",
+    "Leigh Hochberg",
+    "Daniel Rubin",
+    "Ziv Williams",
+    "David Brandman",
+    "Sergey Stavisky",
+    "Nicholas AuYong",
+    "Chethan Pandarinath",
+    "Shaul Druckmann",
+    "Jaimie Henderson",
+    "Francis Willett"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001428",
+  "associated_paper_doi": null,
+  "tasks": [
+    "chittychittybangbang",
+    "conjunctivecounting",
+    "interleavedverbalbehavio",
+    "isolatedverbalbehaviors",
+    "sentencedata",
+    "seqrecallspeech",
+    "seqrecalluninstructed3el",
+    "seqrecalluninstructedsin",
+    "seqrecallverbalmemory",
+    "seqrecallvisualmemory"
+  ],
+  "sessions": [
+    "20230516",
+    "20230815",
+    "20230919",
+    "20230928",
+    "20231012",
+    "20231128",
+    "20240303",
+    "20240304",
+    "20240407",
+    "20240408",
+    "20240411",
+    "20240429",
+    "20240614",
+    "20240717",
+    "20241206",
+    "20241209",
+    "20241215",
+    "20241217",
+    "20241218",
+    "20241219",
+    "20250105"
+  ],
+  "total_files": 174,
+  "size_bytes": 6800257180,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 4,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Francis Willett",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:31:50.704689+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:04:17"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001428",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001428",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original Dryad data release in SourceDatasets and the primary publication in ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Data from four participants, referred to as T12, T15, T16, and T17, are reported in this study, all of whom gave informed consent and were enrolled in the BrainGate2 Neural Interface System pilot clinical trial (ClinicalTrials.gov Identifier: NCT00912041, registered June 3, 2009). Approval for this pilot clinical trial was granted under an Investigational Device Exemption (IDE) by the US Food and Drug Administration (Investigational Device Exemption #G090003), as well as the Institutional Review Boards of Stanford University (protocol #52060), University of California Davis, Emory University (protocol #STUDY00003070), and VA Providence Healthcare System (IRB-2011-009)."
+  ],
+  "references_and_links": [
+    "https://datadryad.org/dataset/doi:10.5061/dryad.gf1vhhn1j",
+    "https://doi.org/10.1016/j.cell.2025.06.015",
+    "https://doi.org/10.1101/2024.10.04.616375"
+  ],
+  "generated_by": [
+    {
+      "Name": "Upstream Dryad Preprocessing",
+      "Description": "250 Hz high-pass filtering and binned spike-band power / threshold-crossing extraction"
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "BIDS-iEEG BrainVision conversion and NeuralReport QC"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.gf1vhhn1j",
+      "DOI": "10.5061/dryad.gf1vhhn1j",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "6f454fa548f414ceaa4368acc30c10eaf1d3db18e4e3caf96c3e936c9de45bcb"
+}

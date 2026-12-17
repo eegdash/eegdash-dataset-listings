@@ -1,0 +1,103 @@
+{
+  "dataset_id": "nm001483",
+  "name": "Data underlying the publication \"Detecting Fear of Heights Response to a Virtual Reality Environment Using Functional Near-Infrared Spectroscopy\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001483-blue)](https://doi.org/10.82901/nemar.nm001483)\n# Data underlying the publication \"Detecting Fear of Heights Response to a Virtual Reality Environment Using Functional Near-Infrared Spectroscopy\"\nNEMAR copy of a public fNIRS data release studying fear of heights in VR, converted to BIDS-NIRS.\n## Dataset type: derivative\n- dataset_description.json says DatasetType \"derivative\" because the release holds preprocessed/epoched trial segments (10 trials per participant, 5 ground, 5 height x 27 channels x 300 samples HbO/HbR, 30 s at 10 Hz), not raw continuous recordings.\n## Original description\nData underlying the publication \"Detecting Fear of Heights Response to a Virtual Reality Environment Using Functional Near-Infrared Spectroscopy\" - fNIRS data from 29 participants exposed to ground vs height VR conditions.\n## Citation and contact\nThammasan, Nattapong, Poel, Mannes. Data underlying the publication \"Detecting Fear of Heights Response to a Virtual Reality Environment Using Functional Near-Infrared Spectroscopy\". 4TU DOI 10.4121/17302865.v1, paper doi:10.3389/fcomp.2021.652550.\n## Source\n- Repository: 4TU, DOI 10.4121/17302865.v1, version 1\n- URL: https://data.4tu.nl/articles/_/17302865/1\n- Creators: Thammasan, Nattapong; Poel, Mannes\n- Licence: CC0-1.0\n## Licence and ethics status (2026-12-15)\n- Licence: CC0-1.0 (matching upstream).\n- Ethics: The study was approved by the Ethics Committee of the Faculty of Electrical Engineering, Mathematics and Computer Science, University of Twente (reference number: RP 2020-76).\n## At a glance\n- 29 participants; 289 SNIRF recordings; tasks ground vs height VR; sampling 10.0 Hz; device Artinis Brite 24; 54 NIRSCWBO/NIRSCWHBR channels per rec, epoched 30 s trials.\n## Contents of this copy\n- Recordings converted: 289 SNIRF recordings from 29 participants, 2.408 h total.\n- Tasks: ground and height VR conditions.\n- Channels: 54 per recording (27 HbO, 27 HbR) in uM units (channels.tsv units uM as in files).\n## Participants\n- participants.tsv lists 29 participants.\n## Conversion\n- Released derivative files (trial segments) converted unchanged to BIDS-NIRS SNIRF; no additional filtering.\n- Paper Section 2.4.1 describes original processing: channels with severe motion artifacts or without cardiac cycles excluded, TDDR motion correction, removal of channels with positive HbO/HbR correlation, 3rd-order Butterworth band-pass 0.01-0.1 Hz, then trials separated and baseline adjusted. Continuous recordings and 20-s rest not in release.\n## Ethics\nThe study was approved by the Ethics Committee of the Faculty of Electrical Engineering, Mathematics and Computer Science, University of Twente (reference number: RP 2020-76).\n## License\nCC0-1.0, see LICENSE file.\n## What was left out\n- Upstream record additional files: CSVs, METADATA.txt, README.txt, Optode.JPG were left out as they are not BIDS recordings; they remain available from 4TU.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Thammasan, Nattapong",
+    "Poel, Mannes"
+  ],
+  "funding": [
+    "Netherlands Organisation for Scientific Research, 400.17.602",
+    "European Regional Development Fund",
+    "Nederlandse Organisatie voor Wetenschappelijk Onderzoek"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001483",
+  "associated_paper_doi": null,
+  "tasks": [
+    "vrheights"
+  ],
+  "sessions": [],
+  "total_files": 289,
+  "size_bytes": 96429528,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 29,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Poel, Mannes",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:32:06.168115+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:22:18"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001483",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-vrheights_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001483",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.3389/fcomp.2021.652550).",
+  "ethics_approvals": [
+    "The study was approved by the Ethics Committee of the Faculty of Electrical Engineering, Mathematics and Computer Science, University of Twente (reference number: RP 2020-76)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.4121/17302865.v1",
+    "https://data.4tu.nl/articles/_/17302865/1",
+    "https://doi.org/10.3389/fcomp.2021.652550"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "Preprocessed/epoched as released by the depositor: this copy converts the released derivative files, not a raw recording. The release holds only trial segments: per participant 10 trials (5 ground, 5 height) x 27 channels x 300 samples of HbO and HbR (30 s at 10 Hz from stimulus onset). Paper section 2.4.1: channels with severe motion artifacts or without cardiac cycles were excluded, TDDR motion correction, removal of channels with a positive HbO/HbR correlation, 3rd-order Butterworth band-pass 0.01-0.1 Hz, then 'The filtered signals were separated into trials and adjusted with a baseline'. Whether the released rows are before or after these steps is not stated; the continuous recordings and the 20-s rest periods are not in the release."
+    },
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "e53d033c80",
+      "CodeURL": "https://github.com/nemarDatasets/fnirs-bids-converter",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://data.4tu.nl/articles/_/17302865/1",
+      "DOI": "10.4121/17302865.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "63377c21ceef73017cdae73f239db4af28103c67c9abce7aaf93a481596da6b2"
+}

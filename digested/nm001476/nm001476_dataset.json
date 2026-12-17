@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm001476",
+  "name": "LFPs and EEGs from patients with Parkinson\u2019s disease during neurofeedback training",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001476-blue)](https://doi.org/10.82901/nemar.nm001476)\n# LFPs and EEGs from patients with Parkinson\u2019s disease during neurofeedback training\n## What this dataset is\nBIDS (derivative) iEEG dataset: LFPs and EEGs from Parkinson's disease patients during STN beta neurofeedback (MRC BNDU) - DERIVATIVE. This deposit contains 12 participant(s); 87 iEEG recording(s); task(s): calibration, neurofeedback, pinch. Source record: https://data.mrc.ox.ac.uk/data-set/lfps-and-eegs-patients-parkinsons-disease-during-neurofeedback-training.\nNEMAR BIDS release of the MRC BNDU Data Sharing Platform (University of Oxford) record doi:10.60964/bndu-4jde-7j28 (https://data.mrc.ox.ac.uk/data-set/lfps-and-eegs-patients-parkinsons-disease-during-neurofeedback-training). The record is released under CC BY-SA 4.0 behind the platform's login and download form.\n## Citation and contact\nHe, S., Brown, P., Tan, H.. \"LFPs and EEGs from Parkinson's disease patients during STN beta neurofeedback (MRC BNDU) - DERIVATIVE\". https://data.mrc.ox.ac.uk/data-set/lfps-and-eegs-patients-parkinsons-disease-during-neurofeedback-training. This deposit is a BIDS-converted BIDS conversion of that release.\n## Source\n- He S, Brown P, Tan H. \"LFPs and EEGs from patients with Parkinson's disease during neurofeedback training\". University of\n  Oxford (MRC Brain Network Dynamics Unit), 2024. doi:10.60964/bndu-4jde-7j28 (https://data.mrc.ox.ac.uk/data-set/lfps-and-eegs-patients-parkinsons-disease-during-neurofeedback-training). Licence: CC BY-SA 4.0 (record page and download form).\n- Publication: He S, Everest-Phillips C, Clouter A, Brown P, Tan H. Subthalamic beta-targeted neurofeedback speeds up movement\n  initiation but increases tremor in Parkinsonian patients. eLife 2020;9:e60979. doi:10.7554/eLife.60979.\n## What the release contains (and why this is a DERIVATIVE dataset)\n12 patients with Parkinson's disease with externalised STN DBS leads (21 hemispheres, 8 of them recorded on two days).\nThe release has only the authors' processed, epoched signals: monopolar LFPs re-referenced to bipolar pairs of neighbouring\ncontacts, EEG and LFP band-pass filtered 0.5-100 Hz and band-stop filtered 49-50 Hz (zero-phase 8th-order Butterworth),\nforce low-pass 20 Hz, EMG and accelerometer high-pass 0.5 Hz, all at 2048 Hz (release Description.txt). There is no\ncontinuous recording of a whole session.\n## Layout\n- `sub-P<kk>` = release patient P<k>; `acq-stnleft|stnright` = release file suffix L/R (hemisphere/contralateral hand trained);\n  `run-1|2` = release day suffix 1/2 (absent when the hemisphere was recorded once). Runs per task: task-calibration: 29, task-neurofeedback: 29, task-pinch: 29.\n- `task-neurofeedback` (release `Trial`, 80 trials x 8 s, time zero = basketball movement onset), `task-pinch` (release `Pinch`,\n  80 trials x 6 s, time zero = go-cue), `task-calibration` (release `Cali`, the 30 s-plus rest calibration segment(s)).\n  Trials of one file are concatenated in release order into one run (RecordingType epoched); `events.tsv` has one row per\n  trial plus a row at the time-zero sample. The release does not say which trials are 'training' and which 'no training'\n  (40 each per file).\n- Channels as labelled in the release (EEG, bipolar STN LFP L01/L12/L23/R01/R12/R23, EMG, accelerometers, force FrcL/FrcR);\n  the release states no units, so `units` is `n/a`. No electrode coordinates are released (electrodes.tsv x, y, z = n/a).\n- Values: float32 (each value equals the float32 cast of the release float64 value, checked for every trial). The release\n  the full float64 precision. 9.84 h of epoched signal in total.\n## Ethics\nLocal ethics committees (University of Oxford / MRC Brain Network Dynamics Unit participating centers); written informed consent in accordance with the Declaration of Helsinki (He et al. 2020, eLife, doi:10.7554/eLife.60979, PMC7695453).\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-SA-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: Local ethics committees (University of Oxford / MRC Brain Network Dynamics Unit participating centers); written informed consent in accordance with the Declaration of Helsinki (He et al. 2020, eLife, doi:10.7554/eLife.60979, PMC7695453)..\n## At a glance\n- 12 participant(s); task(s): calibration, neurofeedback, pinch (conversion is BIDS-converted; details in Conversion below).\n## Source files not included in this release\nThe original upstream files that the BIDS conversion was made from (87 x .mat) are not part of this release; only the converted BIDS data are. The exact upstream source is cited in SourceDatasets and in the Source section above.\n## Conversion\nConverted to BIDS iEEG (`DatasetType`: `derivative`) using Authors' processing, kmrc1022_conv_mrc.py preserving the underlying signal values. Sidecar sampling frequency: 2048.0 Hz.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-SA-4.0",
+  "authors": [
+    "He, S.",
+    "Brown, P.",
+    "Tan, H."
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001476",
+  "associated_paper_doi": null,
+  "tasks": [
+    "calibration",
+    "neurofeedback",
+    "pinch"
+  ],
+  "sessions": [],
+  "total_files": 87,
+  "size_bytes": 7956417964,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 12,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Tan, H.",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:31:56.070020+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:22:53"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001476",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-calibration_events.json",
+      "task-neurofeedback_events.json",
+      "task-pinch_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001476",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite He S, Brown P, Tan H. LFPs and EEGs from patients with Parkinson's disease during neurofeedback training. University of Oxford, 2024. doi:10.60964/bndu-4jde-7j28; and He S et al. Subthalamic beta-targeted neurofeedback speeds up movement initiation but increases tremor in Parkinsonian patients. eLife 2020;9:e60979.",
+  "ethics_approvals": [
+    "Local ethics committees (University of Oxford / MRC Brain Network Dynamics Unit participating centers); written informed consent in accordance with the Declaration of Helsinki (He et al. 2020, eLife, doi:10.7554/eLife.60979, PMC7695453)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.60964/bndu-4jde-7j28",
+    "https://doi.org/10.7554/eLife.60979"
+  ],
+  "generated_by": [
+    {
+      "Name": "Authors' processing",
+      "Description": "Bipolar re-referencing; band-pass 0.5-100 Hz, band-stop 49-50 Hz (EEG/LFP); force low-pass 20 Hz; EMG/accelerometer high-pass 0.5 Hz; epoching into trials (release Description.txt)."
+    },
+    {
+      "Name": "kmrc1022_conv_mrc.py",
+      "Description": "Trials concatenated per file into BrainVision float32 runs; original .mat files kept in sourcedata/. Code in code/."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://data.mrc.ox.ac.uk/data-set/lfps-and-eegs-patients-parkinsons-disease-during-neurofeedback-training",
+      "DOI": "10.60964/bndu-4jde-7j28",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "cc6ef7f0a3ea53ca30eccdc87a07e02ebe9eb3a544e69f23f794a63408648fe0"
+}

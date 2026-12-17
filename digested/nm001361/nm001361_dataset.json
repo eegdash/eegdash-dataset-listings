@@ -1,0 +1,99 @@
+{
+  "dataset_id": "nm001361",
+  "name": "Jeong2020 \u2014 Multimodal EEG for 11 intuitive movement tasks (resampled 1000 Hz, part 4/5: sub16-sub20)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001361-blue)](https://doi.org/10.82901/nemar.nm001361)\n# Jeong2020 \u2014 Multimodal EEG for 11 intuitive movement tasks (resampled 1000 Hz, part 4/5: sub16-sub20)\n## What this dataset is\nBIDS (raw) EEG dataset: Jeong2020 \u2014 Multimodal EEG for 11 intuitive movement tasks (resampled 1000 Hz, part 4/5: sub16-sub20). This deposit contains 5 participant(s); 3 session label(s); 87 EEG recording(s); task(s): multigraspmi, multigrasprealmove, reachingmi, reachingrealmove, twistmi, twistrealmove. Source record: https://doi.org/10.5281/zenodo.19021430.\nPart 4 of 5: sub16, sub17, sub18, sub19, sub20. Repackaged EEG data from Jeong et al. (2020), originally hosted on GigaDB (DOI: 10.5524/100788). Raw BrainVision recordings resampled from 2500 Hz to 1000 Hz for practical download sizes. All channels preserved (EEG + EMG + EOG). 25 subjects total (split across 5 Zenodo records), 3 sessions each, 3 tasks (reaching, multigrasp, twist) x 2 conditions (MI, realMove) = up to 18 recordings per subject per session. 71 channels, 1000 Hz, BrainVision format (.vhdr/.vmrk/.eeg). Paper: Jeong, J. H. et al. (2020). Multimodal signal dataset for 11 intuitive movement tasks from single upper extremity during multiple recording sessions. GigaScience, 9(10), giaa098. DOI: 10.1093/gigascience/giaa098\nThis BIDS dataset contains 87 recordings (87 BrainVision) from 5 subject labels, 53.8 h of data in total (measured from the file headers).\n## Citation and contact\nJeong, Jeong-Hyun, Cho, Jeong-Hyun, Shim, Kyung-Hwan, Kwon, Byoung-Hee, Lee, Byeong-Hoo, Lee, Do-Yeun, Lee, Dae-Hyeok, Lee, Seong-Whan. \"Jeong2020 \u2014 Multimodal EEG for 11 intuitive movement tasks (resampled 1000 Hz, part 4/5: sub16-sub20)\". https://doi.org/10.5281/zenodo.19021430. This deposit is a signal-identical BIDS conversion of that release.\n## Source\nUpstream record: Jeong2020 \u2014 Multimodal EEG for 11 intuitive movement tasks (resampled 1000 Hz, part 4/5: sub16-sub20), https://doi.org/10.5281/zenodo.19021435 (CC-BY-4.0), retrieved 2026-12-07.\nAssociated publication: https://doi.org/10.1093/gigascience/giaa098\nParticipant count: the upstream record text mentions 25 participants (counts as the authors wrote them, possibly per group, experiment or analysis), while the upstream file and folder names carry 5 distinct subject labels. The labels are used as-is; no mapping of labels to participants was added or inferred.\n## What was converted\n- Every EEG/physiological recording in BrainVision format found in the upstream record, one BIDS recording per upstream file. Subject, session, task and run labels come from the upstream file and folder names.\n- BrainVision files (header, marker and data file) are copied apart from file renaming and the references between the three files (anonymisation edits, if any were made, are listed below); the markers are also listed in `events.tsv`.\n- Anonymisation edit in BrainVision marker files: the acquisition date/time field of the `New Segment` marker is set to `19000101000000000000` in 87 of the 87 .vmrk files (the NEMAR identifier sanitiser replaces the recording date); marker positions, types and descriptions are unchanged.\n## What was left out\nFiles of the upstream record that are not recordings are not part of this deposit: everything in the 5 upstream archive(s) other than the recording files. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars without altering the underlying signal values. Sidecar sampling frequency: 1000.0 Hz.\n## Licence and ethics status (2026-12-07)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: All the experimental protocols and environments were reviewed and approved by the Institutional Review Board (IRB) at Korea University (1040548-KU-IRB-17-181-A-2). Ethical Approval This study was reviewed and approved by the Institutional Review Board at Korea University (1040548-KU-IRB-17-181-A-2).\n## At a glance\n- 5 participant(s); 3 session(s); 87 EEG recording(s); task(s): multigraspmi, multigrasprealmove, reachingmi, reachingrealmove, twistmi, twistrealmove; device (sidecar): Brain Products; sampling 1000.0 Hz (conversion is signal-identical; details in Conversion above).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Jeong, Jeong-Hyun",
+    "Cho, Jeong-Hyun",
+    "Shim, Kyung-Hwan",
+    "Kwon, Byoung-Hee",
+    "Lee, Byeong-Hoo",
+    "Lee, Do-Yeun",
+    "Lee, Dae-Hyeok",
+    "Lee, Seong-Whan"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001361",
+  "associated_paper_doi": null,
+  "tasks": [
+    "multigraspmi",
+    "multigrasprealmove",
+    "reachingmi",
+    "reachingrealmove",
+    "twistmi",
+    "twistrealmove"
+  ],
+  "sessions": [
+    "1",
+    "2",
+    "3"
+  ],
+  "total_files": 87,
+  "size_bytes": 54968672261,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 5,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Lee, Seong-Whan",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:31:41.257067+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:45:40"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001361",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001361",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "All the experimental protocols and environments were reviewed and approved by the Institutional Review Board (IRB) at Korea University (1040548-KU-IRB-17-181-A-2). Ethical Approval This study was reviewed and approved by the Institutional Review Board at Korea University (1040548-KU-IRB-17-181-A-2)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1093/gigascience/giaa098",
+    "https://doi.org/10.5281/zenodo.19021430"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.19021435",
+      "URL": "https://doi.org/10.5281/zenodo.19021430"
+    }
+  ],
+  "ingestion_fingerprint": "bca51dcc2bd7ca982d3e9759fd998a3ad926c51717ff8571f509428726e8c77b"
+}

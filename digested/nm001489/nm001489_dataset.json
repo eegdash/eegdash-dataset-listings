@@ -1,0 +1,109 @@
+{
+  "dataset_id": "nm001489",
+  "name": "An fNIRS dataset for multimodal speech comprehension in normal hearing individuals and cochlear implant users",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001489-blue)](https://doi.org/10.82901/nemar.nm001489)\n# An fNIRS dataset for multimodal speech comprehension in normal hearing individuals and cochlear implant users\n[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1038%2Fs41597--025--05654--w-blue)](https://doi.org/10.1038/s41597-025-05654-w)\nNEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.\n## Original description (repository metadata, shortened)\nUnderstanding cortical processing in cochlear implant (CI) users is crucial for improving speech rehabilitation outcomes. Functional near-infrared spectroscopy (fNIRS) provides a non-invasive, implant-compatible method for assessing cortical activity during speech comprehension. This is a [...]\n## Citation and contact\nAndras Balint, Wilhelm Wimmer, Christian Rummel, Marco Caversaccio, Stefan Weder. \"An fNIRS dataset for multimodal speech comprehension in normal hearing individuals and cochlear implant users\". https://doi.org/10.5061/dryad.crjdfn3g9. This deposit is a BIDS conversion of that release.\n## Source\n- Repository: dryad (dryad:10.5061/dryad.crjdfn3g9)\n- Dataset DOI: https://doi.org/10.5061/dryad.crjdfn3g9\n- URL: https://doi.org/10.5061/dryad.crjdfn3g9\n- Creators (repository metadata): B\u00e1lint, Andr\u00e1s; Wimmer, Wilhelm; Rummel, Christian; Caversaccio, Marco; Weder, Stefan\n- Publication year: 2025\n- Licence stated by the source: CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/legalcode)\n- Associated paper: doi:10.1038/s41597-025-05654-w (An fNIRS dataset for Multimodal Speech Comprehension in Normal Hearing Individuals and Cochlear Implant Users) [paper link (confirmed, repo;reverse;title)]\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC0-1.0, matching the open licence stated by the source repository.\n- Ethics approvals recorded in dataset_description.json: received approval from the local ethics committee (KEK-Bern, BASED-ID 2020-02978).\n## At a glance\n- 72 participant(s); 72 SNIRF recording(s); task(s): full; device (sidecar): Shimadzu FOIRE-3000; sampling 14.2857 Hz (details in Conversion below).\n## Contents of this copy\n- Recordings converted: 72 of 72 selected (snirf files in the release); subjects: 72; total duration: 32.0 h.\n- fNIRS recording files found by the census, by format: {'snirf': 72}. Only the snirf files were converted.\n- Other files in the release, not converted (file type: count, from the census inventory): {'m': 1, 'ipynb': 1, 'xlsx': 1, '': 1, 'yml': 1, 'py': 1}. They stay available from the source repository.\n- Tasks (BIDS task labels): full.\n- Device (census): Shimadzu.\n- Wavelengths (census, nm): 780; 805; 830.\n## Participants\n- participants.tsv lists the 72 converted subjects. Columns sex, hand, PTA_dBHL, SRT_dBSNR, WRS, age_group come from the source participants.tsv or the recording file headers (72 subjects).\n- Paper text on participants (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"The dataset comprises 72 participants, including 46 CI users with varying levels of speech understanding and 26 NH controls.\"\n- Census value, population: CI users, normal-hearing controls (source: paper (gold)).\n## Conversion\n- SNIRF files were copied object by object (signals, time, probe, stimuli and auxiliary groups unchanged). Only /nirs/metaDataTags was rewritten: SubjectID set to the BIDS label, MeasurementDate reduced to year-month-01 (or set to unknown when the tag held no date), and tags outside a technical allow-list (units, manufacturer, model, software version, measurement time of day) dropped.\n- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.\n- 72 of 72 converted files open with mne.io.read_raw_snirf (MNE-Python).\n- Notes from the readers: ShortChannelCount moved to ShortChannelCountNote (no short_channel column); source coordsystem unit m differs from SNIRF LengthUnit mm; LengthUnit kept.\n## Optode positions\n- optodes.tsv and coordsystem.json are copied from the source BIDS sidecars (coordinate system and units as stated there). The probe positions inside the SNIRF files are in another frame and are left as released; use the BIDS sidecars for the positions.\n- Census position class: (b) 3D positions, subject/unstated frame.\n## Events\n- 4308 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.\n- For 72 runs the source BIDS events.tsv was copied as is (it is the curated event list).\n- Condition labels found by the census (in the release files; not necessarily in events.tsv): ANStim; AStim; AVStim; VStim; Question; RightAnswer; startorstop; WrongAnswer; NSAnswer.\n## Source data, conversion provenance and quality checks\n- **Quality checks**: All `72` SNIRF files open with `mne.io.read_raw_snirf` (`14.2857 Hz`, `117` channels across `39` source-detector pairs x `3` wavelengths `780/805/830 nm`). Automated QC output is stored under `derivatives/neuralreport/`.\n- Paper (not included as PDF: licence/availability): https://doi.org/10.1038/s41597-025-05654-w\n## Paper and verification\n- Data descriptor: Andr\u00e1s B\u00e1lint (first author) (2025). An fNIRS dataset for Multimodal Speech Comprehension in Normal Hearing Individuals and Cochlear Implant Users. Scientific Data. https://doi.org/10.1038/s41597-025-05654-w\n- Association with this dataset: confirmed (data statement: data descriptor; data on Dryad (ref 55) in BIDS; the Dryad record crjdfn3g9 carries the descriptor's title / deposit ReferencesAndLinks doi:10.5 [...]; N: 72 participants (46 CI users, 26 NH controls) / deposit 72 sub-* folders; task: multimodal (audio, visual, audiovisual) speech comprehension task, ten blocks / deposit TaskName full (72 recordings); device: Shimadzu FOIRE-3000, 16 sources, 16 detectors, 780/805/830 nm, 14 Hz, 3 short channels / deposit Shimadzu FOIRE-3000, 16 src, 16 det, 39 pairs, 780/805/ [...]; authors: Balint A., Wimmer W., Rummel C., Caversaccio M., Weder S. (Bern) / deposit same author list).\n- Data descriptor comparison summary below was verified directly against `doi:10.1038/s41597-025-05654-w` (`PMC12297453`) and the Dryad source files; standalone intermediate comparison files are not redistributed in this deposit.\n- No copy of the data descriptor in this deposit: the licence of the available copy (creativecommons.org/licenses/by-nc-nd/4.0/) does not allow redistribution; citation and short quotes only.\n- Agrees (8): device.make (Shimadzu); device.model (FOIRE-3000); device.wavelengths_nm (780, 805, 830); device.sampling_rate_hz (14); placement.n_sources (16); placement.n_detectors (16); placement.digitized (yes); participants.n (72).\n- Filled in from the data descriptor (1): EthicsApprovals = received approval from the local ethics committee (KEK-Bern, BASED-ID 2020-02978) in dataset_description.json (doi:10.1038/s41597-025-05654-w, Methods > Ethics statement, paragraph 10).\n- Stated by the data descriptor, not in the BIDS metadata of this deposit (summarized here, not written into data or participant files) (6): placement.holder (cap arranged to leave room for the CI transmitter behind the ear); placement.regions (temporal, visual (occipital), prefrontal); device.short_separation (yes); device.n_short (3); placement.digitizer (Structure Sensor Pro 3D scanner on an iPad Pro (positions labelled in MeshLab)); participants.population (patients: cochlear implant users, normal-hearing controls).\n- Disagrees (0): nothing.\n- Ethics (data descriptor): \"received approval from the local ethics committee (KEK-Bern, BASED-ID 2020-02978)\" (doi:10.1038/s41597-025-05654-w, Methods > Ethics statement, paragraph 10); consent: \"All participants provided written informed consent before their participation.\".\n## Overlap, identical recordings and missing values (checked 2026-11-28)\n- Missing values: 60 of the 72 recordings contain NaN, in whole channels (every sample of the channel is NaN); up to 21% of the values of a recording. NaN values are kept as NaN (not replaced by zero, not interpolated). They are in the released files: the conversion compared every output with its source file (equal).\n## Derivatives\n- `derivatives/neuralreport/`: Automated quality-control summary (`report.html` self-contained inline SVG, `summary.json`, `dataset_description.json`, `README.md`).\n- `derivatives/fnirs-montage/`: 3D `fsaverage` optode and channel coordinates mapped from digitized source landmark frames (`T2`) where available (`11` montages across `12` recordings; `60` recordings have no usable digitized optode positions).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Andras Balint",
+    "Wilhelm Wimmer",
+    "Christian Rummel",
+    "Marco Caversaccio",
+    "Stefan Weder"
+  ],
+  "funding": [
+    "Wonderland Foundation",
+    "Gottfried und Julia Bangerter-Rhyner Foundation",
+    "UniBern Research Foundation",
+    "Gottfried und Julia Bangerter-Rhyner-Stiftung",
+    "Wonderland Foundation, UniBern Research Foundation"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001489",
+  "associated_paper_doi": "10.1038/s41597-025-05654-w",
+  "tasks": [
+    "full"
+  ],
+  "sessions": [],
+  "total_files": 72,
+  "size_bytes": 1666799100,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 72,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "m": 35,
+      "f": 37
+    },
+    "handedness_distribution": {
+      "r": 61,
+      "a": 7,
+      "l": 4
+    }
+  },
+  "senior_author": "Stefan Weder",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:33:17.256042+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:52:56"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001489",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-full_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001489",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1038/s41597-025-05654-w).",
+  "ethics_approvals": [
+    "received approval from the local ethics committee (KEK-Bern, BASED-ID 2020-02978)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5061/dryad.crjdfn3g9",
+    "https://doi.org/10.1038/s41597-025-05654-w"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "6dba2e8e1e",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5061/dryad.crjdfn3g9",
+      "DOI": "10.5061/dryad.crjdfn3g9",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "121eb7e32fbd865f47a03446326b4e21803e13599b4dfb1aa00bdb1f638734fc"
+}

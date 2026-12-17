@@ -1,0 +1,91 @@
+{
+  "dataset_id": "nm001480",
+  "name": "Precise temporal dynamics of ripple events support order memory in human hippocampal-cortical circuits",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001480-blue)](https://doi.org/10.82901/nemar.nm001480)\n# Precise temporal dynamics of ripple events support order memory in human hippocampal-cortical circuits\n## What this dataset is\nBIDS (`raw`) iEEG dataset: *Precise temporal dynamics of ripple events support order memory in human hippocampal-cortical circuits* (Seger et al., 2025). This release contains 31 participants (`sub-229` through `sub-321`, matching upstream `subj_<N>`), 31 single-session iEEG runs (`task-ordermemory`), 439 total intracranial channels, and 26.10 hours (`93,942.452 s`) of 1000 Hz BrainVision recordings converted from Zenodo record https://zenodo.org/records/16414853 (`10.5281/zenodo.16414853`, concept DOI `10.5281/zenodo.16414852`).\nNeither `upstream source (10.5281/zenodo.16414853, not bundled here) nor `upstream source (10.5281/zenodo.16414853, not bundled here) directories are included in this BIDS repository; raw upstream per-electrode `.mat` archives remain at the cited Zenodo deposit.\n## Citation and contact\nSeger, Sarah (2025). *Precise temporal dynamics of ripple events support order memory in human hippocampal-cortical circuits*. Zenodo. https://doi.org/10.5281/zenodo.16414853. Associated paper: Seger et al. (2025), *PNAS* (https://pmc.ncbi.nlm.nih.gov/articles/PMC12595444/).\n## Source and licence\n- Upstream deposit: Sarah Seger, \"Precise temporal dynamics of ripple events support order memory in human hippocampal-cortical circuits\" (2025), `doi:10.5281/zenodo.16414853` (concept record `10.5281/zenodo.16414852`), licensed under Creative Commons Attribution 4.0 International (`CC-BY-4.0`).\n- Upstream structure: the Zenodo release provides one `.mat` file per implanted electrode (`subj_<ID>_...`), containing `EEG_SESSION` (continuous session-wide iEEG vector sampled at 1000 Hz) together with subject-level behavioral/task event tables (`encoding_itemLevel`, `encoding_listLevel`, `retrieval_listLevel`).\n## Contents and BIDS representation\n- **Participants and recordings**: 31 subjects (`sub-229`, `sub-231`, `sub-232`, `sub-235`, `sub-238`, `sub-248`, `sub-249`, `sub-255`, `sub-256`, `sub-260`, `sub-261`, `sub-263`, `sub-264`, `sub-266`, `sub-274`, `sub-275`, `sub-283`, `sub-284`, `sub-289`, `sub-292`, `sub-293`, `sub-295`, `sub-297`, `sub-301`, `sub-302`, `sub-310`, `sub-311`, `sub-312`, `sub-316`, `sub-320`, `sub-321`), 1 continuous BrainVision run (`*_task-ordermemory_ieeg.vhdr/.vmrk/.eeg`) per subject (31 runs, 439 total SEEG channels, 26.10 h total duration).\n- **Signal values**: IEEE `float32` BrainVision binary data (`IEEE_FLOAT_32`), where every sample equals the `float32` cast of the upstream `float64` `EEG_SESSION` vector across all channels. Because upstream `float64` values are not integer multiples of an ADC step and upstream metadata do not specify physical voltage scaling or reference montage, channel units and reference are recorded truthfully as `n/a` / `not stated in the release`.\n- **Electrodes**: Upstream files provide anatomical region labels (hippocampus, orbitofrontal cortex, posterior cingulate cortex) without stereotactic coordinates; `*_electrodes.tsv` records `x`, `y`, `z` as `n/a` alongside the upstream region metadata.\n## Kept events and cross-electrode timing verification\n- **Which events were kept**: All rows from all three upstream event structures present in the Zenodo `.mat` files were retained without filtering or dropping any trials across the 31 `sub-*/ieeg/*_task-ordermemory_events.tsv` files (`8,292` rows total):\n  - `encoding_item` (from upstream `encoding_itemLevel`): `6,910` rows across 31 subjects (individual word presentations during list encoding, with `list`, `item`, `serialpos`, `decode_serialpos`, `condition`, `start_offset`, `end_offset`).\n  - `encoding_list` (from upstream `encoding_listLevel`): `691` rows across 31 subjects (full encoding-list windows, with `list`, pipe-joined item `condition`, `num_correct`, `start_offset`, `end_offset`).\n  - `retrieval_list` (from upstream `retrieval_listLevel`): `691` rows across 31 subjects (full retrieval-list windows, with `list`, pipe-joined item `condition`, `num_correct`, `start_offset`, `end_offset`).\n- **Sample-to-second conversion and committed timing check**: Every committed row preserves the exact 1-based 1000 Hz MATLAB sample indices from `EEG_SESSION` in `start_offset` and `end_offset`, with BIDS timing computed as `onset = (start_offset - 1) / 1000` s and `duration = (end_offset - start_offset) / 1000` s. Across all `8,292` committed event rows in the 31 `*_events.tsv` tables, `|onset - (start_offset - 1) / 1000| = 0.0 s`, `|duration - (end_offset - start_offset) / 1000| = 0.0 s`, and every event window `[onset, onset + duration]` lies strictly inside `[0, RecordingDuration]` of its combined BrainVision run.\n- **Explanation of cross-electrode event comparison for seven subjects (`sub-229`, `sub-235`, `sub-289`, `sub-295`, `sub-297`, `sub-301`, `sub-320`)**: Within each subject, all per-electrode upstream `.mat` files share the exact same session length (`EEG_SESSION` sample count) and identical event timing (`start_offset` and `end_offset` match sample-for-sample across every electrode of the subject). In those seven subjects\u2014comprising `93` per-electrode source `.mat` files / channels (`sub-229`: 18, `sub-235`: 14, `sub-289`: 11, `sub-295`: 11, `sub-297`: 21, `sub-301`: 14, `sub-320`: 4) and `312` events each (`260` `encoding_item`, `26` `encoding_list`, `26` `retrieval_list`)\u2014certain `encoding_item` rows contain missing `decode_serialpos` entries stored as MATLAB `NaN` upstream (serialized as `n/a` in BIDS `*_events.tsv`). Naive floating-point equality across electrodes evaluates `NaN == NaN` as `False`, whereas `NaN`-aware representation comparison across all `93` electrode `.mat` files of those seven subjects confirmed that the event tables (`start_offset`, `end_offset`, `list`, `item`, `serialpos`, `decode_serialpos`, `condition`, `numCorrect`) are 100% identical across every electrode of each subject. Accordingly, no electrode had differing event timing, and the shared subject-level event schedule is represented once in `sub-<ID>/ieeg/sub-<ID>_task-ordermemory_events.tsv`.\n## Ethics and licence\n- **Licence**: `CC-BY-4.0` (matching Creative Commons Attribution 4.0 International on Zenodo record `10.5281/zenodo.16414853`).\n- **Ethics approvals**: \"The study was approved by the UTSW Institutional Review Board, and all participants gave informed consent prior to their involvement.\" (Seger et al., 2025, *PNAS*, PMC12595444).\n## Conversion summary\nConverted to BIDS iEEG (`DatasetType`: `raw`) from Zenodo record `10.5281/zenodo.16414853` using `dep1023_conv.py` at 1000.0 Hz sampling frequency (`31` participants, `31` runs, `26.10` h). Upstream raw `.mat` files (`upstream source (10.5281/zenodo.16414853, not bundled here) and conversion scripts (`upstream source (10.5281/zenodo.16414853, not bundled here) are not bundled in this repository.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Seger, Sarah"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001480",
+  "associated_paper_doi": null,
+  "tasks": [
+    "ordermemory"
+  ],
+  "sessions": [],
+  "total_files": 31,
+  "size_bytes": 5201537931,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 31,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Seger, Sarah",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:32:00.125435+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:44:52"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001480",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-ordermemory_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001480",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the Zenodo record doi:10.5281/zenodo.16414853 (Seger S, 2025) and Seger et al., 'Precise temporal dynamics of ripple events support order memory in human hippocampal-cortical circuits'.",
+  "ethics_approvals": [
+    "The study was approved by the UTSW Institutional Review Board, and all participants gave informed consent prior to their involvement."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.16414853",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12595444/"
+  ],
+  "generated_by": [
+    {
+      "Name": "dep1023_conv.py",
+      "Description": "Per-electrode EEG_SESSION vectors (1000 Hz) from Zenodo record 10.5281/zenodo.16414853 combined per subject into BrainVision float32 iEEG runs with sample-aligned events, channels, and electrodes tables. Upstream raw MAT files and conversion scripts are not bundled in this BIDS release (neither sourcedata/ nor code/ is included)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/16414853",
+      "DOI": "10.5281/zenodo.16414853",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "b4ae5c3d1325bf491a25692b231bed4e3919ff3dacfc1caf628ccd9edea65526"
+}

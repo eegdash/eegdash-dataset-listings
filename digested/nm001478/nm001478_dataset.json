@@ -1,0 +1,100 @@
+{
+  "dataset_id": "nm001478",
+  "name": "Open access dataset integrating EEG and fNIRS during Stroop tasks",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001478-blue)](https://doi.org/10.82901/nemar.nm001478)\n# Open access dataset integrating EEG and fNIRS during Stroop tasks\nIn short: fNIRS and EEG during a Chinese colour-word matching Stroop task in healthy adults (Chen et al. 2023).\n[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1038%2Fs41597--023--02524--1-blue)](https://doi.org/10.1038/s41597-023-02524-1)\nNEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF; this deposit holds the fNIRS recordings only under CC0-1.0, while the full multimodal EEG/fNIRS source archive stays linked at Figshare). Please cite the original release.\n## Original description (repository metadata, shortened)\nThis dataset recorded 34-channel EEG and 20-channel fNIRS signals of the whole brain simultaneously in 21 healthy participants (9 females/12 males, aged 20-30 years) performing a Chinese colour-word match Stroop task. The high-quality EEG and fNIRS data complement each other in time and space [...]\n## Citation and contact\nChen, Zemeng, Gao, Chenyang, Li, Ting, Ji, Xiang, Liu, Shuyu, Xiao, Ming. \"Open access dataset integrating EEG and fNIRS during Stroop tasks\". https://springernature.figshare.com/articles/dataset/Open_access_dataset_integrating_EEG_and_fNIRS_during_Stroop_tasks/24032265. This deposit is a preserving BIDS structure BIDS conversion of that release.\n## Source\n- Repository: figshare (figshare_collection:6623431)\n- Dataset DOI: https://doi.org/10.6084/m9.figshare.c.6623431.v1\n- Data item DOI (the release file): https://doi.org/10.6084/m9.figshare.24032265.v1\n- URL: https://springernature.figshare.com/collections/Open_access_dataset_integrating_EEG_and_fNIRS_during_Stroop_tasks/6623431\n- Creators (repository metadata): Chen, Zemeng; Gao, Chenyang; Li, Ting; Ji, Xiang; Liu, Shuyu; Xiao, Ming\n- Publication year: 2023\n- Licence stated by the source: CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/), on the figshare data item https://doi.org/10.6084/m9.figshare.24032265.v1 that holds the release file (figshare API and DataCite rights of that DOI). DataCite lists the enclosing collection DOI 10.6084/m9.figshare.c.6623431.v1 with CC-BY-4.0 rights; the collection itself holds no files.\n- Associated paper: doi:10.1038/s41597-023-02524-1 (Open access dataset integrating EEG and fNIRS during Stroop tasks) [paper link (confirmed, repo;reverse;title)]\n## Licence and ethics status (2026-12-01)\n- Licence recorded for this deposit: CC0-1.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The study was approved by the Clinical Research Ethics Committee of the First Affiliated Hospital, College of Medicine, Zhejiang University (IIT20210036C-R1).\n## At a glance (verified file counts)\n- 21 participant(s), 0 session(s), 21 recording(s) (.snirf), 40 channels.\n## Contents of this copy\n- Recordings converted: 21 of 21 selected (table files in the release); subjects: 21; total duration: 1.869 h.\n- fNIRS recording files found by the census, by format: {}. Only the table files were converted.\n- Other files in the release, not converted (file type: count, from the census inventory): {'mat': 113, 'fdt': 42, 'set': 42, 'csv': 21, 'cnt': 21, 'tdms': 21, 'xls': 8, 'xlsx': 1}. They stay available from the source repository.\n- Tasks (BIDS task labels): stroop.\n- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWAMPLITUDE': 840}. channels.tsv units are n/a unless the SNIRF file states a dataUnit.\n## Participants\n- participants.tsv lists the 21 converted subjects. No per-subject demographic table was found in the release, so only participant_id is given.\n- Paper text on participants (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"A total of 21 healthy volunteers (9 females/12 males, aged 23.0 \u00b1 2.3 years ranging from 20 to 30 years.) were recruited from the Institution of Biomedical Engi\"\n- Paper text on age range (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"A total of 21 healthy volunteers (9 females/12 males, aged 23.0 \u00b1 2.3 years ranging from 20 to 30 years.) were recruited from the Institution of Biomedical Engi\"\n- Paper text on mean age (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"We introduce a dual-modality Stroop task dataset incorporating 34-channel EEG (sampling frequency is 1000 Hz) and 20-channel high temporal resolution fNIRS (sam\"\n- Paper text on sex split (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"We introduce a dual-modality Stroop task dataset incorporating 34-channel EEG (sampling frequency is 1000 Hz) and 20-channel high temporal resolution fNIRS (sam\"\n## Conversion\n- signal tables were written to SNIRF 1.1. Raw light-intensity columns became CW amplitude channels (SNIRF dataType 1, one channel per source-detector pair and wavelength); values are unchanged. The tables carry no probe pair list, so source/detector indices are the channel numbers of the export (S<k>_D<k>), not optode identities; no positions are stored (optodes n/a).\n- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.\n- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.\n- 21 of 21 converted files open with mne.io.read_raw_snirf (MNE-Python).\n- Notes from the readers: one array per channel and wavelength; source/detector indices are the release's channel numbers (Raw-mat 'Dataset Description.txt': \"The read-out yy matrix is a 1x44 cell array. The first two columns are empty. The third column is the marking signal ... odd-numbered columns represent the detection values on 785 nm, and the even-numbered columns represent the detection values on 850 nm of the twenty channels respectively\"; the release's blank TDMS recording states the order 'CH1-850, 785, CH2-850, 785 ...': 1-based column 4 = ch1 850 nm, 5 = ch1 785 nm ... 42 = ch20 850 nm, 43 = ch20 785 nm (0-based yy[3] .. yy[42])); time = sample index / 100 Hz (dataset paper Sci Data 2023 (PMC10497617): \"The sampling rate is 100 Hz\"; 23,992 samples = 240 s, description: \"The real experiment duration is longer than the full 199 s of the experiment\").\n## Optode positions\n- The converted recording files carry no optode positions. Probe layouts or positions kept in other files of the release (for example probeInfo.mat or layout files) are not converted; optodes.tsv lists the optodes with n/a coordinates. In the SNIRF probe the source and detector position arrays hold NaN (unknown); up to version 1.0.12 they held zeros, a placeholder and not measured positions.\n- Census position class: (e) none.\n## Events\n- 0 events over all runs.\n- The fNIRS files of this release carry no event markers.\n## Known gaps\n- events: yy{3} is an analog marking signal (values ~0.07, not codes); not yet turned into events.tsv.\n- four sources and sixteen detectors form the 20 channels, pairing only in the paper's Fig. 2: source/detector indices are the channel numbers 1-20.\n- signal unit not stated -> n/a; the same data as .tdms and pre-processed Hb .xls are not converted.\n## Source data, code and quality checks (version 1.0.1)\n## Paper and verification\n- Data descriptor: Zemeng Chen (first author) (2023). Open access dataset integrating EEG and fNIRS during Stroop tasks. Scientific Data. https://doi.org/10.1038/s41597-023-02524-1\n- Association with this dataset: confirmed (data statement: raw behavioural, EEG and fNIRS data at Figshare (ref 20: doi 10.6084/m9.figshare.c.6623431.v1) / deposit ReferencesAndLinks https://doi.org/10.6 [...]; N: 21 healthy volunteers / deposit 21 sub-* folders, 21 recordings; task: Chinese colour-word matching Stroop task / deposit TaskName stroop; device: lab-built CW NIRS system, 785/850 nm, 100 Hz, 4 sources, 16 detectors, 20 channels / deposit table export, 100 Hz, 785/850, 20 channels (source/detector [...]; authors: Chen Z, Gao C, Li T, Ji X, Liu S (Scientific Data) / deposit Authors: Li, Ting; Chen, Zemeng; Gao, Chenyang; Ji, Xiang; Liu, Shuyu).\n- Agrees (4): device.wavelengths_nm (785, 850); device.sampling_rate_hz (100); placement.n_channels (20); participants.n (21).\n- Filled in from the data descriptor (4): CapManufacturer = Neuroscan in *_nirs.json (21 files) (doi:10.1038/s41597-023-02524-1, page 3, paragraph 10); Manufacturer = self-developed (laboratory-built) system, Institute of Biomedical Engineering, CAMS & PUMC in *_nirs.json (21 files) (doi:10.1038/s41597-023-02524-1, page 3, paragraph 10); ManufacturersModelName = self-developed optical fibre fNIRS brain function imaging instrument in *_nirs.json (21 files) (doi:10.1038/s41597-023-02524-1, page 4, paragraph 17); EthicsApprovals = The study was approved by the Clinical Research Ethics Committee of the First Affiliated Hospital, College of Medicine, Zhejiang University (IIT20210036C-R1).\n- Disagrees (2): placement.n_sources: deposit 20, data descriptor 4; placement.n_detectors: deposit 20, data descriptor 16. The data were kept; see Known issues.\n- Ethics (data descriptor): \"The study was approved by the Clinical Research Ethics Committee of the First Affiliated Hospital, College of Medicine, Zhejiang University (IIT20210036C-R1).\n## Known issues\n- Paper/report check, placement.n_sources: the data descriptor states 4 (doi:10.1038/s41597-023-02524-1, page 3, paragraph 10); the deposited data show 20. The data were kept as released (raw data are the reference).\n- Paper/report check, placement.n_detectors: the data descriptor states 16 (doi:10.1038/s41597-023-02524-1, page 3, paragraph 10); the deposited data show 20. The data were kept as released (raw data are the reference).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Chen, Zemeng",
+    "Gao, Chenyang",
+    "Li, Ting",
+    "Ji, Xiang",
+    "Liu, Shuyu",
+    "Xiao, Ming"
+  ],
+  "funding": [
+    "National Natural Science Foundation of China, 81971660"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001478",
+  "associated_paper_doi": "10.1038/s41597-023-02524-1",
+  "tasks": [
+    "stroop"
+  ],
+  "sessions": [],
+  "total_files": 21,
+  "size_bytes": 223427135,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 21,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Xiao, Ming",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:31:58.098803+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:24:30"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001478",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001478",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1038/s41597-023-02524-1).",
+  "ethics_approvals": [
+    "The study was approved by the Clinical Research Ethics Committee of the First Affiliated Hospital, College of Medicine, Zhejiang University (IIT20210036C-R1)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.24032265.v1",
+    "https://doi.org/10.6084/m9.figshare.c.6623431.v1",
+    "https://springernature.figshare.com/collections/Open_access_dataset_integrating_EEG_and_fNIRS_during_Stroop_tasks/6623431",
+    "https://doi.org/10.1038/s41597-023-02524-1"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "e566979124",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://springernature.figshare.com/articles/dataset/Open_access_dataset_integrating_EEG_and_fNIRS_during_Stroop_tasks/24032265",
+      "DOI": "10.6084/m9.figshare.24032265.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "87d3178bdca430dd3badbf2099de8bdd8b0f30d09aebf7b015d6bbc147e9e1dc"
+}

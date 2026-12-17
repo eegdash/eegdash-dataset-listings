@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001191",
+  "name": "Replication Data for: An auditory brain-computer interface based on selective attention to multiple tone streams",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001191-blue)](https://doi.org/10.82901/nemar.nm001191)\n# Replication Data for: An auditory brain-computer interface based on selective attention to multiple tone streams\n## What this dataset is\nBIDS (raw) EEG dataset: Replication Data for: An auditory brain-computer interface based on selective attention to multiple tone streams. This deposit contains 11 participant(s); 66 EEG recording(s); task(s): high, low, mid. Source record: https://dataverse.harvard.edu/citation?persistentId=doi:10.7910/DVN/MQOVEY.\nAn auditory ERP (Event-Related Potentials) paradigm based on auditory stream segregation for 3-class BCI application was investigated by EEG measurements. This dataset contains 64ch EEG (electroencephalography) and 2ch EOG (electrooculography) recorded data.\nThis BIDS dataset contains 66 recordings (66 BrainVision) from 11 subject labels, 5.8 h of data in total (measured from the file headers).\n## Citation and contact\nKojima, Simon, Kanoh, Shin'ichiro. \"Replication Data for: An auditory brain-computer interface based on selective attention to multiple tone streams\". https://dataverse.harvard.edu/citation?persistentId=doi:10.7910/DVN/MQOVEY. This deposit is a BIDS-converted BIDS conversion of that release.\n## Source\nUpstream record: Replication Data for: An auditory brain-computer interface based on selective attention to multiple tone streams, https://doi.org/10.7910/DVN/MQOVEY (CC0-1.0), retrieved 2026-12-05.\nAssociated publication: https://doi.org/10.1371/journal.pone.0303565\nParticipant count: the upstream record's description states no participant count (its other files or its paper may); the 11 subject labels come from the upstream file and folder names, and no mapping of labels to participants was added or inferred.\n## What was converted\n- Every EEG/physiological recording in EDF, BDF, BrainVision or WFDB format found in the upstream record, one BIDS recording per upstream file. Subject, session, task and run labels come from the upstream file and folder names.\n- BrainVision files (header, marker and data file) are copied apart from file renaming and the references between the three files (anonymisation edits, if any were made, are listed below); the markers are also listed in `events.tsv`.\n## What was left out\nFiles of the upstream record that are not recordings are not part of this deposit: 8 .m file(s); 5 .py file(s); 1 .ced file(s); 1 .md file(s). See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars preserving the underlying signal values. Sidecar sampling frequency: 1000.0 Hz.\n## Licence and ethics status (2026-12-05)\n- Licence recorded for this deposit: CC0-1.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: This study protocol was approved by the Review Board on Bioengineering Research Ethics of Shibaura Institute of Technology and was conducted in accordance with the Declaration of Helsinki. (https://doi.org/10.1371/journal.pone.0303565).\n## At a glance\n- 11 participant(s); 66 EEG recording(s); task(s): high, low, mid; device (sidecar): Brain Products; sampling 1000.0 Hz (conversion is BIDS-converted; details in Conversion above).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Kojima, Simon",
+    "Kanoh, Shin'ichiro"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001191",
+  "associated_paper_doi": null,
+  "tasks": [
+    "high",
+    "low",
+    "mid"
+  ],
+  "sessions": [],
+  "total_files": 66,
+  "size_bytes": 2764127535,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 11,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Kanoh, Shin'ichiro",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:31:38.865338+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:48:43"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001191",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001191",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "This study protocol was approved by the Review Board on Bioengineering Research Ethics of Shibaura Institute of Technology and was conducted in accordance with the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0303565",
+    "https://dataverse.harvard.edu/citation?persistentId=doi:10.7910/DVN/MQOVEY"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.7910/DVN/MQOVEY",
+      "URL": "https://dataverse.harvard.edu/citation?persistentId=doi:10.7910/DVN/MQOVEY",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "a9f570a7dd2cc87d4a0e6f4f4db7cf5e609d63ff01c90f169ca6101cade0d437"
+}

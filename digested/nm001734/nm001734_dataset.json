@@ -1,0 +1,85 @@
+{
+  "dataset_id": "nm001734",
+  "name": "Dataset for the paper \"Non-linear relationships between auditory mismatch responses and the inharmonicity of complex sounds\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001734-blue)](https://doi.org/10.82901/nemar.nm001734)\n# Dataset for the paper \"Non-linear relationships between auditory mismatch responses and the inharmonicity of complex sounds\"\n## What this dataset is\nBIDS (raw) EEG dataset: Dataset for the paper \"Non-linear relationships between auditory mismatch responses and the inharmonicity of complex sounds\". This deposit contains 35 participant(s); 35 EEG recording(s); task(s): hm. Source record: https://zenodo.org/records/15341474.\nThis dataset contains raw, anonymised EEG data collected from 35 healthy participants that took part in an auditory roving oddball task. Data was collected with an active BioSemi EEG, using 64 scalp channels and 2 EOG channels. The sampling frequency is 2048 Hz. The particiapnts consented to sharing their data in an open repository.\nThis BIDS dataset contains 35 recordings (35 BDF) from 35 subject labels, 66.8 h of data in total (measured from the file headers).\n## Citation and contact\nBasi\u0144ski, Krzysztof. \"Dataset for the paper \"Non-linear relationships between auditory mismatch responses and the inharmonicity of complex sounds\"\". https://zenodo.org/records/15341474. This deposit is a converted from upstream recordings BIDS conversion of that release.\n## Source\nUpstream record: Dataset for the paper \"Non-linear relationships between auditory mismatch responses and the inharmonicity of complex sounds\", https://doi.org/10.5281/zenodo.15341474 (CC-BY-4.0), retrieved 2026-12-15.\nAssociated publication: https://doi.org/10.1038/s41598-026-41129-7\n## What was converted\n- Every EEG/physiological recording in EDF, BDF, BrainVision or WFDB format found in the upstream record, one BIDS recording per upstream file. Subject, session, task and run labels come from the upstream file and folder names.\n- EDF/BDF files are copied unmodified (no filtering, resampling or channel removal); only the header date, patient and recording fields were anonymised.\n## What was left out\nFiles of the upstream record that are not recordings are not part of this deposit: 1 .p file(s). See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars without altering the underlying signal values. Sidecar sampling frequency: 2048.0 Hz.\n## Licence and ethics status (2026-12-15)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The protocol for this study was approved by the Scientific Research Bioethics Committee of the Medical University of Gda\u0144sk (reference number KB/489/2024) and followed the Declaration of Helsinki.\n## At a glance\n- 35 participant(s); 35 EEG recording(s); task(s): hm; device (sidecar): Biosemi; sampling 2048.0 Hz (conversion is converted from upstream recordings; details in Conversion above).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Basi\u0144ski, Krzysztof"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001734",
+  "associated_paper_doi": null,
+  "tasks": [
+    "hm"
+  ],
+  "sessions": [],
+  "total_files": 35,
+  "size_bytes": 107813377907,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 35,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Basi\u0144ski, Krzysztof",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:33:29.036612+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:18:04"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001734",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001734",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The protocol for this study was approved by the Scientific Research Bioethics Committee of the Medical University of Gda\u0144sk (reference number KB/489/2024) and followed the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41598-026-41129-7",
+    "https://zenodo.org/records/15341474",
+    "https://doi.org/10.1101/2025.09.14.676123"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.15341474",
+      "URL": "https://zenodo.org/records/15341474",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "32ab8122fe5d8dbaf0d39558f811a2d4550e27df6e887067006deff5620ec1c1"
+}

@@ -1,0 +1,90 @@
+{
+  "dataset_id": "nm001372",
+  "name": "Enhancing classification of a large lower-limb motor imagery EEG dataset for BCI in knee pain patients",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001372-blue)](https://doi.org/10.82901/nemar.nm001372)\n# Enhancing classification of a large lower-limb motor imagery EEG dataset for BCI in knee pain patients\n## What this dataset is\nRaw scalp EEG (ZhenTec NT1 wireless system, 30 EEG and 2 EOG channels, 500 Hz) from 30 patients with knee pain performing left- and right-leg motor imagery in a brain-computer interface paradigm (`task-mi`), one continuous recording per session, up to five sessions per patient. This dataset holds the 118 raw session recordings of the source record; the record's preprocessed epochs, stimuli, code and questionnaire tables are not included. No filtering, re-referencing, resampling or epoching was applied in this conversion (see \"Notes on the upstream documentation\" for the filtering the source describes).\n## Source\n- Source title: Enhancing classification of a large lower-limb motor imagery EEG dataset for BCI in knee pain patients\n- Source record: Zuo, Chongwen (2025). Figshare, version 3, https://doi.org/10.6084/m9.figshare.28740260.v3 (published 2025-06-20; versions 1 and 2 were not used).\n- Licence of the source record: Creative Commons Attribution 4.0 International, as registered in the DataCite metadata of the version DOI (the Figshare API returns no licence field for this record). This dataset is distributed under the same licence (`CC-BY-4.0`). See the licence note below for a statement in the record's README.\n- Publication: Zuo, C., Yin, Y., Wang, H., Zheng, Z., Ma, X., Yang, Y., Wang, J., Wang, S., Huang, Z., & Ye, C. (2025). Enhancing classification of a large lower-limb motor imagery EEG dataset for BCI in knee pain patients. Scientific Data, 12, 1451. https://doi.org/10.1038/s41597-025-05767-2 . Its Data Records section and reference 44 cite this exact version (10.6084/m9.figshare.28740260.v3).\n## What was converted\n- 118 upstream files (`sub-XX_ses-YY_task-MI.mat`, listed by the record's README as raw EEG under `upstream source (10.6084/m9.figshare.28740260.v3, not bundled here) each holding one numeric matrix whose channel names, unit and sampling rate are stated in the upstream sidecar `Task-motor-imagery_channels.tsv`, were read and written as BrainVision files (`.vhdr/.vmrk/.eeg`, IEEE float32). The first and last 30,000 samples of every recording agree with the source to float32 precision (largest relative difference 3.3e-08). Subject, session and run labels come from the upstream file names; the task label `mi` is the upstream file names' task (`task-MI`).\n- Events: row 33 of the matrix (`EEG` in 113 files, `data` in 5), which the upstream README describes as \"Row 33: Event labels\"; `trial_type` is the integer code at the first sample of each non-zero run (35,400 events in total). The `value` column is an index assigned when the codes were read (1 to 5 for codes 2 to 6).\n- Channel names and order, unit (uV) and sampling rate (500 Hz) come from the upstream `Task-motor-imagery_channels.tsv` (same order as the upstream `ZhenTec-10-10-Cap32.locs`); HEOL and HEOR are typed EOG as in that sidecar.\n## What was left out\nOf the record's 335 files, 217 were not converted: the 30 preprocessed epoch files under `derivatives/` (`subXX_task-MI_eeg-extraction.mat`), the 150 per-session `*_events.tsv` files (see the event-code note below), the record-level sidecars (`Task-motor-imagery_channels.tsv`, `_eeg.json`, `_events.json`, `_coordsystem.json`, `dataset_description.json`, `participants.tsv`, `participants.json`, `README.md`) and electrode file (`ZhenTec-10-10-Cap32.locs`), 14 MATLAB scripts and one Python script, result tables and figures (3 `.xlsx`, 1 `.csv`, 3 `.png`), and the stimulus images and videos (4 images, 2 `.mp4`). They remain available in the source record. `participants.tsv` here lists the subject labels only.\n## Participants and sessions\n- Participants: 30. The publication states that the data were collected from 30 patients with knee joint pain (18 male, 12 female, aged 24 to 45 years); the record's session files carry 30 subject labels (`sub-01` to `sub-30`). No per-participant demographics are included.\n- Sessions: `ses-01` to `ses-05` as in the source file names. The publication describes five sessions per patient (150 in total); version 3 of the record holds 118 session files, all converted here (per subject label: five sessions for 18, four for 2, three for 2, two for 6 and one for 2). The record does not say why the other sessions are absent.\n- Recordings: 118 continuous recordings, 38.08 h in total, measured from the converted files (18 to 27 minutes each).\n## Notes on the upstream documentation\n- Filtering: the record's README lists the converted session files as raw EEG. The publication states that the raw EEG signals were band-pass filtered (0.5-80 Hz) and notch filtered (50 Hz) during acquisition at 500 Hz, and that the derivative files were made with a 2-45 Hz band-pass and 50 Hz notch filter (PreProcess.m). The upstream `Task-motor-imagery_eeg.json` lists software filters (2 Hz high-pass, 45 Hz low-pass, 50 Hz notch). No further filtering was applied here.\n- Event codes: `trial_type` keeps the integer codes (2, 3, 4, 5, 6) because the upstream descriptions disagree: the upstream README maps 2 and 3 to the start and end of left-leg motor imagery, 4 to rest, and 5 and 6 to the start and end of right-leg motor imagery, while the upstream `Task-motor-imagery_events.json` maps 2 and 3 to right-leg and 5 and 6 to left-leg motor imagery. The upstream per-session `*_events.tsv` files were not carried over.\n- Reference: the upstream `dataset_description.json` names A1, the upstream `Task-motor-imagery_eeg.json` names Cz, and the publication states that all electrodes were referenced to CPz (ground FPz). No reference is stated in this dataset's sidecars.\n- Licence: the record's README.md says the data are released under CC0; the licence registered for record version 3 (DataCite rights) is CC-BY-4.0, which is the licence used here.\n## Ethics\n`EthicsApprovals` quotes the publication (Methods, Subjects): \"This study and experiment were approved by the Ethics Committee of Air Force Medical Center (approval number: 2024-06-PJ01).\"\n## Citation\nPlease cite the source record (Zuo, 2025, \"Enhancing classification of a large lower-limb motor imagery EEG dataset for BCI in knee pain patients\", Figshare, https://doi.org/10.6084/m9.figshare.28740260.v3) and the publication (https://doi.org/10.1038/s41597-025-05767-2).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Chongwen Zuo"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001372",
+  "associated_paper_doi": null,
+  "tasks": [
+    "mi"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05"
+  ],
+  "total_files": 118,
+  "size_bytes": 8776871646,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Chongwen Zuo",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-17T08:31:43.373610+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-16 15:14:06"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001372",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001372",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the source record (Zuo, 2025, 'Enhancing classification of a large lower-limb motor imagery EEG dataset for BCI in knee pain patients', Figshare, doi:10.6084/m9.figshare.28740260.v3) and the publication Zuo et al. (2025), Scientific Data 12:1451, doi:10.1038/s41597-025-05767-2.",
+  "ethics_approvals": [
+    "This study and experiment were approved by the Ethics Committee of Air Force Medical Center (approval number: 2024-06-PJ01)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-025-05767-2",
+    "https://doi.org/10.6084/m9.figshare.28740260.v3"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.28740260.v3",
+      "URL": "https://figshare.com/articles/dataset/28740260/3",
+      "Version": "3"
+    }
+  ],
+  "ingestion_fingerprint": "e8d22d56bfc501091f7a07fbf73386a1b21ff3f6f6f1d36cc2ed2c9f1750c747"
+}
