@@ -1,0 +1,86 @@
+{
+  "dataset_id": "nm001704",
+  "name": "The encoding of stochastic regularities is facilitated by action-effect predictions",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001704-blue)](https://doi.org/10.82901/nemar.nm001704)\n# The encoding of stochastic regularities is facilitated by action-effect predictions\nRaw EEG data from a study investigating how action-effect predictions facilitate the encoding of stochastic regularities. 14 healthy adult participants performed a choice reaction-time task in which they produced tone sequences by button presses (SPEC and UNSPEC conditions).\n- **Source:** https://doi.org/10.5281/zenodo.4264854 (Version 1, Zenodo record 4264854, CC-BY-4.0)\n- **License:** CC-BY-4.0\n- **Subjects:** 14 (sub-01 to sub-14); 8 male; mean age 23.3 years; 16 BrainVision sets (sub-06 and sub-08 each have two runs run-01 and run-02 corresponding to upstream files s06, s06-1 etc)\n- **Modality:** EEG (BrainVision, 500 Hz, 32 channels, 24.5488 h)\n- **Task:** topdownstreg (SPEC specific action-effect mapping, UNSPEC unspecific)\n## Conversion\nAll 16 BrainVision recording sets from Zenodo were converted. Two PCA solution files PCA_active_14subj_Geomin2.ept and PCA_passive_14subj_Geomin2.ept (BESA .ept format, not BIDS-compatible) were quarantined and excluded. BrainVision .vhdr DataFile/MarkerFile references updated to BIDS-compliant filenames.\nsub-06 and sub-08 each have two runs corresponding to upstream filenames: e.g., sub-06 run-01 maps to 2021xxxx_137_...? Actually original filenames include s06 and s06-1 variants (see Zenodo listing). BIDS run labels preserve that original multiplicity without interpreting as partial vs main; both runs are included as recorded.\n## EEG parameters\n- Channels: 32 EEG/EOG (10/20)\n- Sampling: 500 Hz\n- Format: BrainVision binary\n- Recording durations: sum 24.5488 h (88376 s)\n## Task and events\nTask topdownstreg with SPEC/UNSPEC conditions. Trigger codes present in events.tsv across dataset: S 11, S 12, S 13, S 21, S 22, S 23, S 99, S111, S112, S113, S211, S212, S213, S254, S255 (15 distinct codes; S 14 not observed). No trigger code documentation found in Zenodo record description (checked) and paper methods excerpt not openly accessible beyond abstract via EuropePMC timeout. Codes are preserved raw; see task-topdownstreg_events.json Levels noting each code present and referencing paper doi:10.1038/s41598-021-86095-4 for mapping attempt.\n## Ethics\nThe Ethics Advisory Board of Leipzig University approved the study procedure, in agreement with the Declaration of Helsinki (code of approval: 2020.02.24_eb_41).\n## Authors\nKorka, Betina; Erich Schr\u00f6ger; Andreas Widmann (order from Zenodo record 4264854)\n## References\n- Source: https://doi.org/10.5281/zenodo.4264854\n- Paper: Korka et al. 2021 Sci Rep doi:10.1038/s41598-021-86095-4",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Korka, Betina",
+    "Erich Schr\u00f6ger",
+    "Andreas Widmann"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001704",
+  "associated_paper_doi": null,
+  "tasks": [
+    "topdownstreg"
+  ],
+  "sessions": [],
+  "total_files": 16,
+  "size_bytes": 2831258052,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 14,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Andreas Widmann",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-18T08:12:02.650166+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-18 03:53:22"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001704",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-topdownstreg_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001704",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The Ethics Advisory Board of Leipzig University approved the study procedure, in agreement with the Declaration of Helsinki (code of approval: 2020.02.24_eb_41)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41598-021-86095-4",
+    "https://doi.org/10.5281/zenodo.4264854"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.4264854",
+      "URL": "https://zenodo.org/records/4264854",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "c4d46162fbf05199b7a52c4c61785a8abaf7b9db89c41f43b3a31ec870e67082"
+}

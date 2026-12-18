@@ -1,0 +1,99 @@
+{
+  "dataset_id": "nm001211",
+  "name": "Distributional learning in adults and infants",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001211-blue)](https://doi.org/10.82901/nemar.nm001211)\nAdult EEG subset only; no infant recordings.\n# Distributional learning in adults and infants\n## What this dataset is\nBIDS derivative EEG dataset: Distributional learning in adults and infants. This deposit contains 39 participant(s); 39 EEG recording(s); task(s): voweldiscrimination. Source record: https://figshare.com/articles/dataset/Distributional_learning_in_adults_and_infants/1157804/5.\nThe pinned source provides adult EEG during a discrimination test after distributional vowel training. The mismatch response (MMR) was measured in an oddball paradigm. The source states that Biosemi ActiveTwo recordings were downsampled from 8 kHz to 512 Hz with Biosemi Decimator 86 before deposit; this is therefore a derivative dataset. Infant recordings belong to a separate source deposit and are not included here.\nThis BIDS dataset contains 39 recordings (39 BDF) from 39 subject labels, 11.0 h of data in total (measured from the file headers).\n## Citation and contact\nKarin Wanrooij, Paul Boersma, Titia van Zuijen. \"Distributional learning in adults and infants\". https://figshare.com/articles/dataset/Distributional_learning_in_adults_and_infants/1157804/5. This deposit packages that release into BIDS format.\n## Source\nUpstream record: Distributional learning in adults and infants, https://doi.org/10.6084/m9.figshare.1157804.v5 (version 5, CC-BY-4.0), retrieved 2026-12-06.\nAssociated publication: https://doi.org/10.1371/journal.pone.0109806\nParticipant count: the pinned source description states that the 39 EEG files are adult recordings, one per participant. The conversion contains 39 subject labels and 39 recordings.\n## What was converted\n- Every EEG/physiological recording in BDF format found in the upstream record, one BIDS recording per upstream file. Subject (and, where present, session and run) labels come from the upstream file and folder names; the task label is explained below.\n- EDF/BDF files are copied unmodified (no filtering, resampling or channel removal); only the header date, patient and recording fields were anonymised.\n- The task label `voweldiscrimination` describes the source protocol: a discrimination test after distributional vowel training, with an oddball mismatch-response measurement. It does not assert a P300 task or component.\n## What was left out\nFiles of the upstream record that are not recordings are not part of this deposit: 1 .csv file(s); 1 .pdf file(s); 1 .txt file(s); 1 .xlsx file(s). See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `derivative`) with BIDS sidecars with upstream-downsampled recordings packaged into BIDS. Sidecar sampling frequency: 512.0 Hz.\n## Licence and ethics status (2026-12-06)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The Ethical Committee of the Faculty of Social and Behavioral Sciences at the University of Amsterdam approved the study protocol.\n## At a glance\n- 39 participant(s); 39 EEG recording(s); task(s): voweldiscrimination; device (sidecar): Biosemi; sampling 512.0 Hz (upstream-downsampled recordings packaged into BIDS; details in Conversion above).\n## Licence basis\nThe Figshare API record states no licence; the licence of this deposit (CC-BY-4.0) is taken from the DataCite rights of the record's DOI 10.6084/m9.figshare.1157804.v5.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Karin Wanrooij",
+    "Paul Boersma",
+    "Titia van Zuijen"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001211",
+  "associated_paper_doi": null,
+  "tasks": [
+    "voweldiscrimination"
+  ],
+  "sessions": [],
+  "total_files": 39,
+  "size_bytes": 4887109512,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 39,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Titia van Zuijen",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-18T08:11:43.023230+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-18 04:41:24"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001211",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001211",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The Ethical Committee of the Faculty of Social and Behavioral Sciences at the University of Amsterdam approved the study protocol."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0109806",
+    "https://figshare.com/articles/dataset/Distributional_learning_in_adults_and_infants/1157804/5",
+    "https://doi.org/10.1016/s0010-0277(98)00075-4",
+    "https://doi.org/10.21437/interspeech.2019-1674",
+    "https://doi.org/10.31234/osf.io/6yhbe",
+    "https://doi.org/10.32657/10356/175760",
+    "https://doi.org/10.6084/m9.figshare.1157804",
+    "https://doi.org/10.7554/elife.28166.014"
+  ],
+  "generated_by": [
+    {
+      "Name": "Biosemi Decimator",
+      "Version": "86",
+      "Description": "The pinned Figshare v5 source states that acquired 8 kHz recordings were downsampled to 512 Hz before deposit."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.1157804.v5",
+      "URL": "https://figshare.com/articles/dataset/Distributional_learning_in_adults_and_infants/1157804/5",
+      "Version": "5"
+    }
+  ],
+  "ingestion_fingerprint": "7bd427a0547a670c369103b778f0d9271af4c5781e07dbe7e589f2bd45b85d39"
+}

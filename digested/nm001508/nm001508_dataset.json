@@ -1,0 +1,100 @@
+{
+  "dataset_id": "nm001508",
+  "name": "HUP Interictal iEEG Atlas",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001508-blue)](https://doi.org/10.82901/nemar.nm001508)\n# HUP Interictal iEEG Atlas\n## Overview\nNEMAR redistribution of Pennsieve Discover dataset 179, version 1 (\"HUP Interictal iEEG Atlas\", doi:10.26275/lzhy-ox20;\nPenn CNT, The University of Pennsylvania; published 2021-11). Release description (verbatim): \"A dataset containing\ninterictal intracranial EEG clips of patients with drug-resistant epilepsy.\" Release readme (verbatim): \"Dataset for\n'Normative intracranial EEG maps epileptogenic tissues in focal epilepsy' by Bernabei, Sinha, et al.\"\nPaper: Bernabei JM, Sinha N, Arnold TC, et al. Brain 2022;145(6):1949-1961, doi:10.1093/brain/awab480.\n**This is a processed-data (derivative) dataset.** The signals are the authors' 60-s wake clips, bipolar montage,\nfiltered 0.5-80 Hz and sampled at 200 Hz (release description, Supplementary Table 2 of the paper). No raw recordings\nare part of the release.\n## Contents\n- 60 patients (sub-P01 ... numbered by the release field patient_no), 3431 bipolar channels in total\n  (1853 depth/SEEG, 1578 subdural/ECoG by the release field depth_elecs), one 60-s wake clip per patient\n  (`sub-P<nn>/ieeg/sub-P<nn>_task-wake_ieeg.vhdr`), 60 min in total.\n- Channel names `B<nnnn>` are the 1-based column of `wake_clip` in the release file; the release gives no contact names.\n- `_channels.tsv`: type (SEEG/ECOG from depth_elecs), seizure-onset-zone flag (soz_ch), resected/ablated flag\n  (resected_ch), estimated spikes per 24 h (spike_24h; the authors defined the irritative zone as spike_24h > 24).\n- `_electrodes.tsv`: MNI-152 coordinates of each bipolar centroid as released (template variant not stated, so the\n  coordinate system is written as `Other`), plus an AAL3v1 label and a coarse region computed for NEMAR from these MNI\n  coordinates (atlas lookup, not part of the release; see electrodes.json).\n## Units\nThe release does not state the signal units (channels.tsv: n/a). Values are written as IEEE float32 (float32 cast of the\nupstream float64 values); the amplitude range is consistent with microvolts, and BrainVision readers apply their default\n(microvolts).\n## Changes made for NEMAR\nThis release contains the BrainVision IEEE **float32** conversion of the upstream Pennsieve v1 `.mat` matrix, split per\npatient (every written value equals the float32 cast of the upstream float64 value, verified across all channels). The\nfloat64 `.mat` data can obtain it directly from the pinned Pennsieve Discover v1 source record\n(`https://discover.pennsieve.io/datasets/179/version/1`, `doi:10.26275/lzhy-ox20`) under the source ODC-By-1.0 terms.\n## Patient overlap with other public datasets\nThe release identifies patients only by `patient_no` (1-60) and gives no HUP or IEEG.org identifiers, so patient-level\noverlap with other public Penn datasets cannot be determined from the release. Same centre (Hospital of the University of\nPennsylvania) and period, so overlap is likely with: OpenNeuro ds004100 / NEMAR on004100 (HUP iEEG epilepsy dataset,\n(Pennsieve 326, HUP064-HUP191). The clips here (one 60-s processed wake clip per patient with MNI centroids) are not part\nof those datasets as released.\n## Privacy\nNo names, hospital numbers or recording dates exist in the release; patients are numbered 1-60.\n## Ethics\nHuman recordings (60 HUP subjects, presurgical iEEG). Ethics approval (verbatim from Bernabei et al. Brain 2022 doi:10.1093/brain/awab480, PMC9630716, Patients and methods): \"All subjects consented to data collection and sharing, and we performed all research through protocols approved by the Institutional Review Board of the University of Pennsylvania.\"\n## Licence\nOpen Data Commons Attribution License v1.0 (`ODC-By-1.0`), matching the pinned Pennsieve Discover v1 record (Pennsieve licence field: \"Open Data Commons Attribution\"; see `LICENSE` and `dataset_description.json`). Reuse and adaptation are permitted under ODC-By-1.0 with attribution: cite the dataset DOI (`doi:10.26275/lzhy-ox20`) and the associated paper (`doi:10.1093/brain/awab480`).\n## Desikan labels and region_coarse fix (added 2026-10-08)\nEach `electrodes.tsv` has a new column `atlas_label_Desikan`: the Desikan-Killiany label at the release's MNI-152 centroid (FreeSurfer fsaverage aparc+aseg; nearest cortical parcel within 8 mm for white-matter voxels), a derived label computed for NEMAR, not part of the release. In `region_coarse`, 141 virtual electrodes whose AAL3v1 label is ParaHippocampal_L/R were changed from `hippocampus` to `mtl_ctx`; coordinates and `atlas_label_AAL3v1` are unchanged.\n## Citation and contact\nJohn Bernabei, Brian Litt. \"HUP Interictal iEEG Atlas\". https://discover.pennsieve.io/datasets/179/version/1. This deposit is a preserving BIDS structure BIDS conversion of that release.\n## Licence and ethics status (2026-12-16)\n- Licence recorded for this deposit: `ODC-By-1.0` (Open Data Commons Attribution License v1.0), matching the pinned Pennsieve Discover v1 source record (`https://discover.pennsieve.io/datasets/179/version/1`, `doi:10.26275/lzhy-ox20`) and `LICENSE`.\n- Ethics approvals recorded in dataset_description.json: All subjects consented to data collection and sharing, and we performed all research through protocols approved by the Institutional Review Board of the University of Pennsylvania.\n## At a glance\n- 60 participant(s); task(s): wake (conversion is preserving BIDS structure).",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "ODC-By-1.0",
+  "authors": [
+    "John Bernabei",
+    "Brian Litt"
+  ],
+  "funding": [
+    "Funders listed in the PubMed Central record of the article (PMC9630716): NIH 6T32NS091006, DP1NS122038; NINDS R56099348 (as listed), R01NS116504; Mirowski Family Foundation."
+  ],
+  "dataset_doi": "10.82901/nemar.nm001508",
+  "associated_paper_doi": null,
+  "tasks": [
+    "wake"
+  ],
+  "sessions": [],
+  "total_files": 60,
+  "size_bytes": 165472894,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 60,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Brian Litt",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-18T08:11:51.971641+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-18 03:56:26"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001508",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "channels.json",
+      "electrodes.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001508",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the dataset (Bernabei J, Litt B. HUP Interictal iEEG Atlas. Pennsieve Discover, doi:10.26275/lzhy-ox20) and Bernabei JM, Sinha N, Arnold TC, et al. Normative intracranial EEG maps epileptogenic tissues in focal epilepsy. Brain 2022;145(6):1949-1961, doi:10.1093/brain/awab480.",
+  "ethics_approvals": [
+    "All subjects consented to data collection and sharing, and we performed all research through protocols approved by the Institutional Review Board of the University of Pennsylvania."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.26275/lzhy-ox20",
+    "https://discover.pennsieve.io/datasets/179/version/1",
+    "https://doi.org/10.1093/brain/awab480"
+  ],
+  "generated_by": [
+    {
+      "Name": "Bernabei et al. 2022 atlas preprocessing (data authors)",
+      "Description": "Per the release description: 60-s wake clips at 200 Hz, bipolar montage, filtered 0.5-80 Hz; MNI-152 coordinates of each bipolar centroid; SOZ, resection and 24-h spike-rate labels per channel."
+    },
+    {
+      "Name": "NEMAR repackaging (harness/b3w13_convert_atlas.py)",
+      "Description": "Split per patient into BrainVision IEEE float32 files (values = float32 of the float64 release values), sidecars from the release fields, AAL3v1 lookup labels added to electrodes.tsv."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://discover.pennsieve.io/datasets/179/version/1",
+      "DOI": "10.26275/lzhy-ox20",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "30e3cc4a73b648e6cd5da236a2191739a1dcbbc953fa0e2fb0f24e2fb1904abe"
+}

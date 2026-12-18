@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm001463",
+  "name": "Comparison of Feature Vector Compositions to Enhance the Performance of NIRS-BCI-triggered Robotic Hand Orthosis for Post-stroke Motor Recovery",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001463-blue)](https://doi.org/10.82901/nemar.nm001463)\n# Comparison of Feature Vector Compositions to Enhance the Performance of NIRS-BCI-triggered Robotic Hand Orthosis for Post-stroke Motor Recovery\nNEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.\n## Dataset type: derivative\n- dataset_description.json says DatasetType \"derivative\" because the release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes, not measured light intensities. The values are those of the release, unchanged.\n- Processing not described by the source: neither the repository record nor the files of the release say how these values were produced from the measured intensities. Source format as read by the converter: signal tables.\n## Original description (repository metadata, shortened)\n[Motor execution data set for NIRS-BCI] Subjects: seven neurologically intact partipants. (all right-handed) Task: closing and opening a hand. Experimental design: 1. one resting period (60 s) + 15 repeated unit trials (50 s). 2. a unit trial: ready (5 s) + hand-closing (15 s) + hand-opening (30 [...]\n## Citation and contact\nJongseung Lee, Mukae, Nobutaka, Arata, Jumpei, Iihara, Koji, Hashizume, Makoto. \"Comparison of Feature Vector Compositions to Enhance the Performance of NIRS-BCI-triggered Robotic Hand Orthosis for Post-stroke Motor Recovery\". https://figshare.com/articles/dataset/Comparison_of_Feature_Vector_Compositions_to_Enhance_the_Performance_of_NIRS-BCI-triggered_Robotic_Hand_Orthosis_for_Post-stroke_Motor_Recovery/7251785. This deposit is a preserving BIDS structure BIDS conversion of that release.\n## Source\n- Repository: figshare (figshare:7251785, version 2)\n- Dataset DOI: https://doi.org/10.6084/m9.figshare.7251785.v2\n- URL: https://figshare.com/articles/dataset/Comparison_of_Feature_Vector_Compositions_to_Enhance_the_Performance_of_NIRS-BCI-triggered_Robotic_Hand_Orthosis_for_Post-stroke_Motor_Recovery/7251785/2\n- Source revision provenance: both the seven converted signal files (`h1_me.mat` through `h7_me.mat` inside `Data Set.zip`) and the accompanying documentation (`Data Description.pdf`, `Results.xlsx`) come from Figshare version 2 (`10.6084/m9.figshare.7251785.v2`), not version 1.\n- Creators (repository metadata): Jongseung Lee; Mukae, Nobutaka; Arata, Jumpei; Iihara, Koji; Hashizume, Makoto\n- Publication year: 2019\n- Licence stated by the source: CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/legalcode)\n- Associated paper: doi:10.3390/app9183845 (Comparison of Feature Vector Compositions to Enhance the Performance of NIRS-BCI-Triggered Robotic Hand Orthosis for Post-Stroke Motor Recovery) [repository metadata (openalex title match 1.00)]\n## Licence and ethics status (2026-12-01)\n- Licence recorded for this deposit: CC0-1.0 (matching the open licence declared by the source repository).\n- Ethics approvals recorded in dataset_description.json: approval by the institutional review boards and ethics committees of Kyushu University Hospital (IRB # 27035).\n## At a glance (verified file counts)\n- 7 participant(s), 0 session(s), 7 recording(s) (.snirf), 18 channels.\n## Contents of this copy\n- Recordings converted: 7 of 7 selected (table files in the release); subjects: 7; total duration: 1.575 h.\n- fNIRS recording files found by the census, by format: {'table': 7}. Only the table files were converted.\n- Other files in the release, not converted (file type: count, from the census inventory): {'mat': 1, 'pdf': 1, 'xlsx': 1}. They stay available from the source repository.\n- Tasks (BIDS task labels): motorexecution.\n- Device (census): Shimadzu.\n- Signal type (census): Hb concentration (table names/headers).\n- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWHBO': 63, 'NIRSCWHBR': 63}. channels.tsv units are n/a unless the SNIRF file states a dataUnit or the Data provenance section below gives the unit.\n## Participants\n- participants.tsv lists the 7 converted subjects. Only participant_id is given as a column; see the notes below for what the release states about the participants.\n- 'Data Description.pdf' (1. Subjects): seven neurologically intact participants (no history of neurological or psychiatric disorders), all male, all right-handed, age 29.9 \u00b1 5.0 years, no previous experience with a brain-computer interface system. No per-subject demographics are given.\n## Conversion\n- signal tables were written to SNIRF 1.1. Hemoglobin columns became processed channels (SNIRF dataType 99999 with dataTypeLabel HbO/HbR; BIDS types NIRSCWHBO/NIRSCWHBR); values are unchanged. The tables carry no probe pair list, so source/detector indices are the channel numbers of the export (S<k>_D<k>), not optode identities; no positions are stored (optodes n/a).\n- per-participant MATLAB file h<k>_me.mat ('Data Description.pdf'): \"9 x n - time courses of [HbO]s recorded by nine channels during an experimental session. 9 x n - time courses of [HbR]s. Tsec 1 x n - sampling times. - in seconds\"; \"NIRS system: Shimadzu LABNIRS system\", \"the sampling interval=120 ms (sampling rate=8.33 Hz)\"; nine channels \"formed by four pairs of emitting and detecting optodes ... positioned on C3\".\n- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.\n- Notes from the readers: events.tsv from the release file h_TaskOnTimes.mat (TaskOnTimes 1 x 15 = 65, 115, ..., 765 s; read by Job fb-l7e-insp1-0815), which 'Data Description.pdf' states applies to every participant; duration 15 s from the protocol 'closing the right hand for 15 s'; hemoglobin values are in mM.cm (concentration x path length) as released (from the documented export convention of the software, not the dataset (https://www.shimadzu.com/an/sites/shimadzu.com.an/files/pim/pim_document_file/brochures/22410/c297-e089.pdf (Shimadzu brochure C297-E089C, copy R6/facts/fu1/sou)); SNIRF dataUnit left out because SNIRF/MNE have no such unit; channels.tsv units states it; probe wavelengths [780.0, 805.0, 830.0] nm (hemoglobin-only source file) from stated by the associated paper (https://www.mdpi.com/2076-3417/9/18/3845 (Applied Sciences 9:3845, 2019, doi:10.3390/app9183845; text via Exa contents, MDPI blocks curl)); signal arrays without a probe layout: source/detector indices are the channel numbers; time from Tsec.\n## Data provenance\nAcquisition facts that the recording files do not state, with where each value comes from. Confidence: stated (the release), paper (associated paper), device-spec (manufacturer specification of the named model), software-convention (documented export convention of the software that wrote the files), derived-from-data (a test on the data).\n| Fact | Value | Source | Quote | Confidence |\n|---|---|---|---|---|\n| Device | Shimadzu LABNIRS | the release Description.pdf | NIRS system: Shimadzu LABNIRS system. - nine channels a. formed by four pairs of emitting and detecting optodes b. positioned on C3 (10-20 system) | stated |\n| Hemoglobin unit | mM*cm | https://www.shimadzu.com/an/sites/shimadzu.com.an/files/pim/pim_document_file/brochures/22410/c297-e089.pdf (Shimadzu brochure C297-E089C, copy R6/facts/fu1/... | Brochure p.4 \"the change in Hb (change in Hb concentration multiplied by the path length) is determined instead\"; p.13 axis \"Hb concentration fluctuations (mM cm)\"; Noah 2015: \"total-Hb) concentration changes as \u0394oxyHb, \u0394deoxyHb, and \u0394totalHb respectively in an arbitrary unit (\u03bcM cm) using the following equations: \u0394oxyHb = -1.4887 \u00d7 \u0394abs 780 + 0.5970 \u00d7 \u0394abs 805 + 1.4847 \u00d7 \u0394abs 830\" | software-convention |\n| Wavelengths (nm) | 780, 805, 830 | https://www.mdpi.com/2076-3417/9/18/3845 (Applied Sciences 9:3845, 2019, doi:10.3390/app9183845; text via Exa contents, MDPI blocks curl) | The LABNIRS system applies three wavelengths of near-infrared light (780 nm, 805 nm, and 830 nm) to measure hemoglobin concentrations. | paper |\n| Sampling frequency (Hz) | 8.33 | the release Description.pdf | the sampling interval=120 ms (sampling rate=8.33 Hz). | stated |\n| Path length | sd_distance_mm=30; dpf=None | https://www.mdpi.com/2076-3417/9/18/3845 (Applied Sciences 9:3845, 2019, doi:10.3390/app9183845; text via Exa contents, MDPI blocks curl) | The distance between an emitter and a detector was 30 mm, enabling a measurement depth ~20 mm from the scalp. | paper |\n- Flag: Hemoglobin unit not stated by the release or its paper; the value comes from the device specification, a software convention or a test on the data (see Confidence), not from the dataset.\n- Wavelengths (nm): Already set earlier as device-spec (l9 DONE 6559c7f); the paper now states it.\n## Optode positions\n- The converted recording files carry no optode positions. Probe layouts or positions kept in other files of the release (for example probeInfo.mat or layout files) are not converted; optodes.tsv lists the optodes with n/a coordinates.\n- Census position class: (e) none.\n## Events\n- 105 events over all runs, one events.tsv per run with events. For 7 runs the events come from release files other than the recording file or from the schedule the release states (see the notes below); the SNIRF stim groups are kept as in the source.\n## Known gaps\n- channel source/detector pairs only in the PDF figure: source/detector indices are the channel numbers 1-9.\n- probe wavelengths not stated in the release (Data Description.pdf, figshare description; the associated paper could not be checked); 780/805/830 nm are from the device specification, not the dataset (LABNIRS distributor table), metadata only for these haemoglobin files.\n- task onsets are the release's common schedule (h_TaskOnTimes.mat), not per-recording triggers.\n- Results.xlsx (classification results) not converted.\n## Quality checks and associated paper (version 1.0.2)\n- Conversion and quality-check scripts were run during ingestion and are not bundled inside this BIDS repository.\n- Ingestion QC summary: unit check FLAG (hbo: declared unit implies median SD 136 uM (outside 0.005-50.0 uM); magnitudes fit mM (scaling factor ~1e+1); declared unit implies median SD 198 uM (outside 0.005-50.0 uM); magnitudes fit uM (scaling factor ~1e+4); hbr: declared unit implies median SD 168 uM (outside 0.005-50.0 uM); magnitudes fit); channel layout CONSISTENT, 0 outlier recordings.\n- Paper (not included as PDF: licence/availability): https://doi.org/10.3390/app9183845\n## Paper and verification\n- Repository record: Jongseung Lee (first author) (2019). Comparison of Feature Vector Compositions to Enhance the Performance of NIRS-BCI-triggered Robotic Hand Orthosis for Post-stroke Motor Recovery. https://doi.org/10.6084/m9.figshare.7251785.v2\n- Association with this dataset: no-paper (data statement: figshare record 10.6084/m9.figshare.7251785.v2 with the attached 'Data Description.pdf'; the Applied Sciences 2019 paper (10.3390/app9183845) ha [...]; N: seven neurologically intact participants / deposit 7 sub-* folders, 7 recordings; task: hand closing/opening, 15 trials / deposit TaskName motorexecution; device: Shimadzu LABNIRS, 9 channels on C3, 8.33 Hz / deposit Shimadzu LABNIRS; 9 pairs; 8.333 Hz; authors: Lee J., Mukae N., Arata J., Iihara K., Hashizume M. / deposit same authors).\n- Checked against the upstream Figshare record and attached Data Description.pdf during ingestion.\n- Agrees (5): device.make (Shimadzu); device.model (LABNIRS); device.sampling_rate_hz (8.33); placement.n_channels (9); participants.n (7).\n- Filled in from the repository record (2): NIRSPlacementScheme = montage relative to the 10-20 system, with reference to C3 (see README) in *_nirs.json (7 files) (doi:10.6084/m9.figshare.7251785.v2, attached document Data Description.pdf > Data Description.pdf page 3, paragraph 12; rule: descriptive); EthicsApprovals = approval by the institutional review boards and ethics committees of Kyushu University Hospital (IRB # 27035) in dataset_description.json (doi:10.6084/m9.figshare.7251785.v2, attached document Data Description.pdf > Data Description.pdf page 2, paragraph 11).\n- Stated by the repository record, not in the BIDS metadata of this deposit (not written into per-participant BIDS rows) (4): participants.age_mean (29.9); participants.age_sd (5); participants.age_unit (years); participants.population (adults).\n- Disagrees (2): placement.n_sources: deposit 9, repository record 4; placement.n_detectors: deposit 9, repository record 4. The data were kept; see Known issues.\n- Ethics (repository record): \"approval by the institutional review boards and ethics committees of Kyushu University Hospital (IRB # 27035)\" (doi:10.6084/m9.figshare.7251785.v2, attached document Data Description.pdf > Data Description.pdf page 2, paragraph 11).\n## Known issues\n- Paper/report check, placement.n_sources: the repository record states 4 (doi:10.6084/m9.figshare.7251785.v2, attached document Data Description.pdf > Data Description.pdf page 3, paragraph 12); the deposited data show 9 (match note: four emitter-detector pairs). The data were kept as released (raw data are the reference).\n- Paper/report check, placement.n_detectors: the repository record states 4 (doi:10.6084/m9.figshare.7251785.v2, attached document Data Description.pdf > Data Description.pdf page 3, paragraph 12); the deposited data show 9. The data were kept as released (raw data are the reference).\n- Paper/report check, Name: the release's data description says \"Subjects - seven neurologically intact participants.\" (Data Description.pdf, page 2, attached to the figshare record), while the Name of this copy says stroke patients. The data and the Name are kept unchanged.\n## SNIRF container notes\n- Optode positions are stored as NaN in the SNIRF probe: the conversion kept only positions stored inside the original recording files, and these carried none (earlier versions of these files held zeros, which are not positions). Positions kept elsewhere in the original release (for example probe or layout files) may still be recovered.\n- All 7 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Jongseung Lee",
+    "Mukae, Nobutaka",
+    "Arata, Jumpei",
+    "Iihara, Koji",
+    "Hashizume, Makoto"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001463",
+  "associated_paper_doi": null,
+  "tasks": [
+    "motorexecution"
+  ],
+  "sessions": [],
+  "total_files": 7,
+  "size_bytes": 7877793,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 7,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Hashizume, Makoto",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-18T08:11:46.735813+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-18 03:55:28"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001463",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-motorexecution_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001463",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.3390/app9183845).",
+  "ethics_approvals": [
+    "approval by the institutional review boards and ethics committees of Kyushu University Hospital (IRB # 27035)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.7251785.v2",
+    "https://figshare.com/articles/dataset/Comparison_of_Feature_Vector_Compositions_to_Enhance_the_Performance_of_NIRS-BCI-triggered_Robotic_Hand_Orthosis_for_Post-stroke_Motor_Recovery/7251785",
+    "https://doi.org/10.3390/app9183845"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. Processing not described by the source: neither the repository record nor the files of the release say how these values were produced from the measured intensities. Source format as read by the converter: signal tables."
+    },
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "a592a70c51",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://figshare.com/articles/dataset/Comparison_of_Feature_Vector_Compositions_to_Enhance_the_Performance_of_NIRS-BCI-triggered_Robotic_Hand_Orthosis_for_Post-stroke_Motor_Recovery/7251785/2",
+      "DOI": "10.6084/m9.figshare.7251785.v2",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "ed1a1d5fd597dce7a4c004232a7045be627daa512af60244273697911f7b4f07"
+}

@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm001455",
+  "name": "Inter-brain coupling during language learning contributes to learning outcomes",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001455-blue)](https://doi.org/10.82901/nemar.nm001455)\n# Inter-brain coupling during language learning contributes to learning outcomes\n[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1093%2Fscan%2Fnsaf045-blue)](https://doi.org/10.1093/scan/nsaf045)\nNEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.\n## Original description (repository metadata, shortened)\nThis is supplementary data for a paper titled \"Inter-brain coupling during language learning contributes to learning outcomes\", by S. Shamay-Tsoory, A. Markovich, A. Markus, and T. Bitan\n## Citation and contact\nMarkus, Andrey. \"Inter-brain coupling during language learning contributes to learning outcomes\". https://doi.org/10.17632/wwxvt668hs.1 (Mendeley Data v1: https://data.mendeley.com/datasets/wwxvt668hs/1). This deposit is a preserving BIDS structure BIDS conversion of that release.\n## Source\n- Repository: mendeley (mendeley:wwxvt668hs)\n- Dataset DOI: https://doi.org/10.17632/wwxvt668hs.1 (Mendeley Data version 1, 2024-04-02T15:43:27Z)\n- URL: https://data.mendeley.com/datasets/wwxvt668hs/1\n- Creators (repository metadata): Markus, Andrey\n- Publication year: 2024\n- Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)\n- Associated paper: doi:10.1093/scan/nsaf045 (Interbrain coupling during language learning contributes to learning outcomes) [dataset config (reviewed)]\n## Licence and ethics status (2026-12-04)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the CC-BY-4.0 licence stated by Mendeley Data wwxvt668hs v1).\n- Ethics approvals recorded in dataset_description.json: Informed consent was obtained from each participant in accordance with the protocol approved by the University of Haifa\u2019s Institutional Review Board..\n## At a glance\n- 27 participant(s); 108 SNIRF recording(s); task(s): unknown; device (sidecar): Artinis Medical Systems Brite24; sampling 50.0 Hz (conversion is preserving BIDS structure; details in Conversion below).\n## Contents of this copy\n- Recordings converted: 108 of 108 selected (table files in the release); subjects: 27; total duration: 35.798 h.\n- fNIRS recording files found by the census, by format: {'table': 108}. Only the table files were converted.\n- Other files in the release, not converted (file type: count, from the census inventory): {'oxyproj': 108, 'm': 50, 'png': 9, 'xlsx': 7, 'csv': 6, 'html': 4, 'mat': 3, 'r': 2, 'asv': 1, 'gitattributes': 1, 'gitignore': 1, 'xsl': 1, 'yml': 1, 'dat': 1, 'cfg': 1}. They stay available from the source repository.\n- Not converted: behavioral csv, WTC data/code, R analysis scripts, Homer processing cfg.\n- Tasks (BIDS task labels): unknown.\n- Device (census): Artinis.\n- Signal type (census): raw (Artinis OxySoft .oxy).\n- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWAMPLITUDE': 5184}. channels.tsv units are n/a unless the SNIRF file states a dataUnit.\n## Participants\n- participants.tsv lists the 27 converted subjects. No per-subject demographic table was found in the release, so only participant_id is given.\n- Paper text on participants (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"Three female individuals were recruited from a similar demographic pool and age range as the participants to act as teachers in the study.\"\n- Paper text on age range (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"A total of 60 healthy female participants, aged 18\u201335 years, were recruited from among the University of Haifa students for the role of learners.\"\n- Paper text on mean age (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"Thirty participants (mean age = 25.06 years, s.d. = 4.07) were assigned to the Interaction group, and the remaining 30 (mean age = 23.93 years, s.d. = 2.97) to \"\n## Conversion\n- Source Artinis `.oxy5` recordings (written by `OxyFileConvert 3.3.29.2`) were converted to SNIRF 1.1 continuous-wave light-intensity channels (`SNIRF dataType = 1`, BIDS `NIRSCWAMPLITUDE`, 48 used receiver/laser pairs per recording; 21 auxiliary ADC channels not converted). Source/detector indices follow the `.oxy5` transmitter optode (`S1`\u2013`S10`) and receiver (`D1`\u2013`D8`) numbering; no 3D optode positions are stored (`optodes.tsv` coordinates are `n/a`). Header event marks became SNIRF stim groups.\n- **Stored signal values, units, and exact amplitude conversion:** The source `OxyFileConvert` `.oxy5` files store each optical sample `v` (float32) in Artinis's log-scaled encoding `v = log10(2^16 / counts)` (maximum observed across the release `4.81647 \u2248 log10(2^16)`, with exact `0.0` as the unmeasured/fill sentinel; the `OxyFileConvert` header omits the `<APD><BitSizeODOffset>` element). During conversion (`scripts/fnirs_bids/readers_artinis.py`, commit `a592a70c51`), the reader inverted this log10 encoding to linear 16-bit detector ADC counts using `counts = 10^(4.81648 - v)` (and mapped `v == 0.0` to `NaN`), where `4.81648 = log10(2^16)`. Thus, the `nirs/data1/dataTimeSeries` arrays in the SNIRF files store **linear detector ADC counts** (dimensionless / arbitrary intensity units; `channels.tsv` lists `units = n/a` because ADC counts have no SI unit and SNIRF `measurementList/dataUnit` is unset). Users who need the original `.oxy5` log-scaled values can invert the transform exactly via `v = 4.81648 - log10(counts)`.\n- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.\n- Beyond the exact `log10(2^16 / counts)` to linear ADC counts inversion described above, no filtering, resampling, cropping, baseline removal, or Beer\u2013Lambert / hemoglobin conversion was applied. The conversion was checked by re-reading every output SNIRF and comparing the converted samples, time vector, and channel list against the reader output (all equal), and by counting events independently in the source.\n- Notes from the readers: Artinis oxy5 (OxyFileConvert 3.3.29.2); raw light intensity per receiver/laser pair converted from `log10(2^16 / counts)` to linear detector ADC counts via `counts = 10^(4.81648 - value)` (header has no APD `BitSizeODOffset`; maximum source value `4.81647 \u2248 log10(2^16)`); wavelength = nominal of the laser group (measured per-laser values `[756.0, 757.0, 758.0, 760.0, 842.0, 843.0, 844.0, 845.0]` nm).\n## Data provenance\nAcquisition facts that the recording files do not state, with where each value comes from. Confidence: stated (the release), paper (associated paper), device-spec (manufacturer specification of the named model), software-convention (documented export convention of the software that wrote the files), derived-from-data (a test on the data).\n| Fact | Value | Source | Quote | Confidence |\n|---|---|---|---|---|\n| Wavelengths (nm) | 757.0, 844.0 | every .oxy5 header <Laser><Wavelength> (108 files x 20 lasers, read by scripts/fnirs_bids/readers_artinis.py (branch fnirs-facts-readers, commit b7bec7c); by... | Laser Wavelength values: [756.0, 757.0, 758.0, 760.0, 842.0, 843.0, 844.0, 845.0] | stated |\n| Sampling frequency (Hz) | 50.0 | every .oxy5 header <SampleRate> | SampleRate 50 | stated |\n| Device | Artinis Brite24 | https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12151009/fullTextXML (Methods > fNIRS acquisition) | The Brite24 system, Artinis Medical Systems (Elst, The Netherlands), was used | paper |\n| Channel kinds | raw CW light intensity (SNIRF dataType 1, NIRSCWAMPLITUDE), one channel per (... | scripts/fnirs_bids/readers_artinis.py (branch fnirs-facts-readers, commit b7bec7c); byte layout in a release file (.md) | OxyFileConvert oxy5: float32 per [rx][tx] = log10(2^16 / counts); reader returns counts = 10**(4.81648 - v) | stated |\n| Channel layout | uint32 counter + [8 rx][20 laser] float32 + 21 float32 ADC | a release file (.md) | 16780400 B = 23050 x 728 | stated |\n| Path length | sd_distance_mm=30; dpf=None | https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12151009/fullTextXML | with source-detector separation of 3 cm | paper |\n- Wavelengths (nm): nominal = median over all 2160 laser entries of the 108 files (757.0 / 843.5 -> 844), set as reader_kw nominal_wavelengths_nm so every file gets the same pair (per-file default would give {'[758.0, 844.0]': 54, '[757.0, 844.0]': 54}). The paper (PMC12151009) does not state wavelengths; https://artinis.com/brite (fetched 2026-11) lists no wavelengths in its text, so no device-spec value is used\n- Device: files written by {'OxyFileConvert 3.3.29.2': 108}; paper: \"The Oxysoft version 3.3.34.1 software ... was used for data collection\"\n- Channel kinds: channels per file {48: 108} (48 used pairs listed in header DatablockStructure); 21 ADC channels not converted\n- Path length: no DPF in the OxyFileConvert header\n## Optode positions\n- The converted recording files carry no optode positions. Probe layouts or positions kept in other files of the release (for example probeInfo.mat or layout files) are not converted; optodes.tsv lists the optodes with n/a coordinates.\n- Census position class: (e) none.\n## Events\n- 3 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.\n- header events: only 3 files carry a \"Brite event 0\" mark\n## Known gaps\n- meaning of folder suffix _1/_2 and file suffix _17/_34 not stated in the release (needs README/paper check).\n- wavelengths: nominal pair = median of the file laser tables (paper states none).\n## Source data, code and quality checks\n- Conversion scripts and quality-check summaries are hosted separately in the converter repository cited in `dataset_description.json` (`GeneratedBy[0].CodeURL`); no standalone processing script is bundled in this BIDS release.\n- Conversion QC summary: unit check OK; channel layout consistent across recordings, with 57 outlier recordings flagged in automated QC.\n## Paper and verification\n- Paper: Simone Shamay\u2010Tsoory (first author) (2025). Interbrain coupling during language learning contributes to learning outcomes. Social Cognitive and Affective Neuroscience. https://doi.org/10.1093/scan/nsaf045\n- Association with this dataset: confirmed (data statement: Mendeley Data record titled after the paper; deposit README: supplementary data for this paper / deposit ReferencesAndLinks doi:10.17632/wwxvt66 [...]; N: 60 learners recruited, 54 learner-teacher dyads with usable fNIRS, 3 teachers / deposit 27 sub-* folders, 108 recordings (release may hold a subset or dyad-l [...]; task: two-session teacher-learner training of novel words and plural inflections / deposit TaskName unknown; device: Artinis Brite24, 3 cm, 50 Hz, 24 channels / deposit Artinis, 50 Hz, 757/844, 10 src, 8 det, 24 pairs; authors: Shamay-Tsoory S., Markovich A., Markus A., Bitan T. (SCAN 2025) / deposit Authors: Markus, Andrey).\n- Checked against this deposit at commit c290883c4eed (paper-to-deposit verification against doi:10.1093/scan/nsaf045).\n- Agrees (3): device.make (Artinis); device.sampling_rate_hz (50); placement.n_channels (24).\n- Filled in from the paper (3): ManufacturersModelName = Brite24 in *_nirs.json (108 files) (doi:10.1093/scan/nsaf045, page 5, paragraph 36; note: one device worn by the teacher and one by the learner); NIRSPlacementScheme = montage based on the 10-20 system, over bilateral inferior frontal gyrus, bilateral dorsolateral prefrontal cortex, prem [...] in *_nirs.json (108 files) (doi:10.1093/scan/nsaf045, page 5, paragraph 36; rule: descriptive); EthicsApprovals = Informed consent was obtained from each participant in accordance with the protocol approved by the University of Haifa\u2019 [...] in dataset_description.json (doi:10.1093/scan/nsaf045, page 3, paragraph 19).\n- Stated by the paper, not in the BIDS metadata of this deposit (documented in MATCH.md, not written into data or participant files) (10): placement.sd_distance_mm (30); placement.holder (flexible probe unit / caps of differing sizes); placement.regions (bilateral inferior frontal gyrus, bilateral dorsolateral prefrontal cortex, prem [...]); placement.digitized (yes); placement.digitizer (Polhemus digitizer); participants.age_mean (interaction_group: 25.06; no_interaction_group: 23.93); participants.age_sd (interaction_group: 4.07; no_interaction_group: 2.97); participants.age_range (18, 35); participants.age_unit (years); participants.population (adults).\n- Disagrees (1): participants.n: deposit 27, paper learners_recruited: 60; dyads_with_usable_fnirs: 54; teachers: 3. The data were kept; see Known issues.\n- Ethics (paper): \"Informed consent was obtained from each participant in accordance with the protocol approved by the University of Haifa\u2019s Institutional Review Board.\" (doi:10.1093/scan/nsaf045, page 3, paragraph 19); consent: \"Informed consent was obtained from each participant in accordance with the protocol approved by the University of Haifa\u2019s Institutional Review Board.\".\n## Known issues\n- Paper/report check, participants.n: the paper states learners_recruited: 60; dyads_with_usable_fnirs: 54; teachers: 3 (doi:10.1093/scan/nsaf045, page 3 ; page 4, paragraph 18); the deposited data show 27. The data were kept as released (raw data are the reference).\n## SNIRF container notes\n- Optode positions are stored as NaN in the SNIRF probe: the conversion kept only positions stored inside the original recording files, and these carried none (earlier versions of these files held zeros, which are not positions). Positions kept elsewhere in the original release (for example probe or layout files) may still be recovered.\n- All 108 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.\n## Ethics\nInformed consent was obtained from each participant in accordance with the protocol approved by the University of Haifa\u2019s Institutional Review Board.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Markus, Andrey"
+  ],
+  "funding": [
+    "Research and Innovation Programme, 101020091 DLV-101020091",
+    "European Research Council",
+    "European Union"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001455",
+  "associated_paper_doi": "10.1093/scan/nsaf045",
+  "tasks": [
+    "unknown"
+  ],
+  "sessions": [],
+  "total_files": 108,
+  "size_bytes": 4711093332,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 27,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Markus, Andrey",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-18T08:11:46.718615+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-18 05:13:29"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001455",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-unknown_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001455",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1093/scan/nsaf045).",
+  "ethics_approvals": [
+    "Informed consent was obtained from each participant in accordance with the protocol approved by the University of Haifa\u2019s Institutional Review Board."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17632/wwxvt668hs.1",
+    "https://data.mendeley.com/datasets/wwxvt668hs/1",
+    "https://doi.org/10.1093/scan/nsaf045"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "a592a70c51",
+      "CodeURL": "https://github.com/nemarDatasets/nm000865/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://data.mendeley.com/datasets/wwxvt668hs/1",
+      "DOI": "10.17632/wwxvt668hs.1",
+      "Version": "Mendeley Data version 1 (2024-04-02T15:43:27Z)"
+    }
+  ],
+  "ingestion_fingerprint": "c5fc4fffff367cf81b87c7d821693cfba9affc2c0f859520dba8f027377ea3b8"
+}
