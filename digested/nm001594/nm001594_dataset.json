@@ -1,0 +1,90 @@
+{
+  "dataset_id": "nm001594",
+  "name": "Data and code for \"Cortical responses to balance perturbations persist without active postural control\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001594-blue)](https://doi.org/10.82901/nemar.nm001594)\n# Data and code for \"Cortical responses to balance perturbations persist without active postural control\"\nDerivative epoched scalp EEG from Experiment 1 of the balance-perturbation study, converted from the source's combined EEGLAB arrays to BrainVision binary_float32.\nSource release: https://dataverse.nl/dataset.xhtml?persistentId=doi:10.34894/JTBIBW&version=1.1\nSource DOI: https://doi.org/10.34894/JTBIBW, version 1.1.\nLicense: CC-BY-NC-4.0.\nScope: the 10 participant arrays in Experiment1/Combined/EEG_all.mat are included, comprising 80 epochs per participant and 800 epochs total. The source MakeFigure3.m labels these array entries S1 through S10. The deposited labels exp1s01 through exp1s10 identify only those Experiment 1 participants. Experiment 2 is excluded; no identities are inferred across experiments. Per-participant MATLAB tables, EMG, kinematics, kinetics, figures and upstream analysis code are omitted.\nAcquisition and deposited sampling rate: 2048 Hz. Each stored epoch contains 5120 samples, spanning -1 to 1.49951171875 seconds relative to the source epoch origin. Stored EEG channel counts range from 57 to 62, reflecting upstream channel removal from the original 64-channel acquisition. Channel names and order are copied from each EEGLAB chanlocs structure. Units are microvolts, consistent with the source MakeFigure2.m EEG plotting labels and EEGLAB representation. The source ref value 'common' is retained without inferring a more specific reference.\nThe associated paper describes upstream filtering, channel rejection, epoching, baseline correction and ICA cleaning. Conversion performs no further signal processing. Epochs are concatenated in stored order without padding for BrainVision storage; these are not uninterrupted continuous recordings. RecordingType is epoched, EpochLength is 2.5 seconds, and epoch boundaries are in events.tsv. Retained sample duration is 0.555555555556 hours (2000 seconds total); this is stored epoch duration, not original session duration.\ntask-balanceperturbations describes the source protocol, which includes active Balance Control and passive No-Control trials. Condition assignments are not inferred from epoch ordering. Numerical source markers are preserved. Native structures containing paths and other free text are not copied.\nRelated publication: https://doi.org/10.1113/JP290280\nEthics statement quoted from that publication: The experimental protocol conformed to the Declaration of Helsinki and was approved by the Medical Research Ethics Committee Erasmus Medical Centre (NL76700.078.21, 14\u201004\u20102021).\nAll retained values were checked for finiteness. Every export was read back to verify channel order, sample count, rate and numerical agreement; signal hashes were checked for duplicates.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-NC-4.0",
+  "authors": [
+    "Jansen, Daphne",
+    "Mensink, Lucas",
+    "Leeuwis, Matto",
+    "Forbes, Patrick"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001594",
+  "associated_paper_doi": null,
+  "tasks": [
+    "balanceperturbations"
+  ],
+  "sessions": [],
+  "total_files": 10,
+  "size_bytes": 989802061,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 10,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Forbes, Patrick",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:56:11.238131+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 06:14:34"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001594",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001594",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The experimental protocol conformed to the Declaration of Helsinki and was approved by the Medical Research Ethics Committee Erasmus Medical Centre (NL76700.078.21, 14\u201004\u20102021)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1113/JP290280"
+  ],
+  "generated_by": [
+    {
+      "Name": "Upstream EEGLAB preprocessing and epoching; BrainVision format conversion"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.34894/JTBIBW",
+      "URL": "https://dataverse.nl/dataset.xhtml?persistentId=doi:10.34894/JTBIBW&version=1.1",
+      "Version": "1.1"
+    }
+  ],
+  "ingestion_fingerprint": "59b3def11e2e2078663892d020bb5adb3f87b8b54e19b4e154e3d402ac22d71c"
+}

@@ -1,0 +1,469 @@
+{
+  "dataset_id": "nm001378",
+  "name": "Raw EEG from a simultaneous EEG and eye-tracking study of 31 elite athletes and 43 college students during alertness and concentration tasks (eye-tracking files not included)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001378-blue)](https://doi.org/10.82901/nemar.nm001378)\n# Raw EEG from a simultaneous EEG and eye-tracking study of 31 elite athletes and 43 college students during alertness and concentration tasks (eye-tracking files not included)\n## What this dataset is\nBIDS (raw) EEG dataset: Raw EEG from a simultaneous EEG and eye-tracking study of 31 elite athletes and 43 college students during alertness and concentration tasks (eye-tracking files not included). This deposit contains 74 participant(s); 148 EEG recording(s); task(s): ABT, CCT. Source record: https://doi.org/10.6084/m9.figshare.c.5740424.v1.\nThis dataset holds the raw scalp EEG of the figshare collection \"A simultaneous EEG and eye-tracking dataset in elite athletes during alertness and concentration tasks\": 148 continuous recordings (one Alertness Behavior Task and one Concentration Cognitive Task recording per participant) from 74 participants (31 athletes and 43 controls), 110.18 h in total, measured from the file headers. The upstream files are the raw recordings of the acquisition software (Curry 8); they were converted to BrainVision without filtering, resampling or re-referencing. The simultaneous eye-tracking recordings of the same collection are not part of this dataset.\n## Citation and contact\nYuguo Yu, Xinzhen Pei, Guiying Xu, Yunhui Zhou, Luna Tao, Xiaozhu Cui, Zhenyu Wang, Bingru Xu, An-Li Wang, Xi Zhao, Haijun Dong, Yan An, Yang Cao, Ruxue Li, Honglin Hu. \"A simultaneous EEG and eye-tracking dataset in elite athletes during alertness and concentration tasks\" (figshare collection). https://doi.org/10.6084/m9.figshare.c.5740424.v1. This deposit is a BIDS conversion of that release (recordings rewritten as BrainVision float32; see What was changed).\n## Source\n- Upstream title: A simultaneous EEG and eye-tracking dataset in elite athletes during alertness and concentration tasks\n- Upstream record: figshare collection, version 1, https://doi.org/10.6084/m9.figshare.c.5740424.v1 (published 2022-07-29).\n- Upstream authors (collection creators, in record order): Yuguo Yu; Xinzhen Pei; Guiying Xu; Yunhui Zhou; Luna Tao; Xiaozhu Cui; Zhenyu Wang; Bingru Xu; An-Li Wang; Xi Zhao; Haijun Dong; Yan An; Yang Cao; Ruxue Li; Honglin Hu.\n- Associated paper (linked by the collection record): Yu, Y. et al. A simultaneous electroencephalography and eye-tracking dataset in elite athletes during alertness and concentration tasks. Scientific Data (2022), https://doi.org/10.1038/s41597-022-01575-0.\n- Files converted: the Curry EEG files (`.cdt` data, `.cdt.dpa` or `.cdt.dpo` header, `.cdt.ceo` events) inside the 74 participant ZIP archives of the collection (one figshare article per participant, all version 1; their DOIs are listed in `SourceDatasets`).\n- Licence: each participant article is released under CC0 1.0 (figshare API and DataCite metadata of every article), and this dataset is distributed under CC0 1.0 (`License` in dataset_description.json). The DataCite entry of the collection record itself lists CC BY 4.0; please cite the collection and the paper.\n## Participants\n`participants.tsv` lists 74 labels, one per participant, matching the record (\"31 professional shooting, archery and modern pentathlon athletes (Sub3** and Sub5**) and 43 college students (Sub0** and Sub7**)\") and the paper (\"Seventy-four participants were recruited in total\"). `sub-NNN` is the upstream participant id `SubNNN` without the `Sub` prefix. The `group` column (athlete / control) is the prefix of the upstream archive name (`Athlete_SubNNN`, `Control_SubNNN`). No other per-participant values were added; the upstream demographics spreadsheet is not included.\n## Tasks (label -> condition, from the paper)\n- `task-ABT`: Alertness Behavior Task, 10 minutes, adapted from the Mackworth Clock Test (paper, Experiment 1). Upstream folder `Experiment1_ABT`.\n- `task-CCT`: Concentration Cognitive Task, 70-90 minutes, upstream folder `Experiment2_CCT`. Its five parts (resting states, baseline focus, interventions, concentration task done twice, resting states), which the paper calls sessions, are segments of one continuous recording; they are marked by the events, not by BIDS `ses-` labels.\nEach participant has one recording per task (ABT: 74 recordings, CCT: 74 recordings).\n## Recordings and channels\n- Acquisition (paper): Neuroscan SynAmps2 with Curry 8.0, 1000 Hz sampling rate, 24-bit A/D, 64-channel cap, reference electrode Cz, ground midway between Fz and Fpz. Sampling rate in this dataset: 1000 Hz (the rate stated in every Curry header; no resampling).\n- Channels per recording as stored in the Curry header (65 channels: 16 recordings; 67 channels: 131 recordings; 69 channels: 1 recordings): 64 EEG, HEO and VEO typed EOG (the paper: \"2 bipolar electrooculogram (EOG) channel\"), and the Curry `Trigger` channel typed TRIG; in 1 recordings a channel labelled `EKG` (typed ECG from its header label; the paper does not describe it), 1 recordings a channel labelled `EMG` (typed EMG from its header label; the paper does not describe it). MNE reads all non-EEG channels of these files as miscellaneous; only these types were changed, as stated here and in `channels.tsv`.\n- Units: the Curry headers give microvolts (DataUnit uV); the BrainVision files store IEEE float32 microvolts. Read back from the BrainVision files, the first and last 30 000 samples of every channel agree with the Curry source to float32 precision (largest relative difference 6.0e-08).\n- Header cross-check: for every recording, the sampling rate, sample count, channel count and channel labels read by MNE equal those in the Curry header text (header file versions {'800': 148}).\n## Events\nThe 103059 events stored in the Curry `.cdt.ceo` files are written to `events.tsv` (and the `.vmrk` markers) with their stored codes in `value` and `trial_type`. The `*_events.json` sidecars give the meaning of each code as the paper states it (Fig. 2: ABT; Table 2: CCT). Codes ['128', '130', '132', '134', '135', '136', '16', '24', '3', '38', '4', '5', '6', '7', '8', '800000', '800001'] are not described in the paper; they are listed as 'not documented upstream'. Codes not listed in the paper but stored with a text remark in the Curry event files: 700010 (remark 'Impedance Check'), in 24 recordings; their sidecar entry quotes the remark.\n## What was changed\n- Format: Curry 8 -> BrainVision (`.vhdr/.vmrk/.eeg`, float32) with MNE-Python 1.13.2 (`mne.io.read_raw_curry`, using curryreader 0.1.2) and mne-bids 0.20.\n- Removed from the headers: recording date and time, amplifier serial/configuration text, and the electrode coordinates stored by the acquisition software.\n- Signal values, channel order and labels, and event positions and codes are unchanged.\n## What was left out\n- The eye-tracking recordings (EyeLink `.edf` files, 148 in the participant archives): they are in SR Research's binary EDF format, which this conversion has no reader for, so they are not included. They remain available in the upstream collection.\n- The other articles of the collection (Participants Behavior Results; Codes; Participants Questionnaires Results; Participants Demographic Information): spreadsheets, questionnaire results, behavioural results and analysis code (with processed eye-tracking files); not included.\n- The native Curry files themselves; their contents are in the BrainVision files, sidecars and events files.\n## Ethics\n`EthicsApprovals` quotes the paper (Methods, Participants): \"The study protocol was approved by the Ethics Committee of the School of Life Sciences, Fudan University.\"\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars; signal values were carried over to float32 as described in What was changed. Sidecar sampling frequency: 1000.0 Hz.\n## Licence and ethics status (2026-12-09)\n- Licence recorded for this deposit: CC0-1.0 (the licence of every converted participant article; see Source).\n- Ethics approvals recorded in dataset_description.json: The study protocol was approved by the Ethics Committee of the School of Life Sciences, Fudan University.\n## At a glance\n- 74 participant(s); 148 EEG recording(s); task(s): ABT, CCT; device (sidecar): Neuroscan SynAmps2; sampling 1000.0 Hz (values carried over to float32; details in What was changed).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Yuguo Yu",
+    "Xinzhen Pei",
+    "Guiying Xu",
+    "Yunhui Zhou",
+    "Luna Tao",
+    "Xiaozhu Cui",
+    "Zhenyu Wang",
+    "Bingru Xu",
+    "An-Li Wang",
+    "Xi Zhao",
+    "Haijun Dong",
+    "Yan An",
+    "Yang Cao",
+    "Ruxue Li",
+    "Honglin Hu"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001378",
+  "associated_paper_doi": null,
+  "tasks": [
+    "ABT",
+    "CCT"
+  ],
+  "sessions": [],
+  "total_files": 148,
+  "size_bytes": 106008262376,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 74,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Honglin Hu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:54:50.693466+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 07:03:17"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001378",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001378",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the source collection (Yu et al., 2022, figshare, https://doi.org/10.6084/m9.figshare.c.5740424.v1) and its paper (https://doi.org/10.1038/s41597-022-01575-0).",
+  "ethics_approvals": [
+    "The study protocol was approved by the Ethics Committee of the School of Life Sciences, Fudan University."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-022-01575-0",
+    "https://doi.org/10.6084/m9.figshare.c.5740424.v1"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.c.5740424.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.c.5740424.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17135072.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17135072.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17135186.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17135186.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17135537.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17135537.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17135906.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17135906.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139446.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139446.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139455.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139455.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139464.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139464.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139467.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139467.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139491.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139491.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139494.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139494.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139497.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139497.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139500.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139500.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139503.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139503.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139506.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139506.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139509.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139509.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139512.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139512.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139632.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139632.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139635.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139635.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139638.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139638.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139641.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139641.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139644.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139644.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139647.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139647.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139650.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139650.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139662.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139662.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139665.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139665.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139668.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139668.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139671.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139671.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139674.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139674.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139677.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139677.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139680.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139680.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139683.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139683.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139749.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139749.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139752.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139752.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139755.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139755.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139758.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139758.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139761.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139761.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139764.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139764.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139767.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139767.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139770.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139770.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139773.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139773.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139779.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139779.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139782.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139782.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139785.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139785.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139788.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139788.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139794.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139794.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139797.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139797.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139800.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139800.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139803.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139803.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139806.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139806.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139809.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139809.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139812.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139812.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139818.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139818.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139821.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139821.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139824.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139824.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139827.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139827.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139830.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139830.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139833.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139833.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139839.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139839.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139842.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139842.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139845.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139845.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139848.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139848.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139851.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139851.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139854.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139854.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139860.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139860.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139863.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139863.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139866.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139866.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139869.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139869.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139872.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139872.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139878.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139878.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139881.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139881.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139884.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139884.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139887.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139887.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139890.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139890.v1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.17139896.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.17139896.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "5e2040455a0bfbf4d10e313cd49bf80d3764865647e8c94da31825ddbc63dda4"
+}

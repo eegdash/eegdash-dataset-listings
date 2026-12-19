@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm001700",
+  "name": "EmoKey Moments Muse EEG Dataset (EKM-ED): A Comprehensive Collection of Muse S EEG Data and Key Emotional Moments",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001700-blue)](https://doi.org/10.82901/nemar.nm001700)\n# EmoKey Moments Muse EEG Dataset (EKM-ED): A Comprehensive Collection of Muse S EEG Data and Key Emotional Moments\nRaw (not preprocessed) 4-channel dry-electrode Muse S EEG (TP9, AF7, AF8, TP10) from 47 participants watching four emotion-eliciting film clips (anger, fear, happiness, sadness); 180 continuous recordings, 14.23 h in total (measured from the data: samples / 256 Hz).\n## Source\nBIDS conversion of Zenodo record https://doi.org/10.5281/zenodo.8431451 (version-specific DOI, record version 1.0) by Francisco M. Garcia-Moreno and Marta Badenes-Sastre (Universidad de Granada). Licence: CC-BY-4.0 (as stated on the Zenodo record); the LICENSE file holds the CC-BY-4.0 legal code.\n## What was converted\n- Converted: the `muse_wearable_data/raw` recordings, i.e. the `RAW_TP9`, `RAW_AF7`, `RAW_AF8`, `RAW_TP10` columns of the Mind Monitor CSV files (rows of the 256 Hz raw stream; upstream states the device recorded at 256 Hz), written as BrainVision float32. 47 participants x 4 clips = 188 upstream recordings; 180 are included.\n- Omitted for non-finite sample values (NaN/Inf) in the raw columns, left out rather than altered: participant 12 sadness, participant 25 fear, participant 25 happiness, participant 159 fear, participant 159 happiness, participant 159 sadness, participant 160 fear, participant 160 sadness.\n- Not converted: the upstream `preprocessed` folders (clean and unclean signals downsampled to 128 Hz), the Mind Monitor band-power, accelerometer, gyroscope, headband-contact, battery columns, the questionnaires (Spanish, include participant demographics and free text) and the key-moment timestamp files. They remain available at the Zenodo record.\n- The 'order.txt' of each participant is kept as `video_order` in participants.tsv.\n## Labels\nParticipant `sub-NNN` is the upstream numeric participant ID (folder name) zero-padded to three digits. Task labels come from the upstream file names: anger, fear, happiness, sadness (films American History X, Scream, Alive, Cry Freedom per the Zenodo description; each recording is one clip).\n## Channels, units, events\n- Channels: TP9, AF7, AF8, TP10 (EEG). Units are `n/a` because the source does not document the physical unit of the RAW columns. Reference, filters and line frequency are `n/a` (not documented upstream).\n- Events (`*_events.tsv`) come from the `Elements` column of the Mind Monitor file, with onset relative to the first sample of the recording: `blink` and `jaw_clench` are Mind Monitor/Muse detected elements; `marker_1` and `marker_2` are Mind Monitor marker buttons. The meaning of the markers is not documented upstream. Absolute acquisition dates and times were not retained.\n## Ethics\nThe Zenodo record states: \"This endeavor has received the green light from the Ethics Committee at the University of Granada, documented under the reference: 2100/CEIH/2021.\" \"The ethical consent for this dataset was provided by La Comisi\u00f3n de \u00c9tica en Investigaci\u00f3n de la Universidad de Granada, as documented in the approval titled: 'DETECCI\u00d3N AUTOM\u00c1TICA DE LAS EMOCIONES B\u00c1SICAS Y SU INFLUENCIA EN LA TOMA DE DECISIONES MEDIANTE WEARABLES Y MACHINE LEARNING' registered under 2100/CEIH/2021.\" (the two sentences, joined with a space, are in `EthicsApprovals`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Francisco M. Garcia-Moreno",
+    "Marta Badenes-Sastre"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001700",
+  "associated_paper_doi": null,
+  "tasks": [
+    "anger",
+    "fear",
+    "happiness",
+    "sadness"
+  ],
+  "sessions": [],
+  "total_files": 180,
+  "size_bytes": 210776886,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 47,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Marta Badenes-Sastre",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:56:26.240591+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 06:43:31"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001700",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001700",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Data collected at Universidad de Granada and deposited on Zenodo by the authors.",
+  "how_to_acknowledge": "Cite the source dataset: Garcia-Moreno, F. M., & Badenes-Sastre, M. EmoKey Moments Muse EEG Dataset (EKM-ED). Zenodo. https://doi.org/10.5281/zenodo.8431451",
+  "ethics_approvals": [
+    "This endeavor has received the green light from the Ethics Committee at the University of Granada, documented under the reference: 2100/CEIH/2021. The ethical consent for this dataset was provided by La Comisi\u00f3n de \u00c9tica en Investigaci\u00f3n de la Universidad de Granada, as documented in the approval titled: 'DETECCI\u00d3N AUTOM\u00c1TICA DE LAS EMOCIONES B\u00c1SICAS Y SU INFLUENCIA EN LA TOMA DE DECISIONES MEDIANTE WEARABLES Y MACHINE LEARNING' registered under 2100/CEIH/2021."
+  ],
+  "generated_by": [
+    {
+      "Name": "Custom Python conversion (pandas, pybv)",
+      "Description": "Converted the RAW_TP9/AF7/AF8/TP10 columns of the upstream Mind Monitor CSV files to BrainVision binary float32; Mind Monitor Elements entries converted to events.tsv."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.8431451",
+      "URL": "https://doi.org/10.5281/zenodo.8431451",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "ad8706803a266b7f31cd5dd79b4ec3e9229879e34e82b90935d17be964871cec"
+}

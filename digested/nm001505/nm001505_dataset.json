@@ -1,0 +1,94 @@
+{
+  "dataset_id": "nm001505",
+  "name": "Unveiling Cognitive Interference: fNIRS Insights into Post-Stroke Aphasia during Stroop Tasks",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001505-blue)](https://doi.org/10.82901/nemar.nm001505)\n# Unveiling Cognitive Interference: fNIRS Insights into Post-Stroke Aphasia during Stroop Tasks\n## Overview\nThis BIDS dataset (`nm001505`) contains NIRS recordings converted to BIDS format.\n- **Authors**: lu, chong\n- **License**: CC-BY-4.0\n- **Source**: https://data.mendeley.com/datasets/3r8x3zh458/3\n## Dataset Summary (Verified from BIDS Files)\n- **Participants**: 30 (`sub-*` directories)\n- **Sessions**: None (single-session layout)\n- **Recordings**: 30\n- **Modalities / Data Types**: NIRS\n- **File Formats**: SNIRF\n- **Tasks**: stroop\n- **Channel Counts**: 106\n- **Sampling Rates**: 10.0 Hz\n## Organization\nData are organized in standard BIDS layout with per-subject directories (`sub-*`), modality subdirectories (`nirs`), `participants.tsv`, `dataset_description.json`, and `CHANGES`.\n## Event Mapping\nThe source paper (doi:10.1155/np/1456201) describes neutral, congruent, and incongruent Stroop conditions, but the converted event labels in this release do not preserve a verifiable mapping to those three conditions, so condition-level mappings cannot be recovered from the released labels.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "lu, chong"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001505",
+  "associated_paper_doi": null,
+  "tasks": [
+    "stroop"
+  ],
+  "sessions": [],
+  "total_files": 30,
+  "size_bytes": 115858048,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "lu, chong",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:55:55.103597+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 01:20:15"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001505",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-stroop_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001505",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1155/np/1456201).",
+  "ethics_approvals": [
+    "The study was approved by the Institutional Ethical Committee of Tongji Hospital (ID: TJ-IRB202404052)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17632/3r8x3zh458.3",
+    "https://data.mendeley.com/datasets/3r8x3zh458/3",
+    "https://doi.org/10.1155/np/1456201"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "ee5138b20f",
+      "CodeURL": "https://github.com/nemarDatasets/nm000765/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://data.mendeley.com/datasets/3r8x3zh458/3",
+      "DOI": "10.17632/3r8x3zh458.3",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "59a9cdce76141d933985c304ede4645f80c195b5308dac4fba7fa853c6d5e923"
+}

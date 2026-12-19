@@ -1,0 +1,99 @@
+{
+  "dataset_id": "nm001670",
+  "name": "Ensemble Empirical Mode Decomposition Analysis of EEG Data collected during a Contour Integration Task",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001670-blue)](https://doi.org/10.82901/nemar.nm001670)\n# Ensemble Empirical Mode Decomposition Analysis of EEG Data collected during a Contour Integration Task\nThis is a derivative EEG conversion of the cleaned recordings in version 7.5 of the Harvard Dataverse record \u201cEnsemble Empirical Mode Decomposition Analysis of EEG Data collected during a Contour Integration Task.\u201d\n## Source, licence, paper, and ethics\nThe immutable source selection is Harvard Dataverse dataset DOI 10.7910/DVN/28432, version 7.5, released under CC0 1.0. The record directly links the paper DOI 10.1371/journal.pone.0119489. The record creators, in source order, are Karema Al-Subari, Saad Al-Baddai, Anna Maria Tom\u00e9, Gregor Volberg, Rainer Hammw\u00f6hner, and Elmar Lang.\nThe linked paper states exactly: \u201cThis study also was approved by the local ethics committee (study number 10-101-0035).\u201d\n## Conversion scope\nAll 18 participant archives in source version 7.5 were downloaded and recursively unpacked. Each archive contains cleaned EEGLAB data. Seventeen archives contain one `.set/.fdt` pair. The subject-9 archive contains two different processed alternatives of the same-duration acquisition with identical events; this conversion retains `ma_m_20_r_pre_cln_ccb_icap_corr.set/.fdt`, which is explicitly marked corrected upstream, and omits `ma_m_20_r_cln_ccb_ica_int.set/.fdt` to avoid duplicating one acquisition. Source archives and native EEGLAB files were excluded from the BIDS tree.\nThe tree contains one derivative recording for each of 18 people. BIDS subject numbers preserve the numeric source archive labels. Each recording has 62 EEG channels, one EOG channel, and one ECG channel. The paper describes a 64-channel BrainAmp MR plus system with 62 scalp electrodes plus EOG and ECG. It reports acquisition at 5,000 Hz with a 0.1\u2013100 Hz acquisition passband and a 50 Hz notch filter. The deposited cleaned signals are sampled at 500 Hz. The paper later describes average referencing over 32 electrodes despite the 62 scalp EEG channels present in every released file; this conversion preserves all released channels and does not attempt to resolve that source discrepancy.\n## Upstream processing and conversion\nThese are not raw acquisitions. The source README and linked paper report removal of MR-gradient and cardioballistic artifacts, downsampling to 500 Hz, cleaning of blink, eye-movement, and muscle artifacts, extended-INFOMAX ICA, removal of artifact-related components, and back-projection. This conversion changes the storage format from EEGLAB to BrainVision, corrects the EOG and ECG channel types, removes source filenames, and performs no additional filtering, resampling, re-referencing, interpolation, epoching, or artifact rejection.\n## Task and event labels\n`task-contourintegration` names the contour-integration task described by the record and paper. Experimental source event labels are retained in `events.tsv`. The source README documents `T` as target/contour, `D` as distractor/non-contour, and numbers 1\u20136 as the participant\u2019s certainty response from \u201csure contour\u201d to \u201csure non-contour.\u201d T1\u2013T3 are hits, T4\u2013T6 misses, D1\u2013D3 false alarms, and D4\u2013D6 correct rejections. Other source labels are retained with the description \u201cRaw source event label; meaning not documented upstream.\u201d The very numerous `qrs` cardiac-peak processing annotations were omitted from the event tables and BrainVision marker files because they are preprocessing annotations rather than experimental events; no signal samples were changed. No HED meaning is inferred.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.1",
+  "license": "CC0-1.0",
+  "authors": [
+    "Karema Al-Subari",
+    "Saad Al-Baddai",
+    "Anna Maria Tom\u00e9",
+    "Gregor Volberg",
+    "Rainer Hammw\u00f6hner",
+    "Elmar Lang"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001670",
+  "associated_paper_doi": null,
+  "tasks": [
+    "contourintegration"
+  ],
+  "sessions": [],
+  "total_files": 18,
+  "size_bytes": 6696933653,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 18,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Elmar Lang",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:56:24.863205+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-18 23:07:11"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001670",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001670",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the pinned Harvard Dataverse dataset version 7.5 and the linked article DOI 10.1371/journal.pone.0119489.",
+  "ethics_approvals": [
+    "This study also was approved by the local ethics committee (study number 10-101-0035)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0119489"
+  ],
+  "generated_by": [
+    {
+      "Name": "Upstream EEG/fMRI artifact-cleaning and ICA pipeline",
+      "Description": "The source release reports MR-gradient artifact removal, downsampling from 5000 Hz to 500 Hz, cardioballistic/blink/eye-movement/muscle artifact cleaning, extended-INFOMAX ICA component removal, and back-projection."
+    },
+    {
+      "Name": "NEMAR Digestion Framework EEGLAB-to-BrainVision conversion",
+      "Version": "2026-12-15",
+      "Description": "Format conversion, EEG/EOG/ECG channel typing, and removal of source filenames; no additional signal processing."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/28432&version=7.5",
+      "DOI": "10.7910/DVN/28432",
+      "Version": "7.5"
+    }
+  ],
+  "ingestion_fingerprint": "f029857228a6d6b77feebf3431556c2e861727fa5c9fa4fc11165eaa3386c202"
+}

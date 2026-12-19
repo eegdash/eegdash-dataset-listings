@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm001245",
+  "name": "Pharmacological Crossover BioSemi EEG with Behavioral Events and Baseline Pupil Summaries",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001245-blue)](https://doi.org/10.82901/nemar.nm001245)\n# Pharmacological Crossover BioSemi EEG with Behavioral Events and Baseline Pupil Summaries\n## Upstream Citation\n- **Upstream title**: Raw data (behavioral, eye-tracking, and EEG).\n- **Upstream creators**: S.A. Nuiten, S. van Gaal\n- **Pinned dataset release**: DOI `10.21942/uva.31297489.v1`, Version `1` (https://uvaauas.figshare.com/articles/dataset/Raw_data_behavioral_eye-tracking_and_EEG_/31297489/1)\n- **Primary publication**: Nuiten, S. A. et al. (2026). *Communications Biology*. https://doi.org/10.1038/s42003-026-09776-8\n- **BIDS conversion scope**: BrainVision `IEEE_FLOAT_32` conversion of the 252 continuous 512 Hz 72-channel BioSemi ActiveTwo EEG recordings (`28` participants x `3` sessions x `3` tasks, `74.93 h`), integrated trial-level behavioral events (`*_events.tsv`), and session-level pharmacology, cardiovascular vitals, and baseline bright/dark pupil summary metrics (`participants.tsv`, `*_sessions.tsv`); proprietary SR Research EyeLink raw eye-tracking binaries and standalone spreadsheets remain at `10.21942/uva.31297489.v1`.\n## Overview\nContinuous 512 Hz 72-channel BioSemi ActiveTwo electroencephalography (`64` scalp EEG electrodes + `2` earlobe reference electrodes `M1`/`M2` + `4` electrooculography channels `HL`/`HR`/`VU`/`VD` + `2` auxiliary electrocardiography inputs `ECD`/`ECU`) recorded across `252` runs (`74.93` hours total, `296320` BioSemi `Status` trigger events) from `28` healthy male volunteers (`aged 18\u201330` years) in a within-subject, randomized, double-blind, placebo-controlled pharmacological crossover study of catecholaminergic (`atomoxetine 40 mg`, `ATX`) and cholinergic (`donepezil 5 mg`, `DNP`) neuromodulation of perceptual sensitivity and strategic decision bias (Nuiten & van Gaal, 2026, UvA/AUAS Figshare v1 `10.21942/uva.31297489.v1`; Nuiten et al., 2026, *Communications Biology* `10.1038/s42003-026-09776-8`).\n## Scope and Participant Reconciliation\nAll 28 healthy male participants with EEG recordings in Figshare v1 (sub-01 through sub-20, sub-22 through sub-27, sub-29, and sub-30) are present in this BIDS dataset; 2 of the 30 initially recruited participants (21 and 28, listed only in the randomization and baseline physiology tables) withdrew after the first experimental session and have no EEG, eye-tracking, or behavioral files in the upstream deposit, as documented in Nuiten et al. (2026).\nEach of the `28` participants completed three chronological experimental sessions (`ses-01`, `ses-02`, `ses-03`, separated by `>= 7` days washout) and three tasks per session (`28 x 3 x 3 = 252` continuous recordings):\n- `task-detectconservative`: Visual yes/no Gabor-in-dynamic-noise detection with aversive auditory punishment following false alarms.\n- `task-detectliberal`: Visual yes/no Gabor-in-dynamic-noise detection with aversive auditory punishment following misses.\n- `task-localizer`: Visual Gabor tilt discrimination (`+/-2 deg` CW/CCW vertical vs horizontal) and dynamic-noise catch localizer.\nUpstream MNE FIFF recordings were converted to binary `IEEE_FLOAT_32` BrainVision format (`\u00b5V` physical units across all `72` analog channels, acquisition timestamps scrubbed) so automated privacy screening inspects every recording payload directly. Session-level pharmacological unblinding (`PLC`, `DNP`, `ATX`), three-timepoint cardiovascular vitals (`heart_rate`, `systolic_bp`, `diastolic_bp` at `t0` pre-pill, `t1` `+4 h` pre-task, and `t2` `+7 h` post-session), and pre-task bright/dark baseline pupil metrics were integrated into `participants.tsv` and `sub-*/sub-*_sessions.tsv`, and trial-level behavioral columns (`252/252` runs exact 1-to-1 stimulus-to-trial alignment) were merged into `*_events.tsv`. Proprietary SR Research EyeLink binary eye-tracking files and standalone spreadsheet tables were excluded during BIDS conversion so this repository contains strictly continuous electrophysiological BIDS recordings (`DatasetType = \"raw\"`).\n## Acquisition Details\n- **Hardware**: `BioSemi ActiveTwo` (`BioSemi B.V.`, Amsterdam, The Netherlands), `SamplingFrequency = 512 Hz`, `PowerLineFrequency = 50 Hz`, online `CMS/DRL` active common-mode feedback loop, DC-coupled (`0.0\u2013104.0 Hz` hardware 5th-order sinc anti-aliasing response). `M1` and `M2` earlobe electrodes are retained un-referenced in the `66` `EEG` channels alongside `HL`, `HR`, `VU`, `VD` (`4` `EOG` channels) and `ECD`, `ECU` (`2` `ECG` channels).\n## Observed Trigger Codes by Task\n### `task-detectconservative`\n- `Status 1` -> `S 1` (`n = 6`): not documented upstream\n- `Status 2` -> `S 2` (`n = 4`): not documented upstream\n- `Status 3` -> `S 3` (`n = 8`): not documented upstream\n- `Status 8` -> `stim_present_ccw` (`n = 10349`): Stimulus onset: counter-clockwise Gabor patch + dynamic visual noise (documented as 'stim/present/CCW': 8 in Main.py, doi:10.21942/uva.31305955.v1)\n- `Status 9` -> `stim_present_cw` (`n = 10321`): Stimulus onset: clockwise Gabor patch + dynamic visual noise (documented as 'stim/present/CW': 9 in Main.py, doi:10.21942/uva.31305955.v1)\n- `Status 10` -> `stim_absent` (`n = 20709`): Stimulus onset: dynamic visual noise only, target absent (documented as 'stim/absent': 10 in Main.py, doi:10.21942/uva.31305955.v1)\n- `Status 16` -> `S 16` (`n = 85`): not documented upstream\n- `Status 17` -> `S 17` (`n = 22327`): not documented upstream\n- `Status 18` -> `S 18` (`n = 23`): not documented upstream\n- `Status 19` -> `S 19` (`n = 18653`): not documented upstream\n- `Status 24` -> `S 24` (`n = 4`): not documented upstream\n- `Status 28` -> `S 28` (`n = 1`): not documented upstream\n- `Status 30` -> `S 30` (`n = 1`): not documented upstream\n- `Status 32` -> `S 32` (`n = 3479`): not documented upstream\n- `Status 33` -> `S 33` (`n = 270`): not documented upstream\n- `Status 96` -> `S 96` (`n = 1`): not documented upstream\n- `Status 100` -> `S 100` (`n = 26`): not documented upstream\n- `Status 110` -> `S 110` (`n = 3`): not documented upstream\n- `Status 126` -> `S 126` (`n = 304`): not documented upstream\n- `Status 127` -> `S 127` (`n = 3`): not documented upstream\n- `Status 254` -> `S 254` (`n = 1`): not documented upstream\n- `Status 8192` -> `S 8192` (`n = 39`): not documented upstream\n- `Status 12288` -> `S 12288` (`n = 3`): not documented upstream\n- `Status 65536` -> `S 65536` (`n = 18`): not documented upstream\n### `task-detectliberal`\n- `Status 1` -> `S 1` (`n = 2`): not documented upstream\n- `Status 3` -> `S 3` (`n = 2`): not documented upstream\n- `Status 8` -> `stim_present_ccw` (`n = 10376`): Stimulus onset: counter-clockwise Gabor patch + dynamic visual noise (documented as 'stim/present/CCW': 8 in Main.py, doi:10.21942/uva.31305955.v1)\n- `Status 9` -> `stim_present_cw` (`n = 10365`): Stimulus onset: clockwise Gabor patch + dynamic visual noise (documented as 'stim/present/CW': 9 in Main.py, doi:10.21942/uva.31305955.v1)\n- `Status 10` -> `stim_absent` (`n = 20707`): Stimulus onset: dynamic visual noise only, target absent (documented as 'stim/absent': 10 in Main.py, doi:10.21942/uva.31305955.v1)\n- `Status 16` -> `S 16` (`n = 73`): not documented upstream\n- `Status 17` -> `S 17` (`n = 18917`): not documented upstream\n- `Status 18` -> `S 18` (`n = 34`): not documented upstream\n- `Status 19` -> `S 19` (`n = 22107`): not documented upstream\n- `Status 30` -> `S 30` (`n = 2`): not documented upstream\n- `Status 32` -> `S 32` (`n = 4228`): not documented upstream\n- `Status 33` -> `S 33` (`n = 306`): not documented upstream\n- `Status 63` -> `S 63` (`n = 1`): not documented upstream\n- `Status 100` -> `S 100` (`n = 26`): not documented upstream\n- `Status 108` -> `S 108` (`n = 1`): not documented upstream\n- `Status 110` -> `S 110` (`n = 1`): not documented upstream\n- `Status 126` -> `S 126` (`n = 160`): not documented upstream\n- `Status 127` -> `S 127` (`n = 155`): not documented upstream\n- `Status 255` -> `S 255` (`n = 1`): not documented upstream\n- `Status 8192` -> `S 8192` (`n = 41`): not documented upstream\n- `Status 12288` -> `S 12288` (`n = 705`): not documented upstream\n- `Status 65536` -> `S 65536` (`n = 21`): not documented upstream\n### `task-localizer`\n- `Status 8` -> `stim_present_ccw_ver` (`n = 12291`): Stimulus onset: counter-clockwise vertical-tilted Gabor + dynamic visual noise (documented as 'stim/present/CCW/ver': 8 in Main.py, doi:10.21942/uva.31305955.v1)\n- `Status 9` -> `stim_present_ccw_hor` (`n = 12274`): Stimulus onset: counter-clockwise horizontal-tilted Gabor + dynamic visual noise (documented as 'stim/present/CCW/hor': 9 in Main.py, doi:10.21942/uva.31305955.v1)\n- `Status 10` -> `stim_present_cw_ver` (`n = 12109`): Stimulus onset: clockwise vertical-tilted Gabor + dynamic visual noise (documented as 'stim/present/CW/ver': 10 in Main.py, doi:10.21942/uva.31305955.v1)\n- `Status 11` -> `stim_present_cw_hor` (`n = 12102`): Stimulus onset: clockwise horizontal-tilted Gabor + dynamic visual noise (documented as 'stim/present/CW/hor': 11 in Main.py, doi:10.21942/uva.31305955.v1)\n- `Status 12` -> `stim_absent` (`n = 24349`): Stimulus onset: dynamic visual noise only catch trial (documented as 'stim/absent': 12 in Main.py, doi:10.21942/uva.31305955.v1)\n- `Status 16` -> `S 16` (`n = 21388`): not documented upstream\n- `Status 17` -> `S 17` (`n = 26605`): not documented upstream\n- `Status 19` -> `S 19` (`n = 1`): not documented upstream\n- `Status 27` -> `S 27` (`n = 1`): not documented upstream\n- `Status 126` -> `S 126` (`n = 161`): not documented upstream\n- `Status 127` -> `S 127` (`n = 169`): not documented upstream\n- `Status 255` -> `S 255` (`n = 1`): not documented upstream\n## Ethics and Source Provenance\n- **Ethics Approval** (`10.1038/s42003-026-09776-8`, Methods \u2014 Participants): \"This study was approved by the Medical Ethical Committee of the Amsterdam University Medical Center and the local ethics committee of the University of Amsterdam. All ethical regulations relevant to human research participants were followed.\" Written informed consent was obtained from all participants during the intake session prior to screening.\n- **Source Dataset (version-pinned)**: https://uvaauas.figshare.com/articles/dataset/Raw_data_behavioral_eye-tracking_and_EEG_/31297489/1 (`10.21942/uva.31297489.v1`, `CC-BY-4.0`)\n- **Companion Analysis Code**: https://doi.org/10.21942/uva.31305955.v1 (`Main.py` defines stimulus triggers `8\u201312`; all other BioSemi `Status` codes retain raw `S <code>` labels marked `not documented upstream`)\n- **Primary Publication**: https://doi.org/10.1038/s42003-026-09776-8\n## Derivatives\n- `derivatives/neuralreport/`: Automated quality-control summary (`report.html` self-contained inline SVG, `summary.json`, `dataset_description.json`, `README.md`; 0 external image assets) generated by `nemar-digest neural-report` (`NeuralReport`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "S.A. Nuiten",
+    "S. van Gaal"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001245",
+  "associated_paper_doi": null,
+  "tasks": [
+    "detectconservative",
+    "detectliberal",
+    "localizer"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03"
+  ],
+  "total_files": 252,
+  "size_bytes": 39804183852,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 28,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "m": 28
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "S. van Gaal",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:54:37.649664+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 06:31:02"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001245",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "sessions.json",
+      "task-detectconservative_events.json",
+      "task-detectliberal_events.json",
+      "task-localizer_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001245",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "This study was approved by the Medical Ethical Committee of the Amsterdam University Medical Center and the local ethics committee of the University of Amsterdam. All ethical regulations relevant to human research participants were followed."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s42003-026-09776-8",
+    "https://doi.org/10.21942/uva.31305955.v1",
+    "https://uvaauas.figshare.com/articles/dataset/Raw_data_behavioral_eye-tracking_and_EEG_/31297489/1"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.21942/uva.31297489.v1",
+      "URL": "https://uvaauas.figshare.com/articles/dataset/Raw_data_behavioral_eye-tracking_and_EEG_/31297489/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "90ee834f249f69be0f5b2a9ba40d152045279a0df2d9753752c2643d8a85e162"
+}

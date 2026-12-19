@@ -1,0 +1,116 @@
+{
+  "dataset_id": "nm001650",
+  "name": "A hybrid action observation and motor imagery EEG dataset for decoding four-class fine hand movement intentions",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001650-blue)](https://doi.org/10.82901/nemar.nm001650)\n# A hybrid action observation and motor imagery EEG dataset for decoding four-class fine hand movement intentions\n## What this dataset is\nRaw EEG BIDS dataset: A hybrid action observation and motor imagery EEG dataset for decoding four-class fine hand movement intentions. This deposit contains 30 participant(s); 239 EEG recording(s); task(s): motorimagery. Source record: https://doi.org/10.6084/m9.figshare.33173546.v4 (version 4, CC-BY-4.0, Figshare).\n## Scope and content\n- Source: Figshare article 33173546 v4, 30 participants with 32-channel EEG sampled at 500 Hz during action-observation and motor-imagery fine-hand-movement tasks (8 blocks of 20 trials, 4800 trials total). Source includes edffile.zip (239 EDF + 1 duplicate), sourcedata.zip (raw?), code.zip, soucedata_events.zip.\n- Converted: 30 participants, 239 EDF recordings (one per run, para condition), task motorimagery, run labels preserve source run numbers (01-08). 32 channels (EEG). Sampling: acquisition 500 Hz, deposited 500 Hz.\n- Omitted: duplicate recording edffile/sub-10/Sub10-05-para1-AOBCI-eeg.edf byte-identical to Sub10-04-para2-AOBCI-eeg.edf (omitted to avoid duplicate), source event archive, code archive, sourcedata.zip (not converted, referenced by DOI). No speech audio.\n## Participants\n- Upstream states 30 participants. This BIDS tree contains 30 participants (sub-01..sub-30) matching source. Each sub- label corresponds to one real person. participants.tsv 30 rows.\n## Task and labels\n- task-motorimagery: hybrid action observation and motor imagery of four-class fine hand movements (as per Figshare description). Run labels 01-08 per participant for blocks, para conditions (para1-para4?) encoded in source filenames but not as BIDS labels. Session absent.\n## Recording details\n- Device: 32-channel EEG, 500 Hz (task-motorimagery_eeg.json)\n- Duration: total ~9.67 hours across 239 recordings (header-measured from 239 EDF, average ~2-3 min per run)\n- Filtering: raw (no preprocessing stated upstream)\n## Ethics\nWritten informed consent is reported in the linked Figshare v4 record; formal IRB/ethics approval or exemption is not separately stated.\nSource: Figshare record 33173546 description states \"All participants signed informed consent before data collection.\" No approving committee/IRB name or approval number found in record or linked files.\n## License\nCC-BY-4.0 as per pinned source release https://doi.org/10.6084/m9.figshare.33173546.v4 (Figshare article, Yang et al. 2026).\n## Source citation\nVersioned DOI https://doi.org/10.6084/m9.figshare.33173546.v4, title \"A hybrid action observation and motor imagery EEG dataset for decoding four-class fine hand movement intentions\", authors Zongchuan Yang, Xingyu Wen, Xin Zhang, published 2026-09-08. Authors in dataset_description.json match registry order (Yang, Wen, Zhang).\n## Conversion\nConverted to BIDS raw EEG using framework, preserving EDF signal data, replacing fixed-header day-level dates with neutral dates for privacy screening (durations unchanged).\n## Privacy\nEDF fixed-header dates replaced with neutral dates (01.01.00). No patient names/birthdates in converted files (screen clean). No speech audio.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.1",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Zongchuan Yang",
+    "Xingyu Wen",
+    "Xin Zhang"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001650",
+  "associated_paper_doi": null,
+  "tasks": [
+    "motorimagery"
+  ],
+  "sessions": [],
+  "total_files": 239,
+  "size_bytes": 1116809427,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [
+      25,
+      21,
+      22,
+      23,
+      25,
+      33,
+      20,
+      22,
+      25,
+      22,
+      23,
+      22,
+      22,
+      22,
+      24,
+      22,
+      23,
+      19,
+      23,
+      22,
+      22,
+      22,
+      22,
+      22,
+      22,
+      23,
+      23,
+      22,
+      23,
+      23
+    ],
+    "age_min": 19,
+    "age_max": 33,
+    "age_mean": 22.8,
+    "species": null,
+    "sex_distribution": {
+      "f": 20,
+      "m": 10
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Xin Zhang",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:56:16.535207+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 06:20:28"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001650",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-motorimagery_eeg.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001650",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Written informed consent is reported in the linked Figshare v4 record; formal IRB/ethics approval or exemption is not separately stated in the source record."
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.6084/m9.figshare.33173546.v4",
+      "Version": "4",
+      "DOI": "10.6084/m9.figshare.33173546.v4"
+    }
+  ],
+  "ingestion_fingerprint": "c1acdf6a9188b51f98498fbc43dd5d1c4c458202198c39e5f1ae3fd7b0cea0ef"
+}

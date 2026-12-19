@@ -1,0 +1,86 @@
+{
+  "dataset_id": "nm001745",
+  "name": "Regulation of Brain Cognitive States through Auditory, Gustatory, and Olfactory Stimulation with Wearable Monitoring",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001745-blue)](https://doi.org/10.82901/nemar.nm001745)\n# Regulation of Brain Cognitive States through Auditory, Gustatory, and Olfactory Stimulation with Wearable Monitoring\n**Source:** https://physionet.org/content/brain-wearable-monitoring/1.0.0/\n**DOI:** 10.13026/jr6f-wc85\n**License:** ODC-By-1.0\n## Overview\nThis BIDS dataset contains wearable EEG recordings from 20 healthy adult participants\nwho performed an auditory n-back cognitive task under four sensory stimulation conditions:\nno music, relaxing music, stressful music, and new music. EEG was recorded using a Muse\nwearable headset (Interaxon Inc.) while participants underwent auditory, gustatory, and\nolfactory stimulation.\nThe dataset is organized in two independent experiments:\n- Experiment 1: subjects sub-exp1s01 through sub-exp1s10 (original IDs: A1-A10)\n- Experiment 2: subjects sub-exp2s01 through sub-exp2s10 (original IDs: B1-B10)\n## Conversion scope\nAll 20 EEG recordings from PhysioNet version 1.0.0 were converted to BIDS.\nApproximately 6.2 h of EEG recorded across 20 participants.\nIncluded files per subject: EEG data (5 channels: TP9, AF7, AF8, TP10, Right AUX at 256 Hz)\nin BrainVision format, and events from Muse app tag markers where available.\nDetailed behavioral responses (n_back_responses.csv) are not included in this BIDS conversion\nbut are available in the original PhysioNet deposit.\n## Channels\n| Name | Type | Description |\n|------|------|-------------|\n| TP9  | EEG  | Left temporal-parietal |\n| AF7  | EEG  | Left anterior frontal |\n| AF8  | EEG  | Right anterior frontal |\n| TP10 | EEG  | Right temporal-parietal |\n| RightAUX | MISC | Right auxiliary channel |\nMuse standard montage, single reference per electrode, no explicit ground channel.\n## Task\nTask name: `nback`\nParticipants performed an auditory n-back task (1-back and 2-back blocks) while listening\nto different types of music (or no music). The n-back task required participants to monitor\nauditory stimuli and respond when the current stimulus matched the one presented n trials\nprior. See n_back_responses.csv in the original PhysioNet deposit for trial-level responses.\n## Events\nEvents files (where present) contain timestamps from Muse app tags that mark experiment\nblock boundaries within the EEG recording window. Only tags within the EEG recording\nduration are included.\n## Ethics\nAll the experimental procedures and corresponding documents were approved by the institutional review board at the University of Houston, TX, USA (STUDY 00002490).\n## Citation\nFekri Azgomi H, Branco L, Amin MR, Khazaei S, Faghih RT (2021). Regulation of Brain Cognitive States through Auditory, Gustatory, and Olfactory Stimulation with Wearable Monitoring.\nPhysioNet. https://doi.org/10.13026/jr6f-wc85",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "ODC-By-1.0",
+  "authors": [
+    "Fekri Azgomi, Hamid",
+    "Branco, Luciano",
+    "Amin, Md Rafiul",
+    "Khazaei, Saman",
+    "Faghih, Rose T."
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001745",
+  "associated_paper_doi": null,
+  "tasks": [
+    "nback"
+  ],
+  "sessions": [],
+  "total_files": 20,
+  "size_bytes": 114717377,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Khazaei, Saman",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:56:28.428198+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 06:48:04"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001745",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001745",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "All the experimental procedures and corresponding documents were approved by the institutional review board at the University of Houston, TX, USA (STUDY 00002490)."
+  ],
+  "references_and_links": [
+    "Fekri Azgomi H, Branco L, Amin MR, Khazaei S, Faghih RT (2021). Regulation of Brain Cognitive States through Auditory, Gustatory, and Olfactory Stimulation with Wearable Monitoring. PhysioNet. https://doi.org/10.13026/jr6f-wc85"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://physionet.org/content/brain-wearable-monitoring/1.0.0/",
+      "DOI": "10.13026/jr6f-wc85",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "9b3451728132f8c53367828dfe5b15b5787c98b34f866d3b9f1f5669f76929c5"
+}

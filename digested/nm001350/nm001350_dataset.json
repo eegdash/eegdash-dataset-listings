@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm001350",
+  "name": "Finger Movement Recognition via High-Density Electromyography of Intrinsic and Extrinsic Hand Muscles",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001350-blue)](https://doi.org/10.82901/nemar.nm001350)\n# Finger Movement Recognition via High-Density Electromyography of Intrinsic and Extrinsic Hand Muscles\n## Dataset overview\nSynchronized high-density surface electromyography (`HD-sEMG`), forearm `MYO` armband sEMG, and `CyberGlove II` finger-joint kinematic recordings (`DatasetType: \"derivative\"`, 24-bit BDF `*_emg.bdf` at `2048.0 Hz`, `91` channels = `73` `EMG` in `uV` + `18` `MISC` in `deg`) from all `20` able-bodied participants (`sub-01..sub-20`, `240` recordings) performing `12` single- and multi-finger movements (`acq-g01..acq-g12` under `task-fingermovements`) across `3` arm postures (`P01..P03`) and `2` tracking paces (`slow`, `fast`) at Southeast University:\n- Upstream Figshare deposit creators (`dataset_description.json` `Authors`): Xuhui Hu and Jianzhi Wang, https://doi.org/10.6084/m9.figshare.c.5670433.v1 (`CC-BY-4.0`, `Version: \"1\"`, full 20-subject Figshare Collection `5670433`)\n- Companion *Scientific Data* article authors: Xuhui Hu, Aiguo Song, Jianzhi Wang, Hong Zeng, & Wentao Wei (2022), *Scientific Data* 9:373, https://doi.org/10.1038/s41597-022-01484-2\nTotal duration across all 240 BDF recordings is `12.00 hours` (`12.000000 h`, `180.0 s` per recording) measured from the headers.\n## Channel groups and unit calibration (Table 1 of Hu et al., 2022)\nEach `368,640 x 91` upstream `Data` matrix (`3` posture sessions x `6` 10-second trials at `2048 Hz`) contains four synchronized streams:\n1. `HDEMG01..HDEMG65` (`EMG`, `uV`): 64-channel `5 x 13` dorsal-hand `OT Bioelettronica Sessantaquattro` monopolar HD-sEMG grid (plus 1 interpolated corner spot), filtered `10\u2013500 Hz` (zero-phase 3rd-order Butterworth) and stored in `mV` (`Data_1 x 0.000286 mV`), converted `x 1000` to `uV`.\n2. `GLOVE01..GLOVE15` (`MISC`, `deg`): 15 `CyberGlove II` finger joint angles in degrees.\n3. `MYOEMG01..MYOEMG08` (`EMG`, `uV`): 8-channel `Thalmic Labs MYO` right-forearm dry-electrode sEMG armband, calibrated from signed 8-bit counts via `Data_2 x 0.04 mV = Data_2 x 40.0 uV` per Table 1 Step 3.\n4. `EULER01..EULER03` (`MISC`, `deg`): 3 forearm IMU posture Euler angles in degrees.\n## Participant count and omitted files (`sourcedata/README`)\nAll 20 able-bodied adult participants (S01..S20) enrolled under Ethics Committee of Jiangsu Province Hospital approval 2020-SR-362 in Hu et al. (2022, Scientific Data 10.1038/s41597-022-01484-2) and distributed in Figshare Collection 5670433 are included one-to-one as sub-01..sub-20 (12 gesture recordings G01..G12 per subject = 240 BDF files). Setup photographs (`S01.png..S20.png`), glove `.cal` files, `Info.xls`, and `Code` scripts are omitted.\n## Quality-control derivatives\n- `derivatives/neuralreport/` contains the 4-file automated BIDS quality-control report (`summary.json`, `report.html`, `dataset_description.json`, and `README.md`) generated during NEMAR curation; it is not upstream data.\n## Licence and ethics approvals\n- Licence: `CC-BY-4.0` (matching DataCite `10.6084/m9.figshare.c.5670433.v1`).\n- Ethics approval (from Hu et al., 2022, https://doi.org/10.1038/s41597-022-01484-2, Methods -> Participants, recorded verbatim in `dataset_description.json` `EthicsApprovals`): \"Each participant read and signed an informed consent form before proceeding with the experiments. The experimental protocol was approved by the Ethics Committee of Jiangsu Province Hospital (2020-SR-362).\"",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Hu, Xuhui",
+    "Wang, Jianzhi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001350",
+  "associated_paper_doi": null,
+  "tasks": [
+    "fingermovements"
+  ],
+  "sessions": [],
+  "total_files": 240,
+  "size_bytes": 24162939245,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Wang, Jianzhi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:54:44.163152+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-18 08:31:59"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001350",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001350",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Hu, Song, Wang, Zeng, & Wei (2022, Scientific Data 9:373, https://doi.org/10.1038/s41597-022-01484-2) and Figshare Collection https://doi.org/10.6084/m9.figshare.c.5670433.v1.",
+  "ethics_approvals": [
+    "Each participant read and signed an informed consent form before proceeding with the experiments. The experimental protocol was approved by the Ethics Committee of Jiangsu Province Hospital (2020-SR-362)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-022-01484-2",
+    "https://doi.org/10.6084/m9.figshare.c.5670433.v1"
+  ],
+  "generated_by": [
+    {
+      "Name": "Hu et al. (2022) Data Saving pipeline + NEMAR 24-bit BDF converter",
+      "Description": "Zero-phase 3rd-order 10-500 Hz Butterworth bandpass filtering and void-corner interpolation on 64-ch dorsal-hand HD-sEMG, synchronized at 2048 Hz with 8-ch forearm MYO sEMG (calibrated via Data_2 x 40 uV), 15 CyberGlove II joint angles, and 3 forearm Euler angles."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.c.5670433.v1",
+      "URL": "https://figshare.com/collections/5670433/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "9f1bc48cc5803ede0ad0e77fce06cdc36bba55bbf04c7a7dc7a98bfd83fd64b4"
+}

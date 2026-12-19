@@ -1,0 +1,106 @@
+{
+  "dataset_id": "nm001482",
+  "name": "An fNIRS hyperscanning dataset on the modulation of synchrony by social relationship during social touch",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001482-blue)](https://doi.org/10.82901/nemar.nm001482)\n# An fNIRS hyperscanning dataset on the modulation of synchrony by social relationship during social touch\n## Overview\nBIDS-NIRS (`BIDS 1.10.0`, `DatasetType: raw`, SNIRF 1.1) conversion of the `94`-participant (`282` SNIRF runs, `103.2430` hours) social-touch fNIRS hyperscanning dataset from `https://osf.io/sm7yt/` (`doi:10.17605/osf.io/sm7yt`, `CC-BY-4.0`), accompanying *Scientific Data* (`https://doi.org/10.1038/s41597-025-06233-9`).\n## Citation\n- **Upstream source (`SourceDatasets`):** https://osf.io/sm7yt/\n- **Associated publication:** `https://doi.org/10.1038/s41597-025-06233-9`\n## Licence and ethics status (2026-12-06)\n- **Licence recorded for this deposit:** `CC-BY-4.0` (Distributed under CC-BY-4.0 matching OSF repository 10.17605/osf.io/sm7yt. See `LICENSE`).\n- **Ethics approvals recorded in `dataset_description.json`:** `\"This study adhered to the Declaration of Helsinki and received approval from the ethics committee of Henan University (20200702002).\"`.\n## Dyad Pairing\nEach participant label `sub-XXXX1` and `sub-XXXX2` corresponds to the two participants in numbered fNIRS source folder `XXXX` (encoded in `participants.tsv` column `dyad_id` as `dyad-XXXX`).\n## Recording Guide\nPer the source paper (https://doi.org/10.1038/s41597-025-06233-9), simultaneous dyad recordings are paired via `dyad_id` in `participants.tsv`/`participants.json`, with no-touch, hand-holding, and final resting-state runs distinguished by the BIDS `task-*` and `run-*` labels and `events.tsv` markers.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Yanan Chen",
+    "Huihui Niu",
+    "Na Ao",
+    "Jingwen Xu",
+    "Qiyue Ming",
+    "Xiyue Teng",
+    "Bo Yang",
+    "Ziyi Lian",
+    "Xiaowei Jiang",
+    "Yunkai Yang"
+  ],
+  "funding": [
+    "This work was supported by the Humanities and Social Science Research Youth Project of the Ministry of Education (grant number: 22YJCZH021)."
+  ],
+  "dataset_doi": "10.82901/nemar.nm001482",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rest",
+    "socialtouch"
+  ],
+  "sessions": [],
+  "total_files": 282,
+  "size_bytes": 990670420,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 94,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Yunkai Yang",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:55:32.959812+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 02:14:38"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001482",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-socialtouch_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001482",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite \"An fNIRS hyperscanning dataset on the modulation of synchrony by social relationship during social touch\" (https://osf.io/sm7yt/) and the associated study (https://doi.org/10.1038/s41597-025-06233-9).",
+  "ethics_approvals": [
+    "This study adhered to the Declaration of Helsinki and received approval from the ethics committee of Henan University (20200702002)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17605/osf.io/sm7yt",
+    "https://osf.io/sm7yt/",
+    "https://doi.org/10.1038/s41597-025-06233-9"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "18807f8159",
+      "CodeURL": "https://github.com/nemarDatasets/nm000780/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/sm7yt/",
+      "DOI": "10.17605/osf.io/sm7yt",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "6bbf5ff0b59b21c4f5c0327538660d78f8cd280bc54485feb1e72c5264fb1345"
+}

@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm001011",
+  "name": "BrainSignals Revisited - Models & Data (hypercapnia fNIRS subset)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001011-blue)](https://doi.org/10.82901/nemar.nm001011)\n# BrainSignals Revisited - Models & Data (hypercapnia fNIRS subset)\nNEMAR BIDS-NIRS conversion of the **experimental hypercapnia broadband NIRS subset** of Zenodo record `10.5281/zenodo.16776` (\"BrainSignals Revisited - Models & Data\"; computational model files and non-NIRS systemic signals excluded). Please cite the original release and paper.\n## Dataset type: derivative\n- The release holds haemoglobin concentration changes from a broadband NIRS system, one value every 3.2 s, not spectra or intensities.\n- dataset_description.json therefore says DatasetType \"derivative\".\n## Processing applied before release (as described by the source)\n- The release does not describe how the concentration changes were computed from the spectra.\n- From the paper (Methods): \"Monitoring included broadband NIRS, transcranial Doppler ultrasound-derived flow velocity in the middle cerebral artery, continuous arterial blood pressure, pulse oximetry and end tidal CO2, captured at 125 Hz. Data were low-pass filtered at 0.1 Hz with a 5th-order Butterworth filter and resampled to a uniform 3.2 s sampling interval to match the integration time of the NIRS.\" Whether the NIRS columns of the `original` files were filtered is not stated.\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the upstream Zenodo record doi:10.5281/zenodo.16776, Creative Commons Attribution 4.0 International).\n- Ethics approvals recorded in dataset_description.json: The study was approved by the National Hospital for Neurology and Neurosurgery and Institute of Neurology Research Ethics Committee, study number 04/Q0512/67. All subjects provided written informed consent. (Caldwell et al. 2015, PLOS ONE, doi:10.1371/journal.pone.0126695, Ethics statement; Europe PMC PMC4427507).\n## At a glance\n- 10 participant(s); 10 SNIRF recording(s) (experimental hypercapnia fNIRS subset of doi:10.5281/zenodo.16776; computational models and systemic signals excluded); task(s): hypercapnia; device (sidecar): UCL Broadband NIRS; sampling 0.3125 Hz (conversion is converted from upstream recordings; details in Conversion below).\n## Contents of this copy\n- 10 recordings from 10 adult volunteers (release files hx01 ... hx14 in data/hypercapnia/original), one hypercapnia challenge each, about 12 to 19 minutes at one sample per 3.2 s (0.3125 Hz).\n- Converted columns: delc_INvar_det<1-4>_HbO2, _HHb and _HbT. The release's other columns (delc_var_*, ox-redCCO, systemic signals) are not included. events.tsv holds the release's `marker` column.\n- The Zenodo record is mainly a model repository (BrainSignals model definitions and inputs); only the experimental hypercapnia NIRS tables are converted.\n## Channels, optodes and units\n- Four detectors (det1 to det4) are named in the release's column headers. They are written as S1_D1 ... S1_D4; S1 is a placeholder for the single light source implied by the column naming, and positions and source-detector distances are not in the release.\n- optodes.tsv coordinates are n/a.\n- Units: not stated by the release; channels.tsv units are n/a.\n## Citation and contact\nCaldwell, Matthew. \"BrainSignals Revisited - Models & Data\". https://doi.org/10.5281/zenodo.16776 (https://zenodo.org/records/16776). This deposit is a converted from upstream recordings BIDS-NIRS conversion of the experimental hypercapnia broadband NIRS subset of that release (computational models and systemic signals excluded).\n## Source and licence\n- Repository: Zenodo, https://doi.org/10.5281/zenodo.16776 (\"BrainSignals Revisited - Models & Data\"), creator Matthew Caldwell; snapshot of https://github.com/bcmd/bsrv v1.0\n- Licence stated by Zenodo: CC-BY-4.0\n- Associated paper: Caldwell M, et al. (2015) BrainSignals Revisited: Simplifying a Computational Model of Cerebral Physiology. PLOS ONE 10(5):e0126695. doi:10.1371/journal.pone.0126695\n## Ethics\n- \"The study was approved by the National Hospital for Neurology and Neurosurgery and Institute of Neurology Research Ethics Committee, study number 04/Q0512/67. All subjects provided written informed consent.\" (paper, Ethics statement)\n## Conversion\n- CSV columns were written to SNIRF as processed HbO/HbR/HbT (dataType 99999); values are unchanged.\n- Acquisition dates are not kept (SNIRF MeasurementDate is the placeholder 1900-01-01).\n## SNIRF container notes\n- `/nirs/probe/wavelengths` holds `[0, 0]`. The source does not state the wavelengths. The two zeros are a placeholder, not acquisition values; they are present only because some readers (for example `mne.io.read_raw_snirf`) require the field before they open a file of concentrations.\n- Optode positions are not given by the source and are stored as NaN in the SNIRF probe.\n- No `dataUnit` is stored: the source does not state the unit of the concentration values. A reader that assumes a default unit (MNE-Python assumes mol/l) applies its own assumption.\n- All 10 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Caldwell, Matthew"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001011",
+  "associated_paper_doi": null,
+  "tasks": [
+    "hypercapnia"
+  ],
+  "sessions": [],
+  "total_files": 10,
+  "size_bytes": 1524106,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 10,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Caldwell, Matthew",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:54:30.617000+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 06:54:45"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001011",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001011",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Zenodo release (Caldwell, Matthew, \"BrainSignals Revisited - Models & Data\", doi:10.5281/zenodo.16776) and the associated paper (Caldwell et al. 2015, PLOS ONE, doi:10.1371/journal.pone.0126695), as well as this NEMAR hypercapnia fNIRS BIDS deposit.",
+  "ethics_approvals": [
+    "The study was approved by the National Hospital for Neurology and Neurosurgery and Institute of Neurology Research Ethics Committee, study number 04/Q0512/67. All subjects provided written informed consent. (Caldwell et al. 2015, PLOS ONE, doi:10.1371/journal.pone.0126695, Ethics statement; Europe PMC PMC4427507)"
+  ],
+  "references_and_links": [
+    "https://zenodo.org/records/16776",
+    "https://doi.org/10.1371/journal.pone.0126695"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "Broadband NIRS concentration changes as released in data/hypercapnia/original/hx*.csv of the bsrv repository (columns delc_INvar_det<1-4>_HbO2 / _HHb / _HbT); this copy converts the released tables, not spectra or intensities. The release does not describe how the concentration changes were computed. The paper (doi:10.1371/journal.pone.0126695) says of the experimental data set: 'Monitoring included broadband NIRS, transcranial Doppler ultrasound-derived flow velocity in the middle cerebral artery, continuous arterial blood pressure, pulse oximetry and end tidal CO2, captured at 125 Hz. Data were low-pass filtered at 0.1 Hz with a 5th-order Butterworth filter and resampled to a uniform 3.2 s sampling interval to match the integration time of the NIRS.'"
+    },
+    {
+      "Name": "nemar-digestion-framework fNIRS converter",
+      "Description": "Conversion of the experimental hypercapnia broadband NIRS subset from Zenodo DOI 10.5281/zenodo.16776 to BIDS-NIRS (SNIRF) for a NEMAR BIDS release (computational model definitions and systemic signals excluded); no signal processing added."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/16776",
+      "DOI": "10.5281/zenodo.16776",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "57bffd98382f4a26ababe36c2e5c89390094f05be1c24ae130456313e1a6279b"
+}

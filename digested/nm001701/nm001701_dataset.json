@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001701",
+  "name": "Modality-specific predictive templates in pre-stimulus EEG activity",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001701-blue)](https://doi.org/10.82901/nemar.nm001701)\n# Modality-specific predictive templates in pre-stimulus EEG activity\n## What this dataset is\nBIDS (raw) EEG dataset: Modality-specific predictive templates in pre-stimulus EEG activity (**calibration-only subset**). This deposit contains 41 participant(s); 205 EEG recording(s); task(s): `calib` (5 calibration runs, `run-0` through `run-4`, per participant; 21.2 h of data in total, measured from the file headers). Source record: https://zenodo.org/records/19595833 (`10.5281/zenodo.19595833`).\n**Scope of this release:** This release is a **calibration-only subset** of Zenodo record `10.5281/zenodo.19595833`. It includes only the calibration-phase (`calib`) BrainVision EEG recordings and excludes the main experimental phase (`test`, 174 upstream BrainVision recordings).\nUpstream archive description (Zenodo `10.5281/zenodo.19595833`): raw EEG recordings collected during a perceptual decision-making task involving anticipatory cues for auditory and visual stimuli (BrainVision format: `.eeg`, `.vhdr`, `.vmrk`; 1000 Hz sampling rate; 32 channels, standard 10\u201320 layout; reference FCz). In the upstream Zenodo archive, each participant's folder contains two phases\u2014`calibXXXX` (calibration phase) and `testXXXX` (main experimental phase). Only the `calib` phase recordings are converted in this deposit; the `test` phase recordings remain available from the upstream Zenodo record.\n## Citation and contact\nHoxha, Isabelle, Chevallier, Sylvain, Delorme, Arnaud, Amorim, Michel-Ange. \"Modality-specific predictive templates in pre-stimulus EEG activity\". https://zenodo.org/records/19595833. This deposit is a signal-identical BIDS conversion of the calibration-phase subset of that release.\n## Source\nUpstream record: Modality-specific predictive templates in pre-stimulus EEG activity, https://doi.org/10.5281/zenodo.19595833 (CC-BY-4.0), retrieved 2026-12-06.\nAssociated publication: https://doi.org/10.1016/j.neuropsychologia.2026.109486\nParticipant count: the upstream record's description states no participant count (its other files or its paper may); the 41 subject labels come from the upstream file and folder names, and no mapping of labels to participants was added or inferred.\n## What was converted\n- Only the calibration-phase (`calib`) BrainVision EEG recordings from the upstream Zenodo record (`10.5281/zenodo.19595833`): 205 recordings across 41 subject labels (5 `task-calib` runs, `run-0` through `run-4`, per participant), one BIDS recording per upstream calibration file. Subject, task, and run labels come from the upstream file and folder names.\n- BrainVision files (header, marker and data file) are copied apart from file renaming and the references between the three files; the markers are also listed in `events.tsv`.\n## What was left out\n- Main experimental phase (`test`) recordings: 174 upstream BrainVision recording files from the main experimental phase (labelled `test` in `10.5281/zenodo.19595833`) were not converted and are excluded from this calibration-only release. Users needing the main experimental phase should obtain those files from the upstream Zenodo record (https://doi.org/10.5281/zenodo.19595833).\n- Non-recording files of the upstream record are not part of this deposit: everything in the 1 upstream archive other than the converted calibration recording files. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars without altering the underlying signal values. Sidecar sampling frequency: 1000.0 Hz.\n## Licence and ethics status (2026-12-06)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The experiment was approved by the Comit\u00e9 d'Ethique de la Recherche Paris-Saclay, under the application number 321. (elsevier_xml:10.1016/j.neuropsychologia.2026.109486).\n## At a glance\n- 41 participant(s); 205 EEG recording(s) (calibration-only subset; main experimental `test` phase excluded); task(s): calib (runs 0\u20134 per participant); device (sidecar): Brain Products; sampling 1000.0 Hz (conversion is signal-identical; details in Conversion above).\n## Calibration Inventory\nThe pinned Zenodo archive contains 42 source folders (210 calibration headers across suffixes `0000`\u2013`0004`). This BIDS conversion includes 205 calibration-phase recordings across 41 participant labels; 1 source folder was omitted during conversion.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Hoxha, Isabelle",
+    "Chevallier, Sylvain",
+    "Delorme, Arnaud",
+    "Amorim, Michel-Ange"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001701",
+  "associated_paper_doi": null,
+  "tasks": [
+    "calib"
+  ],
+  "sessions": [],
+  "total_files": 205,
+  "size_bytes": 9481425229,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 41,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Amorim, Michel-Ange",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:56:26.267953+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 01:53:06"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001701",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001701",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The experiment was approved by the Comit\u00e9 d'Ethique de la Recherche Paris-Saclay, under the application number 321. (elsevier_xml:10.1016/j.neuropsychologia.2026.109486)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.neuropsychologia.2026.109486",
+    "https://zenodo.org/records/19595833",
+    "https://doi.org/10.1101/2023.09.27.559806"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.19595833",
+      "URL": "https://zenodo.org/records/19595833"
+    }
+  ],
+  "ingestion_fingerprint": "8e81bd13620c4cacb11d5c6a43c834849bcd66c3367f69854f9d7380b4d9236c"
+}

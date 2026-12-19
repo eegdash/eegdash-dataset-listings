@@ -1,0 +1,164 @@
+{
+  "dataset_id": "nm001216",
+  "name": "Simulated Manual and Automated Driving Scalp EEG Recordings in 50 Adults (manD 1.0 EEG Subset)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001216-blue)](https://doi.org/10.82901/nemar.nm001216)\n# Simulated Manual and Automated Driving Scalp EEG Recordings in 50 Adults (manD 1.0 EEG Subset)\n- **Upstream dataset title (Harvard Dataverse):** `\"manD 1.0\"` (expanded in BIDS `Name` to state task, modality, and population per UID 223699).\nUpstream source dataset: Dargahi Nobari, Khazar; Bertram, Torsten (2024), \"manD 1.0\", Version 2.0, Harvard Dataverse, https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SG9TMD&version=2.0 (DOI: 10.7910/DVN/SG9TMD, Version 2.0). Licence: CC-BY-4.0.\nAssociated publication: Dargahi Nobari & Bertram (2024), Scientific Data, DOI: 10.1038/s41597-024-03137-y (PMC10981655).\nThis derivative BIDS EEG dataset contains 256 Hz BIOPAC B-ALERT X10 9-channel scalp EEG recordings (Poz, Fz, Cz, C3, C4, F3, F4, P3, P4 referenced to two mastoids) from 50 participants (279 EDF recordings, 37.0928 hours total) during simulated manual and automated driving. Per the associated paper (PMC10981655), the upstream EDF files are preprocessed rather than raw: initial signal processing was performed by the original authors in AcqKnowledge 4 (0.1-67 Hz band-pass filter, bad-channel and frozen-segment interpolation or removal, and discarding the initial 6000 steps / ~24 s of each recording) before export to 256 Hz EDF via the upstream `upstream source (10.7910/DVN/SG9TMD, not bundled here) script (not bundled in this release).\n## Scope\nThe upstream Harvard Dataverse release (\"manD 1.0\", Version 2.0, DOI: 10.7910/DVN/SG9TMD) is a multimodal driver-monitoring dataset, whereas this NEMAR deposit contains only the EEG subset. All 50 upstream participants and 279 of 280 EEG EDF recordings from `EEG-BIDS.7z` are included (one recording, `sub-29_ses-Surprise`, was omitted because all EEG channels in the upstream EDF are 100% flatline). Upstream `upstream source (10.7910/DVN/SG9TMD, not bundled here) raw BIOPAC text exports (280 oversized CSV files), upstream `upstream source (10.7910/DVN/SG9TMD, not bundled here) scripts (including `upstream source (10.7910/DVN/SG9TMD, not bundled here) which are not bundled in this release; see the upstream Harvard Dataverse deposit), and the non-EEG sensor archives (`P*.7z` vehicle/environment, Empatica E4, SmartEye, BodiTrak, and video) from the Dataverse record were omitted.\n## Label Key\n- `task-driving`: simulated manual and automated driving with non-driving secondary tasks.\n- Sessions (10): ses-Anger, ses-Familiarization, ses-Familiarization01, ses-Familiarization02, ses-Familiarization03, ses-Familiarization04, ses-Fear, ses-NoEmotion, ses-Sadness, ses-Surprise, reflecting emotion-induction and familiarization drives per upstream folder names.\n## Derivatives (NeuralReport QC)\n- `derivatives/neuralreport/`: automated EEG quality control and feasibility summary (`README.md`, `dataset_description.json`, sanitized inline-SVG `report.html`, and `summary.json`) generated during curation by `nemar-digestion-framework` (`NeuralReport` light tier). This directory is not part of the upstream Harvard Dataverse deposit.\n## Ethics\nThe study is first approved by the ethics commission of TU Dortmund University.\n## Conversion Notes\n- Standardized filenames to include the BIDS `task-driving` entity (`sub-*_ses-*_task-driving_eeg.edf`).\n- Replaced the EDF header start date (the 24-JAN-2024 export date of the upstream files) with `01.01.85` (`X X X X` subject/recording fields) and omitted redundant `upstream source (10.7910/DVN/SG9TMD, not bundled here) CSVs.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Khazar Dargahi Nobari",
+    "Torsten Bertram"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001216",
+  "associated_paper_doi": null,
+  "tasks": [
+    "driving"
+  ],
+  "sessions": [
+    "Anger",
+    "Familiarization",
+    "Familiarization01",
+    "Familiarization02",
+    "Familiarization03",
+    "Familiarization04",
+    "Fear",
+    "NoEmotion",
+    "Sadness",
+    "Surprise"
+  ],
+  "total_files": 279,
+  "size_bytes": 631656937,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 50,
+    "ages": [
+      23,
+      25,
+      25,
+      29,
+      24,
+      29,
+      57,
+      26,
+      58,
+      28,
+      25,
+      25,
+      22,
+      22,
+      32,
+      22,
+      26,
+      22,
+      23,
+      25,
+      23,
+      21,
+      36,
+      30,
+      59,
+      33,
+      35,
+      33,
+      45,
+      31,
+      35,
+      32,
+      37,
+      36,
+      33,
+      52,
+      62,
+      34,
+      37,
+      40,
+      28,
+      27,
+      34,
+      53,
+      40,
+      65,
+      27,
+      30,
+      61,
+      43
+    ],
+    "age_min": 21,
+    "age_max": 65,
+    "age_mean": 34.4,
+    "species": null,
+    "sex_distribution": {
+      "m": 25,
+      "f": 25
+    },
+    "handedness_distribution": {
+      "r": 49,
+      "l": 1
+    }
+  },
+  "senior_author": "Torsten Bertram",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:54:35.245533+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 06:42:20"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001216",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001216",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Dargahi Nobari & Bertram (2024), Scientific Data (https://doi.org/10.1038/s41597-024-03137-y), and the Harvard Dataverse release: Dargahi Nobari, K. & Bertram, T. (2024). \"manD 1.0\", Version 2.0, Harvard Dataverse, https://doi.org/10.7910/DVN/SG9TMD.",
+  "ethics_approvals": [
+    "The study is first approved by the ethics commission of TU Dortmund University."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-024-03137-y",
+    "https://doi.org/10.7910/DVN/SG9TMD"
+  ],
+  "generated_by": [
+    {
+      "Name": "BIOPAC AcqKnowledge 4 and EEG-BIDS.py (upstream)",
+      "Description": "Upstream authors preprocessed the recordings in AcqKnowledge 4 (0.1-67 Hz band-pass filter, bad-channel and frozen-segment interpolation or removal, initial 6000 samples / ~24 s discarded) and exported 256 Hz EDFs via code/EEG-BIDS.py.",
+      "CodeURL": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SG9TMD&version=2.0"
+    },
+    {
+      "Name": "nemar-digestion-framework (build_sg9tmd.py)",
+      "Description": "Standardized BIDS filenames with task-driving entity, replaced EDF header export dates with 01.01.85, omitted flatline sub-29/ses-Surprise, and generated sanitized NeuralReport QC."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.7910/DVN/SG9TMD",
+      "URL": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SG9TMD&version=2.0",
+      "Version": "2.0"
+    }
+  ],
+  "ingestion_fingerprint": "bd902e80a4effa358f4d2debd33ae96fde26b197c644b8c16d650f9bd37365c5"
+}

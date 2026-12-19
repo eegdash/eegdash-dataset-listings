@@ -1,0 +1,89 @@
+{
+  "dataset_id": "nm001686",
+  "name": "Time-based prospective memory task",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001686-blue)](https://doi.org/10.82901/nemar.nm001686)\n# Time-based prospective memory task\nRaw 128-channel EEG (EGI net, EEGLAB .set/.fdt files) from 24 participants performing a time-based prospective memory task, converted to BIDS without any signal processing.\nAll 48 files (24 .set and 24 .fdt, S01 to S24) of the Zenodo record https://doi.org/10.5281/zenodo.344878 are converted, one continuous recording per participant (sub-01 to sub-24 follow S01 to S24). Nothing in the record was left out. Total header-measured recording time is 12.55 h.\nTask (from the record): a continuous one-back categorisation of words by semantic category, alone in the first part and together with a time-based prospective memory task (reset an on-screen clock every four minutes, with optional clock checks) in the second part. The record gives about 40 minutes of task; each file holds about 30 to 34 minutes. The task label is timebasedprospectivememory.\nRecording details: 128 EEG channels (E1 to E128), 250 Hz sampling rate, common reference. The associated paper states that data were sampled at 250 Hz with an analog filter bandpass of 0.1 to 200 Hz on an EGI system with Netstation. The source files named the original acquisition files (S01_TBPM.raw etc.) and contain no EEGLAB processing history or ICA; the filtering, artifact removal and ICA described in the paper were part of its analysis and are not in these files as far as the files show. The stored low-pass limit of 125 Hz is the Nyquist frequency of the 250 Hz rate. Channel units are not documented upstream and are set to n/a in the channel tables.\nEvents are the markers stored in the files, written as trial_type labels without interpretation (for example resp, DCBL, TCBL, NCBL, TarC, NTaC, clck, chck, rest and their combinations). The record does not provide a key for these labels, so no condition meanings are assigned. The value column is a converter-assigned index and not a source trigger code.\nThe associated paper (Cruz G, Burgos P, Kilborn K, Evans JJ (2017), PLOS ONE 12(9): e0184037, https://doi.org/10.1371/journal.pone.0184037) reports 24 participants (13 females and 11 males) and states that all .set and .fdt files are available from this Zenodo record. Per-participant demographics are not provided, so participants.tsv lists labels only.\nEthics, quoted from the paper: \u201cEthical approval was obtained from the College of Science and Engineering Ethic Committee (CSE01307), and all participants provided informed consent prior to participation.\u201d\nSource: https://doi.org/10.5281/zenodo.344878 (Cruz, G., University of Glasgow, 2017). License: CC-BY-4.0.\nConversion note: the .set headers were edited only to point to the renamed .fdt files and to blank the local file path and free-text comment stored by the acquisition software (they named the original acquisition file and a personal computer path). Signal samples, channel labels and event lists are unchanged (sample, channel and event counts verified against the source).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Cruz, Gabriela"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001686",
+  "associated_paper_doi": null,
+  "tasks": [
+    "timebasedprospectivememory"
+  ],
+  "sessions": [],
+  "total_files": 24,
+  "size_bytes": 5952398350,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 24,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Cruz, Gabriela",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:56:25.096717+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 06:53:20"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001686",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-timebasedprospectivememory_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001686",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Ethical approval was obtained from the College of Science and Engineering Ethic Committee (CSE01307), and all participants provided informed consent prior to participation."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0184037"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "Description": "Conversion of EEGLAB .set/.fdt files to BIDS; no signal processing applied"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.344878",
+      "URL": "https://doi.org/10.5281/zenodo.344878"
+    }
+  ],
+  "ingestion_fingerprint": "825734d1407b50e5c3644ff60f39ee771427151f39a09e855ee297bb625d8736"
+}

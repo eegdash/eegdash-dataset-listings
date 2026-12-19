@@ -1,0 +1,143 @@
+{
+  "dataset_id": "nm001527",
+  "name": "Principles of gait encoding in the subthalamic nucleus of people with Parkinson's disease",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001527-blue)](https://doi.org/10.82901/nemar.nm001527)\n# Principles of gait encoding in the subthalamic nucleus of people with Parkinson's disease\n## Overview\nMinimized BIDS-iEEG (`DatasetType: derivative`, BrainVision IEEE `float32`) conversion of the subthalamic nucleus (STN) local field potential recordings across `19` Parkinson's disease patients (`43.2300` hours) from Zenodo **version 1.0** (`https://doi.org/10.5281/zenodo.6867624`, `CC-BY-4.0`), accompanying Thenaisie et al. (2022, *Science Translational Medicine*, `https://doi.org/10.1126/scitranslmed.abo1800`).\n## Citation\n- **Upstream source (`SourceDatasets`):** https://zenodo.org/records/6867624\n- **Associated publication:** `https://doi.org/10.1126/scitranslmed.abo1800`\n## Licence and ethics status (2026-12-06)\n- **Licence recorded for this deposit:** `CC-BY-4.0` (Distributed under CC-BY-4.0 matching Zenodo version 1.0 record 10.5281/zenodo.6867624. See `LICENSE`).\n- **Ethics approvals recorded in `dataset_description.json`:** `\"Ethical Committee of the Canton de Vaud, Switzerland (CER-VD), ref PB_2017-00064; informed consent was obtained after the nature and possible consequences of the studies were explained.\"`.\n## Retained Streams and Numeric Precision\nContinuous neural recording streams were retained from the source MATLAB files and written with float64-to-float32 numeric precision conversion. The conversion script is not included in this release.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Yohann Thenaisie",
+    "Kyuhwa Lee",
+    "Charlotte Moerman",
+    "Stefano Scafa",
+    "Andrea G\u00e1lvez",
+    "Elvira Pirondini",
+    "Morgane Burri",
+    "Jimmy Ravier",
+    "Alessandro Puiatti",
+    "Ettore Accolla",
+    "Benoit Wicki",
+    "Andr\u00e9 Zacharia",
+    "Mayte Castro Jim\u00e9nez",
+    "Julien Bally",
+    "Gregoire Courtine",
+    "Jocelyne Bloch",
+    "Eduardo Martin Moraud"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001527",
+  "associated_paper_doi": null,
+  "tasks": [
+    "ankle",
+    "bigladder",
+    "cpm",
+    "flexion",
+    "hold",
+    "ipsilateral",
+    "isotonic",
+    "maxext",
+    "mixladder",
+    "modulations",
+    "obstacle",
+    "reach",
+    "rest",
+    "smallladder",
+    "stairs",
+    "stimoff",
+    "stimon",
+    "switch"
+  ],
+  "sessions": [
+    "cybex1",
+    "cybex2",
+    "gait1",
+    "walk"
+  ],
+  "total_files": 504,
+  "size_bytes": 5976797702,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 19,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Eduardo Martin Moraud",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:56:05.165893+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 06:45:40"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001527",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "scans.json",
+      "space-Other_electrodes.json",
+      "task-ankle_events.json",
+      "task-bigladder_events.json",
+      "task-flexion_events.json",
+      "task-hold_events.json",
+      "task-ipsilateral_events.json",
+      "task-mixladder_events.json",
+      "task-obstacle_events.json",
+      "task-reach_events.json",
+      "task-smallladder_events.json",
+      "task-stairs_events.json",
+      "task-switch_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001527",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite \"Principles of gait encoding in the subthalamic nucleus of people with Parkinson's disease\" (https://zenodo.org/records/6867624) and the associated study (https://doi.org/10.1126/scitranslmed.abo1800).",
+  "ethics_approvals": [
+    "Ethical Committee of the Canton de Vaud, Switzerland (CER-VD), ref PB_2017-00064; informed consent was obtained after the nature and possible consequences of the studies were explained."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.6867624",
+    "https://doi.org/10.1126/scitranslmed.abo1800",
+    "https://doi.org/10.1101/2022.02.08.22270370"
+  ],
+  "generated_by": [
+    {
+      "Name": "b3w10_convert_gait.py",
+      "Description": "Signal streams of the authors' per-recording MATLAB files (dataFile*.mat) written with float64-to-float32 numeric precision conversion (float64 -> float32) as BrainVision, one file per stream and sampling rate; the authors' gait-event and epoch tables to events.tsv. Conversion script not included in this release.",
+      "CodeURL": "n/a"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/6867624",
+      "DOI": "10.5281/zenodo.6867624",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "ecd74e0f55fcdd9e182a1ad08e4424523b1d7defb6d36a21708319c491d8c149"
+}

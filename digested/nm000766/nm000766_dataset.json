@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm000766",
+  "name": "fNIRS based dataset for motor task",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000766-blue)](https://doi.org/10.82901/nemar.nm000766)\n# fNIRS based dataset for motor task\n## Overview\nBIDS-NIRS (`BIDS 1.10.0`, `DatasetType: raw`, SNIRF 1.1) conversion of `20` continuous-wave fNIRS recording(s) across `20` participant(s) (`2.5551` hours) from `10.6084/m9.figshare.31871557.v1` (Version `1`, `CC-BY-4.0`), accompanying `10.1109/access.2024.3443066`.\n- **Cohort and recordings (`20` participant(s), `20` SNIRF recording(s), `2.5551` hours):** Converts all `20` participant treadmill-walking (`task-Motor`) raw continuous-wave fNIRS SNIRF recordings from Figshare `10.6084/m9.figshare.31871557.v1`. Acquired on a NIRx NIRSport2 system at `10.1725 Hz` across `8` sources and `8` detectors (`20` source-detector pairs measured at `760.0` nm and `850.0` nm = `40` `NIRSCWAMPLITUDE` channels per SNIRF file, `units: n/a`). SNIRF `MeasurementDate` tags are coarsened to `January 1` of the recording year (`YYYY-01-01`), without altering the raw optical time-series samples. Includes `derivatives/fnirs-montage/` and a 4-file regular-Git `derivatives/neuralreport/` quality-control summary. NeuralReport QC (`derivatives/neuralreport/`): `qc_passed=True` (`20/20` SNIRF recordings loaded).\n- **Omitted upstream files:** All `20` upstream `.rar` archives (`sub1..sub20`, which are unscreenable as `.rar` containers and additionally enclosed redundant native NIRx files plus shorter/checksum-damaged processed copies) and internal `upstream source (10.6084/m9.figshare.31871557.v1, not bundled here) crosswalk tables are omitted from this BIDS repository; only the `20` integrity-verified full-length raw continuous-wave BIDS SNIRF recordings are retained, while the original `.rar` packages remain archived at `https://doi.org/10.6084/m9.figshare.31871557.v1`.\n## Upstream data citation and published study\n- **Upstream dataset (`SourceDatasets`):** Minhas, Hamza Shabbir; Naseer, Noman; Nazeer, Hammad (2026). \"fNIRS based dataset for motor task\". Figshare, Version 1, https://doi.org/10.6084/m9.figshare.31871557.v1 (`CC-BY-4.0`).\n- **Published study (`ReferencesAndLinks`):** Minhas, H. S., Nazeer, H., Naseer, N., et al. (2024). *Enhancing Classification Accuracy of fNIRS-BCI for Gait Rehabilitation*. *IEEE Access*, 12, 117943\u2013117956, https://doi.org/10.1109/access.2024.3443066.\n## Licence and ethics status\n- **Licence recorded for this deposit:** `CC-BY-4.0` (matching the upstream release `10.6084/m9.figshare.31871557.v1` Version `1` and covering the converted BIDS-NIRS files and `derivatives/neuralreport/`; see `LICENSE`).\n- **Ethics approvals recorded in `dataset_description.json`:** `\"Approval of all ethical and experimental procedures and protocols was granted by the Ethical Committee, Air University under Approval No. AU/EA/2021/03/002, and performed in line with the Declaration of Helsinki.\"` (see `10.1109/access.2024.3443066`).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Minhas, Hamza Shabbir",
+    "Naseer, Noman",
+    "Nazeer, Hammad"
+  ],
+  "funding": [
+    "Gulf University for Science and Technology"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000766",
+  "associated_paper_doi": null,
+  "tasks": [
+    "Motor"
+  ],
+  "sessions": [],
+  "total_files": 20,
+  "size_bytes": 48271171,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Nazeer, Hammad",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:54:25.150938+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 05:07:28"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000766",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-Motor_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000766",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original upstream dataset (\"fNIRS based dataset for motor task\", https://doi.org/10.6084/m9.figshare.31871557.v1, Version 1) and the associated publication (https://doi.org/10.1109/access.2024.3443066).",
+  "ethics_approvals": [
+    "Approval of all ethical and experimental procedures and protocols was granted by the Ethical Committee, Air University under Approval No. AU/EA/2021/03/002, and performed in line with the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.31871557.v1",
+    "https://doi.org/10.1109/access.2024.3443066"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "855021f909",
+      "CodeURL": "https://github.com/nemarDatasets/nm000766/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.31871557.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.31871557.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "4be9cc421a21a66ad85e2c30043275e9edb53b84d27cb1eedabd5b710a8681bb"
+}

@@ -1,0 +1,86 @@
+{
+  "dataset_id": "nm001203",
+  "name": "TWC_USA (Konkoly et al., 2023)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001203-blue)](https://doi.org/10.82901/nemar.nm001203)\n# TWC_USA (Konkoly et al., 2023)\n## What this dataset is\nBIDS (raw) EEG dataset: TWC_USA. This deposit contains 19 participant(s); 33 EEG recording(s); task(s): sleep. Source record: https://figshare.com/articles/dataset/TWC_USA/22106123.\nDream EEG and Mentation (DREAM) data set ======================================== Data set information -------------------- - Common name: TWC_USA - Full name: Two-way communicaton data from USA team - Authors: Karen R. Konkoly, Remington Mallett, Ken A. Paller - Location: Northwestern University - Year: 2021 - Set ID: 4 - Amendment: 1 - Corresponding author ID: 4 Previous publications: Konkoly, K. R., Appel, K., Chabani, E., Mangiaruga, A., Gott, J., Mallett, R., ... & Paller, K. A. (2021). Real-time dialogue between experimenters and dreamers during REM sleep. Current Biology, 31(7), 1417-1427. Correspondence: karenkonkoly2023@u.northwestern.edu Metadata -------- - Key ID: 5 - Date entered: 2023-02-08T03:09:10+00:00 - Number of samples: 33 - Number of subjects: 19 - Proportion REM: 61% - Proportion N1: 18% - Proportion N2: 18% - Proportion W: 0% - Proportion experience: 82% - Proportion no-experience: 15% - Proportion healthy: 100% - Provoked awakening: Some - Time of awakening: Mixed - Form of response: Structured - Date approved: 2023-02-09T05:50:12+00:00 How to decode data files ------------------------ * L-MSTD is an electrode on the left mastoid for if a back-up reference ch\nThis BIDS dataset contains 33 recordings (33 EDF) from 19 subject labels, 10.3 h of data in total (measured from the file headers).\n## Citation and contact\nKaren Konkoly, Ken Paller, Remington Mallett. \"TWC_USA\". https://figshare.com/articles/dataset/TWC_USA/22106123. This deposit packages that release into BIDS format.\n## Source\nUpstream record: TWC_USA (Konkoly et al., 2023), https://doi.org/10.6084/m9.figshare.22106123.v1 (version 1, CC-BY-4.0)\nAssociated publication: https://doi.org/10.1016/j.cub.2021.01.026 (Konkoly et al., Current Biology 2021), retrieved 2026-12-05.\nParticipant count: the upstream record text mentions 5 participants (counts as the authors wrote them, possibly per group, experiment or analysis), while the upstream file and folder names carry 19 distinct subject labels. The labels are used as-is; no mapping of labels to participants was added or inferred.\n## What was converted\n- Every EEG/physiological recording in EDF format found in the upstream record, one BIDS recording per upstream file. Subject (and, where present, session and run) labels come from the upstream file and folder names; the task label is explained below.\n- EDF/BDF files are copied unmodified (no filtering, resampling or channel removal); only the header date, patient and recording fields were anonymised.\n- The file names carry no task name; the task label `sleep` was taken from the upstream record text (the upstream record description names the paradigm 'polysomno' (\"...periment for about 40 min during preparations for polysomnographic recordings, including EEG, EMG, and EOG, u...\"); no file or folder name carries a task name).\n## What was left out\nFiles of the upstream record that are not recordings are not part of this deposit: everything in the 1 upstream archive(s) other than the recording files. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars with original recordings packaged into BIDS. Sidecar sampling frequency: 1000.0 Hz.\n## Licence and ethics status (2026-12-05)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json (from Konkoly et al., Current Biology 2021, doi:10.1016/j.cub.2021.01.026): Reviewed and approved by the Institutional Review Board at Northwestern University, with written informed consent from all participants.\n## At a glance\n- 19 participant(s); 33 EEG recording(s); task(s): sleep; device (sidecar): n/a; sampling 1000.0 Hz (raw recordings packaged into BIDS; details in Conversion above).\n## Licence basis\nThe Figshare API record states no licence; the licence of this deposit (CC-BY-4.0) is taken from the DataCite rights of the record's DOI 10.6084/m9.figshare.22106123.v1.\n## Ethics\nFrom Konkoly et al. (2021, Current Biology 31(7), 1417-1427, doi:10.1016/j.cub.2021.01.026): All experimental procedures involving human participants were reviewed and approved by the Institutional Review Board at Northwestern University, and all participants provided written informed consent. Note on participant count: DREAM Set 4 metadata explicitly lists `Number of subjects: 19` across 33 recordings (the 5 participants figure refers only to the subset reported in the REM dialogue experiment).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Karen Konkoly",
+    "Ken Paller",
+    "Remington Mallett"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001203",
+  "associated_paper_doi": null,
+  "tasks": [
+    "sleep"
+  ],
+  "sessions": [],
+  "total_files": 33,
+  "size_bytes": 2017154181,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 19,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Remington Mallett",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:54:35.168604+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 06:39:00"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001203",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001203",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "All experimental procedures involving human participants were reviewed and approved by the Institutional Review Board at Northwestern University, and all participants provided written informed consent."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.cub.2021.01.026",
+    "https://figshare.com/articles/dataset/TWC_USA/22106123/1"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.22106123.v1",
+      "URL": "https://figshare.com/articles/dataset/TWC_USA/22106123/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "25a283ffb90fc3c10e69fd1fc161f9a9c77de68095d8c7b15e743c21f17fd248"
+}

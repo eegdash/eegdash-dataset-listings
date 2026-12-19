@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm001472",
+  "name": "SSVEP_fNIRS: Low-frequency hemodynamic oscillations in prefrontal cortex during periodic facial expression stimuli",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001472-blue)](https://doi.org/10.82901/nemar.nm001472)\n# SSVEP_fNIRS: Low-frequency hemodynamic oscillations in prefrontal cortex during periodic facial expression stimuli\n## Overview\nBIDS-NIRS (`BIDS 1.10.0`, `DatasetType: raw`, SNIRF 1.1) conversion of the prefrontal fNIRS dataset *SSVEP_fNIRS* (`https://osf.io/y84vu/`, `doi:10.17605/osf.io/y84vu`, `CC-BY-4.0`) accompanying Wang, Yuan,chen, et al. (2020, *Visual Computing for Industry, Biomedicine, and Art*, 3, 28, `https://doi.org/10.1186/s42492-020-00065-7`).\n- **Cohort and recordings (`18` of `18` OSF participants, `19` SNIRF recordings, `3.8460` hours):** Converts all `19` Homer `.nirs` recordings shared in `osf.io/y84vu` across `18` participants during `0.2 Hz` periodic facial-expression presentation (`neutral`, `happy`, `neutral-to-happy`, `happy-to-neutral`; `CW6` fNIRS system; `21` students were originally recruited in Wang et al., 2020, of whom `18` are distributed in `osf.io/y84vu`).\n## Citation\n- **Upstream source (`SourceDatasets`):** https://osf.io/y84vu/\n- **Associated publication:** `https://doi.org/10.1186/s42492-020-00065-7`\n## Licence and ethics status (2026-12-06)\n- **Licence recorded for this deposit:** `CC-BY-4.0` (Distributed under CC-BY-4.0 matching the updated OSF repository osf.io/y84vu by Meng-Yun Wang. See `LICENSE`).\n- **Ethics approvals recorded in `dataset_description.json`:** `\"The present experimental tests were approved by the Biomedical Ethics Board of the University of Macau.\"` (`https://doi.org/10.1186/s42492-020-00065-7`).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Meng-Yun Wang"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001472",
+  "associated_paper_doi": null,
+  "tasks": [
+    "emotionanticipate",
+    "rest",
+    "sequence"
+  ],
+  "sessions": [],
+  "total_files": 19,
+  "size_bytes": 290861120,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 18,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Meng-Yun Wang",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:55:11.789899+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-18 23:10:19"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001472",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-emotionanticipate_events.json",
+      "task-rest_events.json",
+      "task-sequence_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001472",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite \"SSVEP_fNIRS: Low-frequency hemodynamic oscillations in prefrontal cortex during periodic facial expression stimuli\" (https://osf.io/y84vu/) and the associated study (https://doi.org/10.1186/s42492-020-00065-7).",
+  "ethics_approvals": [
+    "The present experimental tests were approved by the Biomedical Ethics Board of the University of Macau."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17605/osf.io/y84vu",
+    "https://osf.io/y84vu/",
+    "https://doi.org/10.1186/s42492-020-00065-7"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "9e7e522ee7",
+      "CodeURL": "https://github.com/nemarDatasets/nm000741/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS for this NEMAR deposit"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/y84vu/",
+      "DOI": "10.17605/osf.io/y84vu",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "681cf01cd25dff04c486ad25807d0a84ef2cacdbd873d1e2054b1098d5548d9e"
+}

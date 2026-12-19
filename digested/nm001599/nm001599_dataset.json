@@ -1,0 +1,110 @@
+{
+  "dataset_id": "nm001599",
+  "name": "Mind wandering during breath counting: repeated EEG recordings and structural MRI",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001599-blue)](https://doi.org/10.82901/nemar.nm001599)\nMind wandering during breath counting\nTwo adults completed eleven EEG sessions each at the Centre de Recherche Cerveau et Cognition in Toulouse, France. Participants silently counted breaths backward from ten to one and pressed a button when they noticed that their minds had wandered. A questionnaire followed each report. An auditory oddball sequence played in the background.\nThe dataset contains 22 continuous BioSemi ActiveTwo BDF recordings sampled at 1024 Hz. Each file contains 64 scalp EEG signals, 15 auxiliary signals and one digital status channel. The auxiliary sensor labels reflect the recording hardware. Their presence does not establish which external sensors were attached. The same cap coordinates were supplied for every session. Eye tracking and questionnaire answers are not included.\nFor each participant, ses-01 to ses-11 contain EEG in the original session order. The sessions table gives the interval in days since the first EEG session. BDF calendar dates and clock times are synthetic. The unchanged signal samples, including the status channel, retain the original timing within each recording. The events tables list each run of a nonzero digital trigger using its first sample, its code, and its pulse width. One recording starts with an undocumented code of 255. Code 60 appears in the original codebook but was not observed in these recordings.\nEach ses-anat directory contains one T1-weighted structural MRI. This label groups the scans by modality. The source did not assign them to numbered EEG visits. Both MRIs were defaced with PyDeface 2.1.0 and identifying header metadata were removed.\nPlease cite the publications in dataset_description.json. Grandchamp, Braboszcz and Delorme (2014), doi:10.3389/fpsyg.2014.00031, describe the task and report ethics committee approval CPP 2010-A00744-35. Grandchamp, Braboszcz, Makeig and Delorme (2012) describe EEG independent component analysis across sessions. The work was supported by a French Ministry of Research thesis fellowship, the FRM Foundation and ANR.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.11.2",
+  "license": "CC0",
+  "authors": [
+    "Romain Grandchamp",
+    "Claire Braboszcz",
+    "Arnaud Delorme"
+  ],
+  "funding": [
+    "This work was supported by a thesis fellowship from the French ministry of research, a grant from the FRM Foundation and a grant from ANR."
+  ],
+  "dataset_doi": "10.82901/nemar.nm001599",
+  "associated_paper_doi": null,
+  "tasks": [
+    "BreathCounting"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11"
+  ],
+  "total_files": 22,
+  "size_bytes": 9867248541,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 2,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Arnaud Delorme",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:56:12.262102+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 00:16:44"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001599",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "coordsystem.json",
+      "electrodes.tsv",
+      "participants.tsv",
+      "sessions.json",
+      "task-BreathCounting_eeg.json",
+      "task-BreathCounting_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001599",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "This work was supported by a thesis fellowship from the French ministry of research, a grant from the FRM Foundation and a grant from ANR.",
+  "how_to_acknowledge": "Please cite the two publications listed in ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Grandchamp et al. (2014) report local ethics committee approval for the experimental protocol (CPP 2010-A00744-35)."
+  ],
+  "references_and_links": [
+    "Grandchamp R, Braboszcz C, Delorme A (2014) Oculometric variations during mind wandering. Front Psychol 5:31.",
+    "Grandchamp R, Braboszcz C, Makeig S, Delorme A (2012) Stability of ICA decomposition across within-subject EEG datasets. In: 2012 Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), pp 6735\u20136739."
+  ],
+  "generated_by": [
+    {
+      "Name": "PyDeface",
+      "Version": "2.1.0",
+      "CodeURL": "https://github.com/poldracklab/pydeface",
+      "Description": "Registered the facial mask for both structural MRIs. The mask was thresholded at 0.5 and applied to the native source voxel values."
+    },
+    {
+      "Name": "Local BIDS conversion scripts",
+      "Description": "The deposit was prepared from a legacy BIDS-EEG export. Both MRIs were defaced and free-text MRI header fields and extensions were removed. EEG header dates and clock times were replaced with synthetic values. Session intervals and original EEG signal samples were preserved."
+    }
+  ],
+  "ingestion_fingerprint": "082e7ccaa50806b6453e7d677d634729908810b502fe6fd6221c4eb88afa4215"
+}

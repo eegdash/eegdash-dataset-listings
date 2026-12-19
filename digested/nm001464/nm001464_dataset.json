@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nm001464",
+  "name": "Data for Laminar organization of cellular microcircuits modulating human interictal epileptiform discharges",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001464-blue)](https://doi.org/10.82901/nemar.nm001464)\n# Data for Laminar organization of cellular microcircuits modulating human interictal epileptiform discharges\n## What this dataset is\nBIDS (raw) iEEG dataset: Data for Laminar organization of cellular microcircuits modulating human interictal epileptiform discharges. This deposit contains 1 participant(s); 1 iEEG recording(s); task(s): rest. Source record: https://doi.org/10.5281/zenodo.18651142.\nSource: zenodo record 18651142 (doi:10.5281/zenodo.18651142, cc-by-4.0) 'Data for Laminar organization of cellular\nThe release is figure source data. The only long voltage time series in it is source_data/FIG1/sample_ieds_lfp_vars.npz:\none continuous local field potential excerpt from a Neuropixels probe in human cortex, 384 contacts, 512 Hz (fs_lfp),\n19.5 min, with the contact depth along the probe (chan_depth, um). It is written here as one continuous run. Values\nare signed and centred on zero (voltage); units are not stated (channels.tsv units n/a; std about 18, consistent with\nmicrovolts).\nThe participant of this excerpt is not named in the file; the release's figure files name recordings NP35 and NP66\nstyle; no NP35/NP66 recording is listed there, so the person overlap is unknown. Do not pool subject counts without checking.\nSpike data, IED-locked epochs, short example traces and other figure panels of the release are not included.\n## Person overlap note\n## Citation and contact\nAlexander Silva, Jonathan Kleen. \"Data for Laminar organization of cellular microcircuits modulating human interictal epileptiform discharges\". https://doi.org/10.5281/zenodo.18651142. This deposit is a preserving BIDS structure BIDS conversion of that release.\n## Source and provenance\nLicence / terms: CC-BY-4.0 (zenodo record licence).\n## Who may use the data\n(https://doi.org/10.5281/zenodo.18651142).\n## Ethics\nUniversity of California, San Francisco (UCSF) Institutional Review Board; written informed consent (Silva et al. 2026, Nature Neuroscience, doi:10.1038/s41593-026-02258-4).\n## Licence and ethics status (2026-12-04)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: University of California, San Francisco (UCSF) Institutional Review Board; written informed consent (Silva et al. 2026, Nature Neuroscience, doi:10.1038/s41593-026-02258-4)..\n## At a glance\n- 1 participant(s); task(s): rest (conversion is preserving BIDS structure; details in Conversion below).\n## Conversion\nConverted to BIDS iEEG (`DatasetType`: `raw`) using convert_co1103.py, co1103_stage.py preserving BIDS structure. Sidecar sampling frequency: 512.0 Hz.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Alexander Silva",
+    "Jonathan Kleen"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001464",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rest"
+  ],
+  "sessions": [],
+  "total_files": 1,
+  "size_bytes": 918973351,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Jonathan Kleen",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:55:01.709752+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-18 08:34:23"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001464",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001464",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Public NEMAR BIDS conversion of Zenodo record 18651142 (doi:10.5281/zenodo.18651142, source_data.zip, FIG1/sample_ieds_lfp_vars.npz), accompanying Silva, Kleen et al. (2026), Nature Neuroscience (doi:10.1038/s41593-026-02258-4).",
+  "how_to_acknowledge": "Cite the paper 'Laminar organization of cellular microcircuits modulating human interictal epileptiform discharges' (Nature Neuroscience 2026, doi:10.1038/s41593-026-02258-4) and zenodo doi:10.5281/zenodo.18651142.",
+  "ethics_approvals": [
+    "University of California, San Francisco (UCSF) Institutional Review Board; written informed consent (Silva et al. 2026, Nature Neuroscience, doi:10.1038/s41593-026-02258-4)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.18651142",
+    "https://doi.org/10.1038/s41593-026-02258-4"
+  ],
+  "generated_by": [
+    {
+      "Name": "convert_co1103.py",
+      "Description": "close-out lane 2: FIG1 lfp array -> one continuous BrainVision run"
+    },
+    {
+      "Name": "co1103_stage.py",
+      "Description": "Packaging of the close-out lane 2 BIDS conversion (Nov 2026) as a NEMAR deposit (README/licence text only; data files unchanged)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5281/zenodo.18651142",
+      "DOI": "10.5281/zenodo.18651142",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "336ec5592cc61a448bef899f2d25473cca58270fa219c113fb33c3bcd0c61916"
+}

@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm001223",
+  "name": "EEGFaceSem: An EEG Benchmark with Paired Generative Latents for Semantic Visual Modeling",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001223-blue)](https://doi.org/10.82901/nemar.nm001223)\n# EEGFaceSem: An EEG Benchmark with Paired Generative Latents for Semantic Visual Modeling\n## What this dataset is\nBIDS (raw) EEG dataset: EEGFaceSem: An EEG Benchmark with Paired Generative Latents for Semantic Visual Modeling. This deposit contains 30 participant(s); 30 EEG recording(s); task(s): faceclassification. Source record: https://huggingface.co/datasets/yefllower/EEGFaceSem/tree/7b23c54e2dcfd96982418ec5621830deeb15659b (commit `7b23c54e2dcfd96982418ec5621830deeb15659b`).\n## Scope and conversion\nConverted all 30 raw BrainVision EEG recordings (`data/raw/01.vhdr` through `data/raw/30.vhdr`) from https://huggingface.co/datasets/yefllower/EEGFaceSem/tree/7b23c54e2dcfd96982418ec5621830deeb15659b (commit `7b23c54e2dcfd96982418ec5621830deeb15659b`) to BIDS BrainVision (`DatasetType`: `raw`) using MNE-BIDS (`0.20.0`) without filtering, downsampling, or altering signal values. Sidecar sampling frequency: 1000.0 Hz (32 Ag/AgCl 10-20 EEG channels plus HEOG and VEOG = 34 channels, QuickAmp USB amplifier). Recording start dates in `.vmrk` `New Segment` markers were cleared (`acq_time = n/a` in `*_scans.tsv`) for de-identification. Per arXiv:2611.10781 Section 3.1, 31 healthy volunteers were recruited and 1 withdrew before completion, yielding N = 30 participants. Upstream preprocessed epoch derivatives (`data/processed/*-epo.fif`), pickled metadata (`*.pkl`), model checkpoints (`*.ckpt`), and benchmark scripts were excluded.\n## Label provenance and events\nTask label `faceclassification` reflects the rapid serial visual presentation (RSVP) face semantic classification paradigm across 8 semantic categories (female, male, blond, darkhaired, smiles, nosmile, old, young; arXiv:2611.10781 Section 3.4). `*_events.tsv` preserves raw BrainVision trigger markers; `*_events.json` and `code/events_code_table.json` document `Stimulus/S201..S204` and `Stimulus/S223..S232` from `EEGFaceSem/preprocess.py`, while undocumented codes are labeled `\"not documented upstream\"`.\n## Citation and contact\nJun Ma, Michiel M. Spap\u00e9, Keith M. Davis III, Tuukka Ruotsalo. \"EEGFaceSem: An EEG Benchmark with Paired Generative Latents for Semantic Visual Modeling\". https://huggingface.co/datasets/yefllower/EEGFaceSem/tree/7b23c54e2dcfd96982418ec5621830deeb15659b (doi:10.48550/arXiv.2611.10781). This deposit is a lossless BIDS conversion of the raw EEG files in that release.\nReferences\n----------\nAppelhoff, S., Sanderson, M., Brooks, T., Vliet, M., Quentin, R., Holdgraf, C., Chaumon, M., Mikulan, E., Tavabi, K., H\u00f6chenberger, R., Welke, D., Brunner, C., Rockhill, A., Larson, E., Gramfort, A. and Jas, M. (2019). MNE-BIDS: Organizing electrophysiological data into the BIDS format and facilitating their analysis. Journal of Open Source Software 4: (1896). https://doi.org/10.21105/joss.01896\nPernet, C. R., Appelhoff, S., Gorgolewski, K. J., Flandin, G., Phillips, C., Delorme, A., Oostenveld, R. (2019). EEG-BIDS, an extension to the brain imaging data structure for electroencephalography. Scientific Data, 6, 103. https://doi.org/10.1038/s41597-019-0104-8\n## Licence and ethics status (2026-12-06)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the dataset licence stated on the upstream HuggingFace repository; benchmark code is Apache-2.0 and is not included).\n- Ethics approvals recorded in dataset_description.json: Informed consent was obtained from all participants in accordance with the ethical principles for medical research involving human subjects outlined in the Declaration of Helsinki. Participants were compensated for their time with vouchers for local cinema. The study was approved by the ethical committee of the University of Helsinki. (doi:10.48550/arXiv.2611.10781, Section 3.1)\n## At a glance\n- 30 participant(s); 30 EEG recording(s); task(s): faceclassification; device: BrainProducts QuickAmp USB; sampling 1000.0 Hz; total measured duration 32.6 hours.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Jun Ma",
+    "Michiel M. Spap\u00e9",
+    "Keith M. Davis III",
+    "Tuukka Ruotsalo"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001223",
+  "associated_paper_doi": null,
+  "tasks": [
+    "faceclassification"
+  ],
+  "sessions": [],
+  "total_files": 30,
+  "size_bytes": 16010537606,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Tuukka Ruotsalo",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:54:37.328526+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 07:02:11"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001223",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001223",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original EEGFaceSem release and arXiv:2611.10781 listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Informed consent was obtained from all participants in accordance with the ethical principles for medical research involving human subjects outlined in the Declaration of Helsinki. Participants were compensated for their time with vouchers for local cinema. The study was approved by the ethical committee of the University of Helsinki."
+  ],
+  "references_and_links": [
+    "https://huggingface.co/datasets/yefllower/EEGFaceSem/tree/7b23c54e2dcfd96982418ec5621830deeb15659b",
+    "https://doi.org/10.48550/arXiv.2611.10781"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://huggingface.co/datasets/yefllower/EEGFaceSem/tree/7b23c54e2dcfd96982418ec5621830deeb15659b",
+      "Version": "7b23c54e2dcfd96982418ec5621830deeb15659b"
+    }
+  ],
+  "ingestion_fingerprint": "552439d54602169de8c05d5df6b429efbfe4a516cf58f24ba1fbb8d5a9aa7cc2"
+}

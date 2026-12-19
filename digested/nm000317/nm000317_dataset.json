@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm000317",
+  "name": "Replay of factorized temporal journey: intracranial EEG recordings",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000317-blue)](https://doi.org/10.82901/nemar.nm000317)\n# Replay of factorized temporal journey: intracranial EEG recordings\nContinuous intracranial EEG (stereo-EEG) from patients with epilepsy who performed a temporal-order\njudgment task on short naturalistic videos. The recordings were released by Xuanlong Zhu, Hongjie Jiang,\nChenyang Li, Kai Pan, Shaomin Zhang and Sze Chai Kwok on Science Data Bank\n(https://doi.org/10.57760/sciencedb.017mw, CC-BY-4.0) and are distributed here in BIDS.\nUpstream Science Data Bank v1 record title: `Data and code for \"Replay of factorized temporal journey\"` (`https://doi.org/10.57760/sciencedb.017mw`, Version `1`, `CC-BY-4.0`). This NEMAR deposit contains only the BIDS stereo-EEG conversion (`121` recordings across `26` participants); the upstream analysis scripts (`DataPreprocessing.ipynb`) and per-session behavioral CSV tables remain available on ScienceDB and are omitted from this copy.\n## Contents\n- 26 participants and 121 recordings, all sampled at 1000 Hz, one recording per task session\n  (`run-XX` is the session number of the source file).\n- Study 1: `sub-s1p01` to `sub-s1p18`. Study 2: `sub-s2p01` to `sub-s2p09`, without `sub-s2p05`.\n  Participant numbers repeat between the two studies in the source, so the label carries both the study and the\n  participant number; `participants.tsv` keeps the original identifier.\n- The source describes 27 participants (18 in Study 1, 9 in Study 2). Study 2 participant P05 has no iEEG file in the\n  source release, so that participant is not in this copy.\n- Electrode contacts are given in MNI space (`*_electrodes.tsv`, millimetres), from `MNI_locations.csv` of the source.\n## Task\nFrom the associated preprint (https://doi.org/10.21203/rs.3.rs-6112006/v1): in each trial participants viewed a\nnaturalistic video clip of four to six seconds. After a short retention delay, two frames taken from the clip were\nshown side by side and participants indicated which one had appeared earlier (temporal-order judgment, TOJ),\nfollowed by a 5-second rest period and a confidence rating. A session holds 30 or 40 trials.\nRecordings were made at the Second Affiliated Hospital of Zhejiang University School of Medicine.\n## Events\n`*_events.tsv` holds the annotations stored in the source files, with onsets in seconds from the start of the recording.\n- Study 1: `Encoding_from_start` and `Encoding_to_end` mark the start and end of the video; `TOJ_from_start` and\n  `TOJ_to_end` mark the start and end of the judgment period; `Rest` marks the rest period after the judgment.\n  `ITI` is the delay between the end of the video and the start of the judgment period. It is not an interval between trials.\n- Study 2: `trial start`, `video end`, `toj resp` and `cr resp` mark the trial onset, the end of the video, the\n  judgment response and the confidence-rating response; `session start` and `session stop` mark the bounds of the session.\n## Processing done by the authors before release\nThe source files are not unprocessed amplifier output. According to the source README and the authors'\n`DataPreprocessing.ipynb`, the recordings were downsampled to 1000 Hz, notch-filtered at 50, 100, 150, 200 and 250 Hz,\nand channels flagged as noisy by a kurtosis criterion (threshold 2.5) were removed.\n## Sessions that are absent\nThe source README states that the complete study had 135 recording sessions and that sessions whose event markers\nwere missing in the original recording were left out of the release. Run numbers are therefore not always consecutive.\nThe source release holds 122 recording files; two of them (`P010_Session2_ieeg.fif` and `P10_Session2_ieeg.fif` of\nStudy 1, P10) are byte-identical, so this copy holds 121 recordings.\n## Conversion to BIDS\nEach source FIF file was written as BrainVision (32-bit float, microvolts) without resampling, filtering or\nre-referencing. Sex comes from `MetaInfo.csv` of the source; age is not shared in the source.\nThe per-session behavioural tables (CSV) and the analysis code remain available at the source record.\n## License and citation\nCC-BY-4.0. Please cite the source dataset (https://doi.org/10.57760/sciencedb.017mw) and the associated\npreprint, \"Replay of factorized temporal journey\" (https://doi.org/10.21203/rs.3.rs-6112006/v1).\n## Ethics approval\n> The study was approved by the Duke Kunshan University (Permission code: FWA00021580) and SAHZU IRB committee (Permission code: IR2020001335) on Human Research.\n(Quoted from the preprint, https://doi.org/10.21203/rs.3.rs-6112006/v1.)\n## Citation and contact\nXuanlong Zhu, Hongjie Jiang, Chenyang Li, Kai Pan, Shaomin Zhang, Sze Chai Kwok. \"Data and code for \\\"Replay of factorized temporal journey\\\"\" (ScienceDB v1, https://doi.org/10.57760/sciencedb.017mw). https://www.scidb.cn/detail?dataSetId=7cd364028693412abbee8f2d0d01807e.\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-4.0. DataCite confirms CC BY 4.0 (CC-BY-4.0) for ScienceDB record 10.57760/sciencedb.017mw, matching this deposit.\n- Ethics approvals recorded in dataset_description.json: The study was approved by the Duke Kunshan University (Permission code: FWA00021580) and SAHZU IRB committee (Permission code: IR2020001335) on Human Research. (researchsquare_pdf:10.21203/rs.3.rs-6112006/v1).\n## At a glance\n- 26 participant(s); task(s): temporaljourney.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Xuanlong Zhu",
+    "Hongjie Jiang",
+    "Chenyang Li",
+    "Kai Pan",
+    "Shaomin Zhang",
+    "Sze Chai Kwok"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000317",
+  "associated_paper_doi": null,
+  "tasks": [
+    "temporaljourney"
+  ],
+  "sessions": [],
+  "total_files": 121,
+  "size_bytes": 40023418190,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 26,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "m": 19,
+      "f": 7
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Sze Chai Kwok",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:54:13.943105+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 06:39:38"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000317",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000317",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Science Data Bank v1 record \"Data and code for \\\"Replay of factorized temporal journey\\\"\" (https://doi.org/10.57760/sciencedb.017mw, Version 1, CC-BY-4.0) and preprint https://doi.org/10.21203/rs.3.rs-6112006/v1.",
+  "ethics_approvals": [
+    "The study was approved by the Duke Kunshan University (Permission code: FWA00021580) and SAHZU IRB committee (Permission code: IR2020001335) on Human Research. (Preprint: 10.21203/rs.3.rs-6112006/v1)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.21203/rs.3.rs-6112006/v1",
+    "https://www.scidb.cn/detail?dataSetId=7cd364028693412abbee8f2d0d01807e"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://www.scidb.cn/detail?dataSetId=7cd364028693412abbee8f2d0d01807e",
+      "DOI": "10.57760/sciencedb.017mw",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "fd11f24282496423edd054aa69140942e7d36748ce8ee4cdf74179adbcdcec74"
+}

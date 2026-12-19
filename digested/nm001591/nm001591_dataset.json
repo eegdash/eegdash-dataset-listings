@@ -1,0 +1,111 @@
+{
+  "dataset_id": "nm001591",
+  "name": "EEG Dataset for Imagined Handwriting of the English Alphabet",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001591-blue)](https://doi.org/10.82901/nemar.nm001591)\n# EEG Dataset for Imagined Handwriting of the English Alphabet\nFull-duration scalp EEG recordings during imagined handwriting, converted from Harvard Dataverse release 1.0 to BrainVision binary_float32.\nSource: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/WODCWA&version=1.0\nDOI: https://doi.org/10.7910/DVN/WODCWA (version 1.0).\nLicense: CC0-1.0 (CC0 1.0 Universal).\nScope: all 405 CSV recordings from all 15 participants were converted. Each recording retains the 32 EEG signal columns listed in the source channels table, at the documented acquisition and deposited rate of 256 Hz, in microvolts. The measured total is 32.722925347222 hours (30157448 samples across recordings). No filtering, re-referencing, resampling, baseline removal or segmentation was applied during conversion. Device interpolation is retained and flagged in events when present. Hardware filtering and reference details are not specified in the source metadata reviewed.\nSubject labels retain the source participant codes S1 through S15. Task labels imaginedwritinga through imaginedwritingz identify the corresponding letter conditions; donothing identifies the source do_nothing non-writing condition. These labels describe whole-recording assignments, not trial onset times. Recordings include preparation, baseline and rest. The nominal task timeline in the upstream README is not tied reliably to file-relative time, so no synthetic trial boundaries were created. Session labels were not inferred.\nNonzero source marker fields are preserved as raw numeric events with column names and undocumented meanings. EEG.Interpolated spans are labeled device_interpolated. Absolute timestamps, original timestamps, telemetry, contact-quality scores, EEG-quality scores, motion and spectral-power columns were excluded. Native CSVs, archives and source documentation are not included; consult the pinned source release. No participant demographics or dates were copied.\nEthics, quoted verbatim from the source record: All experimental protocols were approved by the University of Florida Institutional Review Board (IRB202301691) and conducted in accordance with the relevant guidelines and regulations.\nRelated publication: https://doi.org/10.1038/s41598-025-24972-y\nVerification: every EEG value was checked for finiteness before and after export; all 405 recordings were read back to verify channel order, sample count, rate and numerical agreement. Recording hashes were checked for duplicates.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Soni, Raghav",
+    "Sen, Ovishake",
+    "Virmani, Darpan",
+    "Chatterjee, Baibhab"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001591",
+  "associated_paper_doi": null,
+  "tasks": [
+    "donothing",
+    "imaginedwritinga",
+    "imaginedwritingb",
+    "imaginedwritingc",
+    "imaginedwritingd",
+    "imaginedwritinge",
+    "imaginedwritingf",
+    "imaginedwritingg",
+    "imaginedwritingh",
+    "imaginedwritingi",
+    "imaginedwritingj",
+    "imaginedwritingk",
+    "imaginedwritingl",
+    "imaginedwritingm",
+    "imaginedwritingn",
+    "imaginedwritingo",
+    "imaginedwritingp",
+    "imaginedwritingq",
+    "imaginedwritingr",
+    "imaginedwritings",
+    "imaginedwritingt",
+    "imaginedwritingu",
+    "imaginedwritingv",
+    "imaginedwritingw",
+    "imaginedwritingx",
+    "imaginedwritingy",
+    "imaginedwritingz"
+  ],
+  "sessions": [],
+  "total_files": 405,
+  "size_bytes": 3862563189,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 15,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Virmani, Darpan",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:56:11.220752+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 06:15:40"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001591",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001591",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "All experimental protocols were approved by the University of Florida Institutional Review Board (IRB202301691) and conducted in accordance with the relevant guidelines and regulations."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41598-025-24972-y"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.7910/DVN/WODCWA",
+      "Version": "1.0",
+      "URL": "https://doi.org/10.7910/DVN/WODCWA"
+    }
+  ],
+  "ingestion_fingerprint": "308a8f2d9fff52dc82baa0bdd47ab8b7e14ec78f3e293d4c37ed7ebb79fb6567"
+}

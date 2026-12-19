@@ -1,0 +1,148 @@
+{
+  "dataset_id": "nm001529",
+  "name": "Selective Visual Attention Decoding Dataset KU Leuven",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001529-blue)](https://doi.org/10.82901/nemar.nm001529)\n# Selective Visual Attention Decoding Dataset KU Leuven\n## Overview\nBIDS-EEG (`BIDS 1.10.0`, `DatasetType: raw`, BrainVision IEEE `float32`) conversion of the `19`-participant **Selective Visual Attention Decoding Dataset KU Leuven** (`doi:10.5281/zenodo.15665101`, `https://zenodo.org/records/15665101`, `CC-BY-4.0`), accompanying Yao et al. (2025, *IEEE Journal of Biomedical and Health Informatics*, `https://doi.org/10.1109/JBHI.2025.3580261`; `https://arxiv.org/abs/2409.12562`).\n## Acquisition and BIDS task label key\n- **Hardware and channels (`2048.0 Hz`):** Recorded from `19` healthy young adults (`sub-01`\u2013`sub-19`) using a **BioSemi ActiveTwo** system (`BioSemi B.V., Amsterdam`, `CMS/DRL` active common-mode reference, `50 Hz` line frequency) at `2048.0 Hz` across `68` channels (`64` extended 10-20 `EEG` channels + `4` electrooculogram `EOG` channels, `units = \u00b5V`), deposited unchanged at `2048.0 Hz` across `532` continuous BrainVision runs (`28` runs per participant, `21.2701` hours total).\n- **Task label key (`28` runs per participant = `14` single-object + `14` superimposed pair runs):**\n  - **`task-single<NN>` (`14` runs/participant, `266` runs total, `120.0 s` each):** `0`\u2013`120 s` single-object presentation of stimulus video clip `<NN>` (`01`\u2013`09`, `12`\u2013`16` in `stimuli/stimuli.tsv`; `onset = 0`, `duration = 120`, `trial_type = single`, `stim_onset_s = 0`).\n  - **`task-pair<a>x<b>att<c>` (`14` runs/participant, `266` runs total, `~39.17 min`/participant):** Superimposed dual-video segment combining video `<a>` and video `<b>` from **`122 s` of the source clips to video end** (after the `0`\u2013`120 s` single-object lead-in and `2-s` fade-in excluded in the upstream `Superimposed-Object Data` EEGLAB `.set`/`.fdt` files), while the participant selectively attended target video `<c>` (`onset = 0`, `duration = RecordingDuration`, `trial_type = superimposed`, `stim_onset_s = 122`).\n- **Repository scope and omitted upstream files:** All `532` upstream EEGLAB `.set`/`.fdt` EEG trials across all `19` participants are converted here. Auxiliary `30 Hz` eye-gaze NumPy arrays (`*_gaze.npy`), `exp_video_creation.pdf`, `download_video.py`, and external third-party copyrighted YouTube video clips are not deposited in this BIDS-EEG repository; clip provenance, timing offsets, and URLs are documented in `stimuli/stimuli.tsv` and at `https://zenodo.org/records/15665101`.\n## Citation\n- **Upstream dataset (`SourceDatasets`):** `https://doi.org/10.5281/zenodo.15665101` (`https://zenodo.org/records/15665101`)\n- **Associated publication:** `https://doi.org/10.1109/JBHI.2025.3580261` (`https://arxiv.org/abs/2409.12562`)\n## Licence and ethics status (2026-12-06)\n- **Licence recorded for this deposit:** `CC-BY-4.0` (Creative Commons Attribution 4.0 International, matching Zenodo `10.5281/zenodo.15665101`; see `LICENSE`).\n- **Ethics approvals recorded in `dataset_description.json`:** `\"The study is approved by the KU Leuven Social and Societal Ethics Committee, and all participants provided written informed consent before the experiment.\"` (verbatim from Yao et al., `arXiv:2409.12562` Sec. II-B).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Yuanyuan Yao",
+    "Wout De Swaef",
+    "Simon Geirnaert",
+    "Alexander Bertrand"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001529",
+  "associated_paper_doi": null,
+  "tasks": [
+    "pair01x13att01",
+    "pair01x13att13",
+    "pair02x12att02",
+    "pair02x12att12",
+    "pair03x05att03",
+    "pair03x05att05",
+    "pair04x09att04",
+    "pair04x09att09",
+    "pair06x16att06",
+    "pair06x16att16",
+    "pair07x14att07",
+    "pair07x14att14",
+    "pair08x15att08",
+    "pair08x15att15",
+    "single01",
+    "single02",
+    "single03",
+    "single04",
+    "single05",
+    "single06",
+    "single07",
+    "single08",
+    "single09",
+    "single12",
+    "single13",
+    "single14",
+    "single15",
+    "single16"
+  ],
+  "sessions": [],
+  "total_files": 532,
+  "size_bytes": 42659228117,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 19,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Alexander Bertrand",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:56:05.197714+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 06:46:55"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001529",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv",
+      "task-pair01x13att01_events.json",
+      "task-pair01x13att13_events.json",
+      "task-pair02x12att02_events.json",
+      "task-pair02x12att12_events.json",
+      "task-pair03x05att03_events.json",
+      "task-pair03x05att05_events.json",
+      "task-pair04x09att04_events.json",
+      "task-pair04x09att09_events.json",
+      "task-pair06x16att06_events.json",
+      "task-pair06x16att16_events.json",
+      "task-pair07x14att07_events.json",
+      "task-pair07x14att14_events.json",
+      "task-pair08x15att08_events.json",
+      "task-pair08x15att15_events.json",
+      "task-single01_events.json",
+      "task-single02_events.json",
+      "task-single03_events.json",
+      "task-single04_events.json",
+      "task-single05_events.json",
+      "task-single06_events.json",
+      "task-single07_events.json",
+      "task-single08_events.json",
+      "task-single09_events.json",
+      "task-single12_events.json",
+      "task-single13_events.json",
+      "task-single14_events.json",
+      "task-single15_events.json",
+      "task-single16_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001529",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite \"Selective Visual Attention Decoding Dataset KU Leuven\" (https://doi.org/10.5281/zenodo.15665101) and Yao et al. (2025, IEEE Journal of Biomedical and Health Informatics, https://doi.org/10.1109/JBHI.2025.3580261).",
+  "ethics_approvals": [
+    "The study is approved by the KU Leuven Social and Societal Ethics Committee, and all participants provided written informed consent before the experiment."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.15665101",
+    "https://zenodo.org/records/15665101",
+    "https://doi.org/10.1109/JBHI.2025.3580261"
+  ],
+  "generated_by": [
+    {
+      "Name": "NEMAR BIDS curation",
+      "Description": "Neural-only open BIDS conversion from Zenodo 15665101 (CC-BY-4.0); third-party stimulus videos and derived video features omitted prior to public release."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/15665101",
+      "DOI": "10.5281/zenodo.15665101",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "d75d07b726e380b84b984d50602a17dc12fb27a6f04d91b7d00ac576f64eb4a0"
+}

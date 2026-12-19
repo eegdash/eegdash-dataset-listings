@@ -1,0 +1,91 @@
+{
+  "dataset_id": "nm001641",
+  "name": "iNCog-EEG (ideal vs. Noisy Cognitive EEG for Workload Assessment) Dataset",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001641-blue)](https://doi.org/10.82901/nemar.nm001641)\nThis conversion contains the 160 deposited raw EEG recordings from all 40 participants in iNCog-EEG, covering resting baseline and three multitasking workload levels.\n# iNCog-EEG (ideal vs. Noisy Cognitive EEG for Workload Assessment) Dataset\nSource: iNCog-EEG (ideal vs. Noisy Cognitive EEG for Workload Assessment) Dataset\nPinned release: https://doi.org/10.6084/m9.figshare.30003127.v2 (version 2).\nLicense: Creative Commons Attribution 4.0 International (CC-BY-4.0).\nScope and reconciliation\nAll 160 upstream EDF files were converted to BrainVision triplets. The outer ZIP and upstream README.txt are omitted; their documented condition key is repeated below. No source recording is omitted. The 40 source participant folders remain 40 separate participants. No participant demographic fields, acquisition dates, patient header text or recording header text are retained.\nEach recording contains 32 channels: 16 scalp EEG channels referenced to A1/A2 as encoded in their names, and 16 additional channels named Add_lead1 through Add_lead16. The additional leads have no documented physiological type and are retained as MISC; they are not counted as EEG. All channel physical units are microvolts in the source EDF headers. BrainVision EEG channels retain microvolt storage, while the MISC channels use volt storage after MNE reads the source scaling; their header and channel-table units explicitly state V. Both acquisition and deposited sampling rates are 200 Hz. The source describes clean recordings for its first 30 participants and noisy recordings for its final 10; these descriptions are source group labels, not a claim of preprocessing performed here.\nThe deposited files last 53 to 93 seconds each, totaling 2.380000000 hours measured from EDF sample counts. The registry describes five-minute phases, but the deposited recordings are shorter; this conversion includes only the samples actually deposited, with no padding or reconstructed missing intervals. The source provides no within-file event annotations. No sample filtering, re-referencing, downsampling or artifact rejection was performed during conversion.\nLabel key\nrest = source nw, no workload/resting baseline.\nlowworkload = source lw, easy multitasking.\nmoderateworkload = source mw, medium multitasking.\nhighworkload = source hw, hard multitasking.\nMultitasking combines mathematics, N-back memory matching, object tracking and response inhibition, as described by the registry. No individual component timing is available in these EDF files.\nEthics\nThe pinned registry states: \"Ethical approval was granted by the Ethical Review Committee of Apollo Clinic - JMI Specialized Hospital, Dhaka, Bangladesh (IRB #AC-02-2025).\"\n## Participants\nAll optional demographic columns in participants.tsv are n/a (not provided in the upstream release).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Fariya Bintay Shafi",
+    "Md. Faysal Ahamed",
+    "Amith Khandakar"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001641",
+  "associated_paper_doi": null,
+  "tasks": [
+    "highworkload",
+    "lowworkload",
+    "moderateworkload",
+    "rest"
+  ],
+  "sessions": [],
+  "total_files": 160,
+  "size_bytes": 220188940,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 40,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Amith Khandakar",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-19T07:56:14.284211+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-18 10:22:36"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001641",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001641",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Ethical approval was granted by the Ethical Review Committee of Apollo Clinic - JMI Specialized Hospital, Dhaka, Bangladesh (IRB #AC-02-2025)."
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "Description": "EDF to BrainVision conversion and removal of identifying header fields; no signal preprocessing."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.30003127.v2",
+      "URL": "https://figshare.com/articles/dataset/iNCog-EEG_ideal_vs_Noisy_Cognitive_EEG_for_Workload_Assessment_Dataset/30003127/2",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "f3449edf7c84d29a76b316a621208e49ebc6f8e8b2909b1ec3f8073abc253396"
+}
