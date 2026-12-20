@@ -1,0 +1,120 @@
+{
+  "dataset_id": "nm001513",
+  "name": "Local Field Potential (LFP) data recorded from externalized Essential Tremor DBS Patients during 3 upper-limb movement tasks",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001513-blue)](https://doi.org/10.82901/nemar.nm001513)\n# Local Field Potential (LFP) data recorded from externalized Essential Tremor DBS Patients during 3 upper-limb movement tasks\n## What this dataset is\nBIDS (derivative) iEEG dataset: Local Field Potential (LFP) data recorded from externalized Essential Tremor DBS Patients during 3 upper-limb movement tasks. This deposit contains 8 participant(s); 40 iEEG recording(s); task(s): pegboard, posture, pouring. Source record: https://data.mrc.ox.ac.uk/lfp-et-dbs.\nLocal field potentials (LFPs) recorded from the bilateral thalamic DBS leads (targeting the ventral intermediate nucleus (VIM)\nand/or zona incerta (ZI)) of 8 patients with essential tremor, recorded while the leads were externalised a few days\nafter implantation. Patients performed a pegboard insertion task, a posture hold with the arms stretched out in front, and a\nrice-pouring task between two cups, with DBS on and off.\nTHIS IS A DERIVATIVE DATASET: the release only contains the authors' processed signals. The LFP was high-pass filtered\n(4th-order one-pass Butterworth, 1 Hz cut-off) at 2048 Hz, and each file carries a per-sample movement label that the authors\nderived from EMG and accelerometer data (the EMG/accelerometer signals themselves are not in the release).\n## Citation and contact\nRodriguez, F., He, S., Tan, H.. \"Local Field Potential (LFP) data recorded from externalized Essential Tremor DBS Patients during 3 upper-limb movement tasks\". https://data.mrc.ox.ac.uk/lfp-et-dbs. This deposit is a preserving BIDS structure BIDS conversion of that release.\n## Source\n- Dataset: Rodriguez F, He S, Tan H. \"Local Field Potential (LFP) data recorded from externalized Essential Tremor DBS\n  Patients during 3 upper-limb movement tasks\". University of Oxford (MRC Brain Network Dynamics Unit), 2022.\n  doi:10.5287/bodleian:ZVNyvrw7R; https://data.mrc.ox.ac.uk/lfp-et-dbs. Licence: Creative Commons Attribution-ShareAlike 4.0 International\n  (CC BY-SA 4.0), as stated on the record page, on the download form and in the README inside the zip. This\n  repackaging is distributed under the same licence.\n- First published in: He S, Baig F, Mostofi A, Pogosyan A, Debarros J, Green AL, Aziz TZ, Pereira EA, Brown P, Tan H.\n  Closed-Loop Deep Brain Stimulation for Essential Tremor Based on Thalamic Local Field Potentials. Mov Disord.\n  2021;36(4):863-873. doi:10.1002/mds.28513 (PMC7610625).\n- Code that loads this release: https://github.com/fer-rplazas/feature-extraction-methods\n- Funding: Medical Research Council, UKRI (MR/P012272/1, MC_UU_12024/1, MC_UU_00003/2); S. He: BRAIN Non-Clinical\n  Post-Doctoral Fellowship.\n## Contents\n- 8 patients (`sub-ET<k>` = release folder ET<k>), 40 continuous recordings, 5.56 h in total,\n  5 to 13 min each. Recordings per task: task-pegboard: 10, task-posture: 16, task-pouring: 14\n  (ET5, ET6 and ET8 have no pegboard recording; ET3 has no pouring recording).\n- `task-<pegboard|posture|pouring>_acq-dbs<off|on>`: task and DBS condition from the release file name `<Task>_<on|off>.h5`.\n- Channels `LFP1..LFPn`: the rows of the release `LFP` array, type DBS, values unchanged (float32). The release does not\n  give channel names, units, the contact pair or the hemisphere of each row; units are therefore `n/a`. The amplitudes\n  (standard deviation of a few to tens of units) look like microvolts, but the release does not say so. The number of rows\n  can differ between the off and on files of a patient. Some on-stimulation files have rows with much larger variance\n  (for example ET2 rows 4-5, all ET7/ET8 on rows), presumably stimulation artefact; they are kept as released and marked\n  `good` because the release does not flag them.\n- `events.tsv`: the release `label` array written as consecutive runs of equal value (`label_1` / `label_0`, with the\n  first sample); this reproduces the array exactly.\n## Recording (from He et al. 2021, the publication the release refers to)\n- Bipolar LFPs from two adjacent contacts or two contacts neighbouring the stimulation contact, recorded in differential\n  bipolar mode with a TMSi Porti amplifier at 2048 Hz (first-order low-pass at 4.8 kHz, digital sinc3 filter at 553 Hz).\n  For the directional leads the segmented levels were joined into ring contacts.\n- Leads: Abbott Infinity 1.5 mm directional leads (ET1-ET7) and a Boston Scientific linear 8-contact lead (ET8).\n- Stimulation (on condition): monopolar, 130 Hz, 60 us biphasic pulses, 1-3 V; unilateral (left) for ET1 and\n  unilateral (right) for ET2.\n## Localisation\nNo per-channel coordinates or contact labels are in the release, so `electrodes.tsv` lists LFP1..LFPn with x, y, z = n/a\nand the stated target (VIM/ZI). He et al. 2021 Table 1 gives, per patient and hemisphere, the ACPC coordinates (mm) of the\nmost dorsal (top: contact 4, contact 5 for ET8) and most ventral (bottom: contact 1) contacts; they are copied as printed\n(x is the unsigned lateral distance) into `participants.tsv` (`acpc_top_bottom_contacts_mm`) and each subject's\n`coordsystem.json`. They are not assigned to channels.\n## Participants\nSex and age are from He et al. 2021 Table 1, whose patient numbers ET1-ET8 match the release folders (the release refers\nto that paper for the patients' clinical details).\n## Overlap with other datasets\nHe et al. 2025 (Brain 148(6):2093-2107) report that a subset of participants from He et al. 2021 are also included in their separate clinical release (\"Bilateral recordings of EEGs, LFPs, and tremor in people with essential tremor under DBS-OFF and DBS-ON conditions\", doi:10.60964/bndu-kshc-a492), which contains raw multi-channel posture-task recordings. Because posture-task LFP recordings overlap between the two releases (1 Hz high-pass filtered LFP here versus raw multi-channel recordings there), researchers should not count the two releases as independent cohorts or pool overlapping posture recordings without accounting for duplicate participants and recordings. The pegboard and pouring tasks are unique to this release. No participant-level crosswalk is provided here.\n## Privacy\nThe release contains no names, dates or hospital identifiers (HDF5 files carry no attributes; patients are ET1-ET8).\n## Ethics\nThe study was approved by the local ethics committee and all patients gave informed written consent before the experiment.\nSource (verbatim, Methods): He S et al. (2021), Closed-loop deep brain stimulation for essential tremor based on thalamic local field potentials, Mov Disord 36(4):863-873, doi:10.1002/mds.28513 (PMC7610625; the paper cited by the source README.txt as First Published In).\n## Reading channels with units n/a in MNE-Python (added 17 Oct 2026)\nChannels whose unit is `n/a` (in channels.tsv and in the BrainVision headers) hold the source values unchanged; their physical unit is not stated by the source (see above). `mne_bids.read_raw_bids` / `mne.io.read_raw_brainvision` read them with scale 1, so MNE reports the stored numbers as volts (a value of 20 appears as 20 V, i.e. 2e7 \u00b5V). Treat these numbers as source units, not volts. Measured on 17 Oct 2026 (1 Hz high-pass, 60 s, 8 subjects): DBS robust SD 2.9-223 units (range too wide to assign \u00b5V).\n## Units (updated 18 Oct 2026)\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-SA-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The study was approved by the local ethics committee and all patients gave informed written consent before the experiment..\n## At a glance\n- 8 participant(s); task(s): pegboard, posture, pouring (conversion is preserving BIDS structure; details in Conversion below).\n## Conversion\nConverted to BIDS iEEG (`DatasetType`: `derivative`) using Authors' processing, b3w12_convert_ett.py preserving BIDS structure. Sidecar sampling frequency: 2048.0 Hz.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-SA-4.0",
+  "authors": [
+    "Rodriguez, F.",
+    "He, S.",
+    "Tan, H."
+  ],
+  "funding": [
+    "Medical Research Council, UKRI (MR/P012272/1)",
+    "Medical Research Council, UKRI (MC_UU_12024/1)",
+    "Medical Research Council, UKRI (MC_UU_00003/2)",
+    "S. He: BRAIN Non-Clinical Post-Doctoral Fellowship"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001513",
+  "associated_paper_doi": null,
+  "tasks": [
+    "pegboard",
+    "posture",
+    "pouring"
+  ],
+  "sessions": [],
+  "total_files": 40,
+  "size_bytes": 779358693,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 8,
+    "ages": [
+      77,
+      61,
+      75,
+      70,
+      62,
+      70,
+      67,
+      65
+    ],
+    "age_min": 61,
+    "age_max": 77,
+    "age_mean": 68.375,
+    "species": null,
+    "sex_distribution": {
+      "f": 3,
+      "m": 5
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Tan, H.",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-20T08:03:06.918276+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 08:47:44"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001513",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-pegboard_events.json",
+      "task-posture_events.json",
+      "task-pouring_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001513",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the dataset (Rodriguez F, He S, Tan H. Local Field Potential (LFP) data recorded from externalized Essential Tremor DBS patients during 3 upper-limb movement tasks. University of Oxford, 2022. doi:10.5287/bodleian:ZVNyvrw7R) and He S et al. Closed-Loop Deep Brain Stimulation for Essential Tremor Based on Thalamic Local Field Potentials. Mov Disord 2021;36(4):863-873.",
+  "ethics_approvals": [
+    "The study was approved by the local ethics committee and all patients gave informed written consent before the experiment."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5287/bodleian:ZVNyvrw7R",
+    "https://data.mrc.ox.ac.uk/lfp-et-dbs",
+    "https://doi.org/10.1002/mds.28513",
+    "https://github.com/fer-rplazas/feature-extraction-methods"
+  ],
+  "generated_by": [
+    {
+      "Name": "Authors' processing",
+      "Description": "Bipolar thalamic LFP high-pass filtered (4th-order one-pass Butterworth, 1 Hz) at 2048 Hz, movement label per sample from EMG/accelerometer; released as HDF5 (release README)."
+    },
+    {
+      "Name": "b3w12_convert_ett.py",
+      "Description": "Repackaging of every HDF5 file to BrainVision float32 with unchanged values; label array to events.tsv as runs of equal value.Conversion script is not included in this release."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://data.mrc.ox.ac.uk/lfp-et-dbs",
+      "DOI": "10.5287/bodleian:ZVNyvrw7R",
+      "Version": "2022 (essential_tremor.zip, sha256 3d0ba60f14ac18fda4780fabcd0474c38431b0a6591d794c93fb7f43243ed987)"
+    }
+  ],
+  "ingestion_fingerprint": "2599627e4513ede59bf22da3488dbc12d2618ca4899208a695f19600e856001f"
+}

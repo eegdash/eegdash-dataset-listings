@@ -1,0 +1,142 @@
+{
+  "dataset_id": "nm001230",
+  "name": "Gruendler2009: EEG Obsessive-Compulsive Disorder Estimation Dataset with Flanker Task",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001230-blue)](https://doi.org/10.82901/nemar.nm001230)\n# Gruendler2009: EEG Obsessive-Compulsive Disorder Estimation Dataset with Flanker Task\n## What this dataset is\nBIDS (derivative) EEG dataset: Gruendler2009: EEG Obsessive-Compulsive Disorder Estimation Dataset with Flanker Task. This deposit contains 46 participant(s); 46 EEG recording(s); task(s): flanker. Source record: https://huggingface.co/datasets/jalauer/Gruendler2009.\n## Scope and conversion\nConverted all 46 continuous Neuroscan `.cnt` EEG recordings (500.0 Hz, `int32`; 64 EEG + HEOG + VEOG + EKG, or 66 channels omitting EKG in `*_ready.cnt`) from https://huggingface.co/datasets/jalauer/Gruendler2009 to BIDS BrainVision (`binary_float32`) using MNE-BIDS (`DatasetType`: `derivative`). Per James F. Cavanagh's `ORIGINAL_README.rtf`, 35 subjects (`sub-901..sub-941`) are unprocessed `*flankers.cnt` recordings, while 11 subjects (`sub-945, sub-946, sub-948, sub-950, sub-952, sub-953, sub-956, sub-957, sub-958, sub-959, sub-960`) are `*flankers_ready.cnt` files previously processed in Neuroscan (`source_variant` in `participants.tsv`). For 5 `*_ready.cnt` files (`946, 950, 956, 957, 958`) whose Neuroscan header `num_samples` field overflowed (`266,336.8 s`), true sample count was restored from the exact byte offset of the event table (`(evpos - 900 - 75*nch) // (4*nch)`). Free-text medication notes (`Meds`) from `Info.xlsx` were excluded from `participants.tsv`, and acquisition timestamps were cleared (`acq_time = n/a`).\n## Citation and contact\nGr\u00fcndler, T. O. J., Cavanagh, J. F., Figueroa, C. M., Frank, M. J., & Allen, J. J. B. (2009). Task-related dissociation in ERN amplitude as a function of obsessive\u2013compulsive symptoms. Neuropsychologia, 47(8-9), 1978-1987. https://doi.org/10.1016/j.neuropsychologia.2009.03.010.\n## Licence and ethics status (2026-12-06)\n- Licence recorded for this deposit: PDDL (matching the Open Data Commons Public Domain Dedication and License in `LICENSE.txt` and the HuggingFace card).\n- Ethics approvals recorded in dataset_description.json: All participants gave written informed consent and the research ethics committee of the University of Arizona approved both studies. (doi:10.1016/j.neuropsychologia.2009.03.010, Methods)\n## At a glance\n- 46 participant(s); 46 EEG recording(s); task(s): flanker; device: Neuroscan; sampling 500.0 Hz; total measured duration 15.29 hours.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "PDDL",
+  "authors": [
+    "Theo O. J. Gr\u00fcndler",
+    "James F. Cavanagh",
+    "Christina M. Figueroa",
+    "Michael J. Frank",
+    "John J. B. Allen"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001230",
+  "associated_paper_doi": null,
+  "tasks": [
+    "flanker"
+  ],
+  "sessions": [],
+  "total_files": 46,
+  "size_bytes": 7360240044,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 46,
+    "ages": [
+      19,
+      18,
+      19,
+      19,
+      19,
+      18,
+      21,
+      19,
+      20,
+      18,
+      19,
+      18,
+      22,
+      18,
+      19,
+      19,
+      18,
+      19,
+      18,
+      19,
+      18,
+      19,
+      18,
+      20,
+      19,
+      19,
+      18,
+      18,
+      20,
+      18,
+      20,
+      18,
+      19,
+      21,
+      19,
+      18,
+      19,
+      18,
+      22,
+      19,
+      19,
+      19,
+      18,
+      20,
+      19,
+      22
+    ],
+    "age_min": 18,
+    "age_max": 22,
+    "age_mean": 19.043478260869566,
+    "species": null,
+    "sex_distribution": {
+      "m": 18,
+      "f": 28
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "John J. B. Allen",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-20T08:03:01.333398+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 09:12:16"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001230",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001230",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Gr\u00fcndler et al. (2009), Neuropsychologia 47(8-9), 1978-1987 (doi:10.1016/j.neuropsychologia.2009.03.010), and the Gruendler2009 archive.",
+  "ethics_approvals": [
+    "All participants gave written informed consent and the research ethics committee of the University of Arizona approved both studies."
+  ],
+  "references_and_links": [
+    "https://huggingface.co/datasets/jalauer/Gruendler2009",
+    "https://doi.org/10.1016/j.neuropsychologia.2009.03.010"
+  ],
+  "generated_by": [
+    {
+      "Name": "Neuroscan + MNE-BIDS BrainVision conversion (Gruendler2009)",
+      "Description": "Converted 35 unprocessed *flankers.cnt and 11 Neuroscan-preprocessed *flankers_ready.cnt (sub-945..sub-960) files to BIDS BrainVision (binary_float32, 500 Hz), repairing truncated/overflowed num_samples headers in 5 ready files using exact event-table byte offsets."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://huggingface.co/datasets/jalauer/Gruendler2009"
+    }
+  ],
+  "ingestion_fingerprint": "3f69c355fd1455806ef55114aa224f4d283252d539c77e1867869eb878dbaf5a"
+}

@@ -1,0 +1,130 @@
+{
+  "dataset_id": "on009152",
+  "name": "EEG, gaze, and hand kinematics during the planning and execution of interceptive movements",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on009152-blue)](https://doi.org/10.82901/nemar.on009152)\n# EEG, gaze, and hand kinematics during the preparation and execution of interceptive movements\n## Summary\nThis dataset contains EEG, eye-tracking, cursor trajectory, and trial-level behavioral data from 34 healthy adults performing a manual interception task. Participants intercepted targets moving along a circular trajectory at three angular velocities: 75, 105, and 135 degrees per second. Targets could appear on either the left or right side of the screen. Target motion direction and speed were specified 2 seconds before target motion onset, allowing advance motor preparation. (One participant was excluded from the original study analysis due to non-adherence to task instructions. Participant exclusion information is documented in participants.tsv.)\nFurther details regarding the experimental paradigm and data acquisition are provided in the associated study, \"Sensorimotor beta oscillations during the preparation and execution of manual interception\".\n## Behavioral data organization\nEach participant completed one experimental session comprising nine behavioral blocks. Each block has a trial-summary TSV with 42 rows, one per trial, and a separate sample CSV containing cursor, eye-tracking, target, and timing measurements.\n- **Trial summaries (`*_beh.tsv`):** contain trial number, target condition, outcome, feedback, and trigger/timing fields. Column definitions and trigger-code meanings are provided in the shared `task-cmt_beh.json` at the dataset root.\n- **Sample logs (`*_samples.csv`):** contain 32 columns, including trial and sample indices, cursor, target, and eye coordinates, pupil areas, timestamps, and trigger markers. Column definitions are provided in sourcedata/cursor_and_eyetracking/task-cmt_samples.json.\nMatch each sample log to its trial-summary table using the participant and behavioral block (`run`) in the filename, then use `trial` to link rows. `sample_index` starts at 1 within each trial and is not an EEG sample index. Samples are logged during the start hold, target preview, target motion, and successful-contact display. Feedback, return-to-start, and intertrial waits are not sampled. The logs follow the task loop rather than a fixed sampling rate.\nBehavioral `run` numbers identify blocks. Some participants' EEG recordings are split across multiple EDF files from the same session. EEG `run` identifiers distinguish recording segments only; they do not represent separate sessions or conditions and should not be matched directly to behavioral block numbers. For participants with multiple EDF files, concatenate the segments in acquisition order into one EEG recording per participant for analysis, retaining segment boundaries and accounting for any gaps between recordings.\nUse corresponding EEG triggers to align the EEG, cursor, and eye-tracking data, accounting for recording-segment offsets. In the sample logs, `EEGTrigger` marks the first logged sample after the corresponding hardware trigger. Trigger codes and timing limitations are described in the shared JSON files.\n## Repository structure\nMain dataset files and data directories:\n```text\nCMT_BIDS/\n  README\n  CHANGES\n  dataset_description.json\n  participants.tsv\n  participants.json\n  task-cmt_eeg.json\n  task-cmt_beh.json\n  sub-XX/\n    eeg/\n      sub-XX_task-cmt_acq-recording_run-YY_eeg.edf\n    beh/\n      sub-XX_task-cmt_acq-block_run-ZZ_beh.tsv\n  sourcedata/\n    cursor_and_eyetracking/\n      task-cmt_samples.json\n      sub-XX/\n        beh/\n          sub-XX_task-cmt_acq-block_run-ZZ_samples.csv\n```\n`XX` identifies the participant, `YY` an EEG recording segment, and `ZZ` a behavioral block. Matching behavioral and sample files share the same participant and block identifiers. The JSON files describe columns, units, and codes; the TSV files contain the observations.\n`participants.tsv` contains participant ID, age, sex, handedness, weight, and height; `participants.json` defines these fields and units. The dataset contains 40 EDF recordings across 34 participants, 306 behavioral trial-summary TSVs, and 306 sample CSVs. Shared EEG metadata, including the documented 1000 Hz sampling frequency, are in `task-cmt_eeg.json`.\n## Contact\n    * If you have any questions or comments, please contact:\n    * Dr. Tarkeshwar Singh: tsingh@psu.edu",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.11.1",
+  "license": "CC0",
+  "authors": [
+    "Jia-Hao Wu",
+    "Liangzhu Zhang",
+    "Ethan T Costella",
+    "Xuhui Liu",
+    "Xiaoxiao Bai",
+    "Tarkeshwar Singh"
+  ],
+  "funding": [
+    "National Science Foundation"
+  ],
+  "dataset_doi": "10.82901/nemar.on009152",
+  "associated_paper_doi": null,
+  "tasks": [
+    "cmt"
+  ],
+  "sessions": [],
+  "total_files": 40,
+  "size_bytes": 17742955687,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 34,
+    "ages": [
+      23,
+      29,
+      24,
+      28,
+      33,
+      22,
+      33,
+      24,
+      29,
+      26,
+      31,
+      38,
+      32,
+      25,
+      28,
+      25,
+      27,
+      35,
+      47,
+      31,
+      25,
+      29,
+      23,
+      28,
+      24,
+      25,
+      25,
+      22,
+      32,
+      30,
+      27,
+      34,
+      27,
+      29
+    ],
+    "age_min": 22,
+    "age_max": 47,
+    "age_mean": 28.529411764705884,
+    "species": null,
+    "sex_distribution": {
+      "f": 18,
+      "m": 16
+    },
+    "handedness_distribution": {
+      "r": 34
+    }
+  },
+  "senior_author": "Tarkeshwar Singh",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-20T08:04:25.359895+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 20:32:47"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on009152",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "datacite.yml",
+      "participants.json",
+      "participants.tsv",
+      "task-cmt_beh.json",
+      "task-cmt_eeg.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on009152",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the dataset DOI and the original study, which describes the experimental design and data collection.",
+  "ethics_approvals": [
+    "PSU 00027514"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds009152.v1.0.0",
+      "URL": "https://openneuro.org/datasets/ds009152/versions/1.0.0",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "367dc6fabf4ee0f422700e5ff4a3a90ad7bc8afd7235c95878875b80f6f28b1f"
+}

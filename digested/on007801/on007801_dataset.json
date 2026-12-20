@@ -1,0 +1,85 @@
+{
+  "dataset_id": "on007801",
+  "name": "OpenNeuro EEG Dataset",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on007801-blue)](https://doi.org/10.82901/nemar.on007801)\nThe EEG dataset was automatically converted to BIDS format using MATLAB. This dataset comprises 40 EEG recordings obtained from 35 stroke patients and 5 control subjects. All patient identities have been anonymized. Patients coded (01AA, 06AA, 09CU, 11DD, 12DC, 13ES, 17FY, 18HT, 22KG, 24LA, 27NK, 32SA, 34UA) are classified in the LEFT-SIDED PARALYSIS group; the control group consists of subjects coded (25MB, 26MK, 35YT, 21IS, 36YB), while the remaining subjects are RIGHT-SIDED PARALYSIS patients. Each subject was asked to perform 16 different movements. These movements include: (Right Leg Up, Right Leg Down, Right Leg Abduction, Right Leg Adduction, Left Leg Up, Left Leg Down, Left Leg Abduction, Left Leg Adduction, Right Arm Up). Subject responses to these movement commands were categorized as either \"Thinking\" (performing the movement \"Deeply\" by merely thinking about it) or \"Movement\" (attempting to execute the \"Motor\" movement). The letters D and M at the beginning of the filenames denote the \"Deep\" and \"Motor\" processes, respectively. Subjects were asked to repeat these tasks up to 6 times and were allowed 10 seconds to complete each task. The DEEP and MOTOR EEG recordings for all subjects' trials were compiled into separate EDF files, while the onset times for each movement within the EDF files are specified in the \"task-motor_events.json\" and \"task-motor_events.tsv\" files. A 10-second interval starting from the onset of the movements listed here was recorded as the EEG data for the respective movement. EEG recordings for all patients were obtained from 25 EEG channels configured according to the 10-20 standard. The EEG channel names correspond to the first 25 channels listed in the \"motor_channels.tsv\" files. The EEG coordinate system is provided in the \"motor_coordsystem.json\" file. Information regarding patient details can be obtained by contacting the authors. Please cite the following publication when using this dataset. STREEG TEAM. Dataset prepared for submission to OpenNeuro.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.8.0",
+  "license": "CC0",
+  "authors": [
+    "Vedat TOPUZ"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.on007801",
+  "associated_paper_doi": null,
+  "tasks": [
+    "motor"
+  ],
+  "sessions": [
+    "01"
+  ],
+  "total_files": 80,
+  "size_bytes": 3811926833,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 80,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Vedat TOPUZ",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-20T08:04:14.941186+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-19 20:41:00"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on007801",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "datacite.yml",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on007801",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "generated_by": [
+    {
+      "Name": "MATLAB EEG-BIDS Pipeline",
+      "Version": "1.0"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds007801.v1.0.0",
+      "URL": "https://openneuro.org/datasets/ds007801/versions/1.0.0",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "e7ef40e47f8893ce827fe6e3ea8f31deeeacf0df0b9f3b0967111a8421d85eb8"
+}
