@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm001160",
+  "name": "Hyperbrain features of team mental models within a juggling paradigm: a proof of concept",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001160-blue)](https://doi.org/10.82901/nemar.nm001160)\n# Hyperbrain features of team mental models within a juggling paradigm: a proof of concept\n## Dataset overview\nSynchronized dual-EEG hyperscanning recordings (`DatasetType: \"derivative\"`, `256.0 Hz`, `29` retained scalp EEG channels converted from EEGLAB `.set/.fdt` to IEEE float32 BrainVision `.vhdr/.vmrk/.eeg`) from an expert right-handed juggling dyad (`sub-01` = J1 on `ANT Neuro eegosports`, `sub-02` = J2 on `ANT Neuro ASAlab`, `task-dyadicjuggling`) performing individual and cooperative 3-, 4-, 5-, and 6-ball juggling at Universit\u00e0 degli Studi \"G. d'Annunzio\" di Chieti-Pescara:\n- Upstream Zenodo release: Edson Filho et al., https://doi.org/10.5281/zenodo.61256 (`CC0-1.0`)\n- Companion article: Filho et al. (2016), *PeerJ* 4:e2457, https://doi.org/10.7717/peerj.2457\nTotal duration across both recordings is `3.70 hours` (`3.70 h`) measured directly from the BrainVision headers.\n## Task label key and preprocessing\n- `task-dyadicjuggling`: Individual and cooperative multi-ball juggling paradigm (upstream filenames `juggler_01_raw.set` and `juggler_02_raw.set` carried the subject identifier `juggler_01/02` and are mapped here to `sub-01` and `sub-02` under `task-dyadicjuggling`; no discrete event markers were embedded in the `.set` files).\n- EEG was acquired simultaneously at `1024 Hz` from two 32-electrode `ANT Neuro waveguard` caps (`AFz` ground, common average reference, impedance `<10 k\u03a9`). Upstream preprocessing removed `M1`, `M2`, and `Oz` (`29` channels retained), downsampled to `256.0 Hz` in `ASA`, and applied a `50 Hz` notch and `0.5\u2013100.0 Hz` bandpass filter.\n## Participant count and source files (`sourcedata/README`)\nParticipant count: Both expert right-handed jugglers (J1 = sub-01, J2 = sub-02) in Filho et al. (2016) and Zenodo 61256 are present. All `4/4` upstream `.set/.fdt` files are represented.\n## Quality-control derivatives\n- `derivatives/neuralreport/` contains the 4-file automated BIDS quality-control report (`summary.json`, `report.html`, `dataset_description.json`, and `README.md`) generated during NEMAR curation; it is not upstream data.\n## Licence and ethics approvals\n- Licence: `CC0-1.0` (matching Zenodo `10.5281/zenodo.61256`).\n- Ethics approvals (from Filho et al., 2016, https://doi.org/10.7717/peerj.2457, recorded verbatim in `dataset_description.json` `EthicsApprovals`): \"The study was conducted in accordance with the declaration of Helsinki and was approved by the local Ethics Committee (ref. n. 10-21/05/2015).\" / \"The following information was supplied relating to ethical approvals (i.e., approving body and any reference numbers): Comitato Etico per la Ricerca Biomedica, Universit\u00e0 degli Studi \u201cG. d\u2019Annunzio\u201d di Chieti-Pescara, Italy (ref. n. 10-21/05/2015).\"",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Edson Filho",
+    "Maurizio Bertollo",
+    "Gabriella Tamburro",
+    "Lorenzo Schinaia",
+    "Jonas Chatel-Goldman",
+    "Selenia Di Fronso",
+    "Claudio Robazza",
+    "Silvia Comani"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001160",
+  "associated_paper_doi": null,
+  "tasks": [
+    "dyadicjuggling"
+  ],
+  "sessions": [],
+  "total_files": 2,
+  "size_bytes": 396104736,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 2,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Silvia Comani",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-21T08:51:20.501726+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-20 11:27:25"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001160",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001160",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study was conducted in accordance with the declaration of Helsinki and was approved by the local Ethics Committee (ref. n. 10-21/05/2015).",
+    "The following information was supplied relating to ethical approvals (i.e., approving body and any reference numbers): Comitato Etico per la Ricerca Biomedica, Universit\u00e0 degli Studi \u201cG. d\u2019Annunzio\u201d di Chieti-Pescara, Italy (ref. n. 10-21/05/2015)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.7717/peerj.2457",
+    "https://doi.org/10.5281/zenodo.61256"
+  ],
+  "generated_by": [
+    {
+      "Name": "ANT Neuro ASA software preprocessing (upstream, Filho et al. 2016)",
+      "Description": "Removed noisy channels M1, M2, and Oz (29 channels retained), downsampled 1024 Hz synchronized dual-EEG to 256 Hz, and applied 50 Hz notch and 0.5-100 Hz bandpass filters in ASA software."
+    },
+    {
+      "Name": "MNE-BIDS / pybv BrainVision conversion",
+      "Description": "Converted upstream EEGLAB .set/.fdt files (juggler_01_raw, juggler_02_raw) into IEEE float32 BrainVision format."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.61256",
+      "URL": "https://doi.org/10.5281/zenodo.61256"
+    }
+  ],
+  "ingestion_fingerprint": "5096d3ede72ac3127f08fcb42fd8466c2f82311f877032d07d4012ec9fc98a98"
+}

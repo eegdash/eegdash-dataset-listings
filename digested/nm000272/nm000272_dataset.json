@@ -3,7 +3,7 @@
   "name": "Romani et al. 2025 \u2014 BrainForm: a Serious Game for BCI Training and Data Collection (P300 ERP, University of Trento)",
   "canonical_name": null,
   "source": "nemar",
-  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000272-blue)](https://doi.org/10.82901/nemar.nm000272)\n# BrainForm: a P300 ERP EEG dataset from a serious game for BCI training and data collection\n## Summary\nThis dataset contains scalp electroencephalography (EEG) recordings collected with\n**BrainForm**, a gamified (serious-game) **P300 event-related potential (ERP)**\nbrain\u2013computer interface (BCI) designed for scalable data collection using consumer\nhardware and a minimal setup. Participants completed repeated runs of a P300 spelling /\nselection task, enabling study of BCI skill acquisition across sessions and of the\nperceptual/performance effects of different visual stimulation textures.\nThe BIDS conversion in this NEMAR record contains EEG data for **22 participants**\n(`sub-*` folders), organised under the `eeg/` modality with a P300 task (`task-p300`).\n## Modality and paradigm\n- **Modality:** EEG (scalp electroencephalography)\n- **Task / paradigm:** P300 ERP oddball / speller within a serious game (`task-p300`)\n- **Focus:** BCI training, human factors, machine learning on ERP data\n## Participants\nThis BIDS dataset includes **22 subjects**. The original study used a within-subject\ndesign with multiple runs and two task complexities. Refer to `participants.tsv` and the\npaper for details.\n## Original dataset / data paper\nPlease cite the original paper when using this dataset:\n> Romani, M., Zanoni, D., Farella, E., & Turchet, L. (2025). *BrainForm: a Serious Game\n> for BCI Training and Data Collection.* arXiv:2510.10169.\n> https://doi.org/10.48550/arXiv.2510.10169\n- **DOI / preprint:** [arXiv:2510.10169](https://doi.org/10.48550/arXiv.2510.10169)\n- **Source / project:** University of Trento and Fondazione Bruno Kessler (FBK)\n- **Related record:** https://zenodo.org/records/17225966\n## Attribution\nAll data were collected by the original authors (Michele Romani and colleagues,\nUniversity of Trento / FBK). Please credit the original creators and cite the paper\nabove. This NEMAR record redistributes the dataset in BIDS format; EEG-BIDS and related\nBIDS tools were used only for standardisation, not as the source of the data.\n## License\nCC-BY-4.0 (see `dataset_description.json`).",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000272-blue)](https://doi.org/10.82901/nemar.nm000272)\n# BrainForm: a P300 ERP EEG dataset from a serious game for BCI training and data collection\n## Summary\nThis dataset contains scalp electroencephalography (EEG) recordings collected with\n**BrainForm**, a gamified (serious-game) **P300 event-related potential (ERP)**\nbrain\u2013computer interface (BCI) designed for scalable data collection using consumer\nhardware and a minimal setup. Participants completed repeated runs of a P300 spelling /\nselection task, enabling study of BCI skill acquisition across sessions and of the\nperceptual/performance effects of different visual stimulation textures.\nThe BIDS conversion in this NEMAR record contains EEG data for **22 participants**\n(`sub-*` folders), organised under the `eeg/` modality with a P300 task (`task-p300`).\n## Modality and paradigm\n- **Modality:** EEG (scalp electroencephalography)\n- **Task / paradigm:** P300 ERP oddball / speller within a serious game (`task-p300`)\n- **Focus:** BCI training, human factors, machine learning on ERP data\n## Participants\nThis BIDS dataset includes **22 subjects**. The original study used a within-subject\ndesign with multiple runs and two task complexities. Refer to `participants.tsv` and the\npaper for details.\n## Original dataset / data paper\nPlease cite the original paper when using this dataset:\n> Romani, M., Zanoni, D., Farella, E., & Turchet, L. (2025). *BrainForm: a Serious Game\n> for BCI Training and Data Collection.* arXiv:2510.10169.\n> https://doi.org/10.48550/arXiv.2510.10169\n- **DOI / preprint:** [arXiv:2510.10169](https://doi.org/10.48550/arXiv.2510.10169)\n- **Source / project:** University of Trento and Fondazione Bruno Kessler (FBK)\n- **Related record:** https://zenodo.org/records/17225966\n## Attribution\nAll data were collected by the original authors (Michele Romani and colleagues,\nUniversity of Trento / FBK). Please credit the original creators and cite the paper\nabove. This NEMAR record redistributes the dataset in BIDS format; EEG-BIDS and related\nBIDS tools were used only for standardisation, not as the source of the data.\n## License\nCC-BY-4.0 (see `dataset_description.json`).\n## Version 1.1.0 (2026-12-20)\nRebuilt BIDS recordings in lossless IEEE-754 float32 BrainVision (`.vhdr`/`.vmrk`/`.eeg`) format using MOABB develop (`11005f45`): Rebuilt all 120 calibration, inference, and extra-session recordings across 22 subjects in lossless float32 BrainVision format (acq-calib alias for reserved mne-bids token). Existing `sourcedata/` files and `participants.tsv` entries are preserved; prior v1.0.6 `*_scans.tsv` tables are archived under `sourcedata/scans-1.0.6/`.",
   "recording_modality": [
     "eeg"
   ],
@@ -35,7 +35,7 @@
     "2grainExtra"
   ],
   "total_files": 181,
-  "size_bytes": 248663467,
+  "size_bytes": 294630879,
   "data_processed": false,
   "study_domain": null,
   "study_design": null,
@@ -54,15 +54,16 @@
   "senior_author": "Luca Turchet",
   "contact_info": null,
   "timestamps": {
-    "digested_at": "2026-12-18T08:11:20.125063+00:00",
+    "digested_at": "2026-12-21T08:51:08.124943+00:00",
     "dataset_created_at": null,
-    "dataset_modified_at": "2026-08-20 19:22:15"
+    "dataset_modified_at": "2026-12-20 09:50:56"
   },
   "storage": {
     "backend": "nemar",
     "base": "s3://nemar/nm000272",
     "raw_key": "dataset_description.json",
     "dep_keys": [
+      "CHANGES",
       "README.md",
       "participants.tsv"
     ]
@@ -78,10 +79,18 @@
     "https://doi.org/10.48550/arXiv.2510.10169",
     "https://zenodo.org/records/17225966"
   ],
+  "generated_by": [
+    {
+      "CodeURL": "https://github.com/NeuroTechX/moabb",
+      "Name": "moabb",
+      "Description": "Mother of All BCI Benchmarks",
+      "Version": "1.8.0"
+    }
+  ],
   "source_datasets": [
     {
       "DOI": "doi:10.48550/arXiv.2510.10169"
     }
   ],
-  "ingestion_fingerprint": "133d14f167c26de685d3d185d87e2e1d5c8db756a01a0e5d344bfa3a1fb98ade"
+  "ingestion_fingerprint": "064fecba93fb876396b5449236ac615ed4f14f9e4da269a62a02116ab10a62b2"
 }

@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nm001254",
+  "name": "Kymata-SOTO: Russian Native Conversation MEG and EEG Subset",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001254-blue)](https://doi.org/10.82901/nemar.nm001254)\n# Kymata-SOTO: Russian Native Conversation MEG and EEG Subset\nBIDS raw concurrent MEG (306 channels) + EEG (70 channels) dataset of 15 native Russian-speaking adults listening to spontaneous Russian conversational podcast speech (*BiBi Seva* BBC Russian excerpt), curated from the Russian cohort of Kymata-SOTO (https://osf.io/qdzgh/, HuggingFace mirror https://huggingface.co/datasets/neukym/kymata-soto, published in Scientific Data https://doi.org/10.1038/s41597-026-06579-8).\n## Cohort and Recording Details\n- **Participants**: 15 native Russian-speaking adults (`sub-R1`..`sub-R15`; 7 male, 8 female, aged 18-30 years reported at cohort level; individual structural MRIs were omitted upstream per consent terms).\n- **Modalities & Hardware**: 306-channel Elekta Neuromag Vectorview MEG + 70-channel Ag-AgCl EEG cap + 2 EOG + 1 ECG + 3 trigger + 13 misc channels, sampled at 1000.0 Hz (`PowerLineFrequency`: 50.0 Hz), with Elekta `acq-calibration` (`sss_cal_vectorview.dat`) and `acq-crosstalk` (`ct_sparse_vectorview.fif`).\n- **Sessions & Runs**: 45 `.fif` recordings (15 emptyroom baselines + 30 speech listening runs, 2 runs per participant), totaling 8.08 hours (484.8 min).\n- **Stimuli**: Russian audio podcast (`stimuli/audio/stimulus.wav`), word/phoneme MFA alignments, and visual CIEXYZ dynamic dot-field color logs (`stimuli/visual/`). Large raw PNG frame archive (`frames.zip`) from the parent repository was excluded.\n## Curation and De-identification Fixes Applied\n- Corrected upstream `\"License\": \"CC0\"` mismatch in `dataset_description.json` to `CC-BY-4.0` matching OSF (`10.17605/OSF.IO/QDZGH`), HuggingFace card, and Scientific Data article.\n- Fixed upstream `TaskName: \"0\"` to explicit `\"ru\"` and `\"emptyroom\"` and linked `AssociatedEmptyRoom`.\n- Moved `sub-R6/*` into canonical `sub-R6/meg/`, generated missing `sub-R1_task-emptyroom_run-0_meg.json`, replaced OSF HTTP-500 corrupted `sub-R5_task-ru_run-2_channels.tsv` from matching `sub-R5_task-ru_run-1_channels.tsv` (321 identical channels verified in `.fif`), and placed Elekta calibration/crosstalk files at `sub-R*/meg/sub-R*_acq-{calibration,crosstalk}_meg.*`.\n- Stripped all internal FIFF `subject_info` (birthdays/lab IDs), `experimenter`, `proj_name`, and shifted measurement dates via MNE `anonymize` (preserving `orig_format=int`).\n## Ethics\nFrom doi:10.1038/s41597-026-06579-8 (Methods): Written, informed consent was collected for all participants, and they were paid for their participation. The studies were approved by the Cambridge Psychology Research Ethics Committee (CPREC; approvals PRE.2010.46 and PRE.2018.101 respectively).\n## Derivatives\n- `derivatives/neuralreport/`: Sanitized NeuralReport QC suite (`report.html`, `summary.json`, `dataset_description.json`, `README.md`).",
+  "recording_modality": [
+    "meg"
+  ],
+  "datatypes": [
+    "meg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Chen Tianyi Yang",
+    "Oliver Parish",
+    "Anastasia Klimovich-Gray",
+    "Cai Wingfield",
+    "William D. Marslen-Wilson",
+    "Chao Zhang",
+    "Alexandra Woolgar",
+    "Andrew Thwaites"
+  ],
+  "funding": [
+    "UKRI MRC (SUAG/093/G116768)",
+    "ERC Advanced Grant (Neurolex)",
+    "National Natural Science Foundation of China (NSFC 62476151)"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001254",
+  "associated_paper_doi": null,
+  "tasks": [
+    "emptyroom",
+    "ru"
+  ],
+  "sessions": [],
+  "total_files": 60,
+  "size_bytes": 45976752590,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 15,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Andrew Thwaites",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-21T08:51:25.384139+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-20 13:26:32"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001254",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001254",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Written, informed consent was collected for all participants, and they were paid for their participation. The studies were approved by the Cambridge Psychology Research Ethics Committee (CPREC; approvals PRE.2010.46 and PRE.2018.101 respectively)."
+  ],
+  "references_and_links": [
+    "https://osf.io/qdzgh/",
+    "https://huggingface.co/datasets/neukym/kymata-soto",
+    "https://doi.org/10.1038/s41597-026-06579-8"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/OSF.IO/QDZGH",
+      "URL": "https://osf.io/qdzgh/",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "b13a850ef0f9c03cc37e5308b6850109bafaa6df1077c8ac5062b9f4c92cff6f"
+}

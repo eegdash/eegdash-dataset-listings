@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm001752",
+  "name": "HuangheZhang/UpperMyo (Zhang et al., 2026)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001752-blue)](https://doi.org/10.82901/nemar.nm001752)\n# HuangheZhang/UpperMyo (Zhang et al., 2026)\nUpperMyo is a six-channel upper-limb surface electromyography (sEMG) dataset containing 264 recordings from 24 participants, covering eight upper-limb actions.\nThis BIDS dataset contains 264 recordings from 24 participants (sub-01 to sub-24), 1.47 hours of data in total (measured from the BIDS BDF headers; sampling rate 1000 Hz).\n## Source\nUpstream record: HuangheZhang/UpperMyo, commit 841e8f6df7fe50ba6ac04a102943a4cd6fea845d, https://github.com/HuangheZhang/UpperMyo/tree/841e8f6df7fe50ba6ac04a102943a4cd6fea845d (CC-BY-4.0), retrieved 2026-12-15. Versioned SourceDatasets entry matches dataset_description.json and CHANGES.\n## Dataset description\n- Participants: 24 (subject_1 to subject_24 mapped to sub-01 to sub-24)\n- Recordings: 264 valid_data_output.csv files (one per subject_*/data* folder). Each file contains 20 seconds of sEMG (five 4-second action segments, separated by !!! markers in the source that were removed for BIDS conversion; only action samples retained).\n- Actions (label codes):\n  - zq = Hand opening (HO)\n  - zqq = Elbow flexion (EF)\n  - zsz = Elbow extension (EE)\n  - wsz = Wrist extension (WE)\n  - wns = Wrist ulnar deviation (UD)\n  - wwz = Wrist radial deviation (RD)\n  - wq = Hand closing (HC)\n  - wqq = Wrist flexion (WF)\n  - none = Background (present only in all_data_output.csv which was excluded to avoid duplicate signals)\n- Channels (6): channel1=BB biceps brachii, channel2=TB triceps brachii, channel3=ECR extensor carpi radialis, channel4=ECU extensor carpi ulnaris, channel5=FCR flexor carpi radialis, channel6=FCU flexor carpi ulnaris. Units microvolts (uV). Sampling rate 1000 Hz.\n- Conversion: CSV time-series decoded using column headers and documented sampling rate/unit, written as 24-bit BDF with physical range covering data, round-trip verified, no filtering/resampling/re-referencing. Events: label column value changes kept as file gives them.\n## What was converted\n- All valid_data_output.csv files (264) as EMG BDF recordings with `*_channels.tsv`, `*_emg.json`, `*_events.tsv`, and `*_events.json` in `sub-*/emg/`, plus per-subject `sub-*_scans.tsv` at each subject root.\n- Subject, task labels from upstream folder names (task names sanitized: data1validdataoutput etc).\n## What was left out\n- all_data_output.csv files (70-second complete recordings) left out because action signals in paired full and valid CSVs are identical and must not be treated as independent recordings. 264 all_data files excluded.\n- PNG figures (complete_data.png, data*.png) left out - native images the identifier screen cannot fully clear.\n- No demographics beyond subject labels: participants.tsv lists subject labels only.\n## Ethics\nThe study was conducted in accordance with the Declaration of Helsinki and approved by the Institutional Review Board of Shandong University (approval number: IRB-SBMS-SDU(L)2025-01-3), with informed consent obtained from all participants (Li et al., 2026, Technologies, https://doi.org/10.3390/technologies14120779).\n## License\nCC-BY-4.0, see LICENSE file (official CC-BY-4.0 legal code).\n## File Layout\n- `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, `README.md`, `LICENSE`: BIDS root metadata and official CC-BY-4.0 license text.\n- `sub-01/sub-01_scans.tsv`..`sub-24/sub-24_scans.tsv`: Per-subject scan inventories at each subject root directory.\n- `sub-01/emg/`..`sub-24/emg/`: 264 BDF surface EMG recordings (`*_emg.bdf`, `*_emg.json`, `*_channels.tsv`, `*_events.tsv`, `*_events.json`).\n- `derivatives/neuralreport/`: Quality-control report (`report.html`, `summary.json`, `dataset_description.json`, `README.md`).",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Jiaxian Li",
+    "Huayue Liu",
+    "Xiangyang Li",
+    "Zhuofan Li",
+    "Fan Zhou",
+    "Dongdong Gao",
+    "Jiang Wu",
+    "Huanghe Zhang"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001752",
+  "associated_paper_doi": null,
+  "tasks": [
+    "data10validdataoutput",
+    "data11validdataoutput",
+    "data1validdataoutput",
+    "data2validdataoutput",
+    "data3validdataoutput",
+    "data4validdataoutput",
+    "data5validdataoutput",
+    "data6validdataoutput",
+    "data7validdataoutput",
+    "data8validdataoutput",
+    "data9validdataoutput"
+  ],
+  "sessions": [],
+  "total_files": 264,
+  "size_bytes": 96168157,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 24,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Jiang Wu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-21T08:51:30.780132+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 00:27:54"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001752",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001752",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The study was conducted in accordance with the Declaration of Helsinki and approved by the Institutional Review Board of Shandong University (approval number: IRB-SBMS-SDU(L)2025-01-3), with informed consent obtained from all participants (Li et al., 2026, Technologies, https://doi.org/10.3390/technologies14120779)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3390/technologies14120779"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://github.com/HuangheZhang/UpperMyo/tree/841e8f6df7fe50ba6ac04a102943a4cd6fea845d",
+      "Version": "841e8f6df7fe50ba6ac04a102943a4cd6fea845d"
+    }
+  ],
+  "ingestion_fingerprint": "aab0d34df54fc64d3408076c21e720fbdfcc311bb512fcaaf19bfca0d773bb76"
+}

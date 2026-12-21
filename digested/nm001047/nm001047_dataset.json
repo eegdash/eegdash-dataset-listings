@@ -1,0 +1,106 @@
+{
+  "dataset_id": "nm001047",
+  "name": "GammaOVModel: preprocessed human ECoG responses to grayscale visual patterns",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001047-blue)](https://doi.org/10.82901/nemar.nm001047)\n# GammaOVModel: preprocessed human ECoG responses to grayscale visual patterns\n## What this dataset is\nElectrocorticography from three patients viewing 86 static grey-scale spatial patterns (500 ms stimulus, 500 ms grey screen), released with Hermes, Petridou, Kay & Winawer, eLife 2019. This copy is derived data: it holds the authors' preprocessed runs (published in the upstream OSF source release; this copy holds their BrainVision conversion under sub-*/ieeg/) for the visual-cortex electrodes they analysed (2 to 7 channels per participant), not the full raw grids.\n## Citation and contact\nDora Hermes, Natalia Petridou, Kendrick Kay, Jonathan Winawer. OSF dataset release: \"GammaOVModel\" (https://doi.org/10.17605/osf.io/eqjxb, Version 1, CC-BY-4.0). Associated publication: Hermes et al. (2019), \"An image-computable model for the stimulus selectivity of gamma oscillations\", eLife 8:e47035 (https://doi.org/10.7554/eLife.47035).\n## Source and license\n- Source record: https://osf.io/eqjxb/ (doi:10.17605/osf.io/eqjxb)\n- License: the OSF record carries CC-BY 4.0, which this copy uses. The source `dataset_description.json` says `CC BY`; the source README names the Public Domain Dedication and License v1.0.\n- Paper: https://doi.org/10.7554/eLife.47035\n## Conversion for NEMAR\nPreprocessed runs were written to BrainVision as stored. Events, channel tables, participant table, task description, manufacturer, institution, reference and line frequency are copied from the source BIDS files. Electrode coordinates are copied from the source `electrodes.tsv` (participant-native MRI space, mm).\n## Known limitations\n- Derived, channel-selected data: the source BIDS `ieeg` folders hold sidecars only, and the signals exist in the release only as the preprocessed derivative.\n- The amplitude is labelled uV; the conversion read no unit from the source preprocessing files.\n## Ethics\n> Subjects gave informed consent and the study was approved by the Institutional Review Board (IRB) at Stanford University (11354) and the Medisch Ethische Toetsingscommissie Utrecht (METC Utrecht) at the UMC Utrecht (14-420) in accordance with the 2013 provisions of the Declaration of Helsinki.\nSource of this statement: Hermes et al. 2019, doi:10.7554/eLife.47035 (Europe PMC PMC6839904), checked verbatim on 2026-11-28.\n## How to cite\nCite: Hermes D, Petridou N, Kay K, Winawer J. 2019. An image-computable model for the stimulus selectivity of gamma oscillations. eLife 8:e47035. doi:10.7554/eLife.47035\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: Subjects gave informed consent and the study was approved by the Institutional Review Board (IRB) at Stanford University (11354) and the Medisch Ethische Toetsingscommissie Utrecht (METC Utrecht) at the UMC Utrecht (14-420) in accordance with the 2013 provisions of the Declaration of Helsinki.\n## At a glance\n- 3 participant(s); task(s): soc.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Dora Hermes",
+    "Natalia Petridou",
+    "Kendrick Kay",
+    "Jonathan Winawer"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001047",
+  "associated_paper_doi": null,
+  "tasks": [
+    "soc"
+  ],
+  "sessions": [],
+  "total_files": 12,
+  "size_bytes": 115051014,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 3,
+    "ages": [
+      18,
+      29,
+      36
+    ],
+    "age_min": 18,
+    "age_max": 36,
+    "age_mean": 27.666666666666668,
+    "species": null,
+    "sex_distribution": {
+      "f": 2,
+      "m": 1
+    },
+    "handedness_distribution": {
+      "l": 1
+    }
+  },
+  "senior_author": "Natalia Petridou",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-21T08:51:18.523350+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-20 12:07:09"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001047",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001047",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Subjects gave informed consent and the study was approved by the Institutional Review Board (IRB) at Stanford University (11354) and the Medisch Ethische Toetsingscommissie Utrecht (METC Utrecht) at the UMC Utrecht (14-420) in accordance with the 2013 provisions of the Declaration of Helsinki. Subjects gave informed consent and the study was approved by the Stanford University IRB and the ethics committee at the University Medical Center Utrecht in accordance with the 2013 provisions of the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.7554/eLife.47035",
+    "https://osf.io/eqjxb/"
+  ],
+  "generated_by": [
+    {
+      "Name": "Source authors' preprocessing (Hermes et al., eLife 2019)",
+      "Description": "The signals are the source release's derivatives/preprocessing/*_ieeg_preproc.mat files: the visual-cortex electrodes selected by the authors, after the authors' preprocessing. Code: https://github.com/dorahermes/Paper_Hermes_2019_eLife"
+    },
+    {
+      "Name": "nemar-digestion-framework",
+      "Description": "Conversion of the source files to BrainVision (IEEE float32) with BIDS sidecars; no filtering, re-referencing or resampling was applied in this step."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/eqjxb/",
+      "DOI": "10.17605/osf.io/eqjxb",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "176b5e11db5196cf6760e6803b86fcf63e3513629cbed63fe252efe75fefe0be"
+}

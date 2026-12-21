@@ -1,0 +1,115 @@
+{
+  "dataset_id": "nm001604",
+  "name": "A multimodal EEG\u2013EMG\u2013IMU dataset of lower-limb locomotion in stroke patients and healthy adults",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001604-blue)](https://doi.org/10.82901/nemar.nm001604)\n# A multimodal EEG\u2013EMG\u2013IMU dataset of lower-limb locomotion in stroke patients and healthy adults\nThis raw dataset contains synchronized continuous EEG, EMG, and IMU signals from 70 participants performing lower-limb locomotion tasks. It preserves all 70 BDF recordings from source archive version 1.0.3, deposited as Figshare version 1: https://doi.org/10.6084/m9.figshare.32002830.v1.\nCreators: Peipei Gu, Ziwen Guo, Ruibo Wang, Bo Han, Meng Zhang, Zihao Xu, Meiyan Xu, Haijie Liu.\nLicense: Creative Commons Attribution 4.0 International (CC-BY-4.0); see LICENSE.txt. DataCite and the source archive agree on this license.\nScope: all 70 recordings, their channel metadata, their event tables and the inherited channel/event definitions are included. There are 40 stroke participants and 30 healthy adults, with one upstream participant label, one session (01), and one locomotion recording per person. The upstream analysis code, demographic and clinical tables, and scans tables are omitted. The participant table contains labels only. Acquisition dates and patient/recording free text in the BDF headers have been replaced with anonymized values. Signal data records have not been modified.\nEach recording has 139 signal channels: 59 EEG, 8 EMG, and 72 IMU channels represented as MISC. The acquisition and deposited sampling frequency is 1000 Hz. BDF header durations sum to 12.448611111 hours. Channel ordering, counts, and sampling frequencies were checked against each BDF header and sidecar. The source reports CPz as the EEG reference and AFz as ground. EMG uses microvolts; acceleration uses g, angular velocity deg/s, and magnetic field G (gauss). These units and the source physical-dimension tokens are documented in the inherited channel definitions and tables. The orientations and positive directions of device axes relative to anatomical coordinates are unavailable and must not be inferred.\nLabels: the upstream task label locomotion includes level walking, obstacle crossing, step ascent, and step descent. Existing source event codes and descriptions are preserved in the event tables and task-locomotion_events.json. Walking, obstacle-crossing, and step-ascent onsets were reviewed offline in both cohorts. Step-descent and turn-related annotations were not reviewed offline. Reviewed onset events and corresponding end markers remain separate point events; no new timing or meaning has been inferred.\nThe source labels these as raw recordings and states that its BIDS export applied no filtering, resampling, or sample-value transformation. Its subsequent analysis pipeline is not part of this deposit. The original prefilter text is not sufficient to establish acquisition cutoffs; source cutoff metadata remain n/a.\nEthics approval, quoted verbatim from the README inside the pinned archive: \u201cThe study was approved by the Ethics Committee of Xuanwu Hospital, Capital Medical University.\u201d The source additionally states that written informed consent for participation and publication of de-identified data was obtained before collection. The exact committee approval sentence is recorded in EthicsApprovals.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.7.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Peipei Gu",
+    "Ziwen Guo",
+    "Ruibo Wang",
+    "Bo Han",
+    "Meng Zhang",
+    "Zihao Xu",
+    "Meiyan Xu",
+    "Haijie Liu"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001604",
+  "associated_paper_doi": null,
+  "tasks": [
+    "locomotion"
+  ],
+  "sessions": [
+    "01"
+  ],
+  "total_files": 70,
+  "size_bytes": 18693038983,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 70,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Haijie Liu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-21T08:51:29.789290+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-20 23:08:09"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001604",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE.txt",
+      "README.md",
+      "participants.tsv",
+      "task-locomotion_channels.json",
+      "task-locomotion_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001604",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The study was approved by the Ethics Committee of Xuanwu Hospital, Capital Medical University."
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.12",
+      "Description": "BIDS organization and de-identification of synchronized BDF recordings; no signal filtering, resampling, or sample-value transformation was applied."
+    },
+    {
+      "Name": "MNE-Python",
+      "Version": "1.5.1",
+      "Description": "Reading source BDF metadata and event annotations during BIDS export."
+    },
+    {
+      "Name": "s02_export_public_bids_release.py",
+      "Version": "1.0.1",
+      "Description": "Project-specific public-release export, metadata normalization, privacy checks, and audit generation."
+    },
+    {
+      "Name": "prepare_release_1_0_2.py",
+      "Version": "1.0.2",
+      "Description": "Metadata and documentation revision dated 2026-09-10. BDF recordings are byte-identical to release 1.0.1; no signal processing or participant-value changes were applied."
+    },
+    {
+      "Name": "Release metadata revision",
+      "Version": "1.0.3",
+      "Description": "22 November 2026 documentation and metadata update. It clarifies the offline review scope for both cohorts and the symptom-onset calendar-day code. BDF recordings, participant values, event tables, channel tables, and analysis code match release 1.0.2."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.32002830.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.32002830.v1"
+    }
+  ],
+  "ingestion_fingerprint": "30c3a1dc51d9ffe29a5434bab343e3e570569c74051f42e92ca0d8c1e80f409b"
+}

@@ -1,0 +1,99 @@
+{
+  "dataset_id": "nm001515",
+  "name": "MEG action recognition data",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001515-blue)](https://doi.org/10.82901/nemar.nm001515)\n# MEG action recognition data\nNeural-only open BIDS **derivative** release of derived, temporally binned MEG trials (not raw continuous MEG); third-party copyrighted stimulus videos (`stimuli/*.mp4`/`*.avi`) and derived video features (`derivatives/video-features/`) were removed prior to public release on NEMAR.\n## Overview\nDerived, binned Elekta Neuromag 306-sensor MEG trial data (`DatasetType: \"derivative\"`, `RecordingType: \"discontinuous\"`) from 8 usable participants (`sub-s01` to `sub-s08`) viewing 50 two-second human action videos (5 actors x 5 actions x 2 camera views), each presented 20 times (1,000 trials per participant; Experiment 1 of Harvard Dataverse `10.7910/DVN/KFYY2M`, v2.0).\n## Derived Binned-Trial Format & Concatenation Convention\n- **Not raw continuous MEG:** Upstream `doi:10.7910/DVN/KFYY2M` (v2.0) provides trial-epoched, temporally binned `.mat` arrays rather than raw continuous MEG recordings. Signals are preserved without alteration during BIDS packaging.\n- **Temporal binning (source v2.0):** 306-sensor MEG signals were averaged in a **100 ms sliding window** advanced in **10 ms steps** (effective step rate **100 Hz**, recorded as `SamplingFrequency` in `*_meg.json`).\n- **Epoch boundaries:** Each trial consists of **391 time bins** spanning bin centers from **-0.45 s to +3.45 s** relative to video onset (corresponding to 100 ms windows covering **-0.50 s to +3.50 s** around stimulus onset; the 2.0 s action video runs from `0.00 s` to `2.00 s`).\n- **Fixed 3.91-second concatenation convention:** To store all 1,000 binned trials per participant in a single BIDS-MEG `.fif` file (`391,000` samples; `RecordingDuration = 3909.99 s`), trials are concatenated back-to-back on a fixed **3.91 s** grid: trial `k` (`k = 0..999`) occupies `[3.91 * k, 3.91 * (k + 1) - 0.01]` s, and its `events.tsv` `video` onset is at `3.91 * k + 0.45` s (first onset `0.45 s`, last onset `3906.54 s`).\n- **Interpretation warning:** This concatenated 3.91 s timeline is purely a packaging convention for reading the 1,000 derived trials; it does **not** represent original continuous MEG acquisition or real inter-trial spacing. Do not apply continuous-recording analyses across trial boundaries (`3.91 * k` s).\n## Citation and contact\nLeyla Isik, Andrea Tacchetti, Tomaso Poggio. \"MEG action recognition data and Invariant Action Recognition Dataset\". Harvard Dataverse `doi:10.7910/DVN/KFYY2M` (v2.0) and `doi:10.7910/DVN/DMT0PG` (v1.0). This deposit is a neural-only BIDS conversion combining both CC0 releases.\n## Source & Papers\n- **Primary MEG paper:** Isik, L., Tacchetti, A., & Poggio, T. (2018). A fast, invariant representation for human action in the visual system. *Journal of Neurophysiology*, 119(2), 631-640. DOI: [10.1152/jn.00642.2017](https://doi.org/10.1152/jn.00642.2017)\n- **Companion analysis paper:** Tacchetti, A., Isik, L., & Poggio, T. (2017). Invariant recognition drives neural representations of action sequences. *PLoS Computational Biology*, 13(12), e1005859. DOI: [10.1371/journal.pcbi.1005859](https://doi.org/10.1371/journal.pcbi.1005859)\n- **Source deposits & provenance split:**\n  - `doi:10.7910/DVN/KFYY2M` (v2.0, \"MEG action recognition data\", CC0-1.0): supplies the 306-sensor binned MEG `.mat` recordings (`s01`\u2013`s08` usable participants converted to FIF; zero-filled `s09`/`s10` omitted) and per-trial condition alignment.\n  - `doi:10.7910/DVN/DMT0PG` (v1.0, \"Invariant Action Recognition Dataset\", CC0-1.0): supplies the 50-video action/actor/camera-view stimulus design and `stimuli/stimuli.tsv` / `events.tsv` metadata (`stim_id`, `action`, `actor`, `view`); third-party `.avi` video proxies are omitted.\n## Stimuli & Events\n- Proxy action video clips (`stimuli/*.avi`, which were unconfirmed cell-level proxy takes rather than the exact presented 2-s trims) and derived video features (`derivatives/video-features/`) are omitted from this public NEMAR release.\n- Stimulus condition provenance metadata are retained in `stimuli/stimuli.tsv` (columns documented in `stimuli/stimuli.json`).\n- Each `*_events.tsv` contains one `video` row per trial with `stim_file` set to `n/a` while preserving `stim_id`, `action`, `actor`, `view`, `onset`, `duration`, and `stim_onset_s`.\n## License\n- **License:** CC0-1.0 (matching the upstream Harvard Dataverse KFYY2M deposit). Please cite the papers and source deposits listed in `dataset_description.json`.\n## Licence and ethics status (2026-12-04)\n- Licence recorded for this deposit: CC0-1.0 (matching the CC0-1.0 public domain dedication on both Harvard Dataverse records).\n- Ethics approvals recorded in dataset_description.json: The MIT Committee on the Use of Humans as Experimental Subjects approved the experimental protocol. Subjects provided informed written consent before the experiment. Approval number: 0403000026. (Tacchetti et al. 2017 / Isik et al. 2018).\n## At a glance\n- 8 participant(s); task(s): action (conversion is preserving BIDS structure; details in Conversion below).\n## Conversion\nRepackaged neural-only derived MEG trials from `doi:10.7910/DVN/KFYY2M` (v2.0, subjects `s01`\u2013`s08`, 306-sensor Neuromag data binned with a 100 ms window at a 10 ms step / 100 Hz step rate, 1,000 trials concatenated at a fixed 3.91 s cadence) into BIDS-MEG `.fif` (`DatasetType: \"derivative\"`, `RecordingType: \"discontinuous\"`), annotated with action/actor/view metadata derived from `doi:10.7910/DVN/DMT0PG` (v1.0); proxy `.avi` videos, video features, and `readme.rtf` are omitted.\n## Source files not included in this release\nThe original upstream files that the BIDS conversion was made from (1 x .rtf) are not part of this release; only the converted BIDS data are. The exact upstream source is cited in SourceDatasets and in the Source section above.\n## Derived Representation & Epoch Convention\nThis release packages derived, binned MEG trials rather than raw continuous MEG acquisition. Per the upstream v2.0 README, each trial is binned using 100 ms windows stepped every 10 ms (100 Hz step rate). In the packaged FIF files, 1,000 trials are concatenated at fixed 3.91-second offsets; these offsets are a packaging convention for reading the epochs and do not represent the original continuous acquisition timing.",
+  "recording_modality": [
+    "meg"
+  ],
+  "datatypes": [
+    "meg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Leyla Isik",
+    "Andrea Tacchetti",
+    "Tomaso Poggio"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001515",
+  "associated_paper_doi": null,
+  "tasks": [
+    "action"
+  ],
+  "sessions": [],
+  "total_files": 8,
+  "size_bytes": 7658888678,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 8,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Tomaso Poggio",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-21T08:51:29.636633+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-20 12:57:37"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001515",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv",
+      "task-action_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001515",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the source dataset(s) in SourceDatasets.",
+  "ethics_approvals": [
+    "The MIT Committee on the Use of Humans as Experimental Subjects approved the experimental protocol. Subjects provided informed written consent before the experiment. Approval number: 0403000026. (Tacchetti et al. 2017 / Isik et al. 2018)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1152/jn.00642.2017",
+    "https://doi.org/10.1371/journal.pcbi.1005859",
+    "https://doi.org/10.7910/DVN/KFYY2M",
+    "https://doi.org/10.7910/DVN/DMT0PG"
+  ],
+  "generated_by": [
+    {
+      "Name": "NEMAR BIDS curation",
+      "Description": "Neural-only BIDS derivative repackaging of binned, epoched MEG trials from Harvard Dataverse KFYY2M v2.0 (CC0-1.0; 100 ms sliding window, 10 ms step / 100 Hz step rate, 1,000 trials concatenated at a fixed 3.91 s cadence); proxy stimulus videos and derived video features omitted prior to public release."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/KFYY2M",
+      "DOI": "10.7910/DVN/KFYY2M",
+      "Version": "2.0"
+    },
+    {
+      "URL": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/DMT0PG",
+      "DOI": "10.7910/DVN/DMT0PG",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "e848cfc94ad8e455b2c07fb5d3241e08b8f3a821690730c06cb7bebcefca8d73"
+}

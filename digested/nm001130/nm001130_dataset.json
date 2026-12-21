@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm001130",
+  "name": "Open data: Electrophysiological correlates of in-vivo and virtual reality therapy in spider phobia",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001130-blue)](https://doi.org/10.82901/nemar.nm001130)\n# Open data: Electrophysiological correlates of in-vivo and virtual reality therapy in spider phobia\n## Ethics & Regulatory Approval\nThis randomized controlled trial (ClinicalTrials.gov NCT02533310) received ethical approval from the Stockholm Regional Ethical Review Board (Dnr 472-31, including the EEG amendment). Written informed consent was obtained from all participants prior to data collection, as documented in the published article (doi:10.1111/psyp.14117).\nSource: EuropePMC:PMC4736108\n## Processing Scope\nProcessed BIDS derivative conversion of the upstream EEG release.\nSource: EuropePMC:PMC4736108\nSource: EuropePMC:PMC4736108\nSource: EuropePMC:PMC4736108\nSource: EuropePMC:PMC4736108\nSource: EuropePMC:PMC4736108\nSource: EuropePMC:PMC4736108\nSource: EuropePMC:PMC4736108\nSource: EuropePMC:PMC4736108\n## Derivative Scope and Cohort\nThis derivative release carries over preprocessed EEG data, session labels, and processing from the upstream release (`doi:10.17045/sthlmuni.14891607.v1`). It includes 124 participant rows, intentionally retaining extra/analysis-excluded recordings alongside the EEG paper's final analysis cohort. Ethics approval and participant consent follow the study protocol and its EEG amendment as documented in the associated EEG paper.\n## Session and Cohort Breakdown\nThis derivative release contains **124 coded participants** and **160 EEG recordings** across two sessions: **94** recordings in `ses-01` and **66** recordings in `ses-02`.\n## Task Description\nThe EEG recordings correspond to the **picture-detection task** (participants performed a fixation-cross brief-change detection task while pictures appeared (see `doi:10.1111/psyp.14117`, Methods 2.3)), distinct from other tasks in the broader study (this release contains EEG data only).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Stefan Wiens",
+    "Rasmus Eklund"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001130",
+  "associated_paper_doi": null,
+  "tasks": [
+    "control",
+    "experimental"
+  ],
+  "sessions": [
+    "01",
+    "02"
+  ],
+  "total_files": 160,
+  "size_bytes": 4902131279,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 124,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Rasmus Eklund",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-21T08:51:20.218424+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-20 11:25:26"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001130",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001130",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Stockholm University Figshare v1 dataset (Wiens & Eklund, 2022, \"Open data: Electrophysiological correlates of in-vivo and virtual reality therapy in spider phobia\", https://doi.org/10.17045/sthlmuni.14891607.v1) and the associated article: Wiens, S., Eklund, R., Szychowska, M., Miloff, A., Cosme, D., Pierzchajlo, S., & Carlbring, P. (2022). Electrophysiological correlates of in vivo and virtual reality exposure therapy in spider phobia. Psychophysiology, 59(12), e14117 (https://doi.org/10.1111/psyp.14117).",
+  "ethics_approvals": [
+    "Stockholm Regional Ethical Review Board (Dnr 472-31, including the EEG amendment; ClinicalTrials.gov NCT02533310). Written informed consent was obtained from all participants prior to data collection (doi:10.1111/psyp.14117)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1111/psyp.14117",
+    "https://doi.org/10.1186/s13063-016-1171-1",
+    "https://su.figshare.com/articles/dataset/Open_data_Electrophysiological_correlates_of_in-vivo_and_virtual_reality_therapy_in_spider_phobia/14891607",
+    "https://doi.org/10.17045/sthlmuni.14891607.v1"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-Python / pybv",
+      "Version": "0.5.0",
+      "Description": "Upstream EEG preprocessing by Wiens & Eklund (2022): 0.1 Hz 4th-order two-pass Butterworth high-pass filter, spherical-spline interpolation of noisy channels, common average re-referencing, FastICA eye-blink artifact removal, and resampling from 512 Hz BioSemi ActiveTwo acquisition to 256.0 Hz BrainVision IEEE_FLOAT_32 BIDS format."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17045/sthlmuni.14891607.v1",
+      "URL": "https://su.figshare.com/articles/dataset/Open_data_Electrophysiological_correlates_of_in-vivo_and_virtual_reality_therapy_in_spider_phobia/14891607",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "186e40558d2042db0f6de8a0ff72cf9d8234c9b7ecffb0596a7fe7e2ffbcb4bb"
+}
