@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm000994",
+  "name": "BUNPC/2025-SCOS (zenodo:15881287)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000994-blue)](https://doi.org/10.82901/nemar.nm000994)\n# BUNPC/2025-SCOS (zenodo:15881287)\n## What this dataset is\nHigh-density multi-channel speckle contrast optical spectroscopy (SCOS) functional near-infrared spectroscopy (fNIRS) recordings from 3 participants (4 SNIRF files, 0.133 h) from the Zenodo release `BUNPC/2025-SCOS`. BIDS-NIRS conversion of the public `BUNPC/2025-SCOS` release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.\n## Original description (repository metadata, shortened)\nCommunications Biology 2025 - Mapping human cerebral blood flow with high-density, multi-channel speckle contrast optical spectroscopy\n## Citation and contact\nHoward, Alexander. \"BUNPC/2025-SCOS\". https://doi.org/10.5281/ZENODO.15881287.\n## Source\n- Repository: zenodo (zenodo:15881287)\n- URL: https://doi.org/10.5281/ZENODO.15881287\n- Creators (repository metadata): Howard, Alexander\n- Publication year: 2025\n- Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)\n- Associated paper: doi:10.1038/s42003-025-08915-x (Mapping human cerebral blood flow with high-density, multi-channel speckle contrast optical spectroscopy)\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-4.0, matching the CC-BY-4.0 license declared on Zenodo record 10.5281/zenodo.15881287.\n- Ethics approvals recorded in dataset_description.json: The experimental procedure and protocols were approved and carried out in accordance with the regulations of the Institutional Review Board of Boston University. (doi:10.1038/s42003-025-08915-x).\n## At a glance\n- 3 participant(s); 4 SNIRF recording(s); task(s): unknown; sampling 14.2857 Hz (14.29 Hz rounded); per-recording channel counts: 306 channels in each of the 2 runs of `sub-p001`, and 100 channels in each single run of `sub-p002` and `sub-p003`.\n## Contents of this copy\n- Recordings converted: 4 of 4 selected (snirf files in the release); subjects: 3; total duration: 0.133 h.\n- fNIRS recording files found by the census, by format: {'snirf': 4}. Only the snirf files were converted.\n- Other files in the release, not converted (file type: count, from the census inventory): {'py': 119, 'm': 58, 'pyc': 46, 'ipynb': 37, 'mat': 23, 'png': 19, 'rst': 11, 'csv': 4, 'sh': 4, 'yml': 4, 'gif': 4, 'asv': 3, 'h5': 3, 'gitattributes': 2, '': 2, 'npy': 2, 'cpp': 1, 'exe': 1, 'html': 1, 'gitignore': 1, 'yaml': 1, 'def': 1, 'cff': 1, 'jpg': 1, 'bat': 1, 'bib': 1, 'css': 1, 'log': 1, 'toml': 1, 'ino': 1}. They stay available from the source repository.\n- Tasks (BIDS task labels): unknown.\n- Wavelengths (census, nm): 690; 830.\n- Signal type (census): processed (SNIRF 99999); raw CW intensity (SNIRF dataType 1).\n- BIDS channel types in the converted files (channel count over all runs): {'MISC': 612, 'NIRSCWAMPLITUDE': 200}. channels.tsv units are n/a unless the SNIRF file states a dataUnit.\n## Participants\n- `participants.tsv` lists the 3 converted subjects (`sub-p001`, `sub-p002`, `sub-p003`) included in Zenodo record `10.5281/zenodo.15881287`. The release has no per-subject demographic table, so only `participant_id` is given.\n## Accompanying paper context\n- The accompanying paper (`doi:10.1038/s42003-025-08915-x`) describes a larger full study cohort (adults aged 20 to 60 years with no prior neurological diagnosis) than the 3-subject sample deposited in this Zenodo code-and-data release.\n## Conversion\n- SNIRF files were copied object by object (signals, time, probe, stimuli and auxiliary groups unchanged). Only /nirs/metaDataTags was rewritten: SubjectID set to the BIDS label, MeasurementDate reduced to year-month-01 (or set to unknown when the tag held no date), and tags outside a technical allow-list (units, manufacturer, model, software version, measurement time of day) dropped.\n- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.\n- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.\n- 2 of 4 converted files open with mne.io.read_raw_snirf (MNE-Python).\n- Original files are not included under sourcedata/ in this copy (they keep acquisition dates and source folder names that this copy removes); they remain available from the source repository.\n## Optode positions\n- Positions stored in the source files were kept as they are (dimensions seen: [2, 3]). The coordinate frame is not stated in the files, so coordsystem.json says Other.\n- Position class per subject (from `*_optodes.tsv` and `*_coordsystem.json`): `sub-p001` has 3-D positions (x, y and z given for all 7 sources and 17 detectors; units mm). `sub-p002` and `sub-p003` have a flat 2-D layout (x and y only, z n/a, for 7 sources and 16 detectors; no unit), which gives layout coordinates, not anatomical positions.\n## Events\n- 20 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.\n- 11 stimulus rows repeat another row exactly (the source files carry duplicate stim groups, as Homer3 exports do); each event is listed once in events.tsv. The SNIRF files keep the source stim groups.\n- 4 placeholder stimulus entries (a condition with no trials stored as a single 0) are not events and are not listed.\n- Condition labels found by the census: 1; 2.\n## File organization\n- `dataset_description.json`, `CHANGES`, `LICENSE`, `README`, `participants.tsv`, `participants.json`, `task-unknown_events.json`: BIDS root metadata, official CC-BY-4.0 license text, participant table (`sub-p001` through `sub-p003`), and shared event definitions.\n- `sub-pXXX/nirs/`: Per-subject SNIRF fNIRS recordings (4 `.snirf` files total: 2 runs of 306 channels for `sub-p001`, 1 run of 100 channels each for `sub-p002` and `sub-p003`, all at 14.2857 Hz / 14.29 Hz) with accompanying `*_nirs.json`, `*_channels.tsv`, `*_events.tsv`, `*_optodes.tsv`, and `*_coordsystem.json`.\n- `code/summary.json`: Machine-readable conversion summary produced during BIDS conversion.\n- `derivatives/neuralreport/`: Automated NeuralReport quality-control summary (`README.md`, `dataset_description.json`, `report.html`, `summary.json`) generated during curation, not part of the upstream Zenodo release.\nNote on `DatasetType: derivative`: the converted SNIRF files include processed SCOS/fNIRS signals (SNIRF dataType 99999) alongside raw CW intensity (dataType 1). Channel types (from `*_channels.tsv` and `*_nirs.json`): `sub-p001` has 306 `MISC` channels in each of its 2 runs (612 in total; `NIRSChannelCount` 0, `MiscChannelCount` 306), and `sub-p002` and `sub-p003` have 100 `NIRSCWAMPLITUDE` channels each (200 in total; `NIRSChannelCount` 100).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Howard, Alexander"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000994",
+  "associated_paper_doi": null,
+  "tasks": [
+    "unknown"
+  ],
+  "sessions": [],
+  "total_files": 4,
+  "size_bytes": 10523918,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 3,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Howard, Alexander",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T08:58:55.750493+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 15:08:30"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000994",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-unknown_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000994",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1038/s42003-025-08915-x).",
+  "ethics_approvals": [
+    "The experimental procedure and protocols were approved and carried out in accordance with the regulations of the Institutional Review Board of Boston University. (doi:10.1038/s42003-025-08915-x)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/ZENODO.15881287",
+    "https://doi.org/10.1038/s42003-025-08915-x"
+  ],
+  "generated_by": [
+    {
+      "Name": "BIDS-NIRS conversion",
+      "Version": "f39c2bb7ec",
+      "Description": "Conversion of the public release to BIDS-NIRS for a NEMAR BIDS release"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5281/ZENODO.15881287",
+      "DOI": "10.5281/zenodo.15881287",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "f837457849e2adf3746b28d30e4e364672f6e2553aa85282bbb7ee6b42fb5076"
+}

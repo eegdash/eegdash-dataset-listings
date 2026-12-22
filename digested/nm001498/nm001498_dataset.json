@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm001498",
+  "name": "Dynamic Assessment of Cerebral Hemodynamics in Depressive Patients Under Modified Electroconvulsive Therapy",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001498-blue)](https://doi.org/10.82901/nemar.nm001498)\n# Dynamic Assessment of Cerebral Hemodynamics in Depressive Patients Under Modified Electroconvulsive Therapy\n## Overview\nThis BIDS dataset contains raw functional Near-Infrared Spectroscopy (fNIRS) recordings converted to BIDS-NIRS (SNIRF) from the public Figshare release (https://doi.org/10.6084/m9.figshare.24633114.v1), associated with Wu, Sun, Liu, and Zhang (2024), *Neuropsychiatric Disease and Treatment* 20:2553-2567 (https://doi.org/10.2147/ndt.s499134, PMC11668920).\n- **Authors**: Wu, Qiao (repository creator); Wu, Sun, Liu, and Zhang (associated article)\n- **License**: CC-BY-4.0 (see `LICENSE` and `dataset_description.json`)\n- **Ethics**: Approved by the Ethics Committee of the Sichuan Mental Health Center; written informed consent was obtained from all participants.\n## Study Design, Participants, Sessions, and Tasks\nThe study compared prefrontal cerebral hemodynamics between one patient with treatment-resistant Major Depressive Disorder (MDD) undergoing five sessions of right unilateral modified electroconvulsive therapy (MECT) and 26 right-handed Mandarin-speaking healthy male controls:\n- **Participants (`participants.tsv`, 27 total)**:\n  - `sub-01` through `sub-22` (`group = \"Join the group\"`, 22 healthy controls): healthy control participants included in the published analysis (mean age 26.55 \u00b1 2.44 years).\n  - `sub-23` through `sub-26` (`group = \"Not in the group\"`, 4 healthy controls): healthy control participants excluded from the paper's subsequent analysis due to suboptimal data quality, retained here as released on Figshare.\n  - `sub-MDD01` (`group = \"MDD\"`, 1 patient): one patient with MDD recorded under five MECT sessions.\n- **Sessions (6 longitudinal sessions, present only for `sub-MDD01`)**:\n  - `ses-Pre`: baseline assessment prior to MECT.\n  - `ses-First`, `ses-Second`, `ses-Third`, `ses-Fourth`, `ses-Last`: follow-up assessments conducted 8-24 hours after the 1st, 2nd, 3rd, 4th, and 5th (final) MECT treatments, respectively (with a 1-day rest interval between treatments).\n- **Tasks and recording coverage (38 recordings total)**:\n  - `task-vft` (32 recordings): Chinese phonological Verbal Fluency Task (VFT). Recorded once for each healthy control (`sub-01` to `sub-26`, 26 recordings, no session level) and in all 6 sessions for `sub-MDD01` (6 recordings).\n  - `task-rest` (6 recordings): 5-minute eyes-closed resting-state recording collected exclusively from `sub-MDD01` in each of the 6 sessions (`ses-Pre`, `ses-First`, `ses-Second`, `ses-Third`, `ses-Fourth`, `ses-Last`), immediately preceding the VFT.\n## Dataset Summary (Verified from BIDS Files)\n- **Participants**: 27 (`sub-01`..`sub-26` and `sub-MDD01`)\n- **Sessions**: 6 (`ses-Pre`, `ses-First`, `ses-Second`, `ses-Third`, `ses-Fourth`, `ses-Last` under `sub-MDD01`)\n- **Recordings**: 38 SNIRF files (32 `task-vft`, 6 `task-rest`)\n- **Modalities / Data Types**: NIRS (fNIRS)\n- **File Formats**: SNIRF (`.snirf`)\n- **Equipment**: Wuhan Znion Medical Technology BS-3000 53-channel fNIRS system (16 sources, 16 detectors, 690 nm and 830 nm wavelengths, 3 cm source-detector spacing over prefrontal cortex relative to Fpz)\n- **Channel Counts**: 106 (53 source-detector channels x 2 wavelengths)\n- **Sampling Rate**: 20.0 Hz\n## File Organization\n- `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, `LICENSE`, `README.md`\n- `task-rest_events.json`, `task-vft_events.json`: root event column descriptions\n- `sub-01/`..`sub-26/nirs/`: single-session `task-vft` SNIRF recordings and BIDS sidecars for the 26 healthy controls\n- `sub-MDD01/ses-{Pre,First,Second,Third,Fourth,Last}/nirs/`: 6 longitudinal sessions for the MDD patient, each containing `task-rest` and `task-vft` SNIRF recordings and sidecars\n- `derivatives/`: NeuralReport QC outputs shipped with this release",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Wu, Qiao"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001498",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rest",
+    "vft"
+  ],
+  "sessions": [
+    "First",
+    "Fourth",
+    "Last",
+    "Pre",
+    "Second",
+    "Third"
+  ],
+  "total_files": 38,
+  "size_bytes": 124666824,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 27,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Wu, Qiao",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:01:31.634989+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 17:20:53"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001498",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-rest_events.json",
+      "task-vft_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001498",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Wu, Qiao. \"Dynamic Assessment of Cerebral Hemodynamics in Depressive Patients Under Modified Electroconvulsive Therapy\". https://figshare.com/articles/dataset/_b_Dynamic_Assessment_of_Cerebral_Hemodynamics_in_Depressive_Patients_Under_b_b_Modified_Electroconvulsive_Therapy_b_/24633114, and this NEMAR deposit.",
+  "ethics_approvals": [
+    "This study was granted ethical approval by the Ethics Committee of the Sichuan Mental Health Center."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.24633114.v1",
+    "https://figshare.com/articles/dataset/_b_Dynamic_Assessment_of_Cerebral_Hemodynamics_in_Depressive_Patients_Under_b_b_Modified_Electroconvulsive_Therapy_b_/24633114",
+    "https://doi.org/10.2147/ndt.s499134"
+  ],
+  "generated_by": [
+    {
+      "Name": "BIDS-NIRS SNIRF converter",
+      "Description": "Conversion of the public Figshare fNIRS release to BIDS-NIRS (SNIRF)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://figshare.com/articles/dataset/_b_Dynamic_Assessment_of_Cerebral_Hemodynamics_in_Depressive_Patients_Under_b_b_Modified_Electroconvulsive_Therapy_b_/24633114",
+      "DOI": "10.6084/m9.figshare.24633114.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "4ce2759c7660ddaaa43dad68e4b825ae5cf06a9a5ca8f9cd1f9c5dad59a34490"
+}

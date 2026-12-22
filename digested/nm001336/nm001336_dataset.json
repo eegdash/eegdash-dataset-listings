@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm001336",
+  "name": "SignEEG v1.0 : Multimodal Electroencephalography and Signature Database for Biometric Systems",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001336-blue)](https://doi.org/10.82901/nemar.nm001336)\n# SignEEG v1.0 : Multimodal Electroencephalography and Signature Database for Biometric Systems\n## Overview\nThis BIDS raw EEG dataset (`DatasetType: raw`) contains 2047 raw `.edf` EEG recordings (totaling 49.59 h measured from EDF headers) across 76 BIDS subject labels (`sub-*`), converted from the public Zenodo v1 archive `SignEEGv1.0.zip` (`10.5281/zenodo.8332198`, CC-BY-4.0). Recordings were acquired with an Emotiv Insight headset while participants performed genuine signature (`task-genuine`) and signature forgery (`task-forged`) trials as described in the companion *Scientific Data* publication (`https://doi.org/10.1038/s41597-024-03546-z`).\n## Subject Count and Label-Assignment Rule (70 Upstream Directories -> 76 BIDS Labels)\nThe upstream Zenodo archive `SignEEGv1.0.zip` organizes files into 70 signer directories (matching the 70 subjects summarized in the *Scientific Data* article), where each recording carries both a `SubjectID` (the participant wearing the EEG headset) and a `SignerID` (whose signature is drawn or imitated). During BIDS conversion, each recording was assigned to `sub-<SubjectID>` based on the EEG wearer's numeric `SubjectID`:\n- When `SubjectID == SignerID`, the recording is stored under `sub-<SubjectID>` as `task-genuine`.\n- When `SubjectID != SignerID`, the recording is stored under `sub-<SubjectID>` as `task-forged` with `acq-imitating<SignerID>`.\nAcross the 70 upstream signer directories, all 70 signers have `task-genuine` recordings (`55` also perform `task-forged` trials; `15` have `task-genuine` only), and `6` additional numeric `SubjectID` labels (`sub-000000000368539`, `sub-000000002886641`, `sub-002108410100015`, `sub-002108410100042`, `sub-002108410200036`, `sub-002108410300043`) appear exclusively as forgers (`task-forged`) within other signers' folders, producing `70 + 6 = 76` unique BIDS `sub-*` directories in `participants.tsv`.\n## Recording Setup and Counts\n- **Participants / BIDS subject directories:** 76 (`sub-*`)\n- **Recordings:** 2047 continuous EDF recordings (49.59 h total)\n- **Tasks:** `genuine` (participant's own signature), `forged` (imitating another signer's signature, denoted by `acq-imitating<SignerID>`)\n- **Sampling Rate:** 128.0 Hz\n- **Channel Counts:** 29 or 31 channels per recording (Emotiv Insight EDF exports; exact per-recording channel lists are given in `*_channels.tsv`)\n- **Signal Preservation:** EDF signal payloads are preserved unmodified (no filtering, resampling, or channel removal); only EDF header dates and patient/recording ID fields were anonymized.\n## Events\nNo `*_events.tsv` files are included in this release because each EDF file in the upstream archive represents a single genuine or forged signature trial without separate timestamped event-marker tables.\n## File Layout and Derivatives\n- `sub-<SubjectID>/`: per-subject directories containing `sub-<SubjectID>_scans.tsv` at subject root (76 files total) and `eeg/` subdirectories with `*_task-{genuine,forged}_*_eeg.edf`, `*_eeg.json`, and `*_channels.tsv`.\n- Root metadata: `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, `LICENSE`, and `README`.\n- `derivatives/neuralreport/`: 4-file automated BIDS quality-control summary (`README.md`, `dataset_description.json`, `report.html`, and `summary.json`) generated for the 2047 EEG recordings.\n## Upstream Files Omitted from This Release\nNon-EDF files from the upstream Zenodo archive remain at `https://doi.org/10.5281/zenodo.8332198` and are omitted from this raw EEG BIDS deposit: preprocessed `.mat` MATLAB structs, Wacom One `.csv` signature drawings, 2 `.m` MATLAB scripts, and 1 `.ced` montage file. No per-subject demographics were added beyond the numeric subject labels in `participants.tsv`.\n## Citation, Licence, and Ethics\n- **Authors:** Ashish Ranjan Mishra, Rakesh Kumar, Vibha Gupta, Sameer Prabhu, Richa Upadhyay, Prakash Chandra Chhipa, Sumit Rakesh, Hamam Mokayed, Das chakladar, Debashis, De, Kanjar, Marcus Liwicki, Foteini Simistira Liwicki, Rajkumar Saini\n- **Source dataset:** *SignEEG v1.0 : Multimodal Electroencephalography and Signature Database for Biometric Systems*, Zenodo v1, https://doi.org/10.5281/zenodo.8332198 (`https://zenodo.org/records/8332198`).\n- **Associated publication:** https://doi.org/10.1038/s41597-024-03546-z\n- **Licence:** CC-BY-4.0 (matching the upstream Zenodo record; see `LICENSE`).\n- **Ethics:** The ethical approval was obtained from the ethical review board - REC Sonbhadra, U.P., India, with reference number:72/13/REC/SONBH/2021.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Ashish Ranjan Mishra",
+    "Rakesh Kumar",
+    "Vibha Gupta",
+    "Sameer Prabhu",
+    "Richa Upadhyay",
+    "Prakash Chandra Chhipa",
+    "Sumit Rakesh",
+    "Hamam Mokayed",
+    "Das chakladar, Debashis",
+    "De, Kanjar",
+    "Marcus Liwicki",
+    "Foteini Simistira Liwicki",
+    "Rajkumar Saini"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001336",
+  "associated_paper_doi": null,
+  "tasks": [
+    "forged",
+    "genuine"
+  ],
+  "sessions": [],
+  "total_files": 2047,
+  "size_bytes": 1434062633,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 76,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Rajkumar Saini",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:00:15.316117+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 13:28:39"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001336",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001336",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The ethical approval was obtained from the ethical review board - REC Sonbhadra, U.P., India, with reference number:72/13/REC/SONBH/2021."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-024-03546-z",
+    "https://zenodo.org/records/8332198",
+    "https://doi.org/10.1101/2023.09.09.556960"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.8332198",
+      "URL": "https://zenodo.org/records/8332198",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "9660ec8805c28e3fdc75096756f0892df804f9318b572ee05e1f2536d8def662"
+}

@@ -1,0 +1,84 @@
+{
+  "dataset_id": "nm001603",
+  "name": "Top-Down Effects of Labels on Object Recognition: A Replication of Boutonnet and Lupyan (2015)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001603-blue)](https://doi.org/10.82901/nemar.nm001603)\n# Top-Down Effects of Labels on Object Recognition: A Replication of Boutonnet and Lupyan (2015)\nThis is a derivative EEG dataset converted from the 35 deposited subject-level averaged ERP TSV tables in Dataverse version 2.0 (CC0-1.0). The source paper states that EEG was acquired with a 128-electrode EGI net at 1,000 samples/s; the deposited averaged tables retain 17 monitored EGI sensors. Source processing in NetStation 5.4 included offline 0.1-30 Hz bandpass filtering (recorded in `SoftwareFilters` of each `*_eeg.json`), artifact rejection, bad-channel replacement, average re-referencing, and baseline correction; conversion only writes the deposited values as BrainVision binary_float32.\n## Contents\n- 35 participants, labelled `sub-01` to `sub-41` (see Directory layout).\n- 0 sessions.\n- 140 BrainVision `.vhdr` recordings: 4 runs per participant (`run-01` to `run-04`).\n- 17 EEG channels per recording, with EGI sensor labels preserved from the source. Units are \u00b5V, as stated in each `channels.tsv`.\n- 1000 Hz sampling rate. Each recording is one 700-ms epoch (\u2212100 through 599 ms relative to image onset), so 700 samples per channel.\n- License: CC0-1.0, full text in `LICENSE`.\n- Ethics: Human-subjects protocol reviewed and approved by the Vassar College Institutional Review Board (IRB), with informed consent obtained from all participants (de Leeuw et al., 2021, Collabra: Psychology 7(1):29763, https://doi.org/10.1525/collabra.29763), recorded in `dataset_description.json`.\nEach participant has four 700-ms epochs. `run-01` to `run-04` are, respectively, match/label, match/sound, non-match/label, and non-match/sound. The event in each file is at 0.100 s because the stored epoch begins 100 ms before image onset.\nScope: this conversion includes only the 35 averaged ERP tables. It omits raw segmented text archives, behavioral data, R objects, logs, experiment materials, and source archives.\n## Directory layout\n```\nCHANGES\nLICENSE\nREADME\ndataset_description.json\nparticipants.tsv\nsub-01/eeg/ ... sub-41/eeg/   (35 subject directories)\n```\nHidden files at the root: `.bidsignore`, `.gitignore`, and `.nemar/metadata.json`.\nThe subject directories are `sub-01` to `sub-41` except `sub-04`, `sub-13`, `sub-14`, `sub-23`, `sub-31`, and `sub-32`, which are not in this tree.\nEach `sub-XX/eeg/` directory holds, for each of `run-01` to `run-04`, seven files: `_channels.tsv`, `_eeg.eeg`, `_eeg.json`, `_eeg.vhdr`, `_eeg.vmrk`, `_events.json`, and `_events.tsv`.\nThere is no `participants.json` and no `*_scans.tsv` file in this tree.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Josh de Leeuw"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001603",
+  "associated_paper_doi": null,
+  "tasks": [
+    "objectrecognition"
+  ],
+  "sessions": [],
+  "total_files": 140,
+  "size_bytes": 6928884,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 35,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Josh de Leeuw",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:03:18.022329+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 15:14:05"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001603",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001603",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "de Leeuw (2021), https://doi.org/10.1525/collabra.29763",
+  "ethics_approvals": [
+    "Human-subjects protocol reviewed and approved by the Vassar College Institutional Review Board (IRB), with informed consent obtained from all participants (de Leeuw et al., 2021, Collabra: Psychology 7(1):29763, https://doi.org/10.1525/collabra.29763)."
+  ],
+  "generated_by": [
+    {
+      "Name": "swl4yq_csv_derivative.py",
+      "Description": "Converted deposited averaged ERP TSV tables to BrainVision float32; no signal processing was added."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.7910/DVN/SWL4YQ",
+      "Version": "2.0"
+    }
+  ],
+  "ingestion_fingerprint": "6d9b2a00d9b5a2265cbf4b7007c690a4ec1abfdc4936fa536124055e8544388d"
+}

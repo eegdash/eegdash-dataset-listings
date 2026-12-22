@@ -1,0 +1,103 @@
+{
+  "dataset_id": "nm001523",
+  "name": "Individualized mental fatigue does not impact neuromuscular function and exercise performance",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001523-blue)](https://doi.org/10.82901/nemar.nm001523)\n# Individualized mental fatigue does not impact neuromuscular function and exercise performance\n## Overview\nBIDS-NIRS (`BIDS 1.10.0`, `DatasetType: raw`, SNIRF) conversion of the public Zenodo fNIRS dataset *\"Individualized mental fatigue does not impact neuromuscular function and exercise performance\"* (`doi:10.5281/zenodo.6940180`, Version 1, `CC-BY-4.0`; Holgado, Jolidon, Borrag\u00e0n, Sanabria, & Place, 2023; preprint `doi:10.51224/srxiv.260`).\n- **Subjects:** 22 participants (`sub-01`..`sub-22`)\n- **Sessions:** 42 sessions (`ses-CON`: 21, `ses-FAT`: 21), each with one recording\n- **Recordings:** 45 continuous fNIRS SNIRF recordings (`task-mentalfatigue`): 42 in `ses-*` sessions and 3 with no session entity (`sub-01`, `sub-08`, `sub-18`, in `sub-*/nirs/`)\n- **Channels:** 6 NIRS channels per recording (`*_channels.tsv`)\n- **Sampling rate:** 10 Hz (`*_nirs.json`)\n## Ethics\nVerbatim institutional ethics approval from the source study:\n> The study was approved by the Cantonal Commission for Ethics in Human Research in Vaud, Switzerland (project number 2022-00442).\n## Source and License\n- **Source DOI:** `10.5281/zenodo.6940180` (Version 1, https://zenodo.org/record/6940180)\n- **Associated Preprint:** https://doi.org/10.51224/srxiv.260\n- **Authors:** Dar\u00edas Holgado, L\u00e9o Jolidon, Guillermo Borrag\u00e0n, Daniel Sanabria, Nicolas Place\n- **License:** `CC-BY-4.0` (matching the source Zenodo repository; see `LICENSE`)\n## File layout\n- `dataset_description.json`: BIDS dataset metadata, source citation, license, funding, and ethics approval.\n- `README.md`: dataset overview, counts, ethics, source citation, and file layout.\n- `CHANGES`: release version history.\n- `LICENSE`: official CC-BY-4.0 license text.\n- `participants.tsv` / `participants.json`: participant table (22 participants).\n- `task-mentalfatigue_events.json`: task event column definitions.\n- `sub-*/ses-CON/nirs/` and `sub-*/ses-FAT/nirs/`: 42 session recordings (`sub-<label>_ses-<CON|FAT>_task-mentalfatigue_nirs.snirf`), each with `_nirs.json`, `_channels.tsv`, `_optodes.tsv`, `_coordsystem.json`, and `_events.tsv` sidecars.\n- `sub-01/nirs/`, `sub-08/nirs/`, `sub-18/nirs/`: 3 recordings with no session entity, with the same sidecars.\n- No `*_scans.tsv` files are present.\n- `.bidsignore` and `.gitignore`: both exclude `.nemar/`.\n- `.gitattributes`: Git attribute settings for text and metadata files.\n- `.github/workflows/`: repository CI workflows (BIDS validation, version check, PR merge handler).\n- `.nemar/metadata.json`: NEMAR platform metadata (not part of the BIDS dataset).\n- `derivatives/neuralreport/`: automated NeuralReport quality-control summary (`README.md`, `dataset_description.json`, `summary.json`, `report.html`).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Holgado, Dar\u00edas",
+    "Jolidon, L\u00e9o",
+    "Borrag\u00e0n, Guillermo",
+    "Sanabria, Daniel",
+    "Place, Nicolas"
+  ],
+  "funding": [
+    "Ministerio de Econom\u00eda, Industria y Competitividad",
+    "Ministerio de Universidades",
+    "Next Generation Fonds from the European Union"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001523",
+  "associated_paper_doi": null,
+  "tasks": [
+    "mentalfatigue"
+  ],
+  "sessions": [
+    "CON",
+    "FAT"
+  ],
+  "total_files": 45,
+  "size_bytes": 48800111,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 22,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Place, Nicolas",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:02:50.860962+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 13:33:07"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001523",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-mentalfatigue_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001523",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Holgado, Dar\u00edas, Jolidon, L\u00e9o, Borrag\u00e0n, Guillermo, Sanabria, Daniel, Place, Nicolas. \"Individualized mental fatigue does not impact neuromuscular function and exercise performance\". https://zenodo.org/record/6940180, and this NEMAR deposit.",
+  "ethics_approvals": [
+    "The study was approved by the Cantonal Commission for Ethics in Human Research in Vaud, Switzerland (project number 2022-00442)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.6940180",
+    "https://zenodo.org/record/6940180",
+    "https://doi.org/10.51224/srxiv.260"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter",
+      "Description": "Conversion of the public Zenodo release (10.5281/zenodo.6940180) to BIDS-NIRS (SNIRF)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/record/6940180",
+      "DOI": "10.5281/zenodo.6940180",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "338fe41fc98eb297f96f94ad040420e36f0b07e41ebf0c7d8fe3a05acc00ec6c"
+}

@@ -1,0 +1,94 @@
+{
+  "dataset_id": "nm001009",
+  "name": "Data of Cerebral cortex activation and functional connectivity during low-load resistance training with blood flow restriction: An fNIRS study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001009-blue)](https://doi.org/10.82901/nemar.nm001009)\n# Data of Cerebral cortex activation and functional connectivity during low-load resistance training with blood flow restriction: An fNIRS study\n## What this dataset is\nThis is a DERIVATIVE dataset. It does not contain raw continuous fNIRS recordings. Each `*_nirs.snirf` file holds the block-averaged haemodynamic response of one participant for one condition (Homer HRF text export).\nThe public Figshare release (`doi:10.6084/m9.figshare.25560594.v1`, version 1) provides data for **23 participant folders** (`sub-01` through `sub-04` and `sub-06` through `sub-24`; `sub-05` is not included in the public Figshare v1 archive), whereas the associated paper (`doi:10.1371/journal.pone.0303983`) describes 24 enrolled study participants. This BIDS deposit directly converts all 23 participants present in the public Figshare v1 release.\nThe figshare record describes its content as \"raw fNIRS data of 23 subjects, and R code for visualization, as well as raw data to do statistical tests in JASP\". The per-participant text files are nevertheless Homer HRF exports of about 17 s per condition, not continuous recordings. Acquisition per the paper (`doi:10.1371/journal.pone.0303983`): \"The NIRx-Sport2 (continuous wave) with wavelengths 760 and 850 nm was used to record changes in cortical HbO at a sampling rate of 10.2 Hz. This system has 8 light sources and 7 detectors, which form 22 channels\".\nThe source record offers only these processed responses; the raw continuous recordings are not part of it.\n## Contents\n- **Subjects:** 23 participants (`sub-01..sub-04`, `sub-06..sub-24`; `sub-05` absent from public Figshare v1 source; 24 enrolled in the companion study).\n- **Sessions:** 0 BIDS sessions.\n- **Recordings:** 92 SNIRF files (4 runs per participant: `task-nirs_run-01` through `task-nirs_run-04`, corresponding to conditions `11`, `12`, `13`, `14`; total duration 0.4371 h).\n- **Sampling rate:** 10.2041 Hz across all 92 SNIRF recordings (`17.105 s` averaged response per recording; `channels.tsv` labels the unit `M`, mol/L; the source export does not state a unit and values are of order `1e-6`).\n- Sidecars declare `RecordingType: epoched` with `EpochLength` equal to the length of the averaged response; the events file marks the stimulus onset inside the averaged window as stored in the source.\n- Upstream file names carry a participant number followed by initials (for example `<nn><initials>.txt`); only the number is used here (`sub-<nn>`).\n## Conversion\nFormat conversion only: the authors' processed export was written to SNIRF (processed data type 99999) with BIDS sidecars. No filtering, averaging, baseline correction or rescaling.\n## Citation and contact\nBinbin Jia. \"Data of Cerebral cortex activation and functional connectivity during low-load resistance training with blood flow restriction: An fNIRS study\". https://figshare.com/articles/dataset/_b_Data_of_b_b_Cerebral_cortex_activation_and_functional_connectivity_during_low-load_resistance_training_with_blood_flow_restriction_An_fNIRS_study_b_/25560594/1. This deposit is a signal-identical BIDS conversion of that release.\n## Source and licence\n- Source record: https://figshare.com/articles/dataset/_b_Data_of_b_b_Cerebral_cortex_activation_and_functional_connectivity_during_low-load_resistance_training_with_blood_flow_restriction_An_fNIRS_study_b_/25560594/1 (`doi:10.6084/m9.figshare.25560594.v1`, version 1), licence CC-BY-4.0.\n- Record creators: Binbin Jia.\n- Associated paper(s): https://doi.org/10.1371/journal.pone.0303983\n## Ethics\nWritten informed consent was obtained from all participants before the study, and ethical approval for this experiment was granted by the Ethics Committee of Wuhan Sports University (Approval No. 2023050). (`europepmc:PMC11115316` / `doi:10.1371/journal.pone.0303983`)\n## SNIRF container notes\n- `/nirs/probe/wavelengths` holds `[0, 0]`. The source does not state the wavelengths. The two zeros are a placeholder, not acquisition values; they are present only because some readers (for example `mne.io.read_raw_snirf`) require the field before they open a file of concentrations.\n- HbO and HbR are in `/nirs/data1`, ordered by source-detector pair. HbT is in a second data block of the same file (`/nirs/data2`) with the same time vector, because MNE-Python has no channel type for it and reads `/nirs/data1` only. No value was changed.\n- Optode positions are not given by the source and are stored as NaN in the SNIRF probe.\n- All 92 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.\n## Channels\n- Channels per recording: 66 across all 92 SNIRF recordings (`22 NIRSCWHBO + 22 NIRSCWHBR + 22 MISC` for HbT; 2,024 `NIRSCWHBO`, 2,024 `NIRSCWHBR`, and 2,024 `MISC` channel entries across the 92 recordings).\n## Licence and ethics status\n- Licence recorded for this deposit: CC-BY-4.0 (see `LICENSE`).\n- Ethics approvals recorded in `dataset_description.json`: Written informed consent was obtained from all participants before the study, and ethical approval for this experiment was granted by the Ethics Committee of Wuhan Sports University (Approval No. 2023050). (`europepmc:PMC11115316` / `doi:10.1371/journal.pone.0303983`).\n## Directory layout\n```text\n.bidsignore\n.gitattributes\n.github/\n  workflows/\n.gitignore\n.nemar/\n  metadata.json\nCHANGES\nLICENSE\nREADME\ndataset_description.json\nparticipants.json\nparticipants.tsv\nderivatives/\n  neuralreport/\n    README.md\n    dataset_description.json\n    report.html\n    summary.json\nsub-01..sub-04/, sub-06..sub-24/ (23 participants; sub-05 absent in upstream release)\n  nirs/\n    sub-*_coordsystem.json\n    sub-*_optodes.tsv\n    sub-*_task-nirs_run-01..04_channels.tsv\n    sub-*_task-nirs_run-01..04_events.json\n    sub-*_task-nirs_run-01..04_events.tsv\n    sub-*_task-nirs_run-01..04_nirs.json\n    sub-*_task-nirs_run-01..04_nirs.snirf\n```\n## At a glance\n- 23 participant(s) (`sub-01..sub-04`, `sub-06..sub-24`); 0 session(s); 92 SNIRF recording(s); task(s): `nirs`; sampling 10.2041 Hz; 66 channels per recording (22 `NIRSCWHBO`, 22 `NIRSCWHBR`, 22 `MISC` HbT; conversion is signal-identical; details in `## Conversion` above).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Binbin Jia"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001009",
+  "associated_paper_doi": null,
+  "tasks": [
+    "nirs"
+  ],
+  "sessions": [],
+  "total_files": 92,
+  "size_bytes": 22959524,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 23,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Binbin Jia",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T08:59:04.886858+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 00:59:04"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001009",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001009",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Written informed consent was obtained from all participants before the study, and ethical approval for this experiment was granted by the Ethics Committee of Wuhan Sports University (Approval No. 2023050). (europepmc:PMC11115316 (doi:10.1371/journal.pone.0303983))"
+  ],
+  "references_and_links": [
+    "https://figshare.com/articles/dataset/_b_Data_of_b_b_Cerebral_cortex_activation_and_functional_connectivity_during_low-load_resistance_training_with_blood_flow_restriction_An_fNIRS_study_b_/25560594/1",
+    "https://doi.org/10.1371/journal.pone.0303983"
+  ],
+  "generated_by": [
+    {
+      "Name": "Original authors' processing",
+      "Description": "Block-averaged haemodynamic responses exported by the original authors as Homer HRF text files (the figshare record calls them \"raw fNIRS data\"; they are averaged responses of about 17 s)."
+    },
+    {
+      "Name": "BIDS-NIRS SNIRF converter",
+      "Description": "Format conversion only: the authors' processed export was written to SNIRF (processed data type 99999) with BIDS sidecars. No filtering, averaging, baseline correction or rescaling."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://figshare.com/articles/dataset/_b_Data_of_b_b_Cerebral_cortex_activation_and_functional_connectivity_during_low-load_resistance_training_with_blood_flow_restriction_An_fNIRS_study_b_/25560594/1",
+      "DOI": "10.6084/m9.figshare.25560594.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "6677afa7aa706d2f47be2501fc415cc38c2792ae11ff2fc898941b5bd202ea2b"
+}

@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001794",
+  "name": "EEG-based Envisioned English Speech Dataset",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001794-blue)](https://doi.org/10.82901/nemar.nm001794)\n# EEG-based Envisioned English Speech Dataset\nRaw 14-channel EEG recordings (128 Hz sampling rate) from 31 participants, 830 BrainVision recordings in total, collected during envisioned English digit (`task-digit`) and character (`task-char`) speech tasks and converted to BIDS.\n## Source\n- Upstream record: https://doi.org/10.5281/zenodo.17209946 (author-uploaded Zenodo archive, version 1)\n- Companion paper: Hossain et al., 2025, Machine Learning with Applications 22:100752, https://doi.org/10.1016/j.mlwa.2025.100752\n- License: CC-BY-4.0 (see `LICENSE`)\n## Participants and recordings\nThe companion paper and the Zenodo archive describe the same study but count participants differently:\n- The companion paper (Hossain et al., 2025) analyzes **20 full-cohort participants**: 720 recordings, which is 20 participants \u00d7 36 envisioned trials (26 `task-char` + 10 `task-digit`).\n- The author-uploaded Zenodo archive (CC-BY-4.0) contains **31 de-identified contributor groups** totaling **830 recordings**. It includes the 20 full-cohort participants above plus 11 additional digit-only contributors (10 `task-digit` recordings each, 110 recordings), published by the same study authors under CC-BY-4.0.\nThis BIDS dataset converts the full archive, so it reports **31 participants**, **830 BrainVision recordings**, **14 channels** per recording, and a **128 Hz** sampling rate. Upstream participant identifiers were replaced with `sub-XX` labels.\nDe-identified cohort mapping (labels only):\n| BIDS subject | Cohort | Recordings per subject | Task content |\n|---|---|---|---|\n| `sub-01`..`sub-10` | Full cohort | 36 | 26 `task-char` + 10 `task-digit` |\n| `sub-16`..`sub-25` | Full cohort | 36 | 26 `task-char` + 10 `task-digit` |\n| `sub-11`..`sub-15` | Digit-only contributor | 10 | 10 `task-digit` |\n| `sub-26`..`sub-31` | Digit-only contributor | 10 | 10 `task-digit` |\nTotals: 20 \u00d7 36 + 11 \u00d7 10 = 830 recordings (520 `task-char`, 310 `task-digit`), 3.9660 hours of total recording duration (sum of `RecordingDuration` in the `_eeg.json` sidecars).\n## Ethics\n- Ethical approval was obtained from the University of Chittagong, and informed consent was obtained from all participants prior to data collection (Hossain et al., 2025, Machine Learning with Applications 22:100752). The approval statement is recorded in `dataset_description.json` under `EthicsApprovals`.\n## Conversion\n- Converted all 830 upstream recordings to BrainVision format (`.vhdr`, `.vmrk`, `.eeg`), with one `_eeg.json` sidecar and one `_channels.tsv` per recording.\n- Upstream participant identifiers were pseudonymized to `sub-01`..`sub-31`.\n- `participants.tsv` lists the 31 subjects; `participants.json` documents `participant_id` only.\n## Events\nNo `*_events.tsv` tables are provided. Each recording is a single envisioned character or digit trial file, so the trial identity is encoded in the BIDS entities (`task-` and `acq-`) of the filename rather than in an events table.\n## File Organization\n```\n.\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 README.md\n\u251c\u2500\u2500 .bidsignore\n\u251c\u2500\u2500 .gitignore\n\u251c\u2500\u2500 .nemar/\n\u2502   \u2514\u2500\u2500 metadata.json\n\u251c\u2500\u2500 .github/\n\u2502   \u2514\u2500\u2500 workflows/\n\u2502       \u251c\u2500\u2500 bids-validation.yml\n\u2502       \u251c\u2500\u2500 pr-merge.yml\n\u2502       \u2514\u2500\u2500 version-check.yml\n\u251c\u2500\u2500 derivatives/\n\u2502   \u2514\u2500\u2500 neuralreport/\n\u2502       \u251c\u2500\u2500 README.md\n\u2502       \u251c\u2500\u2500 dataset_description.json\n\u2502       \u251c\u2500\u2500 report.html\n\u2502       \u2514\u2500\u2500 summary.json\n\u251c\u2500\u2500 sub-01/ \u2026 sub-31/\n\u2502   \u251c\u2500\u2500 sub-XX_scans.tsv\n\u2502   \u2514\u2500\u2500 eeg/\n\u2502       \u251c\u2500\u2500 sub-XX_task-<char|digit>_acq-<label>_run-01_eeg.vhdr\n\u2502       \u251c\u2500\u2500 sub-XX_task-<char|digit>_acq-<label>_run-01_eeg.vmrk\n\u2502       \u251c\u2500\u2500 sub-XX_task-<char|digit>_acq-<label>_run-01_eeg.eeg\n\u2502       \u251c\u2500\u2500 sub-XX_task-<char|digit>_acq-<label>_run-01_eeg.json\n\u2502       \u2514\u2500\u2500 sub-XX_task-<char|digit>_acq-<label>_run-01_channels.tsv\n```\nEach `sub-XX/eeg/` directory holds one set of BrainVision files (`.vhdr`, `.vmrk`, `.eeg`), one `_eeg.json`, and one `_channels.tsv` per recording.\nLabel key (`acq-` value \u2192 envisioned condition):\n- `task-digit`: `acq-0`..`acq-9` = envisioned digit 0..9\n- `task-char`: `acq-a`..`acq-z` = envisioned letter a..z\nEvery recording has `run-01`.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Arman Hossain",
+    "Tanvir Ovi Hossain",
+    "Mohammed Arif Iftakher Mahmood",
+    "Md Fazlul Kader"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001794",
+  "associated_paper_doi": null,
+  "tasks": [
+    "char",
+    "digit"
+  ],
+  "sessions": [],
+  "total_files": 830,
+  "size_bytes": 104937151,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 31,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Md Fazlul Kader",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:03:54.910164+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 00:46:41"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001794",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001794",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The study presented in this article received ethical approval from the University of Chittagong."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.mlwa.2025.100752",
+    "https://doi.org/10.5281/zenodo.17209946"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/17209946",
+      "DOI": "10.5281/zenodo.17209946",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "2c67a6fb86ca52955897fae07cfc9fd4579ff74660de5dc1d599e5faf0108d02"
+}

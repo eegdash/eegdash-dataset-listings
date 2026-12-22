@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm001843",
+  "name": "Data for Petrichella, S, Johnson, N, He, B. The Influence of Corticospinal Activity on TMS-Evoked Activity and Connectivity in Healthy Subjects: A TMS-EEG Study PLOS ONE 2017",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001843-blue)](https://doi.org/10.82901/nemar.nm001843)\n# Data for Petrichella, S, Johnson, N, He, B. The Influence of Corticospinal Activity on TMS-Evoked Activity and Connectivity in Healthy Subjects: A TMS-EEG Study PLOS ONE 2017\nBIDS derivative of figshare:4757842 \u2013 TMS-evoked EEG dataset from Petrichella et al. 2017 (PLOS ONE).\n## Dataset\n- 11 healthy subjects, TMS at left and right primary motor cortex hotspot (0.2 Hz, 2 blocks of 100 trials per hotspot), threshold stimulation, EMG-based division into MEP (>=50uV) vs No-MEP.\n- 64-channel TMS-compatible EEG caps (10-20 system: Fp1, Fp2, F3, F4, C3, C4, P3, P4, O1, O2, F7, F8, T7, T8, P7, P8, Fz, Cz, Pz, Iz, FC1, FC2, CP1, CP2, FC5, FC6, CP5, CP6, TP9, TP10, FT9, FT10, F1, F2, C1, C2, P1, P2, AF3, AF4, FC3, FC4, CP3, CP4, PO3, PO4, F5, F6, C5, C6, P5, P6, AF7, AF8, FT7, FT8, TP7, TP8, PO7, PO8, Fpz, CPz, Poz, Oz), ground AFz, reference FCz, online 0.1-500Hz bandpass, 5kHz sampling.\n- Preprocessing by authors: visual trial rejection, segmentation 3s (-1 to 2s), stimulus artifact excluded, low-pass 80Hz, notch 60Hz, downsampled to 500Hz, baseline corrected (100ms prestimulus), average per condition, automatic rejection thresholds.\n- This BIDS conversion contains the published averaged TEPs: 4 conditions x 11 subjects = 44 recordings, each 64 channels x 1500 timepoints (3s at 500Hz, -1 to 2s).\n- Original MAT files contain NaN for rejected channels/subjects; these were replaced with 0 uV for BDF encoding and marked as bad in channels.tsv when all samples NaN.\n## BIDS organization\n- `sub-01` .. `sub-11`, task-tms, acq-LM1MEP / LM1NoMEP / RM1MEP / RM1NoMEP, datatype eeg, format BDF.\n- Channels.tsv lists the 64 EEG channels, sampling_frequency 500Hz, status good/bad based on NaN presence.\n- participants.tsv lists 11 participants.\n## Source\n- Figshare DOI: 10.6084/m9.figshare.4757842.v1 (files: EEG_MEP_Left_M1_11_Subjs.mat etc., README-3-2017.txt)\n- Original paper: Petrichella et al. 2017 PLOS ONE, doi:10.1371/journal.pone.0174879\n- Licence CC-BY-4.0\n- Ethics: the original study was \"The study was specifically approved by the Institutional Review Board of the University of Minnesota. All participants were recruited between May 2013 and March 2015 and provided written informed consent prior to participation.\" (Petrichella et al., PLOS ONE 2017, doi:10.1371/journal.pone.0174879). The same text is in `dataset_description.json` as `EthicsApprovals`.\n## Events\n- No `*_events.tsv` tables are included. Each recording is one trial-averaged, time-locked TEP (`TaskDescription` in `*_eeg.json`): the epoch runs -1 to 2 s around the TMS pulse, so time 0 in each file is the pulse. Trial-level event timing is not included.\n## Counts\n- 11 subjects, 0 sessions, 44 BDF recordings (4 acq per subject), 64 EEG channels per recording, 500 Hz sampling rate.\n## Directory layout\n- `CHANGES`, `LICENSE`, `README.md`, `dataset_description.json`, `participants.json`, `participants.tsv`\n- `derivatives/neuralreport/` (`README.md`, `dataset_description.json`, `report.html`, `summary.json`)\n- `sub-01` .. `sub-11`, each with `sub-XX_scans.tsv` and `eeg/` (per recording: `_eeg.bdf`, `_eeg.json`, `_channels.tsv`)\n## Conversion\n- Verified MATLAB MAT files containing 64 x (11 x 1500) float32 values.\n- Each recording 64 EEG channels x 1500 samples @500Hz = 3s.\n- Used MNE 1.13, mne_bids write_raw_bids to BDF, anonymized, line_freq 60Hz, physical range auto scaled from cleaned data.\nReferences\n----------\nAppelhoff, S., Sanderson, M., Brooks, T., Vliet, M., Quentin, R., Holdgraf, C., Chaumon, M., Mikulan, E., Tavabi, K., H\u00f6chenberger, R., Welke, D., Brunner, C., Rockhill, A., Larson, E., Gramfort, A. and Jas, M. (2019). MNE-BIDS: Organizing electrophysiological data into the BIDS format and facilitating their analysis. Journal of Open Source Software 4: (1896).https://doi.org/10.21105/joss.01896\nPernet, C. R., Appelhoff, S., Gorgolewski, K. J., Flandin, G., Phillips, C., Delorme, A., Oostenveld, R. (2019). EEG-BIDS, an extension to the brain imaging data structure for electroencephalography. Scientific Data, 6, 103.https://doi.org/10.1038/s41597-019-0104-8",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Petrichella, S.",
+    "Johnson, N.",
+    "He, B."
+  ],
+  "funding": [
+    "NSF CBET 1264782",
+    "NSF CBET 1450956",
+    "NIH EB021027",
+    "NIH EY023101",
+    "NIH NS096761",
+    "NIH AT009263",
+    "NIH EB008389"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001843",
+  "associated_paper_doi": null,
+  "tasks": [
+    "tms"
+  ],
+  "sessions": [],
+  "total_files": 44,
+  "size_bytes": 13778505,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 11,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "He, B.",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:04:11.017188+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 00:42:10"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001843",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001843",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Please cite original paper: Petrichella et al., PLOS ONE 12(4): e0174879, doi:10.1371/journal.pone.0174879",
+  "how_to_acknowledge": "Cite Petrichella et al. 2017 and this BIDS derivative.",
+  "ethics_approvals": [
+    "The study was specifically approved by the Institutional Review Board of the University of Minnesota. All participants were recruited between May 2013 and March 2015 and provided written informed consent prior to participation."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0174879",
+    "https://figshare.com/articles/dataset/Data_for_Petrichella_S_Johnson_N_He_B_The_Influence_of_Corticospinal_Activity_on_TMS-Evoked_Activity_and_Connectivity_in_Healthy_Subjects_A_TMS-EEG_Study_PLOS_ONE_2017/4757842"
+  ],
+  "generated_by": [
+    {
+      "Name": "figshare_4757842_to_bids",
+      "Description": "Converted from averaged TMS-evoked EEG MAT files (Petrichella 2017) containing 64-channel 500Hz averaged TEPs (-1 to 2s) for 11 subjects, 4 conditions (Left/Right M1 x MEP/NoMEP). Original online sampling 5kHz, filtered 0.1-500Hz, low-pass 80Hz, notch 60Hz, downsampled to 500Hz, baseline corrected, averaged. Conversion uses MNE-BIDS write_raw_bids to BDF, preserving channel order from README. NaN entries representing rejected channels/trials in original MATs were replaced with 0 uV for BDF encoding; missing data flags noted in channels.tsv status."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.4757842.v1",
+      "URL": "https://figshare.com/articles/dataset/Data_for_Petrichella_S_Johnson_N_He_B_The_Influence_of_Corticospinal_Activity_on_TMS-Evoked_Activity_and_Connectivity_in_Healthy_Subjects_A_TMS-EEG_Study_PLOS_ONE_2017/4757842/1",
+      "Version": "v1"
+    }
+  ],
+  "ingestion_fingerprint": "fb9545a8daf56fed79a0b307ce1d45d2feed9ea03b7448f11d3de66dde3025ec"
+}

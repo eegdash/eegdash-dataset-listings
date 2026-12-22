@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm001740",
+  "name": "Quantitative analyses help in choosing between simultaneous versus separate EEG and fMRI",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001740-blue)](https://doi.org/10.82901/nemar.nm001740)\n# Quantitative analyses help in choosing between simultaneous versus separate EEG and fMRI\n## Overview\nThis dataset contains preprocessed EEG recordings from 5 participants\ncollected during a visual grating orientation discrimination task (Schrooten et al., 2019).\nParticipants were recorded in four distinct EEG-fMRI acquisition contexts, enabling comparison\nof signal quality across simultaneous EEG-fMRI and separate EEG/fMRI sessions.\nThe 5 participants contribute 20 sessions (4 per participant) and 50 BrainVision EEG recordings:\n40 grating-orientation runs and 10 resting-state fragments. Recordings have 66 channels in\n`ses-nomri` and 64 channels in the other sessions, all sampled at 500 Hz.\nThis is a derivative dataset. The EEG data were preprocessed using EEGLAB before deposit.\nProcessing steps applied to the raw recordings are described in the Preprocessing section below\nand in the companion paper (doi:10.3389/fnins.2018.01009).\nApproximate total EEG recording time: 5.5 hours.\n## Source\nSource title: Quantitative analyses help in choosing between simultaneous versus separate EEG and fMRI\nConverted from Zenodo deposit 1507643 (doi:10.5281/zenodo.1507643). The upstream deposit\ncontains two ZIP archives: EEG.zip (this BIDS dataset, 6.8 GB) and fMRI.zip (not converted;\nfMRI data is outside the scope of this repository). README.txt in the upstream deposit lists\nall files and their EEGLAB processing chain abbreviations.\nConverted files: 50 per-run EEG recordings stored in BrainVision format (`.vhdr`/`.vmrk`/`.eeg`, converted from the upstream EEGLAB files): 5 subjects x 4 sessions (20 subject-session folders total) (`ses-nomri`: 4 runs x 66 EEG channels; `ses-simult`: 4 runs x 64 EEG channels; `ses-outside`: 1 run x 64 EEG channels; `ses-intra`: 1 run x 64 EEG channels), all sampled at 500 Hz.\nNot converted: merged (MRG) and averaged (AVG) variants, which are further derivatives of\nthe per-run files included here. No raw source data or analysis scripts are included in this repository.\n## Subjects\n5 subjects: sub-06, sub-08, sub-15, sub-17, sub-21.\n## Sessions and Acquisition Conditions\nEach subject was recorded in four conditions:\n| BIDS Session | Condition description | Runs |\n|-------------|----------------------|------|\n| ses-nomri | EEG only, no MRI scanner present (best-case EEG quality baseline) | R1\u2013R4 |\n| ses-simult | Simultaneous EEG and fMRI acquisition | R1\u2013R4 |\n| ses-outside | EEG recorded outside the MRI room (environmental noise control) | 1 file |\n| ses-intra | EEG inside scanner before fMRI acquisition (preacquisition baseline) | 1 file |\n## Task\nTask: `gratingorientation`\nSubjects performed a visual spatial orientation discrimination task. Each trial comprised\na symbolic cue (200 ms), a delay (280 or 380 ms), a greyscale sinusoidal grating stimulus\n(200 ms), and a response window (1,650 ms). Subjects judged whether the indicated grating\nwas rotated clockwise or counter-clockwise. See Schrooten et al. (2017, 2019) for details.\n## Resting-State Recordings (`task-rest`)\nIn addition to the 40 visual grating orientation runs (`task-gratingorientation` in `ses-nomri` and `ses-simult`), the dataset contains **10 resting-state EEG recordings (`task-rest`)**\u2014one per subject in `ses-outside` (outside the MRI scanner room) and one per subject in `ses-intra` (inside the MRI scanner bore prior to functional image acquisition):\n- **Subjects and sessions**: present for all 5 subjects (`sub-06`, `sub-08`, `sub-15`, `sub-17`, `sub-21`) in both `ses-outside` (5 recordings) and `ses-intra` (5 recordings), each with 64 EEG channels sampled at 500 Hz.\n- **Condition**: Quiet resting state with **eyes open**. As reported in Schrooten et al. (2019, *Front. Neurosci.* 12:1009, Methods), these fragments were recorded for live visual inspection of signal quality; participants were instructed to relax, keep their eyes open, and restrict eye movements.\n- **Durations** (not standardized; artifact-free continuous segments, median ~46 s, range 12.8-144.1 s):\n  - `sub-06`: `ses-outside` 36.78 s, `ses-intra` 76.64 s\n  - `sub-08`: `ses-outside` 100.22 s, `ses-intra` 144.06 s\n  - `sub-15`: `ses-outside` 46.10 s, `ses-intra` 12.82 s\n  - `sub-17`: `ses-outside` 46.82 s, `ses-intra` 87.68 s\n  - `sub-21`: `ses-outside` 38.76 s, `ses-intra` 31.52 s\n## File Organization\n- Root: `README.md`, `CHANGES`, `LICENSE`, `dataset_description.json`, `participants.tsv`, `participants.json`\n- Root dotfiles and folders: `.bidsignore` (excludes `.nemar/` from BIDS validation), `.gitattributes`, `.gitignore`, `.github/` (repository CI workflows), `.nemar/` (NEMAR platform metadata, `metadata.json`)\n- `sub-{06,08,15,17,21}/ses-{nomri,simult}/`: `sub-XX_ses-YY_scans.tsv` (one per session, listing the EEG files with `acq_time`) and `eeg/` with 4 runs of `task-gratingorientation` per session. Each run has `_eeg.vhdr`, `_eeg.vmrk`, `_eeg.eeg`, `_eeg.json`, `_channels.tsv`, `_events.tsv` and `_events.json`.\n- `sub-{06,08,15,17,21}/ses-{outside,intra}/`: `sub-XX_ses-YY_scans.tsv` and `eeg/` with 1 `task-rest` recording per session (`_eeg.vhdr`, `_eeg.vmrk`, `_eeg.eeg`, `_eeg.json`, `_channels.tsv`). Only `sub-17` `ses-intra` also has `_events.tsv` and `_events.json`.\n- No subject-level `scans.tsv` files: scans files exist only at session level (20 files).\n- `derivatives/neuralreport/`: NeuralReport QC outputs shipped with this release: `README.md`, `dataset_description.json`, `summary.json`, `report.html`.\n## Preprocessing\nThis is a derivative dataset (DatasetType: derivative). EEGLAB preprocessing chain codes from upstream README.txt (read left to right in filename):\n- EVT: event data completion\n- CRP: cropping unused data before and after the section of interest\n- SMP: downsampling\n- BPF: bandpass filtering\n- GRA: gradient artifact subtraction (ses-simult only)\n- PAS: pulse artifact subtraction (ses-simult only)\n- MRG: merging all 4 runs (not converted here)\n- AVG: re-referencing to average reference (not converted here)\nAcross this BIDS tree, converted files include per-run recordings:\n- ses-nomri and ses-simult: R1-R4 = 4 runs each, processing varies: ses-nomri is EVT CRP SMP BPF, ses-simult is EVT GRA CRP SMP BPF PAS per upstream README.txt (see also files naming)\n- ses-outside and ses-intra: single file per subject, processing chain EVT SMP BPF only (gradient and pulse artifact steps N/A outside scanner)\nSampling and filtering (per Schrooten et al. 2019, Front Neurosci Methods):\n- Acquisition: ses-simult and ses-intra/outside recorded with BrainAmp MR cap at 5,000 Hz sampling, hardware bandpass 0.016-250 Hz, 16-bit, with BrainVision Recorder, synchronized MR/EEG clocks, stored with FCz hardware reference; ses-nomri recorded separately (EEG only) stored with linked mastoid reference, no hardware bandpass.\n- Deposited/this BIDS converted: resampled to 500 Hz and bandpass filtered with 2nd-order IIR Butterworth 0.5-30 Hz as implemented in ERPLAB (per paper Methods). Sidecars confirm SamplingFrequency 500.0 Hz, SoftwareFilters n/a (filtering already applied upstream).\n## Events\nTask `gratingorientation`: symbolic cue (200 ms), delay (280 or 380 ms), greyscale sinusoidal grating (200 ms), response window 1,650 ms. Subjects judged clockwise vs anticlockwise relative to 45 deg reference.\nEach `*_events.tsv` row has `onset`, `duration`, `trial_type`, `value` and `sample`:\n- `value` and `trial_type` both hold the BrainVision Stimulus code of the matching marker: the integer `Sxxx` in the `Stimulus,Sxxx` line of the corresponding `*.vmrk` file (e.g. `S117` is `117`, `S111` is `111`). In every row `trial_type` equals `value` as a string, and the sequence of codes matches the order of `Stimulus,Sxxx` markers in each run's `*_eeg.vmrk`.\n- The codes observed in these files span 1\u2013201. The `trial_type` Levels of the events JSON sidecars also list codes 241\u2013245, 254 and 255, which do not occur in any file.\n- `199` is the BCG `QRS` pulse-detection marker in ses-simult runs, and `200` is the MRI `R128` volume trigger in ses-simult runs. Both codes also occur in a few ses-nomri rows. Code `201` occurs in two rows.\n- `sample` is the marker position minus one (0-based sample index), so `onset` = `sample` / 500 s.\n- Each `MkN=Stimulus,Sxxx,position` line in a `*.vmrk` file is one event; the `sample` column gives its onset.\n## Ethics\nExperiments were approved by the Ethics Committee of the University Hospitals Leuven\n(S51126 & S56814) and were performed according to the World Medical Association\nDeclaration of Helsinki. All subjects provided written informed consent.\n(Source: Schrooten et al., 2019, Frontiers in Neuroscience, Methods: Subjects)\n## License\nCreative Commons Attribution 4.0 International (CC-BY-4.0).\n## Citation\nSchrooten M, Vandenberghe R, Peeters R, Dupont P (2019) Quantitative Analyses Help in\nChoosing Between Simultaneous vs. Separate EEG and fMRI for Joint EEG and fMRI Analyses:\nSeparatability, Temporal Synchronization, and Spatial Fidelity of Signals.\nFront Neurosci 12:1009. https://doi.org/10.3389/fnins.2018.01009\nData deposit: Schrooten M, Vandenberghe R, Peeters R, Dupont P (2018). Quantitative analyses\nhelp in choosing between simultaneous versus separate EEG and fMRI. Zenodo.\nhttps://doi.org/10.5281/zenodo.1507643",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Schrooten, Maarten",
+    "Vandenberghe, Rik",
+    "Peeters, Ronald",
+    "Dupont, Patrick"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001740",
+  "associated_paper_doi": null,
+  "tasks": [
+    "gratingorientation",
+    "rest"
+  ],
+  "sessions": [
+    "intra",
+    "nomri",
+    "outside",
+    "simult"
+  ],
+  "total_files": 50,
+  "size_bytes": 2588605818,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 5,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Dupont, Patrick",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:03:42.771848+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 14:22:38"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001740",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001740",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Schrooten M, Vandenberghe R, Peeters R, Dupont P (2019) Quantitative Analyses Help in Choosing Between Simultaneous vs. Separate EEG and fMRI for Joint EEG and fMRI Analyses: Separatability, Temporal Synchronization, and Spatial Fidelity of Signals. Front Neurosci 12:1009. https://doi.org/10.3389/fnins.2018.01009",
+  "ethics_approvals": [
+    "Experiments were approved by the Ethics Committee of the University Hospitals Leuven (S51126 & S56814) and were performed according to the World Medical Association Declaration of Helsinki. All subjects provided written informed consent."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3389/fnins.2018.01009"
+  ],
+  "generated_by": [
+    {
+      "Name": "EEGLAB preprocessing pipeline",
+      "Description": "EVT: event processing; CRP: epoch cropping; SMP: downsampling; BPF: bandpass filtering; GRA: gradient artifact removal (simult session only); PAS: pulse artifact suppression (simult session only). See paper Methods for details."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/1507643",
+      "DOI": "10.5281/zenodo.1507643",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "8ab971be82bdb1ad878a0a6bbba33988e21f03d72859b4739f79f8058141ffa2"
+}

@@ -1,0 +1,110 @@
+{
+  "dataset_id": "nm000425",
+  "name": "Data from: Fully implanted brain-computer interface in a locked-in patient with ALS",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000425-blue)](https://doi.org/10.82901/nemar.nm000425)\n# Data from: Fully implanted brain-computer interface in a locked-in patient with ALS\n## What this dataset is\nBIDS (raw) iEEG dataset: Data from: Fully implanted brain-computer interface in a locked-in patient with ALS. This deposit contains 1 participant(s); 2 iEEG recording(s); task(s): click, cursor. Source record: https://datadryad.org/dataset/doi:10.5061/dryad.k9f10.\nTwo brain-computer interface runs from the Utrecht NeuroProsthesis (UNP) patient with late-stage amyotrophic lateral\nsclerosis: subdural electrode strips over the hand motor cortex and the dorsolateral prefrontal cortex connected to a\nfully implanted transmitter (article: ClinicalTrials.gov NCT02224469). The patient controlled a cursor (target task) and\ngenerated \"brain clicks\" (click task) by attempting hand movements.\n## Citation and contact\nMariska J. Vansteensel, Elmar G. M. Pels, Martin G. Bleichner, Mariana P. Branco, Timothy Denison, Zachary V. Freudenburg, Peter Gosselaar, Sacha Leinders, Thomas H. Ottens, Max A. Van Den Boom, Peter C. Van Rijen, Erik J. Aarnoutse, Nick F. Ramsey. \"Fully implanted brain-computer interface in a locked-in patient with ALS\". https://datadryad.org/dataset/doi:10.5061/dryad.k9f10. This deposit is a signal-identical BIDS conversion of that release.\n## Source\n- Dryad: Mariska J. Vansteensel, Elmar G. M. Pels, Martin G. Bleichner, Mariana P. Branco, Timothy Denison, Zachary V. Freudenburg, Peter Gosselaar, Sacha Leinders, Thomas H. Ottens, Max A. Van Den Boom, Peter C. Van Rijen, Erik J. Aarnoutse, Nick F. Ramsey. Data from: Fully implanted brain-computer interface in a locked-in patient with ALS.\n  doi:10.5061/dryad.k9f10. License CC0 1.0.\n- Article: N Engl J Med 375:2060-2066 (2016), doi:10.1056/NEJMoa1608085.\n- The 4 release files were downloaded through the Dryad API and matched the Dryad md5 digests.\n## Contents\n- `sub-01/ieeg/sub-01_task-cursor_run-01`: target task, 304.0 s (2 channels, 200 Hz); `sub-01_task-click_run-01`: click task, 227.6 s (2 channels, 200 Hz).\n- Channels: `motor_e2e3` (README CH1, motor strip contacts e2-e3) and `dlPFC_e9e11` (CH2, dlPFC strip contacts e9-e11), the\n  continuous signals `data.data.motor` / `data.data.wm`, uint16 values as stored; unit nominal \u00b5V, i.e. uncalibrated A/D\n  units (see Units below).\n- `events.tsv`: the trigger table `data.data.trl` (begsample, endsample, offset from cue, value).\n- `sourcedata/dryad-k9f10/`: the two `.mat` files (`UNP_Target_Task.mat`, `UNP_Click_Task.mat`) and both upstream README copies (`Read_me_Target_task.txt`, `Read_me_Click_task.txt`). The `.mat` files were re-saved with recording dates and BCI2000 session/file identifiers (`task.dat_name`, plus `DataDirectory`, `SubjectName`, and `StorageTime` in `UNP_Click_Task.mat`) replaced by neutral codes (`sub-01_task-cursor_run-01.dat`, `sub-01_task-click_run-01.dat`) and MAT header dates scrubbed; the matching `dat_name` lines in both README copies were updated the same way. Signal arrays, epoched copies (`trialdata`), and remaining BCI2000 parameters are preserved unchanged.\n## Localisation\nNo coordinates are released. electrodes.tsv lists contacts e2, e3 (motor strip) and e9, e11 (dlPFC strip) with x, y, z = n/a.\n## Privacy\nRecording dates and BCI2000 source file/session identifiers in `sourcedata/` were replaced with neutral codes (`sub-01_task-cursor_run-01.dat`, `sub-01_task-click_run-01.dat`) and MAT header dates scrubbed. No participant names or dates finer than publication year appear in the dataset. The two upstream README copies in `sourcedata/dryad-k9f10/` (`Read_me_Target_task.txt`, `Read_me_Click_task.txt`) keep the name of one of the listed authors and the source lab's group contact address as published on Dryad.\n## Study and ethics\nResearch data: recordings of the first (and, in the article, only implanted) participant of the Utrecht NeuroProsthesis study\n(ClinicalTrials.gov NCT02224469), released by the authors on Dryad with the article Vansteensel MJ et al. (2016) N Engl J Med\n375:2060-2066, doi:10.1056/NEJMoa1608085. One participant is the whole cohort of the study, which is why the dataset is small.\nVerbatim from the article (Europe PMC PMC5326682, Methods, Patient):\n> \"The study was approved by the ethics committee at the University Medical Center Utrecht in accordance with the 2013 provisions\n> of the Declaration of Helsinki. Informed consent was obtained (see the Supplementary Appendix, available with the full text of\n> this article at NEJM.org). This is the first patient to be enrolled in this program.\"\n## Nominal \u00b5V: uncalibrated A/D units\nHistorical note: version 1.0.0 labeled the ECoG channel units as `n/a`; since version 1.0.1, both `channels.tsv` and the BrainVision `.vhdr` headers declare `\u00b5V` without altering the underlying `.eeg` sample values.\nThe \u00b5V in channels.tsv and the .vhdr headers is nominal. It comes from the recording software's parameter SourceChGain = 1\n('A/D units -> muV') with offset 0, not from a calibration of the implanted device: the stored values are unsigned A/D units at\na mid-scale level (click run: motor_e2e3 345-788, mean 507; dlPFC_e9e11 466-633, mean 545; cursor run: means 504 and 545),\nand the two strips have separate amplifiers (\"motor and dlPFC-strips have independent analog amplifiers on the device, therefore\nthe absolute HFB-power values of motor and dlPFC cannot be compared\"; Pels et al. 2019, Clin Neurophysiol,\ndoi:10.1016/j.clinph.2019.07.020, Fig. 3 legend). Use the signals for relative measures within a channel (e.g. power changes\nbetween task and rest); do not compare absolute amplitudes between the two channels or with other datasets, and remove the\nDC level before analysis.\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC0-1.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: The study was approved by the ethics committee at the University Medical Center Utrecht in accordance with the 2013 provisions of the Declaration of Helsinki; informed consent was obtained. Source: Vansteensel et al. 2016, N Engl J Med 375:2060-2066, doi:10.1056/NEJMoa1608085 (Methods, Patient); ClinicalTrials.gov NCT02224469.\n## At a glance\n- 1 participant; 2 iEEG BrainVision recordings (2 channels per recording, 200 Hz); tasks: `click`, `cursor` (see Conversion below).\n## Conversion\nConverted to BIDS iEEG (`DatasetType`: `raw`) using `code/convert_als_bids.py` without altering the underlying signal values. Sidecar sampling frequency: 200.0 Hz.\n## File Layout\n- `dataset_description.json`: BIDS dataset metadata, authorship, `CC0-1.0` license, ethics approval, and pinned Dryad `SourceDatasets` provenance.\n- `LICENSE`: Official Creative Commons CC0 1.0 Universal (`CC0-1.0`) legal text.\n- `participants.tsv` and `participants.json`: Participant metadata for `sub-01`.\n- `space-Other_electrodes.json`, `task-click_events.json`, `task-cursor_events.json`: Top-level electrode and task event dictionaries.\n- `sub-01/ieeg/`: 2 continuous iEEG recordings in BrainVision format (`sub-01_task-click_run-01_ieeg.{vhdr,vmrk,eeg}`, `sub-01_task-cursor_run-01_ieeg.{vhdr,vmrk,eeg}`; 2 channels each, 200 Hz) with accompanying `*_ieeg.json`, `*_channels.tsv`, `*_events.tsv`, `*_electrodes.tsv`, and `*_coordsystem.json` sidecars.\n- `sourcedata/dryad-k9f10/`: De-identified copies of the upstream Dryad `.mat` files and README files (`UNP_Click_Task.mat`, `UNP_Target_Task.mat`, `Read_me_Click_task.txt`, `Read_me_Target_task.txt`).\n- `code/`: Conversion and maintenance scripts (`convert_als_bids.py`, `bids_io_helpers.py`, `bids_common.py`, `fix_nm000425_units.py`, `conversion_report.json`).\n- `CHANGES`: Revision history.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Mariska J. Vansteensel",
+    "Elmar G. M. Pels",
+    "Martin G. Bleichner",
+    "Mariana P. Branco",
+    "Timothy Denison",
+    "Zachary V. Freudenburg",
+    "Peter Gosselaar",
+    "Sacha Leinders",
+    "Thomas H. Ottens",
+    "Max A. Van Den Boom",
+    "Peter C. Van Rijen",
+    "Erik J. Aarnoutse",
+    "Nick F. Ramsey"
+  ],
+  "funding": [
+    "Government of the Netherlands",
+    "European Union (article abstract)"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000425",
+  "associated_paper_doi": null,
+  "tasks": [
+    "click",
+    "cursor"
+  ],
+  "sessions": [],
+  "total_files": 2,
+  "size_bytes": 1164154,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Nick F. Ramsey",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T08:58:42.783866+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 13:37:17"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000425",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "space-Other_electrodes.json",
+      "task-click_events.json",
+      "task-cursor_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000425",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite Vansteensel MJ, et al. (2016) Fully implanted brain-computer interface in a locked-in patient with ALS. N Engl J Med 375:2060-2066, doi:10.1056/NEJMoa1608085; and the Dryad dataset doi:10.5061/dryad.k9f10.",
+  "ethics_approvals": [
+    "The study was approved by the ethics committee at the University Medical Center Utrecht in accordance with the 2013 provisions of the Declaration of Helsinki; informed consent was obtained. Source: Vansteensel et al. 2016, N Engl J Med 375:2060-2066, doi:10.1056/NEJMoa1608085 (Methods, Patient); ClinicalTrials.gov NCT02224469."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1056/NEJMoa1608085",
+    "https://doi.org/10.5061/dryad.k9f10",
+    "https://clinicaltrials.gov/study/NCT02224469"
+  ],
+  "generated_by": [
+    {
+      "Name": "convert_als_bids.py",
+      "Description": "Continuous bipolar signals from the release .mat files written as BrainVision float32 (values unchanged); triggers to events.tsv. Code in code/."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5061/dryad.k9f10",
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.k9f10",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "1f8062912e440ce1a2bac1d61ba074cff8ec94f61f5a9e3503ac430a409a3cf7"
+}

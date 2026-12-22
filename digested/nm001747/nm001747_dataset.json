@@ -1,0 +1,112 @@
+{
+  "dataset_id": "nm001747",
+  "name": "emoralesv/MuscleTracker-Hand-Movement",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001747-blue)](https://doi.org/10.82901/nemar.nm001747)\n# emoralesv/MuscleTracker-Hand-Movement\nSurface EMG recordings of five hand movements using BIOPAC MP36 and MioTracker devices from 49 healthy participants.\n## Overview\nThe peer-reviewed *Data in Brief* report (Fuentes-Aguilar et al., 2024) documents 49 final subjects (ages 18\u201337) in the released archive: 30 BIOPAC MP36 subjects (`sub-01` through `sub-30`) and 19 MioTracker subjects (`sub-31` through `sub-49`). The upstream GitHub overview states 58 subjects; the *Data in Brief* article reports 52 acquired subjects (30 BIOPAC MP36 and 22 MioTracker) and 49 retained after three MioTracker quality exclusions, and does not explain the 58 figure. The released dataset contains 49 subjects and 825 recordings.\nThe 30 BIOPAC subjects contribute 445 recordings: `sub-01` through `sub-29` have 15 each and `sub-30` has 10 after one discarded repetition. The 19 MioTracker subjects contribute 380 recordings, 20 each, remaining from 22 acquired subjects after 3 quality exclusions. The five movements are extension, flexion, pronation with extended fingers, pronation with flexed fingers, and relaxation.\n`Metadata.csv` contains independent MioTracker participant IDs 1\u201319, mapped to `sub-31` through `sub-49`; BIOPAC participants `sub-01` through `sub-30` therefore have `n/a` anthropometrics. This follows the *Data in Brief* Limitations statement that anthropometric measurements were only available for subjects recorded with MuscleTracker/MioTracker (PMC11648142).\nDataset counts: exactly 49 subjects (`sub-01` through `sub-49`), 0 BIDS sessions, 825 BDF recordings, and 1,650 channel rows. Every recording has 2 channels (`channel_counts=[2]`), the sampling frequency is 1001.0 Hz, and total recording time is 0.8721 h.\nThe BIDS conversion was made from the upstream repository at https://github.com/emoralesv/MuscleTracker-Hand-Movement, commit f045f6e3a851b29ba0aadd4177fc3e3cb008b16c. The dataset is licensed CC0-1.0.\n## Directory layout\n```text\n.\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 README\n\u2514\u2500\u2500 sub-01/ through sub-49/ (49 subjects; no ses-* session directories)\n    \u251c\u2500\u2500 sub-XX_scans.tsv\n    \u2514\u2500\u2500 emg/\n        \u251c\u2500\u2500 *_emg.bdf\n        \u251c\u2500\u2500 *_emg.json\n        \u2514\u2500\u2500 *_channels.tsv\n```\nEach subject directory contains one scans table and an `emg/` directory. The `emg/` directory contains the BDF recording and its JSON sidecar and channels table for each recording.\nRecording hours header-measured: 0.8721 h across 825 recordings, mean 3.81s.\nThere are no `*_events.tsv` event tables in this dataset because each BDF file represents a single trial recording (~3.8s) without internal stimulus/event markers.\nChannels are 2 EMG per recording, in V. BIOPAC values were retained in V; MioTracker values were converted from \u00b5V to V.\n## Ethics and reference\nThis research was carried out in accordance with the Declaration of Helsinki. Protocol ID 0013 was reviewed and approved by the Institutional Review Board of Centro de Retina M\u00e9dica y Quir\u00fargica (Research ethics committee CONBIOETICA-14-CEI-0003-2019, Ethics committee 18 CI 14 120057), and informed consent was obtained from all subjects.\nReference: Fuentes-Aguilar et al., *Data in Brief* 57 (2024), article 111079, https://doi.org/10.1016/j.dib.2024.111079.",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.1",
+  "license": "CC0-1.0",
+  "authors": [
+    "Rita Q. Fuentes-Aguilar",
+    "Dusthon Llorente-Vidrio",
+    "Leobardo Campos-Macias",
+    "Eduardo Morales-Vargas"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001747",
+  "associated_paper_doi": null,
+  "tasks": [
+    "extension",
+    "flexion",
+    "pronationext",
+    "pronationflex",
+    "relaxation"
+  ],
+  "sessions": [],
+  "total_files": 825,
+  "size_bytes": 23349502,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 49,
+    "ages": [
+      29,
+      27,
+      31,
+      26,
+      32,
+      23,
+      28,
+      27,
+      29,
+      21,
+      31,
+      19,
+      19,
+      19,
+      21,
+      25,
+      25,
+      24,
+      19
+    ],
+    "age_min": 19,
+    "age_max": 32,
+    "age_mean": 25.0,
+    "species": null,
+    "sex_distribution": {
+      "m": 13,
+      "f": 6
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Eduardo Morales-Vargas",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:03:45.811538+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 03:29:06"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001747",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001747",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "This research was carried out in accordance with the Declaration of Helsinki. The protocol (ID: 0013) was reviewed and approved by the Institutional Review Board of Centro de Retina M\u00e9dica y Quir\u00fargica (Research ethics committee CONBIOETICA-14-CEI-0003-2019, Ethics committee 18 CI 14 120057), and informed consent was obtained from all subjects."
+  ],
+  "references_and_links": [
+    "https://github.com/emoralesv/MuscleTracker-Hand-Movement",
+    "https://doi.org/10.1016/j.dib.2024.111079"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://github.com/emoralesv/MuscleTracker-Hand-Movement",
+      "Version": "f045f6e3a851b29ba0aadd4177fc3e3cb008b16c"
+    }
+  ],
+  "ingestion_fingerprint": "af6d0fa371ccbbcf9667c194588f2af9276fbb42cef0052959caaac1ed6983fb"
+}

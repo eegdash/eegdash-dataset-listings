@@ -1,0 +1,99 @@
+{
+  "dataset_id": "nm001590",
+  "name": "EEG Dataset for ADHD Research in Children and Adolescents: Preprocessed Task Recordings and Seven Families of Aligned Features",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001590-blue)](https://doi.org/10.82901/nemar.nm001590)\n# EEG Dataset for ADHD Research in Children and Adolescents: Preprocessed Task Recordings and Seven Families of Aligned Features\n## Overview\nThis NEMAR BIDS derivative contains 669 sequential recording-level subjects (`sub-001` through `sub-669`), 0 sessions, and 669 continuous preprocessed BrainVision EEG recordings. The recordings total exactly 126.291953125 hours and are sampled at 128.0 Hz. Each recording is represented by one `.eeg`, `.vhdr`, and `.vmrk` file, an EEG JSON sidecar, a channel table, CapTrak channel/electrode/coordinate-system metadata, and a subject-level scans table. Twenty-seven recordings also contain boundary event files.\nAlthough the full upstream resource title is preserved as the dataset `Name`, this BIDS deposit contains only the 669 continuous preprocessed BrainVision EEG recordings converted from 128 Hz MNE-FIF, with CapTrak channel/electrode/coordsystem metadata and 27 boundary `events.tsv` files. It contains none of the seven families of aligned EEG feature tables (115 feature definitions/templates across 107,478,560 records), aligned 2/4/8/16 s analysis windows, calculation-state, quality, or eligibility records, or upstream participant/task/diagnosis linkage tables. Those materials are available from Zenodo `10.5281/zenodo.21982977`: https://doi.org/10.5281/zenodo.21982977.\n## Task label and source tasks\nAll 669 recordings carry the BIDS entity `task-rest` and `\"TaskName\": \"rest\"` solely as a uniform conversion placeholder. During sequential conversion to `sub-001` through `sub-669`, the per-recording source task codes BAL01\u2013BAL05 were not decoded into separate BIDS `task-*` entities. There is no dedicated resting-state acquisition in either BALLADEER v2 or Zenodo `21982977`. The source task inventory is BAL01 (CogniFit cognitive assessment), BAL02 (Attention Robots), BAL03 (Attention Slackline level 1), BAL04 (Attention Slackline level 6), and BAL05 (Attention Slackline level 11).\n## Hardware and recording inventory\nThe corrected device attribution and channel split are:\n| Device and source tasks | Channels | Recordings |\n| --- | ---: | ---: |\n| Emotiv EPOC+ / EPOC X saline wet headsets; BAL01 and BAL02 | 14 | 252 |\n| CGX Quick-32r dry wireless headset; BAL03\u2013BAL05 Attention Slackline | 29 | 417 |\nThe Emotiv headsets were originally operated at 64\u2013256 Hz, whereas the CGX headset was originally operated at 500 Hz. All recordings in this deposit share a 128.0 Hz sampling rate after preprocessing; that common rate does not establish device equivalence.\n## Preprocessing\nThe preprocessing documented by the companion workflow, Sanchis et al., *EEG Preprocessing Software for ADHD Research in Children and Adolescents*, and the source deposit (Zenodo `10.5281/zenodo.21982977`) was applied continuously within recording blocks, without filtering across recording gaps. It comprised a 0.5\u201340 Hz band-pass filter, resampling to 128 Hz, interpolation of label-blind approved bad channels, and a common average reference. Hardware conditioning in the raw BALLADEER recordings additionally included EmotivPRO fifth-order Sinc and notch filters for Emotiv recordings and minimal hardware filtering for CGX recordings. Twenty-seven files include `BAD boundary` / `EDGE boundary` events marking discontinuities between blocks.\n## Cohort and participant metadata\nThe source BALLADEER cohort recruited 164 children and adolescents aged 6\u201318 years: 62 participants with DSM-5 clinical ADHD diagnoses and 102 neurotypical comparison participants (detailed demographic and sex distributions are reported in Sanchis et al.). The Zenodo `21982977` derived curation contains 156 unique participants and 669 eligible recordings. Recruitment group and assessment-derived status remain distinct in the upstream metadata; comparison participants should not automatically be interpreted as clinically confirmed healthy controls.\nThis conversion stores each eligible continuous recording as a separate sequential subject directory. Accordingly, `participants.tsv` has 669 recording-level rows, and all demographic and group fields are set to `n/a`; per-recording participant linkage, task code, and ADHD/comparison status require the upstream metadata archive.\n## Provenance and ethics\nThis derivative is linked to Zenodo `10.5281/zenodo.21982977`, the companion workflow Sanchis et al., *EEG Preprocessing Software for ADHD Research in Children and Adolescents*, and BALLADEER v2 at Figshare `10.6084/m9.figshare.28676042.v2`. The associated publication is Sanchis et al., *Scientific Data* (2026), DOI `10.1038/s41597-026-06758-7`, PMCID `PMC13009486`.\nEthical approvals were obtained from the University of Alicante (UA-2023-05-17_1) and the Alicante Institute for Health and Biomedical Research (ISABIAL; PI2022-139). Parents or legal guardians provided written consent for participation, data collection, and public sharing of anonymized data.\n## Directory layout\n```text\n.\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 README\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 sub-*/\n\u2502   \u251c\u2500\u2500 sub-*_scans.tsv\n\u2502   \u2514\u2500\u2500 eeg/\n\u2502       \u251c\u2500\u2500 sub-*_space-CapTrak_coordsystem.json\n\u2502       \u251c\u2500\u2500 sub-*_space-CapTrak_electrodes.json\n\u2502       \u251c\u2500\u2500 sub-*_space-CapTrak_electrodes.tsv\n\u2502       \u251c\u2500\u2500 sub-*_task-rest_channels.tsv\n\u2502       \u251c\u2500\u2500 sub-*_task-rest_eeg.eeg\n\u2502       \u251c\u2500\u2500 sub-*_task-rest_eeg.json\n\u2502       \u251c\u2500\u2500 sub-*_task-rest_eeg.vhdr\n\u2502       \u251c\u2500\u2500 sub-*_task-rest_eeg.vmrk\n\u2502       \u2514\u2500\u2500 sub-*_task-rest_events.tsv/json (for 27 recordings)\n\u251c\u2500\u2500 .bidsignore\n\u2514\u2500\u2500 .gitignore\n```\nAll 669 subject directories contain the listed EEG recording, sidecar, channel, CapTrak, and scans files. The event TSV/JSON pair is present only for the 27 recordings with marked boundaries.\n## References\n- Zenodo source deposit: https://doi.org/10.5281/zenodo.21982977\n- Companion preprocessing workflow: Sanchis et al., *EEG Preprocessing Software for ADHD Research in Children and Adolescents*\n- BALLADEER v2: https://doi.org/10.6084/m9.figshare.28676042.v2\n- Sanchis et al., *Scientific Data* (2026): https://doi.org/10.1038/s41597-026-06758-7 (PMC13009486)\n- MNE-BIDS: Appelhoff et al. (2019), https://doi.org/10.21105/joss.01896\n- EEG-BIDS: Pernet et al. (2019), https://doi.org/10.1038/s41597-019-0104-8",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Javier Sanchis",
+    "\u00c1lvaro Navarro",
+    "Jorge Garc\u00eda-Carrasco",
+    "Nicol\u00e1s Ruiz-Robledillo",
+    "Natalia Albaladejo-Bl\u00e1zquez",
+    "Mohand Tahar Kechadi",
+    "R. Ferrer-Cascales",
+    "Juan Trujillo"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001590",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rest"
+  ],
+  "sessions": [],
+  "total_files": 669,
+  "size_bytes": 4241966197,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 669,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Juan Trujillo",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:03:11.946078+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 03:14:20"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001590",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001590",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "University of Alicante Ethical Committee approval UA-2023-05-17_1.",
+    "Alicante Institute for Health and Biomedical Research (ISABIAL) Ethical Committee approval PI2022-139.",
+    "Parents and legal guardians provided written informed consent for participation, data collection, and public sharing of their children's data in anonymized form."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.21982977",
+    "https://doi.org/10.6084/m9.figshare.28676042.v2",
+    "https://doi.org/10.1038/s41597-026-06758-7"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.21.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.21982977",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "44b4703193ff8ae9c9b4382cfe979aab44b179b4050d635a1dd192bbe7a66072"
+}

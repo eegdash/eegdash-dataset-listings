@@ -1,0 +1,84 @@
+{
+  "dataset_id": "nm001545",
+  "name": "Resting-State EEG Dataset for Depression and Healthy Controls",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001545-blue)](https://doi.org/10.82901/nemar.nm001545)\n# Resting-State EEG Dataset for Depression and Healthy Controls\nThis BIDS dataset was converted from the Zenodo record https://doi.org/10.5281/zenodo.16788548 (version 5). It contains 25 of the 94 MATLAB files in that record's source archive.\nSource DOI/URL: https://doi.org/10.5281/zenodo.16788548\nLicense: CC-BY-4.0\nParticipants: 25 subjects (sub-01 to sub-25), one recording each\nEEG recordings: 25 BrainVision recordings, 23 EEG channels each\nSampling rate: 200 Hz\nTotal duration: 2.41 hours (1,735,200 samples at 200 Hz)\n## Sampling rate\nThe source record reports a 200 Hz acquisition rate and a 70 Hz upper filter cutoff. Version 1.0.1 of this dataset listed 70 Hz as the sampling rate, which also gave a duration of 6.8857 hours. Version 1.0.2 corrects this. Every BrainVision header sets `SamplingInterval=5000` microseconds (200 Hz), and every `*_eeg.json` sidecar sets `SamplingFrequency` to 200.0. The 70 Hz value is the upper filter cutoff, not the sampling rate. `SoftwareFilters` remains \"n/a\" because no software filter was applied in this conversion. No resampling was applied: the sample counts match the source array lengths.\nDuration: each recording's `.eeg` size in bytes divided by 92 (23 channels x 4 bytes per sample) gives its sample count. The counts range from 64,800 to 82,800 samples, which is 324 to 414 seconds at 200 Hz (5.4 to 6.9 minutes). The source record describes 5-minute EO and EC resting-state recordings, so the converted recordings are each longer than 5 minutes.\n## Group composition of the 25 recordings\nThe source archive `EEG_Dataset.rar` holds 94 MATLAB files: eyes-open (EO) and eyes-closed (EC) recordings from 22 participants with depression and 25 healthy controls. This dataset converts 25 of those 94 files and omits the other 69.\nThe 25 recordings include both groups. Matching sample counts against the source arrays: at least one recording matches a healthy-control EO file, at least one matches a healthy-control EC file, and at least one matches a depression EC file. Each of those lengths occurs in only one source file. The other 22 recordings have sample counts shared by several source files across both groups and both conditions, so their group and condition cannot be determined from the data. The exact number of depression and control recordings in this subset is therefore not established.\n`participants.tsv` lists participant IDs only. No group column, per-recording group label, or EO/EC label is included in this conversion.\n## Conversion\nThe source MATLAB arrays (23 channels by samples) were converted to BrainVision with pybv 0.8.1. Data are stored as IEEE_FLOAT_32, multiplexed, with a channel resolution of 0.1 \u00b5V. The `.eeg` data files are git-annex content; in a clone without annex content they appear as pointers.\n## Events\nThere are no `*_events.tsv` files. Each `.vmrk` file contains a header and no marker entries. The recordings are continuous resting-state signals, and no events are annotated.\n## Ethics\nThe experimental protocol was approved by the Health Sciences University Scientific Research Ethics Committee (Decision File Number: 2022-366).\n## Derivatives\n`derivatives/neuralreport/` is an automated QC report that was generated before the sampling-rate correction. Its `summary.json` and `report.html` still state 6.8857 hours. The values in this README (2.41 hours at 200 Hz) supersede them.\n## File Layout\n```\nREADME                          this file\nCHANGES                         version history\nLICENSE                         CC-BY-4.0 license text\ndataset_description.json        BIDS dataset metadata\nparticipants.tsv                participant IDs (participant_id column)\nparticipants.json               description of the participants.tsv column\n.bidsignore                     paths excluded from BIDS validation (.nemar/)\n.gitattributes                  git-annex rules for large files\n.gitignore                      ignores .nemar/\n.github/workflows/              CI workflows: bids-validation.yml, pr-merge.yml, version-check.yml\n.nemar/metadata.json            NEMAR platform metadata\nderivatives/neuralreport/       automated QC report: README.md, dataset_description.json, report.html, summary.json\nsub-01 ... sub-25/eeg/          one recording per subject, six files each:\n    sub-XX_task-restingstate_run-XX_eeg.eeg          BrainVision data (git-annex content)\n    sub-XX_task-restingstate_run-XX_eeg.vhdr         BrainVision header\n    sub-XX_task-restingstate_run-XX_eeg.vmrk         BrainVision marker file (no markers)\n    sub-XX_task-restingstate_run-XX_eeg.json         EEG sidecar\n    sub-XX_task-restingstate_run-XX_channels.tsv     channel table\n    sub-XX_task-restingstate_run-XX_channels.json    channel column descriptions\n```",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.8.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Farhad, Nassehi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001545",
+  "associated_paper_doi": null,
+  "tasks": [
+    "restingstate"
+  ],
+  "sessions": [],
+  "total_files": 25,
+  "size_bytes": 159730540,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 25,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Farhad, Nassehi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:03:09.913330+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 20:27:13"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001545",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001545",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Source: https://doi.org/10.5281/zenodo.16788548",
+  "how_to_acknowledge": "Please cite https://doi.org/10.5281/zenodo.16788548",
+  "ethics_approvals": [
+    "The experimental protocol was approved by the Health Sciences University Scientific Research Ethics Committee (Decision File Number: 2022-366)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.16788548"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.16788548",
+      "URL": "https://doi.org/10.5281/zenodo.16788548",
+      "Version": "5"
+    }
+  ],
+  "ingestion_fingerprint": "560ab1e3bb597d40408b24d0e01178897ecc0acf347030e68fdffb1a917c6c5b"
+}

@@ -1,0 +1,88 @@
+{
+  "dataset_id": "nm001323",
+  "name": "Auditory Intention Decoding (AID) dataset",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001323-blue)](https://doi.org/10.82901/nemar.nm001323)\n# Auditory Intention Decoding (AID) dataset\n## Overview\nBIDS (`raw`) EEG dataset for the **Auditory Intention Decoding (AID)** paradigm, accompanying \u017d\u00e1k & Grosse-Wentrup (2025), *\"Auditory Tagging: Improving Performance of Auditory Brain-Computer Interfaces by Modulating Stimuli\"* (`doi:10.1109/smc58881.2025.11342539`) and Michal Robert \u017d\u00e1k's master thesis *\"Towards an intention decoding auditory BCI\"* (`https://repositorium.meduniwien.ac.at/obvumwhs/content/titleinfo/11238767`).\nParticipants listened sequentially to spoken three-digit numbers presented either unmodulated (`Raw`) or modulated with one of three auditory tagging techniques (`AM` amplitude modulation, `FM` frequency modulation, or `Binaural` beat tagging) while silently attending to a prompted target number, responding via spacebar on occasional invalid-sentence attention checks, and completing eyes-open and eyes-closed resting-state baseline blocks.\n- **Upstream source**: Zenodo `https://doi.org/10.5281/zenodo.15332758` (Version 1, `CC-BY-4.0`)\n- **Authors**: \u017d\u00e1k, Michal Robert; Grosse-Wentrup, Moritz (University of Vienna)\n- **Subjects**: **11** (`sub-01` through `sub-11`)\n- **Sessions**: **11** (`ses-01` for every subject)\n- **Recordings**: **13** continuous BrainVision EEG recordings (`sub-01`, `sub-02`, `sub-04`, `sub-05`, `sub-07`\u2013`sub-11` have 1 run each; `sub-03` and `sub-06` each have `run-1` and `run-2`; total duration **13.2372 hours** / `47,653.753 s` measured from headers)\n- **Task**: `auditoryintention`\n- **Channels**: **128** channels per recording (**126 EEG** 10-20/10-10 scalp channels + **2 MISC** auxiliary channels `Audio left` and `Audio right` capturing stereo audio stimulus lines), `channel_counts=[128]` across all 13 recordings\n- **Sampling rate**: **1000.0 Hz** across all 13 recordings\n- **Hardware**: **Bittium NeurOne Tesla** EEG amplifier system with a 128-channel **EasyCap** cap inside a spring-suspended acoustically and RF-shielded EEG cabin, exported to BrainVision format (`NeurOne 24-bit data format to GDR format conversion`)\n## Ethics\nThe experiments conducted as part of this study were approved by the ethics committee of the University of Vienna on 06.05.2024. Decision of the Ethics Committee reference number: 01151. (Source: Michal Robert \u017d\u00e1k, Master Thesis *Towards an intention decoding auditory BCI*, Medical University of Vienna repository `https://repositorium.meduniwien.ac.at/obvumwhs/content/titleinfo/11238767`, Appendix D; accompanying \u017d\u00e1k & Grosse-Wentrup 2025, `doi:10.1109/smc58881.2025.11342539`).\n## What was converted and what was omitted\n- Every EEG BrainVision recording (`13` `.vhdr`/`.vmrk`/`.eeg` triplets across `11` subjects) from Zenodo `10.5281/zenodo.15332758` was converted losslessly without altering signal samples or sampling rate (`1000.0 Hz`). In 4 upstream BrainVision header/marker files whose internal `DataFile`/`MarkerFile` text did not match the BIDS-renamed stem, those text pointers were updated to match the renamed companion files.\n- Non-recording auxiliary files in the upstream Zenodo archive (`11` `.log` files, `11` `.csv` files, and `2` `.md` documentation files) are not included in this BIDS deposit and remain available at `https://doi.org/10.5281/zenodo.15332758`. `participants.tsv` lists `participant_id` only (`sub-01`..`sub-11`).\n## Events and Trigger Mapping\nEach recording has a `*_events.tsv` and `*_events.json` sidecar listing stimulus markers (`onset`, `duration`, `trial_type`, `value`, `sample`). In `1.0.2`, `value` was standardized across all 13 recordings to match the canonical trigger codes documented in Zenodo `10.5281/zenodo.15332758` (code `200 = INACTIVE` is defined upstream but does not occur in any recording):\n| `value` | `trial_type` | Trigger Name | Description |\n| --- | --- | --- | --- |\n| `1` | `Stimulus/S  1` | `INTRODUCTION` | Experiment introduction screen/phase |\n| `2` | `Stimulus/S  2` | `EXPERIMENT_INTRODUCTION` | Main experiment introduction |\n| `3` | `Stimulus/S  3` | `EXPERIMENT` | Start of main experiment block |\n| `4` | `Stimulus/S  4` | `BREAK_START` | Start of rest break between blocks |\n| `5` | `Stimulus/S  5` | `OUTRO` | End of experiment outro |\n| `6` | `Stimulus/S  6` | `EXAMPLE` | Example practice block |\n| `7` | `Stimulus/S  7` | `EXAMPLE_INTRODUCTION` | Example practice block introduction |\n| `8` | `Stimulus/S  8` | `ATTENTION_CHECK` | Attention check prompt |\n| `20` | `Stimulus/S 20` | `RESTING_STATE_EYES_OPEN_INTRODUCTION` | Eyes-open resting-state introduction |\n| `21` | `Stimulus/S 21` | `RESTING_STATE_EYES_OPEN` | Eyes-open resting-state block |\n| `22` | `Stimulus/S 22` | `RESTING_STATE_EYES_CLOSED_INTRODUCTION` | Eyes-closed resting-state introduction |\n| `23` | `Stimulus/S 23` | `RESTING_STATE_EYES_CLOSED` | Eyes-closed resting-state block |\n| `50` | `Stimulus/S 50` | `OPTION_START_RAW` | Non-target spoken option onset (Raw unmodulated) |\n| `51` | `Stimulus/S 51` | `OPTION_START_AM` | Non-target spoken option onset (Amplitude Modulation tagger) |\n| `52` | `Stimulus/S 52` | `OPTION_START_FM` | Non-target spoken option onset (Frequency Modulation tagger) |\n| `56` | `Stimulus/S 56` | `OPTION_START_BINAURAL` | Non-target spoken option onset (Binaural beat tagger) |\n| `69` | `Stimulus/S 69` | `OPTION_END` | Non-target spoken option offset |\n| `70` | `Stimulus/S 70` | `TARGET_START_RAW` | Attended target spoken option onset (Raw unmodulated) |\n| `71` | `Stimulus/S 71` | `TARGET_START_AM` | Attended target spoken option onset (Amplitude Modulation tagger) |\n| `72` | `Stimulus/S 72` | `TARGET_START_FM` | Attended target spoken option onset (Frequency Modulation tagger) |\n| `76` | `Stimulus/S 76` | `TARGET_START_BINAURAL` | Attended target spoken option onset (Binaural beat tagger) |\n| `89` | `Stimulus/S 89` | `TARGET_END` | Attended target spoken option offset |\n| `100` | `Stimulus/S100` | `NEW_PROMPT` | New target-number prompt onset |\n| `101` | `Stimulus/S101` | `NEW_STIMULUS` | Spoken stimulus sequence onset |\n| `102` | `Stimulus/S102` | `END_STIMULUS` | Spoken stimulus sequence offset |\n| `120` | `Stimulus/S120` | `ATTENTION_CHECK_ACTION` | Participant spacebar response to attention check |\n## Directory layout\n```text\n.\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 README.md\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 derivatives/\n\u2502   \u2514\u2500\u2500 neuralreport/\n\u2502       \u251c\u2500\u2500 README.md\n\u2502       \u251c\u2500\u2500 dataset_description.json\n\u2502       \u251c\u2500\u2500 report.html\n\u2502       \u2514\u2500\u2500 summary.json\n\u2514\u2500\u2500 sub-01/ ... sub-11/ (11 subjects)\n    \u2514\u2500\u2500 ses-01/ (11 sessions total)\n        \u251c\u2500\u2500 sub-<id>_ses-01_scans.tsv\n        \u2514\u2500\u2500 eeg/\n            \u251c\u2500\u2500 sub-<id>_ses-01_task-auditoryintention[_run-1|2]_channels.tsv\n            \u251c\u2500\u2500 sub-<id>_ses-01_task-auditoryintention[_run-1|2]_eeg.eeg\n            \u251c\u2500\u2500 sub-<id>_ses-01_task-auditoryintention[_run-1|2]_eeg.json\n            \u251c\u2500\u2500 sub-<id>_ses-01_task-auditoryintention[_run-1|2]_eeg.vhdr\n            \u251c\u2500\u2500 sub-<id>_ses-01_task-auditoryintention[_run-1|2]_eeg.vmrk\n            \u251c\u2500\u2500 sub-<id>_ses-01_task-auditoryintention[_run-1|2]_events.json\n            \u2514\u2500\u2500 sub-<id>_ses-01_task-auditoryintention[_run-1|2]_events.tsv\n```\n## Citation\n\u017d\u00e1k, M. R., & Grosse-Wentrup, M. (2025). *Auditory Intention Decoding (AID) dataset*. Zenodo. https://doi.org/10.5281/zenodo.15332758\n\u017d\u00e1k, M. R., & Grosse-Wentrup, M. (2025). Auditory Tagging: Improving Performance of Auditory Brain-Computer Interfaces by Modulating Stimuli. *IEEE International Conference on Systems, Man, and Cybernetics (SMC)*. https://doi.org/10.1109/smc58881.2025.11342539",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "\u017d\u00e1k, Michal Robert",
+    "Grosse-Wentrup, Moritz"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001323",
+  "associated_paper_doi": null,
+  "tasks": [
+    "auditoryintention"
+  ],
+  "sessions": [
+    "01"
+  ],
+  "total_files": 13,
+  "size_bytes": 24400686835,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 11,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Grosse-Wentrup, Moritz",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:00:11.174883+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 04:30:08"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001323",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001323",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Zenodo dataset (https://doi.org/10.5281/zenodo.15332758) and \u017d\u00e1k & Grosse-Wentrup (2025), 'Auditory Tagging: Improving Performance of Auditory Brain-Computer Interfaces by Modulating Stimuli', IEEE SMC (https://doi.org/10.1109/smc58881.2025.11342539).",
+  "ethics_approvals": [
+    "The experiments conducted as part of this study were approved by the ethics committee of the University of Vienna on 06.05.2024. Decision of the Ethics Committee reference number: 01151. (Source: Michal Robert \u017d\u00e1k, Master Thesis 'Towards an intention decoding auditory BCI', Medical University of Vienna repository https://repositorium.meduniwien.ac.at/obvumwhs/content/titleinfo/11238767, Appendix D; accompanying \u017d\u00e1k & Grosse-Wentrup 2025, doi:10.1109/smc58881.2025.11342539)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.15332758",
+    "https://doi.org/10.1109/smc58881.2025.11342539",
+    "https://repositorium.meduniwien.ac.at/obvumwhs/content/titleinfo/11238767"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.15332758",
+      "URL": "https://doi.org/10.5281/zenodo.15332758",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "fe7549474cc6cef309581ac587c95b9270de8ae0544588e55192a39e9d7c5239"
+}

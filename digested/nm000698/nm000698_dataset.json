@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm000698",
+  "name": "Mother-child pairs: mother data",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000698-blue)](https://doi.org/10.82901/nemar.nm000698)\n# Mother-child pairs: mother data\nIn short: fNIRS of mothers from mother-child dyads in a delay-of-gratification study of young children (Zhao 2022).\nNEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.\n## Original description (repository metadata, shortened)\n3-year-old children's delay of gratification fNIRS\n## Citation and contact\nZhao, Hui. \"mother-child pairs_mother data\". https://figshare.com/articles/dataset/mother-child_pairs_mother_data/19722649. This deposit is a BIDS-NIRS (SNIRF) conversion of that release.\n## Source\n- Repository: figshare (figshare:19722649)\n- Dataset DOI: https://doi.org/10.6084/m9.figshare.19722649.v1\n- URL: https://figshare.com/articles/dataset/mother-child_pairs_mother_data/19722649\n- Creators (repository metadata): Zhao, Hui\n- Publication year: 2022\n- Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)\n## Licence\n- Licence: CC-BY-4.0, as stated on the upstream record (DataCite rights of the exact version cited in Source); the same licence is in `License`, LICENSE and sourcedata/LICENCE-source.txt.\n## At a glance\n- 30 participant(s); 30 SNIRF recording(s); task(s): unknown; sampling 10.1725 Hz.\n## Contents of this copy\n- Recordings converted: 30 of 30 selected (nirs files in the release); subjects: 30; total duration: 7.742 h.\n- fNIRS recording files found by the census, by format: {'nirs': 30}. Only the nirs files were converted.\n- Tasks (BIDS task labels): unknown.\n- Wavelengths (census, nm): 760; 850.\n- Signal type (census): raw CW intensity (Homer .nirs d).\n- BIDS channel types in the converted files: 88 `NIRSCWAMPLITUDE` channels per recording (44 source-detector pairs x 2 wavelengths; 2,640 total channel entries across all 30 recordings), sampled at `10.1725 Hz` (reported as `10.17 Hz` when rounded to two decimals). `channels.tsv` units are `n/a` unless the SNIRF file states a `dataUnit`.\n## Participants\n- participants.tsv lists the 30 converted subjects. The release has no per-subject demographic table, so only participant_id is given.\n## Conversion\n- Homer .nirs files (MATLAB) were written to SNIRF 1.1: raw intensity `d` -> dataTimeSeries (dataType 1), `t` -> time, SD.MeasList -> measurementList, SD.Lambda -> wavelengths, SD.SrcPos/DetPos -> probe positions when non-zero, `s` onsets -> stim groups (CondNames when present). Durations are not stored in Homer `s`, so events.tsv duration is n/a.\n- Subject labels: the source codes (F###, as in the source file names) are kept unchanged as BIDS labels.\n- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.\n- 30 of 30 converted files open with mne.io.read_raw_snirf (MNE-Python).\n- Notes from the readers: Homer .nirs MATLAB v5; aux channels in the source (.nirs aux) are not converted.\n## Optode positions\n- Positions stored in the source files were kept as they are (dimensions seen: [3]). The coordinate frame is not stated in the files, so coordsystem.json says Other.\n- Census position class: (b) 3D positions, subject/unstated frame.\n## Events\n- 785 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.\n## Known gaps\n- No per-subject demographic table is included in the source release. The associated primary publication is Zhao et al. (2023), Cerebral Cortex 33(10):6063-6076 (https://doi.org/10.1093/cercor/bhac484).\n## Source data\n- sourcedata/figshare_19722649/: the original release files, unmodified (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).\n## Associated article\n- Zhao et al. (2023), *Cerebral Cortex* 33(10):6063-6076, https://doi.org/10.1093/cercor/bhac484. Its data availability statement reads: \"The data for this study are publicly accessible from figshare database (https://figshare.com/authors/Hui_Zhao/12504598).\" This record's figshare author account is that page (author id 12504598). The article reports that \"At the end, 30 mother\u2013child pairs and 30 stranger\u2013child pairs had valid data.\"\n- The article's text was read on the publisher's page (https://academic.oup.com/cercor/article/33/10/6063/6958641) on 2026-12-05.\n- Timestamps in the automated QC report (`derivatives/neuralreport/`), `sourcedata/` provenance records, and the article-access date above (2026-12-05) are processing or download/retrieval times, not recording or acquisition dates.\n## Ethics\nThe Ethics statement of the associated article (Zhao et al., 2023, https://doi.org/10.1093/cercor/bhac484) reads, as printed (including \"Review Broad\"):\n\"Written informed consent was obtained from the mothers of the children and the unfamiliar adults. The study protocol was approved by the Institutional Review Broad of the State Key Laboratory of Cognitive Neuroscience and Learning at Beijing Normal University.\"\nThe same text is recorded in `EthicsApprovals`.\n## Task Scope\nThe 30 fNIRS recordings in this mother subset are labeled `task-unknown` because the linked delay-of-gratification study (https://academic.oup.com/cercor/article/33/10/6063/6958641) does not establish which specific experimental blocks or conditions these files contain; `task-unknown` is retained rather than guessing.\n## File Organization\n- `dataset_description.json`, `participants.tsv`, `participants.json`, `task-unknown_events.json`, `CHANGES`, `README.md`, `LICENSE`: top-level BIDS metadata, event definitions, release notes, and official CC-BY-4.0 license.\n- `sub-*/nirs/` (30 subjects, `sub-F014` through `sub-F091`): BIDS-NIRS recordings (SNIRF, 88 channels at 10.1725 Hz / 10.17 Hz rounded) with `*_nirs.json`, `*_channels.tsv`, `*_optodes.tsv`, `*_coordsystem.json`, and `*_events.tsv`.\n- `sourcedata/`: original Figshare release files (`sourcedata/figshare_19722649/`), provenance (`sourcedata/README`, `sourcedata/LICENCE-source.txt`), and repository metadata plain text (`sourcedata/paper/10.6084_m9.figshare.19722649.v1.txt`, `sourcedata/paper/LICENSE.txt`).\n- `derivatives/neuralreport/`: automated quality-control summary (`report.html`, `summary.json`, `dataset_description.json`, `README.md`).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Zhao, Hui"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000698",
+  "associated_paper_doi": null,
+  "tasks": [
+    "unknown"
+  ],
+  "sessions": [],
+  "total_files": 30,
+  "size_bytes": 415935596,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Zhao, Hui",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T08:58:45.515950+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 13:14:06"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000698",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-unknown_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000698",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Zhao, Hui (2022). \"mother-child pairs_mother data\". Figshare, https://doi.org/10.6084/m9.figshare.19722649.v1, Zhao et al. (2023), Cerebral Cortex 33(10):6063-6076, https://doi.org/10.1093/cercor/bhac484, and this NEMAR deposit.",
+  "ethics_approvals": [
+    "Written informed consent was obtained from the mothers of the children and the unfamiliar adults. The study protocol was approved by the Institutional Review Broad of the State Key Laboratory of Cognitive Neuroscience and Learning at Beijing Normal University. (Beijing Normal University ethics approval; verbatim Cerebral Cortex text, Zhao et al., 2023, doi:10.1093/cercor/bhac484)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.19722649.v1",
+    "https://figshare.com/articles/dataset/mother-child_pairs_mother_data/19722649",
+    "https://doi.org/10.1093/cercor/bhac484"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "4efc8a880f",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.19722649.v1",
+      "URL": "https://figshare.com/articles/dataset/mother-child_pairs_mother_data/19722649",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "7e49d7dd24f871421f0c70a92ee26da7359244def4d040b0e015c6cb6acf8d87"
+}

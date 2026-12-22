@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm002129",
+  "name": "Neural correlates of expectations-induced effects of caffeine intake on executive functions",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm002129-blue)](https://doi.org/10.82901/nemar.nm002129)\n# Neural correlates of expectations-induced effects of caffeine intake on executive functions\n## Overview\nThis BIDS dataset contains EEG recordings from 48 participants performing Go/No-Go (`GNG`) and Rapid Visual Information Processing (`RVIP`) tasks across 3 sessions.\n- **Participants**: 48 (`sub-001` to `sub-048`), listed in `participants.tsv`\n- **Sessions**: 144 in total, 3 per participant (`ses-01`, `ses-02`, `ses-03`). Sessions `ses-01` and `ses-02` exist for all 48 participants; `ses-03` exists for all 48 participants.\n- **Recordings**: 288 EEGLAB `.set` files, one `GNG` and one `RVIP` recording per session (144 sessions x 2 tasks)\n- **Recording length**: 117.05 hours in total (per-recording `RecordingDuration` in each `*_eeg.json`)\n- **Channels**: 63 EEG channels per recording (`EEGChannelCount` 63; 64 rows in each `*_channels.tsv` including the header)\n- **Sampling rate**: 1024 Hz (`SamplingFrequency` 1024.0 in every `*_eeg.json`)\n- **Events**: no separate `*_events.tsv` files are shipped. Event markers are not exported as TSV; they are carried inside each recording's EEGLAB `.set` file.\nSidecars declare `RecordingType` continuous, `EEGReference` unknown and `SoftwareFilters` n/a.\n## Source & License\n- **Source**: Zenodo record [10.5281/zenodo.4500849](https://zenodo.org/records/4500849) (version 1; companion OSF record `sudnm`)\n- **Associated Publication**: Wicht, C. A., De Pretto, M., Mouthon, M., & Spierer, L. (2022). Neural correlates of expectations-induced effects of caffeine intake on executive functions. *Cortex*, 150, 61\u201384 (`https://doi.org/10.1016/j.cortex.2022.02.004`).\n- **Authors**: Corentin Aur\u00e8le Wicht, Michael De Pretto, Michael Mouthon, Lucas Spierer\n- **License**: `CC-BY-NC-4.0` (see `LICENSE`). Note: Zenodo record API metadata lists `CC-BY-4.0`, whereas the upstream bundled `LICENSE.md` (`267` bytes) and upstream `dataset_description.json` (`\"CC BY-NC 4.0\"`) restrict reuse to `CC-BY-NC-4.0` (Creative Commons Attribution-NonCommercial 4.0 International); this deposit aligns to the more restrictive `CC-BY-NC-4.0` license.\n## Ethics\nThe local ethics committee (Commission cantonale d'\u00e9thique de la recherche sur l'\u00eatre humain, CER-VD) approved the protocol (number 2019-02075). All recruited participants provided a first written informed consent prior to inclusion, while participants included in the final sample provided a second informed consent at the end of the last session (Zenodo `10.5281/zenodo.4500849` `README.txt`).\n## Directory layout\n```\n.\n\u251c\u2500\u2500 .bidsignore\n\u251c\u2500\u2500 .gitignore\n\u251c\u2500\u2500 .github/workflows/\n\u2502   \u251c\u2500\u2500 bids-validation.yml\n\u2502   \u251c\u2500\u2500 pr-merge.yml\n\u2502   \u2514\u2500\u2500 version-check.yml\n\u251c\u2500\u2500 .nemar/\n\u2502   \u2514\u2500\u2500 metadata.json\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 README\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 code/\n\u2502   \u2514\u2500\u2500 Randomization/\n\u2502       \u2514\u2500\u2500 RandomParameters_08-06-21_1352.mat\n\u251c\u2500\u2500 derivatives/\n\u2502   \u2514\u2500\u2500 neuralreport/\n\u2502       \u251c\u2500\u2500 README.md\n\u2502       \u251c\u2500\u2500 dataset_description.json\n\u2502       \u251c\u2500\u2500 report.html\n\u2502       \u2514\u2500\u2500 summary.json\n\u2514\u2500\u2500 sub-001/ ... sub-048/\n    \u2514\u2500\u2500 ses-01/ ses-02/ ses-03/     (ses-03 is present for all 48 participants)\n        \u2514\u2500\u2500 eeg/\n            \u251c\u2500\u2500 sub-XXX_ses-YY_task-GNG_channels.tsv\n            \u251c\u2500\u2500 sub-XXX_ses-YY_task-GNG_eeg.json\n            \u251c\u2500\u2500 sub-XXX_ses-YY_task-GNG_eeg.set\n            \u251c\u2500\u2500 sub-XXX_ses-YY_task-RVIP_channels.tsv\n            \u251c\u2500\u2500 sub-XXX_ses-YY_task-RVIP_eeg.json\n            \u2514\u2500\u2500 sub-XXX_ses-YY_task-RVIP_eeg.set\n```\n- `code/Randomization/` holds one upstream MATLAB file (`.mat`), kept as deposited. It is not BIDS EEG data.\n- `derivatives/neuralreport/` holds an automated signal-quality and feasibility report (QC status PASSED). It is not a preprocessed copy of the EEG data.\n- Each of `ses-01`, `ses-02` and `ses-03` exists for all 48 participants, with one `GNG` and one `RVIP` recording each.\n## Notes\n- `LaboratoryLog.xlsx` from the upstream archive was excluded from the BIDS root directory.\n## Changes\nSee `CHANGES`.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.8.0",
+  "license": "CC-BY-NC-4.0",
+  "authors": [
+    "Wicht, Corentin Aur\u00e8le",
+    "De Pretto, Michael",
+    "Mouthon, Michael",
+    "Spierer, Lucas"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm002129",
+  "associated_paper_doi": null,
+  "tasks": [
+    "GNG",
+    "RVIP"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03"
+  ],
+  "total_files": 288,
+  "size_bytes": 220979947332,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 48,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Spierer, Lucas",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:04:11.042186+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 03:47:11"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm002129",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm002129",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Wicht CA, De Pretto M, Mouthon M, Spierer L (2022) Neural correlates of expectations-induced effects of caffeine intake on executive functions, Cortex 150:61-84 (https://doi.org/10.1016/j.cortex.2022.02.004) and the Zenodo data release (https://doi.org/10.5281/zenodo.4500849).",
+  "ethics_approvals": [
+    "The local ethics committee (Commission cantonale d\u2019\u00e9thique de la recherche sur l\u2019\u00eatre humain, CER-VD) approved the protocol (number 2019-02075). All recruited participants provided a first written informed consent prior to inclusion, while participants included in the final sample provided a second informed consent at the end of the last session. (Zenodo 10.5281/zenodo.4500849 README.txt; Wicht et al., 2022, Cortex 150:61-84, doi:10.1016/j.cortex.2022.02.004)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.cortex.2022.02.004",
+    "https://doi.org/10.5281/zenodo.4500849"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.4500849",
+      "URL": "https://zenodo.org/records/4500849",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "46ac64e6d4d23401ada04127ea24155f1fbd1d630c62a47896156a53eddf4e13"
+}

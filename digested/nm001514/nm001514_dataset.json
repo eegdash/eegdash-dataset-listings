@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm001514",
+  "name": "Left-handers activate more bilaterally than right-handers during a simple motor task: a cross-sectional fNIRS study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001514-blue)](https://doi.org/10.82901/nemar.nm001514)\n# Left-handers activate more bilaterally than right-handers during a simple motor task: a cross-sectional fNIRS study\nfNIRS motor cortex lateralization during simple and complex hand tasks in left- and right-handers (Bonnal et al. 2025).\n[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1016%2Fj.neuroimage.2025.121578-blue)](https://doi.org/10.1016/j.neuroimage.2025.121578)\nNEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.\n## Original description (repository metadata, shortened)\nThis repository contains all the data and code needed to reproduce the analyses and figures from the study on hemodynamic lateralization measured by fNIRS during hand motor tasks in left-handed and right-handed individuals. The repository contains raw .nirs files for the 25 right-handed and 25 [...]\n## Citation and contact\nBonnal, Julien. \"Left-handers activate more bilaterally than right-handers during a simple motor task: a cross-sectional fNIRS study\". https://zenodo.org/doi/10.5281/zenodo.17308190. This deposit is a preserving BIDS structure BIDS conversion of that release.\n## Source\n- Repository: zenodo (zenodo:17308190)\n- Dataset DOI: https://doi.org/10.5281/zenodo.17308191\n- URL: https://zenodo.org/doi/10.5281/zenodo.17308190\n- Authors (from the source dataset description; the repository account list differs): Bonnal, Julien\n- Publication year: 2025\n- Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)\n- Associated paper: doi:10.1016/j.neuroimage.2025.121578 (Handedness and task demands modulate motor cortex lateralization: A cross-sectional fNIRS study) [dataset config (reviewed)]\n## Licence and ethics status (2026-12-01)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: This study was approved by the Institutional Review Board CPP EST IV on 6th April 2022 (no. 2021-A03030\u201341).\n## At a glance\n- 49 participant(s); 49 SNIRF recording(s); task(s): motor; device (sidecar): Artinis Brite 24; sampling 50.0 Hz (conversion is preserving BIDS structure; details in Conversion below).\n- 48 channels per recording (24 source-detector pairs x 2 wavelengths: 757 nm and 842 nm).\n## Directory layout\n```\n.\n\u251c\u2500\u2500 README\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.tsv              (49 rows: sub-D* = RH, sub-G* = LH)\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 task-motor_events.json\n\u251c\u2500\u2500 sub-D01/ \u2026 sub-D30/           (25 right-handed participants; 5 IDs absent from this copy)\n\u251c\u2500\u2500 sub-G01/ \u2026 sub-G28/           (24 left-handed participants; 4 IDs absent from this copy)\n\u2502   \u2514\u2500\u2500 nirs/\n\u2502       \u251c\u2500\u2500 sub-XX_task-motor_nirs.snirf\n\u2502       \u251c\u2500\u2500 sub-XX_task-motor_nirs.json\n\u2502       \u251c\u2500\u2500 sub-XX_task-motor_channels.tsv\n\u2502       \u251c\u2500\u2500 sub-XX_task-motor_events.tsv\n\u2502       \u251c\u2500\u2500 sub-XX_optodes.tsv\n\u2502       \u2514\u2500\u2500 sub-XX_coordsystem.json\n\u2514\u2500\u2500 derivatives/\n    \u2514\u2500\u2500 neuralreport/             (automated QC summaries, see its README.md)\n```\n## Contents of this copy\n- Recordings converted: 49 of 49 selected (nirs files in the release); subjects: 49; total duration: 19.674 h.\n- fNIRS recording files found by the census, by format: {'nirs': 49}. Only the nirs files were converted.\n- Other files in the release, not converted (file type: count, from the census inventory): {'mat': 2, 'xlsx': 1}. They stay available from the source repository.\n- Not converted: Homer2 group results 25_RH.mat / 25_LH.mat (preprocessed averages), the per-subject metrics spreadsheet data_lateralinirs.xlsx, and inside each .nirs the procResult (processed dOD/dc), tIncMan (manual motion exclusion), 13 aux channels and userdata. The MATLAB post-processing script named in the release description is not among the record files.\n- Tasks (BIDS task labels): motor.\n- Wavelengths (census, nm): 757; 842.\n- Signal type (census): Hb concentration (Homer procResult/dc); raw CW intensity (Homer .nirs d).\n- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWAMPLITUDE': 2352}. channels.tsv units are n/a unless the SNIRF file states a dataUnit.\n## Participants\n- participants.tsv lists the 49 converted subjects. Columns group come from the source participants.tsv or the recording file headers (49 subjects).\n- The release spreadsheet data_lateralinirs.xlsx (not included) gives handedness, sex, age and Edinburgh handedness score per participant, with ids RH_nn / LH_nn matching sub-Dnn / sub-Gnn.\n## Conversion\n- Homer .nirs files (MATLAB) were written to SNIRF 1.1: raw intensity `d` -> dataTimeSeries (dataType 1), `t` -> time, SD.MeasList -> measurementList, SD.Lambda -> wavelengths, SD.SrcPos/DetPos -> probe positions when non-zero, `s` onsets -> stim groups (CondNames when present). Durations are not stored in Homer `s`, so events.tsv duration is n/a.\n- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.\n- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.\n- 49 of 49 converted files open with mne.io.read_raw_snirf (MNE-Python).\n- Notes from the readers: Homer .nirs MATLAB v5; aux channels in the source (.nirs aux) are not converted; procResult (processed output) in the source is not converted.\n## Optode positions\n- The source files store a flat 2-D probe layout (z = 0 or 2-D arrays only). optodes.tsv gives x, y of that layout with z n/a; these are layout coordinates, not anatomical positions.\n- Census position class: (c) 2D layout only.\n## Events\n- 3113 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.\n- trial_type is the source Homer CondNames label (D, G, L, R, W); the release text does not define the codes, see the associated paper.\n- Condition labels found by the census: D; G; L; R; W.\n## Paper and verification\n- Paper: Julien Bonnal (first author) (2025). Handedness and task demands modulate motor cortex lateralization: A cross-sectional fNIRS study. NeuroImage. https://doi.org/10.1016/j.neuroimage.2025.121578\n- Association with this dataset: confirmed (data statement: raw and processed data openly available on Zenodo 10.5281/zenodo.17308191 / deposit ReferencesAndLinks doi:10.5281/zenodo.17308191 and doi:10.10 [...]; N: 50 analysed (25 right-handed, 25 left-handed); 9 more recruited and excluded for signal quality / deposit 49 sub-* folders (RH 25, LH 24); README: one left-h [...]; task: hand motor tasks (distal open/close at 0.5 Hz and nine-hole-peg manipulation), each hand, block design / deposit TaskName motor, 49 recordings; device: Artinis Brite 24, 760/850 nm, 10 Hz, 10 sources x 8 detectors, 24 channels at 3 cm / deposit 10 src, 8 det, 24 pairs, 757/842 nominal, 50 Hz; authors: Bonnal J. et al. (NeuroImage 2025) / deposit Authors: Bonnal, Julien).\n- No copy of the paper in this deposit: the licence of the available copy (tdm-only) does not allow redistribution; citation and short quotes only.\n- Agrees (4): placement.n_sources (10); placement.n_detectors (8); placement.n_channels (24); placement.digitized (yes).\n- Filled in from the paper (3): Manufacturer = Artinis in *_nirs.json (49 files) (doi:10.1016/j.neuroimage.2025.121578, fNIRS data acquisition, paragraph 40); ManufacturersModelName = Brite 24 in *_nirs.json (49 files) (doi:10.1016/j.neuroimage.2025.121578, fNIRS data acquisition, paragraph 40); EthicsApprovals = This study was approved by the Institutional Review Board CPP EST IV on 6th April 2022 (no. 2021-A03030\u201341) in dataset_description.json (doi:10.1016/j.neuroimage.2025.121578, Participants and ethical statement, paragraph 37).\n- Stated by the paper, not in the BIDS metadata of this deposit (not written into data or participant files) (8): placement.sd_distance_mm (30); placement.holder (fNIRS cap (medium and large sizes, chosen by head circumference)); placement.regions (sensorimotor cortex (bilateral), premotor cortex (bilateral)); placement.digitizer (Polhemus FASTRAK); participants.age_mean (right_handed: 21.9; left_handed: 23.6); participants.age_sd (right_handed: 1.5; left_handed: 5.3); participants.age_unit (years); participants.population (adults (healthy young right- and left-handers)).\n- Disagrees (3): device.wavelengths_nm: deposit 757, 842, paper 760, 850; device.sampling_rate_hz: deposit 50, paper 10; participants.n: deposit 49, paper 50. The data were kept; see Known issues.\n- Ethics (paper): \"This study was approved by the Institutional Review Board CPP EST IV on 6th April 2022 (no. 2021-A03030\u201341)\" (doi:10.1016/j.neuroimage.2025.121578, Participants and ethical statement, paragraph 37); consent: \"Full written consent was obtained from all participants in accordance with the Declaration of Helsinki.\".\n## Known issues\n- Paper/report check, device.wavelengths_nm: the paper states 760, 850 (doi:10.1016/j.neuroimage.2025.121578, fNIRS data acquisition, paragraph 40); the deposited data show 757, 842 (match note: the DPF sentence names 760 and 840 nm). The data were kept as released (raw data are the reference).\n- Paper/report check, device.sampling_rate_hz: the paper states 10 (doi:10.1016/j.neuroimage.2025.121578, fNIRS data acquisition, paragraph 40); the deposited data show 50 (match note: the deposited files are sampled at 50 Hz). The data were kept as released (raw data are the reference).\n- Paper/report check, participants.n: the paper states 50 (doi:10.5281/zenodo.17308191, record > description (Abstract) ; Participants and ethical statement, paragraph 6); the deposited data show 49 (match note: 50 included (25 right-handed, 25 left-handed); 59 recruited, 9 excluded for poor signal; the deposit holds 49 (one left-hander's raw file missing in the source)). The data were kept as released (raw data are the reference).\n- Signal scale (OmniNIRS deposit check, 2026-11-12): converted to haemoglobin with the stored source-detector distance (30 mm; MNE-Python 1.13: optical_density, then beer_lambert_law with ppf 6; 0.01 Hz high-pass), the median per-channel HbO SD is 14.8 \u00b5M over 40 of 49 recordings (12.5-16.9 \u00b5M, 10th-90th percentile), larger than in most fNIRS datasets of this collection (0.05-5 \u00b5M). The data type (raw CW light intensity), the distances and their unit are those of the converted source files, so no unit was changed; the values are kept as released.\n## Source files not included in this release\nAnalysis scripts, processed outputs, and non-fNIRS auxiliary files from the upstream Zenodo release (https://zenodo.org/records/17308191, DOI 10.5281/zenodo.17308191) are not bundled in this BIDS-NIRS deposit; only the 49 raw continuous-wave fNIRS recordings, BIDS metadata/events, and automated QC summaries under `derivatives/neuralreport/` are included.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Bonnal, Julien"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001514",
+  "associated_paper_doi": "10.1016/j.neuroimage.2025.121578",
+  "tasks": [
+    "motor"
+  ],
+  "sessions": [],
+  "total_files": 49,
+  "size_bytes": 1395894196,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 49,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Bonnal, Julien",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:02:15.790050+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 15:20:54"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001514",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-motor_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001514",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1016/j.neuroimage.2025.121578).",
+  "ethics_approvals": [
+    "This study was approved by the Institutional Review Board CPP EST IV on 6th April 2022 (no. 2021-A03030\u201341)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.17308191",
+    "https://zenodo.org/doi/10.5281/zenodo.17308190",
+    "https://doi.org/10.1016/j.neuroimage.2025.121578"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "ef4cd3353d",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/17308191",
+      "DOI": "10.5281/zenodo.17308191",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "4b5a2f2bf0088eccb8c4db3afa45cd5050dcb14a0198fa5c60221028d33b3ba2"
+}

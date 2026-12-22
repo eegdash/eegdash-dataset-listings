@@ -1,0 +1,83 @@
+{
+  "dataset_id": "nm001816",
+  "name": "Reconstructing sources location of visual color cortex by the Task-irrelevant visual stimuli through machine learning decoding",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001816-blue)](https://doi.org/10.82901/nemar.nm001816)\n# Reconstructing sources location of visual color cortex by the Task-irrelevant visual stimuli through machine learning decoding\n## Overview\nThis BIDS dataset contains one EEG recording (BDF format) from one participant, about 0.259 h (931.999 s) long. It was converted from the Science Data Bank dataset V1 (`data.bdf`, DOI `10.57760/sciencedb.02167`). The signals were not altered by the conversion. The upstream event-marker file `evt.bdf` is **not** bundled in this deposit, and there are no `events.tsv` files.\nThe study is described in Wu et al. (2022), *Heliyon*, doi:[10.1016/j.heliyon.2022.e12287](https://doi.org/10.1016/j.heliyon.2022.e12287) (PubMed Central: [PMC9792758](https://pmc.ncbi.nlm.nih.gov/articles/PMC9792758/)). Its aim is to reconstruct the source locations of the visual color cortex from EEG recorded during task-irrelevant visual color stimuli, using machine learning decoding.\n## Participants\n- One participant, `sub-01`.\n- Participant information is in `participants.tsv`; `participants.json` describes the `participant_id` column only. No demographic variables are provided in this deposit.\n## Recording\n| Property | Value | Source |\n|---|---|---|\n| Task label | `color` | `sub-01_task-color_eeg.json` |\n| File | `sub-01/eeg/sub-01_task-color_eeg.bdf` | file layout |\n| Manufacturer | Biosemi | `sub-01_task-color_eeg.json` |\n| Sampling frequency | 1000 Hz | `sub-01_task-color_eeg.json`, channel TSV |\n| Duration | 931.999 s (about 0.259 h) | `RecordingDuration` in the sidecar |\n| Channels | 64 in total: 63 EEG (`EEGChannelCount`) and 1 ECG (`ECGChannelCount`) | sidecar and channel TSV |\n| Recording type | continuous | `RecordingType` in the sidecar |\n| EEG reference | not specified (`n/a`) | `EEGReference` in the sidecar |\n| Power-line frequency | not specified (`n/a`) | `PowerLineFrequency` in the sidecar |\n| Software filters | not specified (`n/a`) | `SoftwareFilters` in the sidecar |\nThe channel list is in `sub-01_task-color_channels.tsv`. Every row has units of \u00b5V, the cutoff columns read 0.0 (low) and 250.0 (high), and the sampling frequency is 1000 Hz. The status column is `good` for every channel in that file. The sidecar and channel TSV are the authoritative sources for these values.\n**Note on the data file:** in this clone the `.bdf` file is a git-annex pointer; its content is stored in the annex and was not available when this README was written. The values above come from the sidecars, which were checked against the upstream record, and from the derivative QC summary described below. They were not re-measured from the raw signal.\n## Paradigm and stimuli\nThe study concerns visual color cortex responses to **task-irrelevant** visual color stimuli, and uses machine learning decoding to reconstruct the source locations of those responses from EEG. The stimulus parameters (colors, durations, presentation order) are not described in this deposit; see the associated paper for the protocol.\n## Task timing and why there are no `events.tsv` files\nThe upstream record provides event markers in a separate file, `evt.bdf`. That file is not part of this deposit, so the onset and label of each stimulus are not available here, and no `events.tsv` files are included. Users who need trial timing should obtain `evt.bdf` from the upstream record (DOI `10.57760/sciencedb.02167`) and align it with the recording. This deposit does not claim that event markers are present in this copy.\n## Acquisition and reference\nAcquisition used a Biosemi system, as recorded in the sidecar. The sidecar records no EEG reference, no power-line frequency, and no software filters (all `n/a`), so no reference or filtering is asserted here. The signals are the raw recording, as converted from the upstream BDF.\n## Source and provenance\n- Upstream dataset: Science Data Bank, V1, `data.bdf`, DOI [10.57760/sciencedb.02167](https://doi.org/10.57760/sciencedb.02167); URL https://www.scidb.cn/detail?dataSetId=0f354a00c97a4d45bfb6ddf2afc9bbd9\n- Associated paper: Wu, Y., Zhang, Y., Mao, Y., Feng, K., Wei, D., & Song, L. (2022). *Heliyon*, doi:[10.1016/j.heliyon.2022.e12287](https://doi.org/10.1016/j.heliyon.2022.e12287), PMC9792758.\n- License: CC-BY-4.0 (see `LICENSE`), matching the upstream record.\n- Dataset author as listed in `dataset_description.json`: Jia, Wu Yi.\n## Ethics\nThe experimental procedure is described in the associated paper. The approval sentence from the paper, quoted verbatim, is:\n> \"The experimental was approved by the Ethical Committee of the Graduate school, Fudan University.\"\nIt is also recorded in the `EthicsApprovals` field of `dataset_description.json`. The paper's consent statement says that written informed consent was obtained from all participants.\n## Derivatives\n`derivatives/neuralreport/` contains an automated quality-control and feasibility summary produced by NeuralReport 0.1.0. It is a derivative and is not a processed version of the recording. Its summary reports: QC passed, one recording loaded of one, 0.2589 h total duration, 1000.0 Hz sampling frequency, 64 channels, and a bad-channel fraction of 0.0469. The HTML report `report.html` is also an annex pointer in this clone.\n## Directory layout\n```\n.\n\u251c\u2500\u2500 CHANGES                                   # version history\n\u251c\u2500\u2500 LICENSE                                   # CC-BY-4.0 license text\n\u251c\u2500\u2500 README.md                                 # this file\n\u251c\u2500\u2500 dataset_description.json                  # BIDS dataset metadata\n\u251c\u2500\u2500 participants.json                         # column description for participants.tsv\n\u251c\u2500\u2500 participants.tsv                          # participant list (sub-01)\n\u251c\u2500\u2500 sub-01/\n\u2502   \u251c\u2500\u2500 sub-01_scans.tsv                      # scan list (acq_time n/a)\n\u2502   \u2514\u2500\u2500 eeg/\n\u2502       \u251c\u2500\u2500 sub-01_task-color_eeg.bdf         # EEG recording (git-annex pointer in this clone)\n\u2502       \u251c\u2500\u2500 sub-01_task-color_eeg.json        # EEG sidecar\n\u2502       \u2514\u2500\u2500 sub-01_task-color_channels.tsv    # channel list (63 EEG, 1 ECG)\n\u2514\u2500\u2500 derivatives/\n    \u2514\u2500\u2500 neuralreport/                         # QC and feasibility summary (derivative)\n        \u251c\u2500\u2500 README.md\n        \u251c\u2500\u2500 dataset_description.json\n        \u251c\u2500\u2500 summary.json\n        \u2514\u2500\u2500 report.html                       # HTML report (git-annex pointer in this clone)\n```\nFiles that are not in this deposit: `evt.bdf` from the upstream record.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Jia, Wu Yi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001816",
+  "associated_paper_doi": null,
+  "tasks": [
+    "color"
+  ],
+  "sessions": [],
+  "total_files": 1,
+  "size_bytes": 179118320,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Jia, Wu Yi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:04:10.004916+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 00:44:42"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001816",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001816",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The experimental was approved by the Ethical Committee of the Graduate school, Fudan University."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.57760/sciencedb.02167",
+    "https://doi.org/10.1016/j.heliyon.2022.e12287"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://www.scidb.cn/detail?dataSetId=0f354a00c97a4d45bfb6ddf2afc9bbd9",
+      "DOI": "10.57760/sciencedb.02167",
+      "Version": "V1"
+    }
+  ],
+  "ingestion_fingerprint": "ecde4a43772241c65f477fca9af9aaaf96012c567b4527f549d4a513f2e51acf"
+}

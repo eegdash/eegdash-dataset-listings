@@ -1,0 +1,95 @@
+{
+  "dataset_id": "nm001494",
+  "name": "Lights and jolts on the SNARC effect: A combined tDCS-fNIRS study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001494-blue)](https://doi.org/10.82901/nemar.nm001494)\n# Lights and jolts on the SNARC effect: A combined tDCS-fNIRS study\n## Overview\nBIDS-NIRS (`BIDS 1.10.0`, `DatasetType: raw`, SNIRF 1.1) conversion of the `45`-participant (`90` SNIRF runs, `48` `NIRSCWAMPLITUDE` channels per run at `10.0 Hz`, `51.2540` hours) combined tDCS-fNIRS crossover dataset from `https://osf.io/n5jx3/` (`CC-BY-4.0`), accompanying *Cortex* (`https://doi.org/10.1016/j.cortex.2025.01.009`).\n## Sessions and Stimulation Conditions\nEach participant completed two crossover fNIRS sessions (`ses-1`, `ses-2`), corresponding to `Session1` and `Session2` in the upstream OSF unblinding table `04 Stimulation Conditions/UNBLIND.csv` (in OSF `n5jx3`). The session-level stimulation condition (`tdcs_condition`: `Cathodal` or `Sham`) is recorded for every participant in `sub-XX/sub-XX_sessions.tsv` and documented in `sessions.json`.\n## Task and Event Label Interpretation\nThe BIDS `task-unknown` entity is retained from the initial conversion for filename stability; the recorded paradigm is the magnitude-classification task (digits 1\u20134 and 6\u20139 judged relative to 5) implemented in OSF `06 Task/MJ_Task_fNIRS.psyexp` (in OSF `n5jx3`), which evaluates both the Spatial-Numerical Association of Response Codes (SNARC) effect and the Numerical Distance Effect (NDE).\nThe upstream OSF directory `nirs & snirf files/` provides two SNIRF archives (`SNARC, nirs, snirf.zip` and `NDE, nirs, snirf.zip`) that group the same underlying PsychoPy serial triggers (`A`: congruent-far, `B`: congruent-close, `C`: incongruent-far, `D`: incongruent-close, `E`: error, `F`: rest) into numeric stim indices (`1`\u2013`6`) without text labels. Full level definitions and explicitly retained uncertainties are documented in `task-unknown_events.json`:\n- **`snarc_condition_1` / `snarc_condition_2`:** SNARC-congruent (`{A, B}`) and SNARC-incongruent (`{C, D}`) trials, respectively, verified against the participant-parity counterbalancing in `MJ_Task_fNIRS.psyexp` (even participants perform congruent first; odd participants perform incongruent first).\n- **`nde_condition_3` / `nde_condition_4`:** The two orthogonal NDE trial conditions (close to 5 `{3,4,6,7}` vs. far from 5 `{1,2,8,9}`), crossing orthogonally with `snarc_condition_1` and `snarc_condition_2`. Because the upstream SNIRF files store numeric indices without text labels, which of `nde_condition_3` vs. `nde_condition_4` is close vs. far is not established by the original files alone.\n- **`nde_condition_5` & `snarc_condition_5`:** Co-occurring 1-to-1 (~8\u20139/run); corresponds to PsychoPy error trigger `E` (numeric index `5` only in upstream SNIRF).\n- **`nde_condition_6` & `snarc_condition_6`:** Co-occurring 1-to-1 (once near recording start); corresponds to PsychoPy rest trigger `F` (numeric index `6` only in upstream SNIRF).\n- **`nde_condition_1` / `snarc_condition_3` and `nde_condition_2` / `snarc_condition_4`:** Single early-run markers (~10 s into each run, ~270 s before main trials); exact semantic meanings are not established in the upstream SNIRF files or PsychoPy task script.\n- Four of the 90 runs contain only `nde_condition_*` markers (no `snarc_condition_*` markers), reflecting the upstream archives.\n## Citation\n- **Upstream source (`SourceDatasets`):** https://osf.io/n5jx3/\n- **Associated publication:** `https://doi.org/10.1016/j.cortex.2025.01.009`\n## Licence and ethics status (2026-12-06)\n- **Licence recorded for this deposit:** `CC-BY-4.0` (Distributed under CC-BY-4.0 matching OSF repository osf.io/n5jx3. See `LICENSE`).\n- **Ethics approvals recorded in `dataset_description.json`:** `\"Local Ethical committee, University of T\u00fcbingen (ID of approval: 577/2018BO2)\"`.\n## File layout\n- `dataset_description.json`: BIDS dataset metadata, source citation, license, and ethics approval.\n- `README.md`: dataset overview, session unblinding, task/event mapping, citation, ethics, and file layout.\n- `CHANGES`: release version history.\n- `LICENSE`: official CC-BY-4.0 license text.\n- `participants.tsv` / `participants.json`: participant list (45 participants).\n- `sessions.json` and `task-unknown_events.json`: session stimulation condition and event marker definitions.\n- `sub-*/ses-{1,2}/nirs/`: 90 continuous fNIRS SNIRF recordings (48 NIRS channels, 10 Hz) with BIDS sidecars, channel tables, and event tables.\n- `derivatives/neuralreport/`: automated NeuralReport quality-control summary.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Maryam Farshad",
+    "Philipp A. Schroeder"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001494",
+  "associated_paper_doi": null,
+  "tasks": [
+    "unknown"
+  ],
+  "sessions": [
+    "1",
+    "2"
+  ],
+  "total_files": 90,
+  "size_bytes": 739747345,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 45,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Philipp A. Schroeder",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:01:16.609999+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 16:14:46"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001494",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "sessions.json",
+      "task-unknown_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001494",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite \"Lights and jolts on the SNARC effect: A combined tDCS-fNIRS study\" (https://osf.io/n5jx3/) and the associated study (https://doi.org/10.1016/j.cortex.2025.01.009).",
+  "ethics_approvals": [
+    "Local Ethical committee, University of T\u00fcbingen (ID of approval: 577/2018BO2)"
+  ],
+  "references_and_links": [
+    "https://osf.io/n5jx3/",
+    "https://doi.org/10.1016/j.cortex.2025.01.009"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter",
+      "Description": "Conversion of the public OSF release (https://osf.io/n5jx3/) to BIDS-NIRS."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/n5jx3/",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "7d498c502f2e83f168c18f78bbda40f818bb5f181490092e4479793b30ebd334"
+}

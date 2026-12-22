@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001442",
+  "name": "Adolescents EEG Data (Salvia 2026)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001442-blue)](https://doi.org/10.82901/nemar.nm001442)\n# Adolescents EEG Data (Salvia 2026)\n**Conversion Scope (Cool and Hot Stroop Study \u2014 Adolescent 256-Channel EEG Subset):** Raw continuous 257-channel high-density scalp electroencephalography (`EEG`, 256-channel EGI HydroCel Geodesic Sensor Net `E1-E256` plus vertex reference `E257/Cz` at `1000 Hz`) from **26 typically developing adolescents aged 13-15 years (mean 13.92 +/- 0.63 years, 17 female, 9 male)** (`53` continuous recordings across `task-coolstroop` and `task-hotstroop`, totaling **`14.948398` header-measured hours**), converted from EGI NetStation Simple Binary (`*.raw`) to IEEE float32 BIDS-EEG BrainVision (`*.vhdr`, `*.vmrk`, `*.eeg`, `DatasetType = \"raw\"`) from Harvard Dataverse deposit `\"Adolescents EEG Data\"` (`doi:10.7910/DVN/7RNARB`, version `1.0`, `CC0-1.0`; Salvia et al., 2026, *International Journal of Psychophysiology*, `doi:10.1016/j.ijpsycho.2026.113500`).\n## Experimental Design and Recording Details\n- **Cohort and Companion Deposits**: Part of the three-cohort developmental inhibitory control ERP study deposited on Harvard Dataverse under `CC0-1.0`: Children aged 9-12 years (`doi:10.7910/DVN/VKSJIM`, 19 participants), Adolescents aged 13-15 years (`doi:10.7910/DVN/7RNARB`, 26 participants), and Young Adults aged 18-21 years (`doi:10.7910/DVN/QU4WSD`, 29 participants). All `26` participants in `doi:10.7910/DVN/7RNARB` are right-handed native/fluent French speakers with normal or corrected-to-normal vision.\n- **Participant Demographics**: Per-participant `age` and `sex` are recorded as `n/a` in `participants.tsv` because the upstream Dataverse deposit releases only cohort-level summary statistics (mean `13.92 +/- 0.63` years, 17 female, 9 male in Salvia et al., 2026); the 26 participant IDs span `sub-201`..`sub-233`, omitting 7 IDs excluded upstream.\n- **Tasks (`task-coolstroop` and `task-hotstroop`)**: In `task-coolstroop`, participants reported the ink color (red, yellow, green, blue) of congruent or incongruent color words while ignoring word meaning. In `task-hotstroop`, participants judged the emotional expression of faces while ignoring congruent or incongruent emotion words displayed beneath each face.\n- **Hardware and Conversion**: Recorded continuously at `1000 Hz` via an Electrical Geodesics Inc. (`EGI`) `256-channel HydroCel Geodesic Sensor Net` and `Net Amps 300 1.0.1` DC amplifier with common vertex reference (`Cz`, channel `E257`, impedances `< 100 kOhm`, `50 Hz` mains, no software filters). Converted to BrainVision format via MNE-Python (`mne.io.read_raw_egi` -> `mne.export.export_raw`), stripping embedded NetStation acquisition dates for de-identification while decoding all digital trigger channels (`CoCV`, `CoIV`, `CoCF`, `CoIF`, `HoCV`, `HoIV`, `HoCF`, `HoIF`, `stm+`, `resp`, `fix+`, `fcv+`, `bgin`) into `*_events.tsv`.\n## What Was Included and Omitted\n- **Included**: All `53` raw EGI `.raw` recordings across all `26` upstream participants in `doi:10.7910/DVN/7RNARB` (`v1.0`).\n- **Omitted**: None (all 53 files in `doi:10.7910/DVN/7RNARB` v1.0 are EEG recordings converted to BrainVision).\n## Ethics and Source Attribution\n- **Upstream Dataset Citation**: Salvia, Emilie (2026). *Adolescents EEG Data* (version `1.0`). Harvard Dataverse. https://doi.org/10.7910/DVN/7RNARB (`CC0-1.0`).\n- **Companion Publication**: Salvia, E., Vidal, J., Aite, A., Goubrievsky, A., Cassotti, M., Houd\u00e9, O., Borst, G., & Poirel, N. (2026). The development of cool and hot inhibitory control from late childhood to young adulthood: An ERP study. *International Journal of Psychophysiology*, 113500. https://doi.org/10.1016/j.ijpsycho.2026.113500\n- **Ethics**: \"The study received approval from the Ethics Committee of the Paris Cit\u00e9 University (IRB#2018\u201364) and complied with the Declaration of Helsinki. Prior to testing, written informed consent was obtained from adult participants and, for children and adolescent participants, from their parents or legal guardians.\" (`doi:10.1016/j.ijpsycho.2026.113500`)\n## Derivatives\n- `derivatives/neuralreport/`: Automated quality-control summary (`report.html` self-contained inline SVG, `summary.json`, `dataset_description.json`, `README.md`; 0 external image assets).\n## File Layout\n- `dataset_description.json`, `participants.tsv`, `participants.json`, `events.json`, `CHANGES`, `README.md`, `LICENSE`: BIDS root metadata, root event-column definitions, and official CC0-1.0 license text.\n- `sub-*/eeg/`: 53 BrainVision (`.vhdr`/`.vmrk`/`.eeg`) recordings across 26 subjects (1000 Hz, 257 channels) with `*_eeg.json`, `*_channels.tsv`, and `*_events.tsv`.\n- `derivatives/neuralreport/`: Quality-control report (`report.html`, `summary.json`, `dataset_description.json`, `README.md`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Salvia, Emilie"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001442",
+  "associated_paper_doi": null,
+  "tasks": [
+    "coolstroop",
+    "hotstroop"
+  ],
+  "sessions": [],
+  "total_files": 53,
+  "size_bytes": 55332531968,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 26,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": {
+      "r": 26
+    }
+  },
+  "senior_author": "Salvia, Emilie",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:00:35.163563+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 13:56:10"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001442",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001442",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study received approval from the Ethics Committee of the Paris Cit\u00e9 University (IRB#2018\u201364) and complied with the Declaration of Helsinki. Prior to testing, written informed consent was obtained from adult participants and, for children and adolescent participants, from their parents or legal guardians."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.ijpsycho.2026.113500"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.7910/DVN/7RNARB",
+      "DOI": "10.7910/DVN/7RNARB",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "cc8971cdf9fd00ad075bda3565e10553b6c654bda76c67b968f31c92b2814572"
+}

@@ -1,0 +1,84 @@
+{
+  "dataset_id": "nm001782",
+  "name": "Electroencephalogram-based Decoding Cognitive States usingConvolutional Neural Network and Likelihood Ratio Based Score Fusion",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001782-blue)](https://doi.org/10.82901/nemar.nm001782)\n# Electroencephalogram-based Decoding Cognitive States usingConvolutional Neural Network and Likelihood Ratio Based Score Fusion\nBIDS conversion of the public Figshare release (`doi:10.6084/m9.figshare.4751320.v2`, EEG, `task-visual`) associated with Zafar, Dass, and Malik (2017), *Electroencephalogram-based decoding cognitive states using convolutional neural network and likelihood ratio based score fusion*, PLOS ONE 12(5): e0178410 (`doi:10.1371/journal.pone.0178410`). License: `CC-BY-4.0`. *(Note: the heading above reproduces the verbatim upstream Figshare v2 dataset title string, including `usingConvolutional`.)*\n## Source and Attribution\n- **Source Archive**: Figshare (`https://doi.org/10.6084/m9.figshare.4751320.v2`, version 2)\n- **Associated Publication**: Zafar, R., Dass, S. C., & Malik, A. S. (2017). Electroencephalogram-based decoding cognitive states using convolutional neural network and likelihood ratio based score fusion. *PLOS ONE*, 12(5), e0178410 (`https://doi.org/10.1371/journal.pone.0178410`).\n- **Author**: Raheel Zafar\n- **License**: `CC-BY-4.0` (see `LICENSE`)\n- **Ethics**: All participants submitted the written consent form before the start of the experiment. The study protocol was approved by the Universiti Teknologi PETRONAS (UTP) ethics committee under UTP Reg. No: 13\u201310 and the EEG data was recorded at UTP (`doi:10.1371/journal.pone.0178410`).\n## Experimental Paradigm (Visual Event-Related Task)\nContinuous scalp EEG was recorded at Universiti Teknologi PETRONAS (UTP) during a visual cognitive-state decoding paradigm (`task-visual`) in which participants viewed visual stimuli (40 object and 40 non-object stimulus trials in the original paradigm described by Zafar et al., 2017) used to decode cognitive states from EEG features.\n## Dataset Summary and Acquisition\n- **Subjects**: 4 (`sub-01`, `sub-02`, `sub-03`, `sub-04`)\n- **Sessions**: None (single-session unnested subject directories)\n- **Recordings**: 4 continuous BrainVision EEG recordings (`1` per subject), totaling `5240.976 s` (`1.4558 h`):\n  - `sub-01_task-visual_eeg`: `1317.508 s`\n  - `sub-02_task-visual_eeg`: `1310.244 s`\n  - `sub-03_task-visual_eeg`: `1308.428 s`\n  - `sub-04_task-visual_eeg`: `1304.796 s`\n- **Channel Count**: `134` channels per recording (`128` scalp channels `EE1`\u2013`EE128Ref` from a 128-channel EGI HydroCel sensor net plus `6` auxiliary/reference channels `PE129`, `ECzRef`, `PHEOG`, `PVEOG`, `POTHER1`, `POTHER2`; all `134` channels are typed `EEG` in `*_channels.tsv` with `EEGChannelCount: 134` and `status: good`).\n- **Sampling Rate**: `250.0 Hz` (`SamplingInterval=4000.0` microseconds in `.vhdr`) across all `4` recordings.\n- **Acquisition Metadata**: `RecordingType: continuous`, `PowerLineFrequency: 50` Hz, `Manufacturer: n/a`, `EEGReference: n/a`, `SoftwareFilters: n/a`, `BinaryFormat: IEEE_FLOAT_32` (BrainVision `MULTIPLEXED`).\n## Event Markers and Companion Files\nEach subject's EEG recording is stored as a matched BrainVision triplet (`.eeg`, `.vhdr`, `.vmrk`) exported via `pybv 0.8.1`:\n- `sub-01/eeg/sub-01_task-visual_eeg.{eeg,vhdr,vmrk}`\n- `sub-02/eeg/sub-02_task-visual_eeg.{eeg,vhdr,vmrk}`\n- `sub-03/eeg/sub-03_task-visual_eeg.{eeg,vhdr,vmrk}`\n- `sub-04/eeg/sub-04_task-visual_eeg.{eeg,vhdr,vmrk}`\nAll four `.vhdr` headers (`DataFile` and `MarkerFile`) and all four `.vmrk` marker files (`DataFile`) reference the matching `sub-0X_task-visual_eeg` companion filenames. Note that the upstream Figshare release contained continuous recordings without embedded stimulus triggers, so all four `.vmrk` files contain standard BrainVision `[Common Infos]` and `[Marker Infos]` header sections with `0` stimulus markers, and no `*_events.tsv` files are present.\n## Directory layout\n- `dataset_description.json`: BIDS dataset metadata, source DOI, references, acknowledgment, and ethics approval (`Version: 1.0.1`).\n- `README.md`: Dataset overview, task and acquisition details, marker documentation, and file layout.\n- `CHANGES`: Tab-delimited revision history (`1.0.0`, `1.0.1`).\n- `LICENSE`: Full `CC-BY-4.0` license text.\n- `participants.tsv`, `participants.json`: Participant table (`sub-01` through `sub-04`) and column definitions.\n- `sub-01/` through `sub-04/`:\n  - `sub-0X_scans.tsv`: Recording inventory for each subject.\n  - `eeg/sub-0X_task-visual_eeg.{eeg,vhdr,vmrk}`: BrainVision continuous EEG data, header, and marker files.\n  - `eeg/sub-0X_task-visual_eeg.json`: BIDS EEG sidecar metadata (`TaskName: visual`, `SamplingFrequency: 250.0`).\n  - `eeg/sub-0X_task-visual_channels.tsv`: Channel table (`134` `EEG` channels).\n- `derivatives/neuralreport/`: Automated NeuralReport quality-control derivative (`dataset_description.json`, `README.md`, `summary.json`, `report.html`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Raheel Zafar"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001782",
+  "associated_paper_doi": null,
+  "tasks": [
+    "visual"
+  ],
+  "sessions": [],
+  "total_files": 4,
+  "size_bytes": 702485057,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 4,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Raheel Zafar",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:03:51.882187+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 00:59:41"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001782",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001782",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original Figshare data release (doi:10.6084/m9.figshare.4751320.v2) and Zafar R, Dass SC, Malik AS (2017) Electroencephalogram-based decoding cognitive states using convolutional neural network and likelihood ratio based score fusion, PLOS ONE 12(5): e0178410 (doi:10.1371/journal.pone.0178410).",
+  "ethics_approvals": [
+    "All participants submitted the written consent form before the start of the experiment. The study protocol was approved by the Universiti Teknologi PETRONAS (UTP) ethics committee under UTP Reg. No: 13\u201310 and the EEG data was recorded at UTP. (Zafar et al., 2017, doi:10.1371/journal.pone.0178410)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.4751320.v2",
+    "https://doi.org/10.1371/journal.pone.0178410"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.4751320.v2",
+      "URL": "https://doi.org/10.6084/m9.figshare.4751320.v2",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "c0c683bf948e799ebfdb7e0bb7ca5c7a92850ea732f1ee604b9703d91073ea7e"
+}

@@ -1,0 +1,3271 @@
+{
+  "dataset": "nm001511",
+  "source": "nemar",
+  "digested_at": "2026-12-22T09:01:58.742548+00:00",
+  "record_count": 26,
+  "records_with_integrity_issues": 0,
+  "records": [
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-MSA01_task-restsitting_ieeg.vhdr",
+      "bidspath": "nm001511/sub-MSA01/ieeg/sub-MSA01_task-restsitting_ieeg.vhdr",
+      "bids_relpath": "sub-MSA01/ieeg/sub-MSA01_task-restsitting_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "MSA01",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "MSA01",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-MSA01/ieeg/sub-MSA01_task-restsitting_ieeg.vhdr",
+        "dep_keys": [
+          "sub-MSA01/ieeg/sub-MSA01_task-restsitting_channels.tsv",
+          "sub-MSA01/ieeg/sub-MSA01_task-restsitting_ieeg.json",
+          "sub-MSA01/ieeg/sub-MSA01_space-Other_electrodes.tsv",
+          "sub-MSA01/ieeg/sub-MSA01_space-Other_coordsystem.json",
+          "sub-MSA01/ieeg/sub-MSA01_task-restsitting_ieeg.eeg",
+          "sub-MSA01/ieeg/sub-MSA01_task-restsitting_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-MSA01/ieeg/sub-MSA01_task-restsitting_ieeg.vhdr": "SHA256E-s955--e5e7f8ad49a0966bd3a4461dc8a463a2aea871c77c227bd21377ce8509bc729d.vhdr",
+          "sub-MSA01/ieeg/sub-MSA01_task-restsitting_ieeg.eeg": "SHA256E-s38989072--50bbb1ef23846222e5ff0594cfa312de1ff7624c6af551205dbef04076e51aca.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "Fz",
+        "Cz",
+        "Pz",
+        "C3",
+        "C4",
+        "Lig",
+        "FrcL",
+        "FrcR",
+        "L01",
+        "L12",
+        "L23",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 31,
+      "ntimes": 314428,
+      "duration_seconds": 153.5293,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "multiple system atrophy",
+        "age": 74.0,
+        "sex": "M",
+        "disease_duration": 2.0,
+        "dbs_lead": "Abbott (St. Jude Medical) Infinity directional, 1.5 mm spacing",
+        "updrs3_off": null,
+        "updrs3_on": null,
+        "it27_30_off": null,
+        "it27_30_on": null,
+        "umsars2": 16.0,
+        "ledd": null,
+        "other_preop_medication": "Ropinirole: 14 mg once/d",
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "LineNoiseSuppression": {
+          "Description": "The released signals show a dip at 50 Hz (median 49-51 Hz / neighbouring-band power ratio 0.32 over the monopolar channels), so a 50 Hz notch/band-stop was applied before release; the filter is not documented."
+        },
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 153.5293,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-MSA01_task-stepsitting_ieeg.vhdr",
+      "bidspath": "nm001511/sub-MSA01/ieeg/sub-MSA01_task-stepsitting_ieeg.vhdr",
+      "bids_relpath": "sub-MSA01/ieeg/sub-MSA01_task-stepsitting_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "MSA01",
+        "session": null,
+        "task": "stepsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "MSA01",
+        "session": null,
+        "task": "stepsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-MSA01/ieeg/sub-MSA01_task-stepsitting_ieeg.vhdr",
+        "dep_keys": [
+          "sub-MSA01/ieeg/sub-MSA01_task-stepsitting_channels.tsv",
+          "sub-MSA01/ieeg/sub-MSA01_task-stepsitting_events.tsv",
+          "sub-MSA01/ieeg/sub-MSA01_task-stepsitting_ieeg.json",
+          "sub-MSA01/ieeg/sub-MSA01_space-Other_electrodes.tsv",
+          "sub-MSA01/ieeg/sub-MSA01_space-Other_coordsystem.json",
+          "sub-MSA01/ieeg/sub-MSA01_task-stepsitting_ieeg.eeg",
+          "sub-MSA01/ieeg/sub-MSA01_task-stepsitting_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-MSA01/ieeg/sub-MSA01_task-stepsitting_ieeg.vhdr": "SHA256E-s955--95f93e95a8375f099f6730d3254e964fe22c2f48c5049b1254b3d706003bd364.vhdr",
+          "sub-MSA01/ieeg/sub-MSA01_task-stepsitting_ieeg.eeg": "SHA256E-s240675196--98bb753fa1279f6e27f6c01f93c239a664ac3dabd4c8752f297dc71489533d21.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "Fz",
+        "Cz",
+        "Pz",
+        "C3",
+        "C4",
+        "Lig",
+        "FrcL",
+        "FrcR",
+        "L01",
+        "L12",
+        "L23",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 31,
+      "ntimes": 1940929,
+      "duration_seconds": 947.7192,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "multiple system atrophy",
+        "age": 74.0,
+        "sex": "M",
+        "disease_duration": 2.0,
+        "dbs_lead": "Abbott (St. Jude Medical) Infinity directional, 1.5 mm spacing",
+        "updrs3_off": null,
+        "updrs3_on": null,
+        "it27_30_off": null,
+        "it27_30_on": null,
+        "umsars2": 16.0,
+        "ledd": null,
+        "other_preop_medication": "Ropinirole: 14 mg once/d",
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "LineNoiseSuppression": {
+          "Description": "The released signals show a dip at 50 Hz (median 49-51 Hz / neighbouring-band power ratio 0.32 over the monopolar channels), so a 50 Hz notch/band-stop was applied before release; the filter is not documented."
+        },
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 153.5293,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-MSA01_task-stepstanding_ieeg.vhdr",
+      "bidspath": "nm001511/sub-MSA01/ieeg/sub-MSA01_task-stepstanding_ieeg.vhdr",
+      "bids_relpath": "sub-MSA01/ieeg/sub-MSA01_task-stepstanding_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "MSA01",
+        "session": null,
+        "task": "stepstanding",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "MSA01",
+        "session": null,
+        "task": "stepstanding",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-MSA01/ieeg/sub-MSA01_task-stepstanding_ieeg.vhdr",
+        "dep_keys": [
+          "sub-MSA01/ieeg/sub-MSA01_task-stepstanding_channels.tsv",
+          "sub-MSA01/ieeg/sub-MSA01_task-stepstanding_events.tsv",
+          "sub-MSA01/ieeg/sub-MSA01_task-stepstanding_ieeg.json",
+          "sub-MSA01/ieeg/sub-MSA01_space-Other_electrodes.tsv",
+          "sub-MSA01/ieeg/sub-MSA01_space-Other_coordsystem.json",
+          "sub-MSA01/ieeg/sub-MSA01_task-stepstanding_ieeg.eeg",
+          "sub-MSA01/ieeg/sub-MSA01_task-stepstanding_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-MSA01/ieeg/sub-MSA01_task-stepstanding_ieeg.vhdr": "SHA256E-s958--cf9f816d1b338562265d6dec39d64285f38e8f5f8bbb575ef432a64ff6b0fb4c.vhdr",
+          "sub-MSA01/ieeg/sub-MSA01_task-stepstanding_ieeg.eeg": "SHA256E-s119515416--08b152d4512413b428fce842a6fcce372d08cd4a771eca70e655abcbb6ac2ec8.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "Fz",
+        "Cz",
+        "Pz",
+        "C3",
+        "C4",
+        "Lig",
+        "FrcL",
+        "FrcR",
+        "L01",
+        "L12",
+        "L23",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 31,
+      "ntimes": 963834,
+      "duration_seconds": 470.6221,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "multiple system atrophy",
+        "age": 74.0,
+        "sex": "M",
+        "disease_duration": 2.0,
+        "dbs_lead": "Abbott (St. Jude Medical) Infinity directional, 1.5 mm spacing",
+        "updrs3_off": null,
+        "updrs3_on": null,
+        "it27_30_off": null,
+        "it27_30_on": null,
+        "umsars2": 16.0,
+        "ledd": null,
+        "other_preop_medication": "Ropinirole: 14 mg once/d",
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "LineNoiseSuppression": {
+          "Description": "The released signals show a dip at 50 Hz (median 49-51 Hz / neighbouring-band power ratio 0.32 over the monopolar channels), so a 50 Hz notch/band-stop was applied before release; the filter is not documented."
+        },
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 153.5293,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-MSA02_task-restsitting_ieeg.vhdr",
+      "bidspath": "nm001511/sub-MSA02/ieeg/sub-MSA02_task-restsitting_ieeg.vhdr",
+      "bids_relpath": "sub-MSA02/ieeg/sub-MSA02_task-restsitting_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "MSA02",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "MSA02",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-MSA02/ieeg/sub-MSA02_task-restsitting_ieeg.vhdr",
+        "dep_keys": [
+          "sub-MSA02/ieeg/sub-MSA02_task-restsitting_channels.tsv",
+          "sub-MSA02/ieeg/sub-MSA02_task-restsitting_ieeg.json",
+          "sub-MSA02/ieeg/sub-MSA02_space-Other_electrodes.tsv",
+          "sub-MSA02/ieeg/sub-MSA02_space-Other_coordsystem.json",
+          "sub-MSA02/ieeg/sub-MSA02_task-restsitting_ieeg.eeg",
+          "sub-MSA02/ieeg/sub-MSA02_task-restsitting_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-MSA02/ieeg/sub-MSA02_task-restsitting_ieeg.vhdr": "SHA256E-s1008--3353c844748e3310694ee011ae91105ecd8dd518f9cfa9ebe2e0c9b1b6fc351f.vhdr",
+          "sub-MSA02/ieeg/sub-MSA02_task-restsitting_ieeg.eeg": "SHA256E-s54340432--c9df5e1c63435fb8f148c64d81d0d9d9100bcef58293d62de0a4f4c85b78eec9.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "Fz",
+        "Cz",
+        "Pz",
+        "Oz",
+        "C3",
+        "C4",
+        "PC3",
+        "PC4",
+        "Lgt",
+        "FrcL",
+        "FrcR",
+        "L01",
+        "L12",
+        "L23",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 34,
+      "ntimes": 399562,
+      "duration_seconds": 195.0986,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "multiple system atrophy",
+        "age": 72.0,
+        "sex": "M",
+        "disease_duration": 2.0,
+        "dbs_lead": "Abbott (St. Jude Medical) Infinity directional, 1.5 mm spacing",
+        "updrs3_off": null,
+        "updrs3_on": null,
+        "it27_30_off": null,
+        "it27_30_on": null,
+        "umsars2": 12.0,
+        "ledd": null,
+        "other_preop_medication": "Co-beneldopa: 50/12.5 mg, two capsules 3 times/d",
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "LineNoiseSuppression": {
+          "Description": "The released signals show a dip at 50 Hz (median 49-51 Hz / neighbouring-band power ratio 0.09 over the monopolar channels), so a 50 Hz notch/band-stop was applied before release; the filter is not documented."
+        },
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 195.0986,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-MSA02_task-stepsitting_ieeg.vhdr",
+      "bidspath": "nm001511/sub-MSA02/ieeg/sub-MSA02_task-stepsitting_ieeg.vhdr",
+      "bids_relpath": "sub-MSA02/ieeg/sub-MSA02_task-stepsitting_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "MSA02",
+        "session": null,
+        "task": "stepsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "MSA02",
+        "session": null,
+        "task": "stepsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-MSA02/ieeg/sub-MSA02_task-stepsitting_ieeg.vhdr",
+        "dep_keys": [
+          "sub-MSA02/ieeg/sub-MSA02_task-stepsitting_channels.tsv",
+          "sub-MSA02/ieeg/sub-MSA02_task-stepsitting_events.tsv",
+          "sub-MSA02/ieeg/sub-MSA02_task-stepsitting_ieeg.json",
+          "sub-MSA02/ieeg/sub-MSA02_space-Other_electrodes.tsv",
+          "sub-MSA02/ieeg/sub-MSA02_space-Other_coordsystem.json",
+          "sub-MSA02/ieeg/sub-MSA02_task-stepsitting_ieeg.eeg",
+          "sub-MSA02/ieeg/sub-MSA02_task-stepsitting_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-MSA02/ieeg/sub-MSA02_task-stepsitting_ieeg.vhdr": "SHA256E-s1008--4ded60f04ffdfe8159f32284cbc8bb4f1d9cf4eca871e18d760964b97729267b.vhdr",
+          "sub-MSA02/ieeg/sub-MSA02_task-stepsitting_ieeg.eeg": "SHA256E-s194389696--6ed84ce2e48d7fd27c8f47152571d469c0b210f66568ef7a122bc4a0cc7fa6d3.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "Fz",
+        "Cz",
+        "Pz",
+        "Oz",
+        "C3",
+        "C4",
+        "PC3",
+        "PC4",
+        "Lgt",
+        "FrcL",
+        "FrcR",
+        "L01",
+        "L12",
+        "L23",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 34,
+      "ntimes": 1429336,
+      "duration_seconds": 697.918,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "multiple system atrophy",
+        "age": 72.0,
+        "sex": "M",
+        "disease_duration": 2.0,
+        "dbs_lead": "Abbott (St. Jude Medical) Infinity directional, 1.5 mm spacing",
+        "updrs3_off": null,
+        "updrs3_on": null,
+        "it27_30_off": null,
+        "it27_30_on": null,
+        "umsars2": 12.0,
+        "ledd": null,
+        "other_preop_medication": "Co-beneldopa: 50/12.5 mg, two capsules 3 times/d",
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "LineNoiseSuppression": {
+          "Description": "The released signals show a dip at 50 Hz (median 49-51 Hz / neighbouring-band power ratio 0.09 over the monopolar channels), so a 50 Hz notch/band-stop was applied before release; the filter is not documented."
+        },
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 195.0986,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-MSA02_task-stepstanding_ieeg.vhdr",
+      "bidspath": "nm001511/sub-MSA02/ieeg/sub-MSA02_task-stepstanding_ieeg.vhdr",
+      "bids_relpath": "sub-MSA02/ieeg/sub-MSA02_task-stepstanding_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "MSA02",
+        "session": null,
+        "task": "stepstanding",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "MSA02",
+        "session": null,
+        "task": "stepstanding",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-MSA02/ieeg/sub-MSA02_task-stepstanding_ieeg.vhdr",
+        "dep_keys": [
+          "sub-MSA02/ieeg/sub-MSA02_task-stepstanding_channels.tsv",
+          "sub-MSA02/ieeg/sub-MSA02_task-stepstanding_events.tsv",
+          "sub-MSA02/ieeg/sub-MSA02_task-stepstanding_ieeg.json",
+          "sub-MSA02/ieeg/sub-MSA02_space-Other_electrodes.tsv",
+          "sub-MSA02/ieeg/sub-MSA02_space-Other_coordsystem.json",
+          "sub-MSA02/ieeg/sub-MSA02_task-stepstanding_ieeg.eeg",
+          "sub-MSA02/ieeg/sub-MSA02_task-stepstanding_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-MSA02/ieeg/sub-MSA02_task-stepstanding_ieeg.vhdr": "SHA256E-s1011--83b0ea354f8d669a953ce3156ba7194677d1065243113ced401228bcb88d92d6.vhdr",
+          "sub-MSA02/ieeg/sub-MSA02_task-stepstanding_ieeg.eeg": "SHA256E-s82385944--023a558ee4299d176005e2fd83d4dee59a42cd77600ebdffcc6eb0c2369a42c9.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "Fz",
+        "Cz",
+        "Pz",
+        "Oz",
+        "C3",
+        "C4",
+        "PC3",
+        "PC4",
+        "Lgt",
+        "FrcL",
+        "FrcR",
+        "L01",
+        "L12",
+        "L23",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 34,
+      "ntimes": 605779,
+      "duration_seconds": 295.7905,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "multiple system atrophy",
+        "age": 72.0,
+        "sex": "M",
+        "disease_duration": 2.0,
+        "dbs_lead": "Abbott (St. Jude Medical) Infinity directional, 1.5 mm spacing",
+        "updrs3_off": null,
+        "updrs3_on": null,
+        "it27_30_off": null,
+        "it27_30_on": null,
+        "umsars2": 12.0,
+        "ledd": null,
+        "other_preop_medication": "Co-beneldopa: 50/12.5 mg, two capsules 3 times/d",
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "LineNoiseSuppression": {
+          "Description": "The released signals show a dip at 50 Hz (median 49-51 Hz / neighbouring-band power ratio 0.09 over the monopolar channels), so a 50 Hz notch/band-stop was applied before release; the filter is not documented."
+        },
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 195.0986,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-MSA03_task-restsitting_ieeg.vhdr",
+      "bidspath": "nm001511/sub-MSA03/ieeg/sub-MSA03_task-restsitting_ieeg.vhdr",
+      "bids_relpath": "sub-MSA03/ieeg/sub-MSA03_task-restsitting_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "MSA03",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "MSA03",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-MSA03/ieeg/sub-MSA03_task-restsitting_ieeg.vhdr",
+        "dep_keys": [
+          "sub-MSA03/ieeg/sub-MSA03_task-restsitting_channels.tsv",
+          "sub-MSA03/ieeg/sub-MSA03_task-restsitting_ieeg.json",
+          "sub-MSA03/ieeg/sub-MSA03_space-Other_electrodes.tsv",
+          "sub-MSA03/ieeg/sub-MSA03_space-Other_coordsystem.json",
+          "sub-MSA03/ieeg/sub-MSA03_task-restsitting_ieeg.eeg",
+          "sub-MSA03/ieeg/sub-MSA03_task-restsitting_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-MSA03/ieeg/sub-MSA03_task-restsitting_ieeg.vhdr": "SHA256E-s1011--b49243c3e533439579ff50f3ced545f5702c9ce4ceeb72c3b86d74422fcfaa3e.vhdr",
+          "sub-MSA03/ieeg/sub-MSA03_task-restsitting_ieeg.eeg": "SHA256E-s38315008--7bfb7a5a93d1708907b049c6c9476cf93eaf8b4ac87e01f93b0a6c48c8132dca.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "Cz",
+        "Fz",
+        "C3",
+        "C4",
+        "Pz",
+        "Oz",
+        "LLeg",
+        "RLeg",
+        "FrcL",
+        "FrcR",
+        "Ligh",
+        "L01",
+        "L12",
+        "L23",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 34,
+      "ntimes": 281728,
+      "duration_seconds": 137.5625,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "multiple system atrophy",
+        "age": 71.0,
+        "sex": "M",
+        "disease_duration": 2.0,
+        "dbs_lead": "Abbott (St. Jude Medical) Infinity directional, 1.5 mm spacing",
+        "updrs3_off": null,
+        "updrs3_on": null,
+        "it27_30_off": null,
+        "it27_30_on": null,
+        "umsars2": 17.0,
+        "ledd": null,
+        "other_preop_medication": "Co-careldopa: 25 mg/100 mg tablets; dose, one tablet 3 times/d",
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv); no other filtering is documented (50 Hz line noise present, ratio 30.28)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 137.5625,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-MSA03_task-stepsitting_ieeg.vhdr",
+      "bidspath": "nm001511/sub-MSA03/ieeg/sub-MSA03_task-stepsitting_ieeg.vhdr",
+      "bids_relpath": "sub-MSA03/ieeg/sub-MSA03_task-stepsitting_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "MSA03",
+        "session": null,
+        "task": "stepsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "MSA03",
+        "session": null,
+        "task": "stepsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-MSA03/ieeg/sub-MSA03_task-stepsitting_ieeg.vhdr",
+        "dep_keys": [
+          "sub-MSA03/ieeg/sub-MSA03_task-stepsitting_channels.tsv",
+          "sub-MSA03/ieeg/sub-MSA03_task-stepsitting_events.tsv",
+          "sub-MSA03/ieeg/sub-MSA03_task-stepsitting_ieeg.json",
+          "sub-MSA03/ieeg/sub-MSA03_space-Other_electrodes.tsv",
+          "sub-MSA03/ieeg/sub-MSA03_space-Other_coordsystem.json",
+          "sub-MSA03/ieeg/sub-MSA03_task-stepsitting_ieeg.eeg",
+          "sub-MSA03/ieeg/sub-MSA03_task-stepsitting_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-MSA03/ieeg/sub-MSA03_task-stepsitting_ieeg.vhdr": "SHA256E-s1032--0bb3f5b540a8a50618f645ed6f5ae34f400b7991db387e3536defae45c82c928.vhdr",
+          "sub-MSA03/ieeg/sub-MSA03_task-stepsitting_ieeg.eeg": "SHA256E-s163143120--08fcbb7abb0c41f0b61c7c553a3b7856ac084ac96606fb56e2469c5a1cee7c5f.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "Cz",
+        "Fz",
+        "C3",
+        "C4",
+        "Pz",
+        "Oz",
+        "LLeg",
+        "RLeg",
+        "FrcL",
+        "FrcR",
+        "Ligh",
+        "Ligh_2",
+        "L01",
+        "L12",
+        "L23",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 35,
+      "ntimes": 1165308,
+      "duration_seconds": 568.998,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "multiple system atrophy",
+        "age": 71.0,
+        "sex": "M",
+        "disease_duration": 2.0,
+        "dbs_lead": "Abbott (St. Jude Medical) Infinity directional, 1.5 mm spacing",
+        "updrs3_off": null,
+        "updrs3_on": null,
+        "it27_30_off": null,
+        "it27_30_on": null,
+        "umsars2": 17.0,
+        "ledd": null,
+        "other_preop_medication": "Co-careldopa: 25 mg/100 mg tablets; dose, one tablet 3 times/d",
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv); no other filtering is documented (50 Hz line noise present, ratio 30.28)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 137.5625,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-MSA04_task-restsitting_ieeg.vhdr",
+      "bidspath": "nm001511/sub-MSA04/ieeg/sub-MSA04_task-restsitting_ieeg.vhdr",
+      "bids_relpath": "sub-MSA04/ieeg/sub-MSA04_task-restsitting_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "MSA04",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "MSA04",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-MSA04/ieeg/sub-MSA04_task-restsitting_ieeg.vhdr",
+        "dep_keys": [
+          "sub-MSA04/ieeg/sub-MSA04_task-restsitting_channels.tsv",
+          "sub-MSA04/ieeg/sub-MSA04_task-restsitting_ieeg.json",
+          "sub-MSA04/ieeg/sub-MSA04_space-Other_electrodes.tsv",
+          "sub-MSA04/ieeg/sub-MSA04_space-Other_coordsystem.json",
+          "sub-MSA04/ieeg/sub-MSA04_task-restsitting_ieeg.eeg",
+          "sub-MSA04/ieeg/sub-MSA04_task-restsitting_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-MSA04/ieeg/sub-MSA04_task-restsitting_ieeg.vhdr": "SHA256E-s856--684e091dfef710d633e7c22f1d9116f50acdad1230696ef7e8d096917f8442b2.vhdr",
+          "sub-MSA04/ieeg/sub-MSA04_task-restsitting_ieeg.eeg": "SHA256E-s40349200--85db1800c5c1ab6119b41d80576ac3f92032c78167a20281548f056c882f47d7.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "Fz",
+        "Cz",
+        "Pz",
+        "Oz",
+        "C3",
+        "C4",
+        "Ligh",
+        "AccX",
+        "FrcL",
+        "FrcR",
+        "L01",
+        "L12",
+        "L23",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 25,
+      "ntimes": 403492,
+      "duration_seconds": 197.0176,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "multiple system atrophy",
+        "age": 54.0,
+        "sex": "M",
+        "disease_duration": 1.5,
+        "dbs_lead": "Abbott (St. Jude Medical) Infinity directional, 1.5 mm spacing",
+        "updrs3_off": null,
+        "updrs3_on": null,
+        "it27_30_off": null,
+        "it27_30_on": null,
+        "umsars2": 27.0,
+        "ledd": null,
+        "other_preop_medication": "Co-beneldopa: 25 mg/100 mg tablets; dose, two capsules 4 times/d; Rasagiline: 1 mg once/d; Amantadine: 100 mg twice/d",
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv); no other filtering is documented (50 Hz line noise present, ratio 5.74)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 197.0176,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-MSA04_task-stepsitting_ieeg.vhdr",
+      "bidspath": "nm001511/sub-MSA04/ieeg/sub-MSA04_task-stepsitting_ieeg.vhdr",
+      "bids_relpath": "sub-MSA04/ieeg/sub-MSA04_task-stepsitting_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "MSA04",
+        "session": null,
+        "task": "stepsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "MSA04",
+        "session": null,
+        "task": "stepsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-MSA04/ieeg/sub-MSA04_task-stepsitting_ieeg.vhdr",
+        "dep_keys": [
+          "sub-MSA04/ieeg/sub-MSA04_task-stepsitting_channels.tsv",
+          "sub-MSA04/ieeg/sub-MSA04_task-stepsitting_events.tsv",
+          "sub-MSA04/ieeg/sub-MSA04_task-stepsitting_ieeg.json",
+          "sub-MSA04/ieeg/sub-MSA04_space-Other_electrodes.tsv",
+          "sub-MSA04/ieeg/sub-MSA04_space-Other_coordsystem.json",
+          "sub-MSA04/ieeg/sub-MSA04_task-stepsitting_ieeg.eeg",
+          "sub-MSA04/ieeg/sub-MSA04_task-stepsitting_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-MSA04/ieeg/sub-MSA04_task-stepsitting_ieeg.vhdr": "SHA256E-s856--87df1182a7d48bcc2a7c5b1ef13cc054628f7313999546cee4f6d463e9ecaccf.vhdr",
+          "sub-MSA04/ieeg/sub-MSA04_task-stepsitting_ieeg.eeg": "SHA256E-s106158400--bf75d51005e463eaeb2336669ea43ff0476ac6c662810fd2252769c14bb0fdad.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "Fz",
+        "Cz",
+        "Pz",
+        "Oz",
+        "C3",
+        "C4",
+        "Ligh",
+        "AccX",
+        "FrcL",
+        "FrcR",
+        "L01",
+        "L12",
+        "L23",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 25,
+      "ntimes": 1061584,
+      "duration_seconds": 518.3516,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "multiple system atrophy",
+        "age": 54.0,
+        "sex": "M",
+        "disease_duration": 1.5,
+        "dbs_lead": "Abbott (St. Jude Medical) Infinity directional, 1.5 mm spacing",
+        "updrs3_off": null,
+        "updrs3_on": null,
+        "it27_30_off": null,
+        "it27_30_on": null,
+        "umsars2": 27.0,
+        "ledd": null,
+        "other_preop_medication": "Co-beneldopa: 25 mg/100 mg tablets; dose, two capsules 4 times/d; Rasagiline: 1 mg once/d; Amantadine: 100 mg twice/d",
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv); no other filtering is documented (50 Hz line noise present, ratio 5.74)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 197.0176,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-PD01_task-restsitting_ieeg.vhdr",
+      "bidspath": "nm001511/sub-PD01/ieeg/sub-PD01_task-restsitting_ieeg.vhdr",
+      "bids_relpath": "sub-PD01/ieeg/sub-PD01_task-restsitting_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "PD01",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "PD01",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-PD01/ieeg/sub-PD01_task-restsitting_ieeg.vhdr",
+        "dep_keys": [
+          "sub-PD01/ieeg/sub-PD01_task-restsitting_channels.tsv",
+          "sub-PD01/ieeg/sub-PD01_task-restsitting_ieeg.json",
+          "sub-PD01/ieeg/sub-PD01_space-Other_electrodes.tsv",
+          "sub-PD01/ieeg/sub-PD01_space-Other_coordsystem.json",
+          "sub-PD01/ieeg/sub-PD01_task-restsitting_ieeg.eeg",
+          "sub-PD01/ieeg/sub-PD01_task-restsitting_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-PD01/ieeg/sub-PD01_task-restsitting_ieeg.vhdr": "SHA256E-s716--28a0a2fba4216dfbc913dcc1174c47b2196082b28fed83da58049490e7d7907e.vhdr",
+          "sub-PD01/ieeg/sub-PD01_task-restsitting_ieeg.eeg": "SHA256E-s29037224--8ac29d1b2a720d8ecd0056d8c27d7420f03f572dea223f427a4d140d9f4402b6.eeg"
+        }
+      },
+      "ch_names": [
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "Fz",
+        "Cz",
+        "C3",
+        "C4",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz",
+        "C3C4",
+        "Acrx",
+        "Acry",
+        "Acrz",
+        "Snc_"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 17,
+      "ntimes": 427018,
+      "duration_seconds": 208.5049,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "Parkinson's disease",
+        "age": 71.0,
+        "sex": "M",
+        "disease_duration": 20.0,
+        "dbs_lead": "Medtronic 3387 (1.5 mm spacing)",
+        "updrs3_off": 37.0,
+        "updrs3_on": 19.0,
+        "it27_30_off": 10.0,
+        "it27_30_on": 5.0,
+        "umsars2": null,
+        "ledd": 1450.0,
+        "other_preop_medication": null,
+        "surgery_site": "London",
+        "lead_sides_in_data": "R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "LineNoiseSuppression": {
+          "Description": "The released signals show a dip at 50 Hz (median 49-51 Hz / neighbouring-band power ratio 0.05 over the monopolar channels), so a 50 Hz notch/band-stop was applied before release; the filter is not documented."
+        },
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 208.5049,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-PD01_task-reststanding_ieeg.vhdr",
+      "bidspath": "nm001511/sub-PD01/ieeg/sub-PD01_task-reststanding_ieeg.vhdr",
+      "bids_relpath": "sub-PD01/ieeg/sub-PD01_task-reststanding_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "PD01",
+        "session": null,
+        "task": "reststanding",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "PD01",
+        "session": null,
+        "task": "reststanding",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-PD01/ieeg/sub-PD01_task-reststanding_ieeg.vhdr",
+        "dep_keys": [
+          "sub-PD01/ieeg/sub-PD01_task-reststanding_channels.tsv",
+          "sub-PD01/ieeg/sub-PD01_task-reststanding_ieeg.json",
+          "sub-PD01/ieeg/sub-PD01_space-Other_electrodes.tsv",
+          "sub-PD01/ieeg/sub-PD01_space-Other_coordsystem.json",
+          "sub-PD01/ieeg/sub-PD01_task-reststanding_ieeg.eeg",
+          "sub-PD01/ieeg/sub-PD01_task-reststanding_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-PD01/ieeg/sub-PD01_task-reststanding_ieeg.vhdr": "SHA256E-s719--623d1d2923dc865dd90085a9e93bbbd570f10621ce3352d64756f2ce9a110b8e.vhdr",
+          "sub-PD01/ieeg/sub-PD01_task-reststanding_ieeg.eeg": "SHA256E-s16650208--9d19f144b771500b0cea9db1461e2fe5651e0091c489605d08903ecff3f01bfe.eeg"
+        }
+      },
+      "ch_names": [
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "Fz",
+        "Cz",
+        "C3",
+        "C4",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz",
+        "C3C4",
+        "Acrx",
+        "Acry",
+        "Acrz",
+        "Snc_"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 17,
+      "ntimes": 244856,
+      "duration_seconds": 119.5586,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "Parkinson's disease",
+        "age": 71.0,
+        "sex": "M",
+        "disease_duration": 20.0,
+        "dbs_lead": "Medtronic 3387 (1.5 mm spacing)",
+        "updrs3_off": 37.0,
+        "updrs3_on": 19.0,
+        "it27_30_off": 10.0,
+        "it27_30_on": 5.0,
+        "umsars2": null,
+        "ledd": 1450.0,
+        "other_preop_medication": null,
+        "surgery_site": "London",
+        "lead_sides_in_data": "R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "LineNoiseSuppression": {
+          "Description": "The released signals show a dip at 50 Hz (median 49-51 Hz / neighbouring-band power ratio 0.05 over the monopolar channels), so a 50 Hz notch/band-stop was applied before release; the filter is not documented."
+        },
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 208.5049,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-PD01_task-walk_ieeg.vhdr",
+      "bidspath": "nm001511/sub-PD01/ieeg/sub-PD01_task-walk_ieeg.vhdr",
+      "bids_relpath": "sub-PD01/ieeg/sub-PD01_task-walk_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "PD01",
+        "session": null,
+        "task": "walk",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "PD01",
+        "session": null,
+        "task": "walk",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-PD01/ieeg/sub-PD01_task-walk_ieeg.vhdr",
+        "dep_keys": [
+          "sub-PD01/ieeg/sub-PD01_task-walk_channels.tsv",
+          "sub-PD01/ieeg/sub-PD01_task-walk_events.tsv",
+          "sub-PD01/ieeg/sub-PD01_task-walk_ieeg.json",
+          "sub-PD01/ieeg/sub-PD01_space-Other_electrodes.tsv",
+          "sub-PD01/ieeg/sub-PD01_space-Other_coordsystem.json",
+          "sub-PD01/ieeg/sub-PD01_task-walk_ieeg.eeg",
+          "sub-PD01/ieeg/sub-PD01_task-walk_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-PD01/ieeg/sub-PD01_task-walk_ieeg.vhdr": "SHA256E-s672--63b03931baf4a2199c072a3d0de034b8ba3af87f245cd7704158f5075249c476.vhdr",
+          "sub-PD01/ieeg/sub-PD01_task-walk_ieeg.eeg": "SHA256E-s10866624--574da054c1c2e9c96b7e943bde33d64acad68068202a23f4bbfc4b7061b5c03e.eeg"
+        }
+      },
+      "ch_names": [
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "Fz",
+        "Cz",
+        "C3",
+        "C4",
+        "AcX",
+        "AcY",
+        "AcZ",
+        "Snc",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 16,
+      "ntimes": 169791,
+      "duration_seconds": 82.9058,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "Parkinson's disease",
+        "age": 71.0,
+        "sex": "M",
+        "disease_duration": 20.0,
+        "dbs_lead": "Medtronic 3387 (1.5 mm spacing)",
+        "updrs3_off": 37.0,
+        "updrs3_on": 19.0,
+        "it27_30_off": 10.0,
+        "it27_30_on": 5.0,
+        "umsars2": null,
+        "ledd": 1450.0,
+        "other_preop_medication": null,
+        "surgery_site": "London",
+        "lead_sides_in_data": "R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "LineNoiseSuppression": {
+          "Description": "The released signals show a dip at 50 Hz (median 49-51 Hz / neighbouring-band power ratio 0.05 over the monopolar channels), so a 50 Hz notch/band-stop was applied before release; the filter is not documented."
+        },
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 208.5049,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-PD02_task-restsitting_ieeg.vhdr",
+      "bidspath": "nm001511/sub-PD02/ieeg/sub-PD02_task-restsitting_ieeg.vhdr",
+      "bids_relpath": "sub-PD02/ieeg/sub-PD02_task-restsitting_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "PD02",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "PD02",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-PD02/ieeg/sub-PD02_task-restsitting_ieeg.vhdr",
+        "dep_keys": [
+          "sub-PD02/ieeg/sub-PD02_task-restsitting_channels.tsv",
+          "sub-PD02/ieeg/sub-PD02_task-restsitting_ieeg.json",
+          "sub-PD02/ieeg/sub-PD02_space-Other_electrodes.tsv",
+          "sub-PD02/ieeg/sub-PD02_space-Other_coordsystem.json",
+          "sub-PD02/ieeg/sub-PD02_task-restsitting_ieeg.eeg",
+          "sub-PD02/ieeg/sub-PD02_task-restsitting_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-PD02/ieeg/sub-PD02_task-restsitting_ieeg.vhdr": "SHA256E-s887--e2a46c555dc5620ad1984bdf47f71106be5130a12031d8d3547240d0b9a8a504.vhdr",
+          "sub-PD02/ieeg/sub-PD02_task-restsitting_ieeg.eeg": "SHA256E-s28191348--484566671b94b3ead4a5aff032d8137ddc8e8bc189a3903594d848b15d8b24ed.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "C3",
+        "C4",
+        "Fz",
+        "Cz",
+        "Ar",
+        "TA1",
+        "TA2",
+        "GAST",
+        "TRG",
+        "Ac1",
+        "Ac2",
+        "Ac3",
+        "L01",
+        "L12",
+        "L23",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 27,
+      "ntimes": 261031,
+      "duration_seconds": 127.4565,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "Parkinson's disease",
+        "age": 55.0,
+        "sex": "M",
+        "disease_duration": 25.0,
+        "dbs_lead": "Medtronic 3389 (0.5 mm spacing)",
+        "updrs3_off": 33.0,
+        "updrs3_on": 22.0,
+        "it27_30_off": 6.0,
+        "it27_30_on": 5.0,
+        "umsars2": null,
+        "ledd": 300.0,
+        "other_preop_medication": null,
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv); no other filtering is documented (50 Hz line noise present, ratio 5.19)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 127.4565,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-PD02_task-reststanding_ieeg.vhdr",
+      "bidspath": "nm001511/sub-PD02/ieeg/sub-PD02_task-reststanding_ieeg.vhdr",
+      "bids_relpath": "sub-PD02/ieeg/sub-PD02_task-reststanding_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "PD02",
+        "session": null,
+        "task": "reststanding",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "PD02",
+        "session": null,
+        "task": "reststanding",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-PD02/ieeg/sub-PD02_task-reststanding_ieeg.vhdr",
+        "dep_keys": [
+          "sub-PD02/ieeg/sub-PD02_task-reststanding_channels.tsv",
+          "sub-PD02/ieeg/sub-PD02_task-reststanding_ieeg.json",
+          "sub-PD02/ieeg/sub-PD02_space-Other_electrodes.tsv",
+          "sub-PD02/ieeg/sub-PD02_space-Other_coordsystem.json",
+          "sub-PD02/ieeg/sub-PD02_task-reststanding_ieeg.eeg",
+          "sub-PD02/ieeg/sub-PD02_task-reststanding_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-PD02/ieeg/sub-PD02_task-reststanding_ieeg.vhdr": "SHA256E-s890--ea208614c44cdda0d7a93f5a5cbd1b8549e91c08d0d3ebede2ab169d5248dd69.vhdr",
+          "sub-PD02/ieeg/sub-PD02_task-reststanding_ieeg.eeg": "SHA256E-s14908104--c43f5de1d615d2453aef3a2cbad4fe152d45c983d8f4340ac3571482797193c2.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "C3",
+        "C4",
+        "Fz",
+        "Cz",
+        "Ar",
+        "TA1",
+        "TA2",
+        "GAST",
+        "TRG",
+        "Ac1",
+        "Ac2",
+        "Ac3",
+        "L01",
+        "L12",
+        "L23",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 27,
+      "ntimes": 138038,
+      "duration_seconds": 67.4014,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "Parkinson's disease",
+        "age": 55.0,
+        "sex": "M",
+        "disease_duration": 25.0,
+        "dbs_lead": "Medtronic 3389 (0.5 mm spacing)",
+        "updrs3_off": 33.0,
+        "updrs3_on": 22.0,
+        "it27_30_off": 6.0,
+        "it27_30_on": 5.0,
+        "umsars2": null,
+        "ledd": 300.0,
+        "other_preop_medication": null,
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv); no other filtering is documented (50 Hz line noise present, ratio 5.19)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 127.4565,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-PD02_task-walk_ieeg.vhdr",
+      "bidspath": "nm001511/sub-PD02/ieeg/sub-PD02_task-walk_ieeg.vhdr",
+      "bids_relpath": "sub-PD02/ieeg/sub-PD02_task-walk_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "PD02",
+        "session": null,
+        "task": "walk",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "PD02",
+        "session": null,
+        "task": "walk",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-PD02/ieeg/sub-PD02_task-walk_ieeg.vhdr",
+        "dep_keys": [
+          "sub-PD02/ieeg/sub-PD02_task-walk_channels.tsv",
+          "sub-PD02/ieeg/sub-PD02_task-walk_events.tsv",
+          "sub-PD02/ieeg/sub-PD02_task-walk_ieeg.json",
+          "sub-PD02/ieeg/sub-PD02_space-Other_electrodes.tsv",
+          "sub-PD02/ieeg/sub-PD02_space-Other_coordsystem.json",
+          "sub-PD02/ieeg/sub-PD02_task-walk_ieeg.eeg",
+          "sub-PD02/ieeg/sub-PD02_task-walk_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-PD02/ieeg/sub-PD02_task-walk_ieeg.vhdr": "SHA256E-s866--1a99fbdd5eb3fd7f3b98c338e103096c6d066f66649c8d13bf3c8647d8eb869a.vhdr",
+          "sub-PD02/ieeg/sub-PD02_task-walk_ieeg.eeg": "SHA256E-s110904552--44c2f0c83406aef3d20394ae4c9e8bfe140cb83b4fa050b6e6fd31b63f319801.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "C3",
+        "C4",
+        "Fz",
+        "Cz",
+        "Ar",
+        "TA1",
+        "TA2",
+        "GAST",
+        "TRG",
+        "Ac1",
+        "Ac2",
+        "Ac3",
+        "L01",
+        "L12",
+        "L23",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 27,
+      "ntimes": 1026894,
+      "duration_seconds": 501.4131,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "Parkinson's disease",
+        "age": 55.0,
+        "sex": "M",
+        "disease_duration": 25.0,
+        "dbs_lead": "Medtronic 3389 (0.5 mm spacing)",
+        "updrs3_off": 33.0,
+        "updrs3_on": 22.0,
+        "it27_30_off": 6.0,
+        "it27_30_on": 5.0,
+        "umsars2": null,
+        "ledd": 300.0,
+        "other_preop_medication": null,
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv); no other filtering is documented (50 Hz line noise present, ratio 5.19)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 127.4565,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-PD03_task-restsitting_ieeg.vhdr",
+      "bidspath": "nm001511/sub-PD03/ieeg/sub-PD03_task-restsitting_ieeg.vhdr",
+      "bids_relpath": "sub-PD03/ieeg/sub-PD03_task-restsitting_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "PD03",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "PD03",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-PD03/ieeg/sub-PD03_task-restsitting_ieeg.vhdr",
+        "dep_keys": [
+          "sub-PD03/ieeg/sub-PD03_task-restsitting_channels.tsv",
+          "sub-PD03/ieeg/sub-PD03_task-restsitting_ieeg.json",
+          "sub-PD03/ieeg/sub-PD03_space-Other_electrodes.tsv",
+          "sub-PD03/ieeg/sub-PD03_space-Other_coordsystem.json",
+          "sub-PD03/ieeg/sub-PD03_task-restsitting_ieeg.eeg",
+          "sub-PD03/ieeg/sub-PD03_task-restsitting_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-PD03/ieeg/sub-PD03_task-restsitting_ieeg.vhdr": "SHA256E-s785--ef25163aa7040916fbd2390df3cb7dbbe98e226d9d26ea74530e97738c0ab69a.vhdr",
+          "sub-PD03/ieeg/sub-PD03_task-restsitting_ieeg.eeg": "SHA256E-s24936744--56ae8779f6356d6b4e91cc2d24a2616059347e885c441b98874e18e77dc95f34.eeg"
+        }
+      },
+      "ch_names": [
+        "Lz1",
+        "Lz2",
+        "Lz3",
+        "Lz4",
+        "Lp1",
+        "Lp2",
+        "Lp3",
+        "Lp4",
+        "F3",
+        "Fz",
+        "F4",
+        "C3",
+        "Cz",
+        "C4",
+        "Rp3",
+        "AA",
+        "Rhnd",
+        "L01",
+        "L12",
+        "L23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 21,
+      "ntimes": 296866,
+      "duration_seconds": 144.9541,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "Parkinson's disease",
+        "age": 68.0,
+        "sex": "M",
+        "disease_duration": 9.0,
+        "dbs_lead": "Medtronic 3389 (0.5 mm spacing)",
+        "updrs3_off": 40.0,
+        "updrs3_on": 26.0,
+        "it27_30_off": 11.0,
+        "it27_30_on": 8.0,
+        "umsars2": null,
+        "ledd": 1650.0,
+        "other_preop_medication": null,
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv); no other filtering is documented (50 Hz line noise present, ratio 3.88)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 144.9541,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-PD03_task-walk_ieeg.vhdr",
+      "bidspath": "nm001511/sub-PD03/ieeg/sub-PD03_task-walk_ieeg.vhdr",
+      "bids_relpath": "sub-PD03/ieeg/sub-PD03_task-walk_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "PD03",
+        "session": null,
+        "task": "walk",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "PD03",
+        "session": null,
+        "task": "walk",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-PD03/ieeg/sub-PD03_task-walk_ieeg.vhdr",
+        "dep_keys": [
+          "sub-PD03/ieeg/sub-PD03_task-walk_channels.tsv",
+          "sub-PD03/ieeg/sub-PD03_task-walk_events.tsv",
+          "sub-PD03/ieeg/sub-PD03_task-walk_ieeg.json",
+          "sub-PD03/ieeg/sub-PD03_space-Other_electrodes.tsv",
+          "sub-PD03/ieeg/sub-PD03_space-Other_coordsystem.json",
+          "sub-PD03/ieeg/sub-PD03_task-walk_ieeg.eeg",
+          "sub-PD03/ieeg/sub-PD03_task-walk_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-PD03/ieeg/sub-PD03_task-walk_ieeg.vhdr": "SHA256E-s868--ca6d77e4c408804b46dd276fb7025376398bf4fa5e93306fca3d47b1073f64d6.vhdr",
+          "sub-PD03/ieeg/sub-PD03_task-walk_ieeg.eeg": "SHA256E-s86073104--c7f8bf80ce0d807aa41ad1feb36d52e56d7f1ae4f3d070885ad3a23a51d8a6fc.eeg"
+        }
+      },
+      "ch_names": [
+        "Lz1",
+        "Lz2",
+        "Lz3",
+        "Lz4",
+        "Lp1",
+        "Lp2",
+        "Lp3",
+        "Lp4",
+        "F3",
+        "Fz",
+        "F4",
+        "C3",
+        "Cz",
+        "C4",
+        "Rp3",
+        "AA",
+        "Rhnd",
+        "Rleg",
+        "Lleg",
+        "Lp1-Lp2",
+        "Lp2-Lp3",
+        "Lp3-Lp4",
+        "L01",
+        "L12",
+        "L23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 26,
+      "ntimes": 827626,
+      "duration_seconds": 404.1143,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "Parkinson's disease",
+        "age": 68.0,
+        "sex": "M",
+        "disease_duration": 9.0,
+        "dbs_lead": "Medtronic 3389 (0.5 mm spacing)",
+        "updrs3_off": 40.0,
+        "updrs3_on": 26.0,
+        "it27_30_off": 11.0,
+        "it27_30_on": 8.0,
+        "umsars2": null,
+        "ledd": 1650.0,
+        "other_preop_medication": null,
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv); no other filtering is documented (50 Hz line noise present, ratio 3.88)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 144.9541,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-PD04_task-restsitting_ieeg.vhdr",
+      "bidspath": "nm001511/sub-PD04/ieeg/sub-PD04_task-restsitting_ieeg.vhdr",
+      "bids_relpath": "sub-PD04/ieeg/sub-PD04_task-restsitting_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "PD04",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "PD04",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-PD04/ieeg/sub-PD04_task-restsitting_ieeg.vhdr",
+        "dep_keys": [
+          "sub-PD04/ieeg/sub-PD04_task-restsitting_channels.tsv",
+          "sub-PD04/ieeg/sub-PD04_task-restsitting_ieeg.json",
+          "sub-PD04/ieeg/sub-PD04_space-Other_electrodes.tsv",
+          "sub-PD04/ieeg/sub-PD04_space-Other_coordsystem.json",
+          "sub-PD04/ieeg/sub-PD04_task-restsitting_ieeg.eeg",
+          "sub-PD04/ieeg/sub-PD04_task-restsitting_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-PD04/ieeg/sub-PD04_task-restsitting_ieeg.vhdr": "SHA256E-s945--00d7d533308e3fe81592a13043bbde28704e52afcd9b15f133905fab5f1a3bab.vhdr",
+          "sub-PD04/ieeg/sub-PD04_task-restsitting_ieeg.eeg": "SHA256E-s27983640--d30bb0056f800698d38d80a9ed74aec316cc23a2a253b24a309c9ab3e2ee0e89.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "C3",
+        "C4",
+        "Fz",
+        "Cz",
+        "Ar",
+        "TA1",
+        "TA2",
+        "GAST",
+        "TRG_",
+        "Ac1",
+        "Ac2",
+        "Ac3",
+        "L01",
+        "L12",
+        "L23",
+        "R01",
+        "R12",
+        "R23",
+        "C3C4",
+        "CzFz",
+        "C3Fz",
+        "C4Fz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 30,
+      "ntimes": 233197,
+      "duration_seconds": 113.8657,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "Parkinson's disease",
+        "age": 55.0,
+        "sex": "M",
+        "disease_duration": 14.0,
+        "dbs_lead": "Medtronic 3389 (0.5 mm spacing)",
+        "updrs3_off": 35.0,
+        "updrs3_on": 24.0,
+        "it27_30_off": 7.0,
+        "it27_30_on": 6.0,
+        "umsars2": null,
+        "ledd": 1600.0,
+        "other_preop_medication": null,
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "LineNoiseSuppression": {
+          "Description": "The released signals show a dip at 50 Hz (median 49-51 Hz / neighbouring-band power ratio 0.05 over the monopolar channels), so a 50 Hz notch/band-stop was applied before release; the filter is not documented."
+        },
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 113.8657,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-PD04_task-reststanding_ieeg.vhdr",
+      "bidspath": "nm001511/sub-PD04/ieeg/sub-PD04_task-reststanding_ieeg.vhdr",
+      "bids_relpath": "sub-PD04/ieeg/sub-PD04_task-reststanding_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "PD04",
+        "session": null,
+        "task": "reststanding",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "PD04",
+        "session": null,
+        "task": "reststanding",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-PD04/ieeg/sub-PD04_task-reststanding_ieeg.vhdr",
+        "dep_keys": [
+          "sub-PD04/ieeg/sub-PD04_task-reststanding_channels.tsv",
+          "sub-PD04/ieeg/sub-PD04_task-reststanding_ieeg.json",
+          "sub-PD04/ieeg/sub-PD04_space-Other_electrodes.tsv",
+          "sub-PD04/ieeg/sub-PD04_space-Other_coordsystem.json",
+          "sub-PD04/ieeg/sub-PD04_task-reststanding_ieeg.eeg",
+          "sub-PD04/ieeg/sub-PD04_task-reststanding_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-PD04/ieeg/sub-PD04_task-reststanding_ieeg.vhdr": "SHA256E-s948--0b4cacf65348d532a4a590aec80c49c18946e0dbd4405bc6d2f0f79fcc90a898.vhdr",
+          "sub-PD04/ieeg/sub-PD04_task-reststanding_ieeg.eeg": "SHA256E-s15370800--65019294f64a397f4716592b66eec786751b1f2fa0417ab7d4c2019f710a9a05.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "C3",
+        "C4",
+        "Fz",
+        "Cz",
+        "Ar",
+        "TA1",
+        "TA2",
+        "GAST",
+        "TRG_",
+        "Ac1",
+        "Ac2",
+        "Ac3",
+        "L01",
+        "L12",
+        "L23",
+        "R01",
+        "R12",
+        "R23",
+        "C3C4",
+        "CzFz",
+        "C3Fz",
+        "C4Fz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 30,
+      "ntimes": 128090,
+      "duration_seconds": 62.5439,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "Parkinson's disease",
+        "age": 55.0,
+        "sex": "M",
+        "disease_duration": 14.0,
+        "dbs_lead": "Medtronic 3389 (0.5 mm spacing)",
+        "updrs3_off": 35.0,
+        "updrs3_on": 24.0,
+        "it27_30_off": 7.0,
+        "it27_30_on": 6.0,
+        "umsars2": null,
+        "ledd": 1600.0,
+        "other_preop_medication": null,
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "LineNoiseSuppression": {
+          "Description": "The released signals show a dip at 50 Hz (median 49-51 Hz / neighbouring-band power ratio 0.05 over the monopolar channels), so a 50 Hz notch/band-stop was applied before release; the filter is not documented."
+        },
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 113.8657,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-PD05_task-restsitting_ieeg.vhdr",
+      "bidspath": "nm001511/sub-PD05/ieeg/sub-PD05_task-restsitting_ieeg.vhdr",
+      "bids_relpath": "sub-PD05/ieeg/sub-PD05_task-restsitting_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "PD05",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "PD05",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-PD05/ieeg/sub-PD05_task-restsitting_ieeg.vhdr",
+        "dep_keys": [
+          "sub-PD05/ieeg/sub-PD05_task-restsitting_channels.tsv",
+          "sub-PD05/ieeg/sub-PD05_task-restsitting_ieeg.json",
+          "sub-PD05/ieeg/sub-PD05_space-Other_electrodes.tsv",
+          "sub-PD05/ieeg/sub-PD05_space-Other_coordsystem.json",
+          "sub-PD05/ieeg/sub-PD05_task-restsitting_ieeg.eeg",
+          "sub-PD05/ieeg/sub-PD05_task-restsitting_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-PD05/ieeg/sub-PD05_task-restsitting_ieeg.vhdr": "SHA256E-s764--343dcc35421049e9b42256aace7fba1e8dbf858142aa3df920d00f873061756d.vhdr",
+          "sub-PD05/ieeg/sub-PD05_task-restsitting_ieeg.eeg": "SHA256E-s32937840--f760ae611f013645e67bebabb5f7ac2cf0d31e9d3f063241a8f06e54e29792c3.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "Ac1",
+        "Ac2",
+        "Ac3",
+        "L01",
+        "L12",
+        "L23",
+        "L02",
+        "R01",
+        "R12",
+        "R23",
+        "R02",
+        "acc"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 20,
+      "ntimes": 411723,
+      "duration_seconds": 201.0366,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "Parkinson's disease",
+        "age": 70.0,
+        "sex": "M",
+        "disease_duration": 20.0,
+        "dbs_lead": "Medtronic 3389 (0.5 mm spacing)",
+        "updrs3_off": 35.0,
+        "updrs3_on": 22.0,
+        "it27_30_off": 6.0,
+        "it27_30_on": 5.0,
+        "umsars2": null,
+        "ledd": 900.0,
+        "other_preop_medication": null,
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv); no other filtering is documented (50 Hz line noise present, ratio 1.29)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 201.0366,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-PD05_task-reststanding_ieeg.vhdr",
+      "bidspath": "nm001511/sub-PD05/ieeg/sub-PD05_task-reststanding_ieeg.vhdr",
+      "bids_relpath": "sub-PD05/ieeg/sub-PD05_task-reststanding_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "PD05",
+        "session": null,
+        "task": "reststanding",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "PD05",
+        "session": null,
+        "task": "reststanding",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-PD05/ieeg/sub-PD05_task-reststanding_ieeg.vhdr",
+        "dep_keys": [
+          "sub-PD05/ieeg/sub-PD05_task-reststanding_channels.tsv",
+          "sub-PD05/ieeg/sub-PD05_task-reststanding_ieeg.json",
+          "sub-PD05/ieeg/sub-PD05_space-Other_electrodes.tsv",
+          "sub-PD05/ieeg/sub-PD05_space-Other_coordsystem.json",
+          "sub-PD05/ieeg/sub-PD05_task-reststanding_ieeg.eeg",
+          "sub-PD05/ieeg/sub-PD05_task-reststanding_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-PD05/ieeg/sub-PD05_task-reststanding_ieeg.vhdr": "SHA256E-s713--0cf096e4a6b93ed16bde7e86105614de38965c21fbb5f891edeeef0988dae687.vhdr",
+          "sub-PD05/ieeg/sub-PD05_task-reststanding_ieeg.eeg": "SHA256E-s27096164--e45cf5694e7630a88fe21547446edfc72d3d4dcd52cd1aaff01a43fbd4c70ea0.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "L01",
+        "L12",
+        "L23",
+        "L02",
+        "R01",
+        "R12",
+        "R23",
+        "R02",
+        "acc"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 17,
+      "ntimes": 398473,
+      "duration_seconds": 194.5669,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "Parkinson's disease",
+        "age": 70.0,
+        "sex": "M",
+        "disease_duration": 20.0,
+        "dbs_lead": "Medtronic 3389 (0.5 mm spacing)",
+        "updrs3_off": 35.0,
+        "updrs3_on": 22.0,
+        "it27_30_off": 6.0,
+        "it27_30_on": 5.0,
+        "umsars2": null,
+        "ledd": 900.0,
+        "other_preop_medication": null,
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv); no other filtering is documented (50 Hz line noise present, ratio 1.29)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 201.0366,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-PD06_task-restsitting_ieeg.vhdr",
+      "bidspath": "nm001511/sub-PD06/ieeg/sub-PD06_task-restsitting_ieeg.vhdr",
+      "bids_relpath": "sub-PD06/ieeg/sub-PD06_task-restsitting_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "PD06",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "PD06",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-PD06/ieeg/sub-PD06_task-restsitting_ieeg.vhdr",
+        "dep_keys": [
+          "sub-PD06/ieeg/sub-PD06_task-restsitting_channels.tsv",
+          "sub-PD06/ieeg/sub-PD06_task-restsitting_ieeg.json",
+          "sub-PD06/ieeg/sub-PD06_space-Other_electrodes.tsv",
+          "sub-PD06/ieeg/sub-PD06_space-Other_coordsystem.json",
+          "sub-PD06/ieeg/sub-PD06_task-restsitting_ieeg.eeg",
+          "sub-PD06/ieeg/sub-PD06_task-restsitting_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-PD06/ieeg/sub-PD06_task-restsitting_ieeg.vhdr": "SHA256E-s770--7d8d515e93a97dae162ba0c25ff392bc9bd03ef4722ac8d0be164c6f1242891a.vhdr",
+          "sub-PD06/ieeg/sub-PD06_task-restsitting_ieeg.eeg": "SHA256E-s26684000--a3254e5d39c414076b3853629078c185c10d31167eb4ac4d05aee524edeaf54d.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "C3",
+        "C4",
+        "Fz",
+        "Cz",
+        "Ac1",
+        "Ac2",
+        "Ac3",
+        "l0l1",
+        "l1l2",
+        "l2l3",
+        "C3C4",
+        "FzCz",
+        "L01",
+        "L12",
+        "L23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 20,
+      "ntimes": 333550,
+      "duration_seconds": 162.8662,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "Parkinson's disease",
+        "age": 76.0,
+        "sex": "M",
+        "disease_duration": 16.0,
+        "dbs_lead": "Medtronic 3389 (0.5 mm spacing)",
+        "updrs3_off": 34.0,
+        "updrs3_on": 25.0,
+        "it27_30_off": 9.0,
+        "it27_30_on": 9.0,
+        "umsars2": null,
+        "ledd": 600.0,
+        "other_preop_medication": null,
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "LineNoiseSuppression": {
+          "Description": "The released signals show a dip at 50 Hz (median 49-51 Hz / neighbouring-band power ratio 0.11 over the monopolar channels), so a 50 Hz notch/band-stop was applied before release; the filter is not documented."
+        },
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 162.8662,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-PD06_task-reststanding_ieeg.vhdr",
+      "bidspath": "nm001511/sub-PD06/ieeg/sub-PD06_task-reststanding_ieeg.vhdr",
+      "bids_relpath": "sub-PD06/ieeg/sub-PD06_task-reststanding_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "PD06",
+        "session": null,
+        "task": "reststanding",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "PD06",
+        "session": null,
+        "task": "reststanding",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-PD06/ieeg/sub-PD06_task-reststanding_ieeg.vhdr",
+        "dep_keys": [
+          "sub-PD06/ieeg/sub-PD06_task-reststanding_channels.tsv",
+          "sub-PD06/ieeg/sub-PD06_task-reststanding_ieeg.json",
+          "sub-PD06/ieeg/sub-PD06_space-Other_electrodes.tsv",
+          "sub-PD06/ieeg/sub-PD06_space-Other_coordsystem.json",
+          "sub-PD06/ieeg/sub-PD06_task-reststanding_ieeg.eeg",
+          "sub-PD06/ieeg/sub-PD06_task-reststanding_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-PD06/ieeg/sub-PD06_task-reststanding_ieeg.vhdr": "SHA256E-s739--aa56989a51ebe34dd16040b0595dc9ad81fac4779545a5a52395873c72e351ff.vhdr",
+          "sub-PD06/ieeg/sub-PD06_task-reststanding_ieeg.eeg": "SHA256E-s10027080--d37cfdf807ca99d0b8b28c18ce71911f64f555d17a2c61778e6072c4fa82d957.eeg"
+        }
+      },
+      "ch_names": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "C3",
+        "C4",
+        "Fz",
+        "Cz",
+        "Ac1",
+        "Ac2",
+        "Ac3",
+        "L01",
+        "L12",
+        "L23",
+        "C3C4",
+        "CzFz",
+        "ACC",
+        "ACC_DCrem"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 18,
+      "ntimes": 139265,
+      "duration_seconds": 68.0005,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "Parkinson's disease",
+        "age": 76.0,
+        "sex": "M",
+        "disease_duration": 16.0,
+        "dbs_lead": "Medtronic 3389 (0.5 mm spacing)",
+        "updrs3_off": 34.0,
+        "updrs3_on": 25.0,
+        "it27_30_off": 9.0,
+        "it27_30_on": 9.0,
+        "umsars2": null,
+        "ledd": 600.0,
+        "other_preop_medication": null,
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "LineNoiseSuppression": {
+          "Description": "The released signals show a dip at 50 Hz (median 49-51 Hz / neighbouring-band power ratio 0.11 over the monopolar channels), so a 50 Hz notch/band-stop was applied before release; the filter is not documented."
+        },
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 162.8662,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-PD07_task-restsitting_ieeg.vhdr",
+      "bidspath": "nm001511/sub-PD07/ieeg/sub-PD07_task-restsitting_ieeg.vhdr",
+      "bids_relpath": "sub-PD07/ieeg/sub-PD07_task-restsitting_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "PD07",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "PD07",
+        "session": null,
+        "task": "restsitting",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-PD07/ieeg/sub-PD07_task-restsitting_ieeg.vhdr",
+        "dep_keys": [
+          "sub-PD07/ieeg/sub-PD07_task-restsitting_channels.tsv",
+          "sub-PD07/ieeg/sub-PD07_task-restsitting_ieeg.json",
+          "sub-PD07/ieeg/sub-PD07_space-Other_electrodes.tsv",
+          "sub-PD07/ieeg/sub-PD07_space-Other_coordsystem.json",
+          "sub-PD07/ieeg/sub-PD07_task-restsitting_ieeg.eeg",
+          "sub-PD07/ieeg/sub-PD07_task-restsitting_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-PD07/ieeg/sub-PD07_task-restsitting_ieeg.vhdr": "SHA256E-s761--3e70bd7fd1b9c0e82293613274a36cabd9f5ab594fd0d14754233aef58ac056c.vhdr",
+          "sub-PD07/ieeg/sub-PD07_task-restsitting_ieeg.eeg": "SHA256E-s39072800--a00cd0cb2d096a67716dd5d085b2f9a9500ba7518b86b21ea3154f75d4643112.eeg"
+        }
+      },
+      "ch_names": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "Fz",
+        "Cz",
+        "A1",
+        "A2",
+        "Mi1",
+        "L01",
+        "L12",
+        "L23",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 20,
+      "ntimes": 488410,
+      "duration_seconds": 238.4814,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "Parkinson's disease",
+        "age": 54.0,
+        "sex": "M",
+        "disease_duration": 20.0,
+        "dbs_lead": "Medtronic 3389 (0.5 mm spacing)",
+        "updrs3_off": 53.0,
+        "updrs3_on": 19.0,
+        "it27_30_off": 6.0,
+        "it27_30_on": 5.0,
+        "umsars2": null,
+        "ledd": 800.0,
+        "other_preop_medication": null,
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv); no other filtering is documented (50 Hz line noise present, ratio 4.22)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 238.4814,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001511",
+      "data_name": "nm001511_sub-PD07_task-reststanding_ieeg.vhdr",
+      "bidspath": "nm001511/sub-PD07/ieeg/sub-PD07_task-reststanding_ieeg.vhdr",
+      "bids_relpath": "sub-PD07/ieeg/sub-PD07_task-reststanding_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "PD07",
+        "session": null,
+        "task": "reststanding",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "PD07",
+        "session": null,
+        "task": "reststanding",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001511",
+        "raw_key": "sub-PD07/ieeg/sub-PD07_task-reststanding_ieeg.vhdr",
+        "dep_keys": [
+          "sub-PD07/ieeg/sub-PD07_task-reststanding_channels.tsv",
+          "sub-PD07/ieeg/sub-PD07_task-reststanding_ieeg.json",
+          "sub-PD07/ieeg/sub-PD07_space-Other_electrodes.tsv",
+          "sub-PD07/ieeg/sub-PD07_space-Other_coordsystem.json",
+          "sub-PD07/ieeg/sub-PD07_task-reststanding_ieeg.eeg",
+          "sub-PD07/ieeg/sub-PD07_task-reststanding_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-PD07/ieeg/sub-PD07_task-reststanding_ieeg.vhdr": "SHA256E-s746--69f26ef102f9df3adb4a39b7405f295a51462fcbe906685ade6ddc02b8a2ef63.vhdr",
+          "sub-PD07/ieeg/sub-PD07_task-reststanding_ieeg.eeg": "SHA256E-s9338956--57c3aa04aab709b4db651ce73a144dcb4cee2060aa5fea42dd8403b75a63522b.eeg"
+        }
+      },
+      "ch_names": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "Fz",
+        "Cz",
+        "A1",
+        "A2",
+        "R01",
+        "R12",
+        "R23",
+        "CzFz",
+        "L01",
+        "L12",
+        "L23"
+      ],
+      "sampling_frequency": 2048.0,
+      "nchans": 19,
+      "ntimes": 122881,
+      "duration_seconds": 60.0005,
+      "digested_at": "2026-12-22T09:01:58.742548+00:00",
+      "participant_tsv": {
+        "diagnosis": "Parkinson's disease",
+        "age": 54.0,
+        "sex": "M",
+        "disease_duration": 20.0,
+        "dbs_lead": "Medtronic 3389 (0.5 mm spacing)",
+        "updrs3_off": 53.0,
+        "updrs3_on": 19.0,
+        "it27_30_off": 6.0,
+        "it27_30_on": 5.0,
+        "umsars2": null,
+        "ledd": 800.0,
+        "other_preop_medication": null,
+        "surgery_site": "Oxford",
+        "lead_sides_in_data": "L+R"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 50,
+      "ieeg_reference": "monopolar LFP and EEG recorded against the amplifier common reference ('common reference rejection', He et al. 2021); bipolar channels computed by the authors",
+      "software_filters": {
+        "Rereferencing": {
+          "Description": "bipolar channels computed by the authors (see channels.tsv); no other filtering is documented (50 Hz line noise present, ratio 4.22)"
+        }
+      },
+      "hardware_filters": {
+        "AnalogLowPass": {
+          "CutoffHz": 4800,
+          "Description": "first-order low-pass, -3 dB at 4.8 kHz (TMSi Porti; He et al. 2021)"
+        },
+        "DigitalSinc3": {
+          "CutoffHz": 553,
+          "Description": "digital sinc3 filter in the amplifier (He et al. 2021)"
+        }
+      },
+      "manufacturer": "TMS International",
+      "manufacturers_model_name": "Porti",
+      "recording_type": "continuous",
+      "recording_duration": 238.4814,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    }
+  ]
+}

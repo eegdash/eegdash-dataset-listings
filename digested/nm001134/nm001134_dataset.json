@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001134",
+  "name": "Concurrent bedside-camera and forehead-EEG recordings of REM sleep",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001134-blue)](https://doi.org/10.82901/nemar.nm001134)\n# Concurrent bedside-camera and forehead-EEG recordings of REM sleep\n## What this dataset is\nTwo nights of natural home sleep in one participant, recorded at the same time by a bedside infrared camera (lucidcode INSPEC) and a two-channel forehead EEG (CGX Patch, 500 Hz, with an accelerometer). This BIDS (raw) EEG deposit contains the EEG recordings only.\n## Counts at a glance\n- 2 BIDS subject folders: `sub-night1` and `sub-night2`. These are the two nights of the same self-experiment participant, labelled as separate subjects in this deposit.\n- 2 sessions: `ses-1` (under `sub-night1`) and `ses-2` (under `sub-night2`).\n- 2 EEG recordings, both EDF (`.edf`), both task `cgx`, one per session.\n- 7 channels per recording: `AFz`, `Fp2`, `ImpAFz`, `ImpFp2`, `ACCX`, `ACCY`, `ACCZ`.\n- Sampling rate: 500 Hz (500.0 in both sidecars).\n- Duration: 26793.998 s (night 1) and 25785.998 s (night 2), about 14.6 h in total, from the sidecars.\nThe EEG channels are `AFz` and `Fp2`, each recorded against a reference at Fp1. `ImpAFz` and `ImpFp2` hold electrode impedance values in kOhm. `ACCX`, `ACCY` and `ACCZ` are the accelerometer. No EOG, EMG or ECG was recorded, and `TriggerChannelCount` is 0 in both sidecars.\n## Events and markers\nThere are no `*_events.tsv` tables and no trigger channel in this deposit (`TriggerChannelCount` is 0). The camera's eye-movement counter is logged in the camera log files (`.LSD`), and the automatic sleep-staging output (30-second epochs, three scorers) is in separate files. Both are in the upstream record, not in this deposit: the logs are in its `data/` folder and the staging files in its `hypnograms/` folder. The upstream record states that the camera's cue triggers are not logged and were reconstructed from the counter in its analysis.\n## Participants\n`participants.tsv` lists `sub-night1` and `sub-night2`. `participants.json` describes the column. No demographic data was added.\n## Source\nUpstream record: Concurrent bedside-camera and forehead-EEG recordings of REM sleep, https://zenodo.org/records/23573704 (DOI 10.5281/zenodo.23573704, Zenodo version 1, CC-BY-4.0), retrieved 2026-12-05.\nAssociated preprint: Zenodo record 23912374 (\"Contactless real-time detection of REM eye movements with a bedside infrared camera, recorded in parallel with forehead EEG: a feasibility study\"), linked in dataset_description.json ReferencesAndLinks.\nCitation: Coder, Michael Paul. \"Concurrent bedside-camera and forehead-EEG recordings of REM sleep\". https://zenodo.org/records/23573704\n## What was converted\n- The two EDF recordings of the upstream record, one BIDS recording per EDF file. The upstream EDF headers carry no real date or time. In this repository the `.edf` files are git-annex pointers; the recording bytes are fetched through git-annex, and their sizes match the upstream files.\n- BIDS sidecars for each recording (`*_eeg.json`, `*_channels.tsv`), scans files per session, `participants.tsv` and `participants.json`.\n## What was left out\nThe upstream record also holds, in aggregate: two camera log files, 130 camera snapshots, six sleep-staging files, analysis text output and one analysis patch file, four figures, a manifest, and a README. None of these are in this deposit; consult the upstream record for them.\nA derived NeuralReport quality-control output, generated from the two recordings, is included in `derivatives/neuralreport/`. It is not part of the upstream record.\n## Licence and ethics\n- Licence: CC-BY-4.0, as declared in `dataset_description.json`. The `LICENSE` file carries the official NEMAR CC-BY-4.0 text.\n- Ethics: recorded in `dataset_description.json` as \"A self-experiment with no other participants, so no ethics review was sought.\"\n## File layout\n```\n.bidsignore                                   BIDS ignore rules (code/, sourcedata/, derivatives/, .nemar/, .github/)\n.gitattributes                                keeps derivatives/neuralreport/ files in git, not git-annex\n.gitignore                                    ignores .nemar/\n.github/workflows/bids-validation.yml         GitHub Actions workflow\n.github/workflows/pr-merge.yml                GitHub Actions workflow\n.github/workflows/version-check.yml           GitHub Actions workflow: dispatches the version check\n.nemar/metadata.json                          NEMAR catalogue metadata\nCHANGES                                       version history\nLICENSE                                       CC-BY-4.0 licence text\nREADME                                        this file\ndataset_description.json                      BIDS dataset description\nparticipants.json                             participants.tsv column description\nparticipants.tsv                              subject list (sub-night1, sub-night2)\nsub-night1/ses-1/sub-night1_ses-1_scans.tsv   scans list, session 1\nsub-night1/ses-1/eeg/sub-night1_ses-1_task-cgx_eeg.edf         EEG recording, night 1 (EDF)\nsub-night1/ses-1/eeg/sub-night1_ses-1_task-cgx_eeg.json        EEG sidecar, night 1\nsub-night1/ses-1/eeg/sub-night1_ses-1_task-cgx_channels.tsv    channel description, night 1\nsub-night2/ses-2/sub-night2_ses-2_scans.tsv   scans list, session 2\nsub-night2/ses-2/eeg/sub-night2_ses-2_task-cgx_eeg.edf         EEG recording, night 2 (EDF)\nsub-night2/ses-2/eeg/sub-night2_ses-2_task-cgx_eeg.json        EEG sidecar, night 2\nsub-night2/ses-2/eeg/sub-night2_ses-2_task-cgx_channels.tsv    channel description, night 2\nderivatives/neuralreport/README.md                    NeuralReport QC report summary\nderivatives/neuralreport/dataset_description.json     derivative dataset description\nderivatives/neuralreport/report.html                  NeuralReport QC report\nderivatives/neuralreport/summary.json                 NeuralReport QC summary values\n```",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Coder, Michael Paul"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001134",
+  "associated_paper_doi": null,
+  "tasks": [
+    "cgx"
+  ],
+  "sessions": [
+    "1",
+    "2"
+  ],
+  "total_files": 2,
+  "size_bytes": 368219429,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 2,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Coder, Michael Paul",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T08:59:52.828122+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 02:02:55"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001134",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001134",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "A self-experiment with no other participants, so no ethics review was sought."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.23912374",
+    "https://zenodo.org/records/23573704"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.23573704",
+      "URL": "https://zenodo.org/records/23573704",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "7a0b96ce8742b223a3a537cfdb89e93d9dd0a90361153661dcfa7f411880b391"
+}

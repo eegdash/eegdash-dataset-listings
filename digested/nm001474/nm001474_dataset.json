@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nm001474",
+  "name": "Intra-prefrontal cortex development in the first half year after birth",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001474-blue)](https://doi.org/10.82901/nemar.nm001474)\n# Intra-prefrontal cortex development in the first half year after birth\nBIDS-NIRS (SNIRF) derivative release of the public Mendeley Data infant fNIRS dataset (DOI: https://doi.org/10.17632/ts9bgxht4z.1, version 1), associated with preprint https://doi.org/10.64898/2026.03.25.26349326.\n## Dataset Type (`derivative`)\n`DatasetType` is set to `derivative` because the upstream Mendeley Data MATLAB files store author-preprocessed oxygenated hemoglobin (`nirsdata.oxyData`, HbO) and deoxygenated hemoglobin (`nirsdata.dxyData`, HbR) concentration changes rather than raw optical light intensities. Per the upstream NIRS-KIT `preprocessSet` metadata, signals were cropped, detrended, motion-corrected, and band-pass filtered (`0.01-0.08 Hz`) prior to release; this conversion preserves the released values verbatim without additional filtering or resampling.\n## Source & Attribution\n- **Repository**: Mendeley Data (`10.17632/ts9bgxht4z.1`, version 1, 2025)\n- **URL**: https://data.mendeley.com/datasets/ts9bgxht4z/1\n- **Creator**: \u674e, \u5eb7\u6167\n- **Associated Preprint**: https://doi.org/10.64898/2026.03.25.26349326\n- **License**: CC-BY-4.0 (see `LICENSE` and `dataset_description.json`)\n- **Ethics**: Ethics Committee of the Xi'an People's Hospital (Xi'an Fourth Hospital), approval number `KJLL-Z-K-2024047` (recorded in `EthicsApprovals`).\n## Dataset Summary (Verified from BIDS Files)\n- **Participants**: 48 (`sub-02`..`sub-50`, matching the 48 converted MATLAB files in the Mendeley Data archive; internal subject codes of `SUB41`\u2013`SUB50` are 3\u201312 and labels follow the source filenames because the release does not state whether they represent new infants or repeat visits)\n- **Sessions**: None (single-session layout)\n- **Recordings**: 48 SNIRF files (`.snirf`, total duration 3.223 h), all labeled `task-unknown`\n- **Modality / Device**: fNIRS, Hitachi `HITACHI4000/7000 HB`, 3x5 prefrontal probe (8 sources, 7 detectors, 22 source-detector pairs, 3 cm spacing; wavelengths 695 nm and 830 nm per sibling lab recordings)\n- **Sampling Rate**: 10.0 Hz across all 48 recordings\n- **Channels per Recording**: 44 NIRS channels (`NIRSChannelCount = 44`: 22 `NIRSCWHBO` + 22 `NIRSCWHBR`) plus 22 total-hemoglobin (`hbt`, `S*_D* hbt`) auxiliary channels typed `MISC` = **66 total rows per recording in `*_channels.tsv`** (3,168 channel entries across all 48 runs: 1,056 `NIRSCWHBO`, 1,056 `NIRSCWHBR`, 1,056 `MISC`)\n- **Events**: 304 events across runs (`*_events.tsv`); 15 recordings (~300 s each) contain no event markers (resting-type runs), while the remaining runs contain numeric onset codes 1\u20137 from NIRS-KIT `vector_onset` whose condition labels are not documented in the upstream release.\n- **Optode Positions**: Not stored inside the source MATLAB structs; `optodes.tsv` lists optodes with `n/a` coordinates and SNIRF probe positions are stored as `NaN`.\n- **Omitted Source Files**: Three `.txt` MATLAB analysis snippets (Fourier transform, NMF, Shannon entropy) and the raw `.mat` source containers are not redistributed here; the exact upstream Mendeley Data DOI is cited in `SourceDatasets`.\n## Cross-Dataset Overlap Note\nFourteen recordings (`sub-03`, `sub-07`, `sub-08`, `sub-11`, `sub-12`, `sub-13`, `sub-16`, `sub-17`, `sub-18`, `sub-25`, `sub-28`, `sub-29`, `sub-30`, `sub-39`) contain values identical to the 0.01\u20130.08 Hz band-pass files in sibling Mendeley Data release `c3sdcp2m5b` from the same depositor; users should not pool both releases as independent infants.\n## File Organization\n- `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, `LICENSE`, `README.md`\n- `sub-*/nirs/`: 48 subject directories, each containing one BIDS-NIRS recording (`sub-*_task-unknown_nirs.snirf`) and associated JSON/TSV sidecars (`_nirs.json`, `_channels.tsv`, `_optodes.tsv`, `_coordsystem.json`, and `_events.tsv` where events are present)\n- `derivatives/neuralreport/`: NeuralReport QC outputs shipped with this release",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "\u674e, \u5eb7\u6167"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001474",
+  "associated_paper_doi": null,
+  "tasks": [
+    "unknown"
+  ],
+  "sessions": [],
+  "total_files": 48,
+  "size_bytes": 70420486,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 48,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "\u674e, \u5eb7\u6167",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:00:52.432223+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 14:21:30"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001474",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-unknown_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001474",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite \u674e, \u5eb7\u6167. \"Intra-prefrontal cortex development in the first half year after birth\". https://data.mendeley.com/datasets/ts9bgxht4z, and this NEMAR deposit.",
+  "ethics_approvals": [
+    "Ethics Committee of the Xi\u2019an People\u2019s Hospital (Xi\u2019an Fourth Hospital) (approval number KJLL-Z-K-2024047)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17632/ts9bgxht4z.1",
+    "https://data.mendeley.com/datasets/ts9bgxht4z/1",
+    "https://doi.org/10.64898/2026.03.25.26349326"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. The repository record does not describe how these values were produced from the measured intensities. This copy's README records, from the release's own files or the associated paper: \"the Hb signals in every source file are already preprocessed by NIRS-KIT (preprocessSet: segment crop, detrend, motion correction, band-pass filter 0.01-0.08 Hz); this copy keeps them as published, so they are not raw data.\" Source format as read by the converter: NIRS-KIT-style MATLAB structs."
+    },
+    {
+      "Name": "BIDS-NIRS SNIRF converter",
+      "Description": "Conversion of the public Mendeley Data fNIRS release to BIDS-NIRS (SNIRF)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://data.mendeley.com/datasets/ts9bgxht4z/1",
+      "DOI": "10.17632/ts9bgxht4z.1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "3f60c4479f165d17489b8147e6d81dffec560465c6d9f5bfa6ab400e8e15bfef"
+}

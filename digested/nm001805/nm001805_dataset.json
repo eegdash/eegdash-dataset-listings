@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm001805",
+  "name": "DeGennaro_SleepTalking (Scarpelli et al., 2023)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001805-blue)](https://doi.org/10.82901/nemar.nm001805)\n# DeGennaro_SleepTalking (Scarpelli et al., 2023)\nThis repository contains a BIDS-formatted EEG dataset of sleep talking recordings. It contains 12 participants (`sub-01` through `sub-12`) and 22 BrainVision EEG sleep recordings totaling 127.215 hours (127.22 h).\n## Cohort and recordings\nThe recordings are organized as `task-task`. Ten repeat participants have two nights, represented by `run-01` and `run-02`; `sub-05` and `sub-06` each have one night, represented by `run-01`. All recordings are retained in BrainVision format.\nThere is one documented duration discrepancy: `sub-01` `run-01` has a file duration of `1973.00 s`, whereas `25220 s` is listed for that recording in the upstream `Records.csv` on Figshare. The total reported above is based on the recordings present in this repository.\n## Recording specifications\nAll 22 recordings have 32 channels sampled at 250 Hz (250.0 Hz): 28 EEG channels, 2 EOG channels (`EOG1`, `EOG2`), and 2 EMG channels (`EMG1`, `EMG2`). EEG was recorded with an averaged mastoid reference (`A1`, `A2`). Per the upstream `ExperimentalDescription.txt` on Figshare, channel label `01` corresponds to `O1`.\n## De-identification\nParticipant initials were replaced with pseudonymous BIDS IDs (`sub-01` through `sub-12`). Recording dates in each `sub-*_scans.tsv` file were set to `n/a`; zero dates were also used in the corresponding `.vhdr` and `.vmrk` files.\n## Ethics and license\nThe study was approved by the Institutional Review Board of the Department of Psychology of the Sapienza University of Rome (protocol number `0001288`), was conducted in accordance with the Declaration of Helsinki, and used informed consent. This redistribution is licensed under `CC-BY-4.0`; see [`LICENSE`](LICENSE).\n## Provenance and citation\nThe source dataset is the Figshare record [10.6084/m9.figshare.16950856.v1](https://doi.org/10.6084/m9.figshare.16950856.v1). The upstream `Records.csv` and `ExperimentalDescription.txt` used for provenance and recording interpretation are available on that Figshare record and are not duplicated in this repository.\nPlease cite the source dataset and the DREAM database paper: [10.1038/s41467-025-61945-1](https://doi.org/10.1038/s41467-025-61945-1).\n## Directory layout\n```text\n.\n\u251c\u2500\u2500 .bidsignore\n\u251c\u2500\u2500 .gitattributes\n\u251c\u2500\u2500 .gitignore\n\u251c\u2500\u2500 .nemar/\n\u2502   \u2514\u2500\u2500 metadata.json\n\u251c\u2500\u2500 .github/\n\u2502   \u2514\u2500\u2500 workflows/...\n\u251c\u2500\u2500 README.md\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 derivatives/\n\u2502   \u2514\u2500\u2500 neuralreport/\n\u2502       \u251c\u2500\u2500 README.md\n\u2502       \u251c\u2500\u2500 dataset_description.json\n\u2502       \u251c\u2500\u2500 report.html\n\u2502       \u2514\u2500\u2500 summary.json\n\u251c\u2500\u2500 sub-01/ ... sub-12/\n\u2502   \u251c\u2500\u2500 sub-*_scans.tsv\n\u2502   \u2514\u2500\u2500 eeg/\n\u2502       \u251c\u2500\u2500 *_eeg.eeg\n\u2502       \u251c\u2500\u2500 *_eeg.vhdr\n\u2502       \u251c\u2500\u2500 *_eeg.vmrk\n\u2502       \u251c\u2500\u2500 *_eeg.json\n\u2502       \u2514\u2500\u2500 *_channels.tsv\n```\nEach participant directory contains the applicable `sub-*_scans.tsv` and one or two BrainVision recordings under `eeg/`, using the corresponding `task-task` and `run-01`/`run-02` BIDS names.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Scarpelli, Serena",
+    "De Gennaro, Luigi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001805",
+  "associated_paper_doi": null,
+  "tasks": [
+    "task"
+  ],
+  "sessions": [],
+  "total_files": 22,
+  "size_bytes": 14655411188,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 12,
+    "ages": [
+      29,
+      19,
+      22,
+      30,
+      24,
+      26,
+      21,
+      25,
+      27,
+      28,
+      27,
+      21
+    ],
+    "age_min": 19,
+    "age_max": 30,
+    "age_mean": 24.916666666666668,
+    "species": null,
+    "sex_distribution": {
+      "m": 6,
+      "f": 6
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "De Gennaro, Luigi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:04:08.954036+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 17:34:17"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001805",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001805",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the DREAM Sleep Talking dataset (Scarpelli & De Gennaro, https://doi.org/10.6084/m9.figshare.16950856.v1) and the DREAM database paper (https://doi.org/10.1038/s41467-025-61945-1).",
+  "ethics_approvals": [
+    "The participants signed informed consent before participation in the study. The study was conducted in accordance with the Declaration of Helsinki and approved by the Institutional Review Board of the Department of Psychology of the Sapienza University of Rome (protocol number: 0001288)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.16950856.v1",
+    "https://doi.org/10.1038/s41467-025-61945-1"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.6084/m9.figshare.16950856.v1",
+      "DOI": "10.6084/m9.figshare.16950856.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "925bfe6d26bc46162a32a5fd00f2e73228695ce463f8bd49e1a5fd63f55b87c6"
+}

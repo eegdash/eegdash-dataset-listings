@@ -1,0 +1,104 @@
+{
+  "dataset": "nm001561",
+  "source": "nemar",
+  "digested_at": "2026-12-22T09:03:10.926158+00:00",
+  "record_count": 1,
+  "records_with_integrity_issues": 0,
+  "records": [
+    {
+      "dataset": "nm001561",
+      "data_name": "nm001561_sub-01_task-FREEFORM_eeg.vhdr",
+      "bidspath": "nm001561/sub-01/eeg/sub-01_task-FREEFORM_eeg.vhdr",
+      "bids_relpath": "sub-01/eeg/sub-01_task-FREEFORM_eeg.vhdr",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "01",
+        "session": null,
+        "task": "FREEFORM",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "01",
+        "session": null,
+        "task": "FREEFORM",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001561",
+        "raw_key": "sub-01/eeg/sub-01_task-FREEFORM_eeg.vhdr",
+        "dep_keys": [
+          "sub-01/eeg/sub-01_task-FREEFORM_channels.tsv",
+          "sub-01/eeg/sub-01_task-FREEFORM_eeg.json",
+          "sub-01/eeg/sub-01_task-FREEFORM_eeg.eeg",
+          "sub-01/eeg/sub-01_task-FREEFORM_eeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-01/eeg/sub-01_task-FREEFORM_eeg.eeg": "SHA256E-s25150400--c4711afabbf8d6f36730bf0a13decc852c638879b5934cc4658d81a3054ef7c1.eeg"
+        }
+      },
+      "ch_names": [
+        "EEG001",
+        "EEG002",
+        "EEG003",
+        "EEG004",
+        "EEG005",
+        "EEG006",
+        "EEG007",
+        "EEG008",
+        "EEG009",
+        "EEG010",
+        "EEG011",
+        "EEG012",
+        "EEG013",
+        "EEG014",
+        "EEG015",
+        "EEG016",
+        "EEG017",
+        "EEG018",
+        "EEG019",
+        "EEG020",
+        "EEG021",
+        "EEG022"
+      ],
+      "sampling_frequency": 200.0,
+      "nchans": 22,
+      "ntimes": 285800,
+      "duration_seconds": 1429.0,
+      "digested_at": "2026-12-22T09:03:10.926158+00:00",
+      "participant_tsv": {
+        "age": null,
+        "sex": null,
+        "handedness": null,
+        "weight": null,
+        "height": null
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "binary_parser",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "power_line_frequency": "n/a",
+      "eeg_reference": "n/a",
+      "software_filters": "n/a",
+      "manufacturer": "Brain Products",
+      "eeg_placement_scheme": "n/a",
+      "recording_type": "continuous",
+      "recording_duration": 1428.995,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": "4294f4d666691778"
+    }
+  ]
+}

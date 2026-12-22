@@ -1,0 +1,108 @@
+{
+  "dataset_id": "nm001592",
+  "name": "miRPNI: A dataset of intramuscular electromyography from Regenerative Peripheral Nerve Interfaces and residual muscles",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001592-blue)](https://doi.org/10.82901/nemar.nm001592)\n# miRPNI: A dataset of intramuscular electromyography from Regenerative Peripheral Nerve Interfaces and residual muscles\nThis derivative contains the upstream downsampled intramuscular EMG CSV exports from four human participants. Structural counts: 4 subjects (sub-P1 to sub-P4), 42 sessions, 42 BDF recordings, sampling rate 1000 Hz, and 4.9247 hours of stored samples. Channel counts per recording: 8 channels for sub-P1 and sub-P2, and 12 channels for sub-P3 and sub-P4.\nSource: miRPNI: A dataset of intramuscular electromyography from Regenerative Peripheral Nerve Interfaces and residual muscles\nPinned release: https://doi.org/10.5281/zenodo.23377398 (version 8.0).\nScope: all 42 unfiltered 1 kHz EMG CSV exports from the four participant CSV archives are converted to 24-bit BDF. The source acquired signals at 30000 Hz and downsampled them to 1000 Hz using MATLAB resample. The separately filtered CSV exports, MAV summaries, 30 kHz MATLAB recordings, source archives, participant notes, images, and original metadata JSON files are omitted. Channel names from the source channel metadata are retained in channels.tsv target_muscle fields. Participants have 8, 8, 12, and 12 channels respectively.\nThe task label phantomhandmovement means mirroring visually displayed finger, wrist, and functional hand movements with the phantom limb. Session labels retain the source session numbers. Each session file concatenates the trial segments already present in the upstream CSV; elapsed gaps between trials are unknown and not reconstructed. Events retain the actual MovementCue boundaries, source trial numbers, and generic rest/movement labels from the CSV itself. The companion trial metadata has more trials than several CSV exports; specific gesture names are therefore not assigned, and completeness relative to the MATLAB recordings is not claimed. RecordingType is discontinuous. Hours sum stored samples at 1000 Hz, excluding omitted recordings and without counting filtered duplicates.\nSignal units are microvolts, following the commented amplitude-axis label in the authors' CSV and MATLAB plotting scripts at https://github.com/gateslabs/miRPNI-processing/tree/3b76a0afa3c4b618d66d8bebfc1de0fa2909f2d0 (plot_emg_csv.m and plot_emg_mat.m). Conversion preserves those values, with only BDF 24-bit quantization; no amplitude normalization, clipping, filtering, or further resampling is applied. The converter checks every output sample against the input within half a quantization step.\nEthics statement quoted from this release's README:\nApproval of all ethical and experimental procedures and protocols was granted by the University of Michigan's Medical School IRB (IRB-MED) under Application No. HUM00124839, and performed in line with the Declaration of Helsinki.\nLicence: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/ .\nNeuralReport QC loaded all 42 recordings successfully. Its JSON summary and README are included under derivatives/neuralreport. The generated large HTML report is omitted because the upload tool rejects it under the required regular-Git HTML storage policy.\n## Directory layout\n- `dataset_description.json`: BIDS dataset metadata (Name, Version 1.0.1, License, SourceDatasets, GeneratedBy, EthicsApprovals).\n- `README`: this file.\n- `CHANGES`: version history.\n- `LICENSE`: CC-BY-NC-SA-4.0 license text.\n- `participants.tsv`: `participant_id` column listing sub-P1 to sub-P4.\n- `task-phantomhandmovement_events.json`: sidecar describing the `events.tsv` columns.\n- `derivatives/neuralreport/`: NeuralReport QC `README.md`, `dataset_description.json` and `summary.json`.\n- `sub-P1/`, `sub-P2/` (12 sessions each) and `sub-P3/`, `sub-P4/` (9 sessions each): `ses-NN/emg/` folders. Each recording has `*_emg.bdf`, `*_emg.json`, `*_channels.tsv` and `*_events.tsv`.\n- `.bidsignore`, `.gitattributes`, `.gitignore` and `.nemar/` (`.nemar/metadata.json`): repository and NEMAR tooling files.",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-NC-SA-4.0",
+  "authors": [
+    "Nwokeabia, Chinwendu",
+    "Lee, Olivia",
+    "Wallace, Dylan",
+    "Vaskov, Alex",
+    "Vu, Philip",
+    "Davis, Alicia",
+    "Kelly, Brian",
+    "Cederna, Paul",
+    "Chestek, Cynthia",
+    "Gates, Deanna"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001592",
+  "associated_paper_doi": null,
+  "tasks": [
+    "phantomhandmovement"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+  ],
+  "total_files": 42,
+  "size_bytes": 538069325,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 4,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Gates, Deanna",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:03:12.972173+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 20:28:56"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001592",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv",
+      "task-phantomhandmovement_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001592",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Approval of all ethical and experimental procedures and protocols was granted by the University of Michigan's Medical School IRB (IRB-MED) under Application No. HUM00124839, and performed in line with the Declaration of Helsinki."
+  ],
+  "generated_by": [
+    {
+      "Name": "NEMAR miRPNI CSV conversion",
+      "Version": "1.0.0",
+      "Description": "Convert upstream 1 kHz downsampled CSV trial sequences to BDF and preserve source movement cues."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.23377398",
+      "URL": "https://doi.org/10.5281/zenodo.23377398",
+      "Version": "8.0"
+    }
+  ],
+  "ingestion_fingerprint": "0306a3c018ebbf1ad6b42da071f3b2830770b7456718aab12badf51f678103a4"
+}

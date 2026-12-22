@@ -1,0 +1,89 @@
+{
+  "dataset_id": "nm001205",
+  "name": "Fast phonetic learning in infants",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001205-blue)](https://doi.org/10.82901/nemar.nm001205)\n# Fast phonetic learning in infants\n## What this dataset is\nBIDS raw EEG dataset of 22 infant participants (`sub-1008` to `sub-1044`). It contains 42 BioSemi BDF EEG recordings at 512 Hz, all with task label `oddball`. The recordings come from a mismatch-response (MMR) discrimination test given after distributional vowel training. The total recording duration is about 11.7 hours, measured from the file headers.\nThe source is the Figshare record \"Fast phonetic learning in infants\", version 3 (https://doi.org/10.6084/m9.figshare.1157812.v3). The associated publication is Wanrooij, Boersma & Van Zuijen (2014), Frontiers in Psychology 5:77 (https://doi.org/10.3389/fpsyg.2014.00077).\n## Subset: 42 of the 44 upstream BDF files\nThe upstream record holds 44 BDF EEG files, two per infant (a first-half \"a\" file and a second-half \"b\" file). This deposit contains 42 of them:\n- Omitted: the first-half file of source ID 1013 and the second-half file of source ID 1019.\n- Included for those two infants: `sub-1013` `run-02` (second half) and `sub-1019` `run-01` (first half).\n- The reason for the two omissions is not recorded in this repository. No signal reconversion was done for them.\nThe upstream record also contains non-recording files (one .csv, one .pdf, one .txt and one .xlsx, as listed in the earlier conversion notes). These are not part of this deposit. `participants.tsv` lists subject labels only; no demographics are added.\nInfants with two files in the upstream record appear as two runs (`run-01`, `run-02`). Infants with only one file in the release have only one run.\n## Naming\n- Subject labels (`sub-<label>`) come from the upstream file and folder names. Each subject is one infant.\n- `task-oddball` comes from the upstream record description, which says the mismatch response was measured in an oddball paradigm. The upstream file names carry no task name. `oddball` is the only task label.\n- There are no session labels.\n## Event triggers\nNo `*_events.tsv` files are included in this release. Trigger information is stored in the `Status` channel of each BDF file. In `*_channels.tsv` this channel has type `TRIG` and sampling frequency 512 Hz. Event codes are not decoded or tabulated in this release, and there is no label-to-condition key.\n## Channels and sampling\n- Each `*_channels.tsv` has 80 rows: 77 `EEG`, 1 `MISC`, 1 `RESP` and 1 `TRIG` (`Status`). The same 80-row table applies to all 42 recordings.\n- The `*_eeg.json` sidecars declare `EEGChannelCount` 77, `MiscChannelCount` 1 and `TriggerChannelCount` 1 (79 in total). No sidecar field counts the `RESP` row.\n- No EOG, ECG or EMG channels are declared.\n- Sampling frequency is 512 Hz for all recordings.\n- The upstream record states that the acquisition chain downsampled the signals from 8 kHz to 512 Hz (Biosemi Decimator) before deposit. This repository does not apply any further filtering, re-referencing or channel removal.\n## Participants\n`participants.tsv` lists the 22 subject labels in the `participant_id` column. `participants.json` defines that column.\n## Derivatives\n`derivatives/neuralreport/` holds NeuralReport 0.1.0 quality-control outputs for this dataset: 42 of 42 recordings loaded, 22 subjects, 512 Hz, 80 channels per recording, bad-channel fraction 0.0625, and QC status PASSED. Those figures describe the derived report only; the raw data are unchanged.\n## Licence and ethics\n- Licence: CC-BY-4.0, as recorded in `dataset_description.json` (`License`). The full text is in `LICENSE`. The licence was taken from the DataCite rights of the upstream DOI.\n- Ethics: `EthicsApprovals` in `dataset_description.json` records \"The study protocol was approved by the Ethical Committee of the Faculty of Social and Behavioral Sciences at the University of Amsterdam.\"\n## Citation\nPlease cite the original data release and associated publication listed in `SourceDatasets` and `ReferencesAndLinks` in `dataset_description.json`.\n## Directory layout\n- `dataset_description.json`: BIDS dataset metadata, authors, `CC-BY-4.0` licence, ethics approval, pinned `SourceDatasets` (Figshare version 3), and `Version`.\n- `LICENSE`: official CC-BY-4.0 licence text.\n- `README`: this file.\n- `CHANGES`: revision history.\n- `participants.tsv` and `participants.json`: participant table and column definitions for all 22 subjects.\n- `sub-<label>/` (22 folders, `sub-1008` to `sub-1044`):\n  - `sub-<label>_scans.tsv`: scan list with acquisition times (`n/a`).\n  - `eeg/sub-<label>_task-oddball_run-<NN>_eeg.bdf`: the BDF recordings (42 in total).\n  - `eeg/sub-<label>_task-oddball_run-<NN>_eeg.json`: EEG sidecar.\n  - `eeg/sub-<label>_task-oddball_run-<NN>_channels.tsv`: channel table.\n- `derivatives/neuralreport/`: NeuralReport quality-control outputs, a derivative dataset:\n  - `dataset_description.json`, `README.md`, `summary.json`, `report.html`.\n- `.bidsignore`: paths excluded from BIDS validation (`derivatives/`, `.nemar/`, `.github/`).\n- `.gitattributes`: keeps metadata, text and derivative files in regular Git.\n- `.gitignore`: ignores `.nemar/`.\n- `.nemar/metadata.json`: NEMAR pipeline metadata.\n- `.github/workflows/`: `bids-validation.yml`, `pr-merge.yml`, `version-check.yml` (CI).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Karin Wanrooij",
+    "Paul Boersma",
+    "Titia L. Van Zuijen"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001205",
+  "associated_paper_doi": null,
+  "tasks": [
+    "oddball"
+  ],
+  "sessions": [],
+  "total_files": 42,
+  "size_bytes": 5198567175,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 22,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Titia L. Van Zuijen",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:00:01.247468+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 14:03:43"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001205",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001205",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study protocol was approved by the Ethical Committee of the Faculty of Social and Behavioral Sciences at the University of Amsterdam."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3389/fpsyg.2014.00077",
+    "https://figshare.com/articles/dataset/Fast_phonetic_learning_in_infants/1157812/3",
+    "https://doi.org/10.31234/osf.io/gc5kp",
+    "https://doi.org/10.31234/osf.io/gc5kp_v1",
+    "https://doi.org/10.3389/fpsyg.2014.00511"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.1157812.v3",
+      "URL": "https://figshare.com/articles/dataset/Fast_phonetic_learning_in_infants/1157812/3",
+      "Version": "3"
+    }
+  ],
+  "ingestion_fingerprint": "b11180af12194ea5058ae87b6f6d7827a51cebfd46ed503fd6dea7fcdf8f3ded"
+}

@@ -1,0 +1,91 @@
+{
+  "dataset_id": "nm001051",
+  "name": "fNIRS Reading Datas: hemoglobin concentration time series",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001051-blue)](https://doi.org/10.82901/nemar.nm001051)\n# fNIRS Reading Datas: hemoglobin concentration time series\n## What this dataset is\nBIDS (`DatasetType`: `derivative`) functional near-infrared spectroscopy (fNIRS) dataset converted from the Zenodo Version 1 release *\"fNIRS Reading Datas\"* (`https://doi.org/10.5281/zenodo.15569253`, https://zenodo.org/records/15569253) accompanying Ak\u0131nc\u0131o\u011flu & Aydemir (2025, *PLOS ONE*, `https://doi.org/10.1371/journal.pone.0326359`). Because the published Zenodo title (`\"fNIRS Reading Datas\"`, 19 characters) is shorter than NEMAR's 25-character minimum `Name` length, `Name` retains `\"fNIRS Reading Datas\"` verbatim at the start and appends `\": hemoglobin concentration time series\"` to state what was converted, while the exact upstream title `\"fNIRS Reading Datas\"` is cited below.\nThe deposit contains temporal-cortex fNIRS preprocessed hemoglobin concentration time series from 15 healthy adults (`sub-01` through `sub-15`) performing an English reading-comprehension task (30 reading-passage trials per participant, 450 trials total, 5.845 hours). Recordings were acquired with a NIRx NIRSport2 system at 10.1725 Hz across 20 measurement channels (8 sources, 8 detectors over temporal cortex) and are distributed upstream solely as **preprocessed oxygenated (`HbO`), deoxygenated (`HbR`), and total hemoglobin (`HbT`) concentration time series** \u2014 **not raw dual-wavelength optical-intensity measurements** \u2014 labeled by comprehension outcome (`understood` / `not_understood`).\n## Source and license\n- Upstream dataset title: `fNIRS Reading Datas`\n- Source record (Version 1): https://zenodo.org/records/15569253 (`https://doi.org/10.5281/zenodo.15569253`, `DOI: 10.5281/zenodo.15569253`, `Version: 1`)\n- Creators: AKINCIO\u011eLU, Ural; Aydemir, Onder\n- License on the source record: `CC-BY-4.0` (Creative Commons Attribution 4.0 International)\n- Primary publication: Ak\u0131nc\u0131o\u011flu U, Aydemir \u00d6. *An ICEEMDAN and SAX-based method for determining English reading comprehension status using functional near-infrared spectroscopy signals.* PLOS ONE (2025), https://doi.org/10.1371/journal.pone.0326359 (PMC12286323)\n## Contents\n- Participants: exactly 15 healthy adults (`sub-01` through `sub-15`; `participants.tsv` lists `participant_id`).\n- Recordings: exactly 450 BIDS-NIRS SNIRF derivative recordings (`sub-*/nirs/`, 30 trials per participant, `task-reading`, `run-01`..`run-30`), totaling 5.845 hours (11.01\u2013123.08 s per trial).\n- Device and sampling: NIRx NIRSport2, 10.1725 Hz (10.17 Hz rounded).\n- Channels and signal type: Each recording has 60 channels: 40 NIRS channels (`20 HbO` typed `NIRSCWHBO` + `20 HbR` typed `NIRSCWHBR`) and `20 HbT` channels typed `MISC` in `*_channels.tsv`. All 450 `*_channels.tsv` files use neutral names `ch01`..`ch20` within each of the `hbo`, `hbr`, and `hbt` blocks, and record `source` and `detector` as `n/a` in every row. All 450 SNIRF files record `sourceIndex` and `detectorIndex` as `0` (unknown) in every measurement list. Physical channel-to-(source, detector) wiring pairs are not tabulated in the source `.mat` files; the logical probe labels remain S1..S8 and D1..D8.\n- Signal units and status: Preprocessed hemoglobin concentration time series only (no raw optical intensity in the upstream source); `wavelength_nominal` = `n/a`; `units` = `n/a` (not stated upstream; no units invented); `status` = `good`.\n- Events: 450 `*_events.tsv` files labeling reading-passage comprehension status (`understood`, `not_understood`).\n## Directory layout\n```text\ndataset_description.json\nparticipants.tsv\nREADME\nCHANGES\nLICENSE\n.gitattributes\n.github/\n.nemar/metadata.json\nsub-01/nirs/ ... sub-15/nirs/\n```\nThe 15 subject directories contain the 450 recordings and their BIDS-NIRS sidecars. No processing-script directory or derivative output directory is bundled with this dataset.\n## Conversion and DatasetType reconciliation\nThe 450 reading-passage trials from the source Zenodo Version 1 `.mat` files (`https://doi.org/10.5281/zenodo.15569253`) were converted into BIDS-NIRS SNIRF containers (`sub-*/nirs/`) preserving the numerical `HbO`, `HbR`, and `HbT` sample arrays and writing comprehension outcome labels to `*_events.tsv`. Because the upstream release provides derived hemoglobin concentration time series rather than raw optical intensities, `DatasetType` in `dataset_description.json` (and `.nemar/metadata.json`) is set to `\"derivative\"`. Physical concentration units (such as molarity or molarity-pathlength product) are not specified in the upstream `.mat` files or Zenodo metadata and are therefore recorded truthfully as `n/a` without inventing units.\n## Known limitations\n- Signal representation and units: the upstream Zenodo release provides preprocessed hemoglobin concentration time series (`HbO`, `HbR`, `HbT`) rather than raw optical-intensity data, and does not state physical units (`units` = `n/a`). Because the SNIRF files store hemoglobin time series with 0 optical wavelengths, MNE-Python `read_raw_snirf` (which requires >=2 optical wavelengths for continuous-wave amplitude SNIRF) cannot load them as continuous-wave optical-amplitude data.\n- Channel wiring: exact channel-to-(source, detector) physical wiring pairs are not tabulated in the source `.mat` files. Accordingly, all 450 `*_channels.tsv` files use neutral names `ch01`..`ch20` for each signal type and set `source` and `detector` to `n/a`; all 450 SNIRF files set `sourceIndex` and `detectorIndex` to `0` (unknown). The probe retains the eight logical source labels S1..S8 and detector labels D1..D8, consistent with the optodes metadata (`NIRSCoordinateSystem`: `Other`, `NIRSCoordinateUnits`: `n/a`).\n- `participants.tsv` lists `participant_id` only; cohort summary statistics are reported in the published article (`https://doi.org/10.1371/journal.pone.0326359`).\n## Ethics\n> The participants were required to sign written informed consent documents before the experimental tests. All participants were volunteers and were not offered financial compensation for participation. The Karadeniz Technical University Faculty of Medicine Scientific Research Ethics Committee approved the data collection process. The recruitment period for this study started on September 13, 2022, and ended on December 12, 2022.\nSource: Ak\u0131nc\u0131o\u011flu & Aydemir (2025), *PLOS ONE*, https://doi.org/10.1371/journal.pone.0326359 (PMC12286323).\n## Citation and contact\nAKINCIO\u011eLU, Ural, & Aydemir, Onder (2025). \"fNIRS Reading Datas\" (Version 1). Zenodo. https://doi.org/10.5281/zenodo.15569253 (https://zenodo.org/records/15569253), and Ak\u0131nc\u0131o\u011flu, U., & Aydemir, \u00d6. (2025), *PLOS ONE*, https://doi.org/10.1371/journal.pone.0326359.\n## At a glance\n- 15 participants; 450 BIDS-NIRS SNIRF derivative recordings (`DatasetType`: `derivative`); preprocessed hemoglobin concentration time series (`20 HbO` + `20 HbR` + `20 HbT`, physical `units` = `n/a` as unstated upstream; not raw optical intensity); NIRx NIRSport2 at 10.1725 Hz (10.17 Hz rounded); 5.845 hours total; task: `reading`.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "AKINCIO\u011eLU, Ural",
+    "Aydemir, Onder"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001051",
+  "associated_paper_doi": null,
+  "tasks": [
+    "reading"
+  ],
+  "sessions": [],
+  "total_files": 450,
+  "size_bytes": 197167359,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 15,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Aydemir, Onder",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T08:59:24.236101+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 15:10:26"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001051",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001051",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Ak\u0131nc\u0131o\u011flu, U., & Aydemir, \u00d6. (2025). \"fNIRS Reading Datas\" (Version 1). Zenodo. https://doi.org/10.5281/zenodo.15569253, and Ak\u0131nc\u0131o\u011flu, U., & Aydemir, \u00d6. (2025), PLOS ONE, https://doi.org/10.1371/journal.pone.0326359.",
+  "ethics_approvals": [
+    "The participants were required to sign written informed consent documents before the experimental tests. All participants were volunteers and were not offered financial compensation for participation. The Karadeniz Technical University Faculty of Medicine Scientific Research Ethics Committee approved the data collection process. The recruitment period for this study started on September 13, 2022, and ended on December 12, 2022."
+  ],
+  "references_and_links": [
+    "https://zenodo.org/records/15569253",
+    "https://doi.org/10.5281/zenodo.15569253",
+    "https://doi.org/10.1371/journal.pone.0326359"
+  ],
+  "generated_by": [
+    {
+      "Name": "BIDS-NIRS SNIRF conversion",
+      "Description": "Converted preprocessed hemoglobin concentration time series (HbO, HbR, HbT) from the Zenodo v1 .mat files (10.5281/zenodo.15569253) into BIDS-NIRS SNIRF containers without claiming raw optical intensity or inventing physical concentration units."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.15569253",
+      "URL": "https://zenodo.org/records/15569253",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "0b75956648818de55c24a006deba86924400be2a94801f71635813871aebb1f5"
+}

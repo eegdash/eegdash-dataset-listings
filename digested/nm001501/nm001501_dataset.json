@@ -1,0 +1,95 @@
+{
+  "dataset_id": "nm001501",
+  "name": "Lock-in functional near-infrared spectroscopy for measurement of the haemodynamic brain response",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001501-blue)](https://doi.org/10.82901/nemar.nm001501)\n# Lock-in functional near-infrared spectroscopy for measurement of the haemodynamic brain response\n## What this dataset is\nBIDS (raw) fNIRS dataset: Lock-in functional near-infrared spectroscopy for measurement of the haemodynamic brain response. This deposit contains 1 participant(s); 1 SNIRF recording(s); task(s): visualcheckerboard. Source record: https://opticapublishing.figshare.com/collections/Lock-in_functional_near-infrared_spectroscopy_for_measurement_of_the_haemodynamic_brain_response/5840273.\nNEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.\n## Citation and contact\nWojtkiewicz, Stanislaw, Bejm, Karolina, Liebert, Adam. \"Lock-in functional near-infrared spectroscopy for measurement of the haemodynamic brain response\". https://opticapublishing.figshare.com/collections/Lock-in_functional_near-infrared_spectroscopy_for_measurement_of_the_haemodynamic_brain_response/5840273. This deposit is a signal-preserving BIDS conversion of that release.\n## Source\n- Repository: figshare (figshare:5840273)\n- Dataset DOI: https://doi.org/10.6084/m9.figshare.c.5840273.v2\n- URL: https://opticapublishing.figshare.com/collections/Lock-in_functional_near-infrared_spectroscopy_for_measurement_of_the_haemodynamic_brain_response/5840273\n- Creators (repository metadata): Wojtkiewicz, Stanislaw; Bejm, Karolina; Liebert, Adam\n- Publication year: 2022\n- Licence stated by the source: CC-BY-4.0\n- Associated paper: doi:10.1364/BOE.448038 (Lock-in functional near-infrared spectroscopy for measurement of the haemodynamic brain response)\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: the approval and consent statement of the earlier study Bejm et al. (2019, doi:10.1364/BOE.10.006296, PMC6913388): \"Ethical approval was obtained from the Commission of Bioethics at Military Institute of Medicine, Poland (permission no.90/WIM/2018) before commencing the study. All volunteers provided a written consent before participation and were treated in accordance with the Declaration of Helsinki.\" The associated 2022 article (doi:10.1364/BOE.448038, PMC9045899) states that its in-vivo data were collected on six healthy volunteers following protocols adopted from that earlier study and gives no separate ethics statement; neither article states that the 2019 approval covers these recordings.\n## At a glance\n- 1 participant(s); 1 SNIRF recording(s); task(s): visualcheckerboard; device (sidecar): in-house (authors' laboratory) in-house high-density diffuse optical tomography system (avalanche photodiode detectors, LED sources); sampling 28.03 Hz (28.0269 Hz). Each recording has 64 channels (32 source-detector combinations x 2 wavelengths = 64 `NIRSCWAMPLITUDE` channels). Signal-preserving BIDS conversion; details in Conversion below.\n## Directory layout\nFiles on disk in this deposit (`tree`-style; repository plumbing such as `.gitattributes`, `.gitignore`, `.github/workflows/` and `.nemar/` is not listed):\n```\n.\n\u251c\u2500\u2500 .bidsignore\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 README\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 sub-01/\n\u2502   \u2514\u2500\u2500 nirs/\n\u2502       \u251c\u2500\u2500 sub-01_coordsystem.json\n\u2502       \u251c\u2500\u2500 sub-01_optodes.tsv\n\u2502       \u251c\u2500\u2500 sub-01_task-visualcheckerboard_channels.tsv\n\u2502       \u251c\u2500\u2500 sub-01_task-visualcheckerboard_nirs.json\n\u2502       \u2514\u2500\u2500 sub-01_task-visualcheckerboard_nirs.snirf\n\u2514\u2500\u2500 derivatives/\n    \u2514\u2500\u2500 neuralreport/\n        \u251c\u2500\u2500 README.md\n        \u251c\u2500\u2500 dataset_description.json\n        \u251c\u2500\u2500 report.html\n        \u2514\u2500\u2500 summary.json\n```\nThere is no `scans.tsv`: the release holds one recording and no scans table. No conversion-script or source-archive directory is included in this deposit.\n## Contents of this copy\n- Recordings converted: 1 of 1 selected (table files in the release); subjects: 1; total duration: 0.142 h.\n- fNIRS recording files found by the census, by format: {'table': 1}. Only the table files were converted.\n- Other files in the release, not converted (file type: count, from the census inventory): {'m': 2, '': 1, 'pdf': 1}. They stay available from the source repository.\n- Converted: amplitude_750 and amplitude_850 (detected light intensities, all 32 source-detector combinations x 2 wavelengths) at Fm. Not converted: the two MATLAB scripts (lock-in filtering and haemoglobin calculation, 19166456 and 19166462) and the paper PDF (19212606).\n- Tasks (BIDS task labels): visualcheckerboard.\n- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWAMPLITUDE': 64}. channels.tsv units are n/a unless the SNIRF file states a dataUnit.\n## Participants\n- participants.tsv lists the 1 converted subjects. Only participant_id is given as a column; see the notes below for what the release states about the participants.\n- Paper: six healthy volunteers measured; this release holds one recording (one volunteer); no age/sex given for it\n## Conversion\n- signal tables were written to SNIRF 1.1. Raw light-intensity columns became CW amplitude channels (SNIRF dataType 1, one channel per source-detector pair and wavelength); values are unchanged. Source/detector indices are the release's source (1-8) and detector (1-4) numbers, the 2nd and 1st dimensions of amplitude_750 / amplitude_850 (analyse_lockin_in_vivo_published.m), one channel per source-detector combination (32) and wavelength; no positions are stored (optodes n/a).\n- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.\n- Notes from the readers: fs 28.0269 Hz from Fm; source/detector indices from the channel names.\n## Data provenance\nAcquisition facts that the recording files do not state, with where each value comes from. Confidence: stated (the release), paper (associated paper), device-spec (manufacturer specification of the named model), software-convention (documented export convention of the software that wrote the files), derived-from-data (a test on the data).\n| Fact | Value | Source | Quote | Confidence |\n|---|---|---|---|---|\n| Wavelengths (nm) | 750.0, 850.0 | 19166456/analyse_lockin_in_vivo_published.m (release, header comment) | amplitude_750 - detected intensity @750nm ... amplitude_850 - detected intensity @850nm | stated |\n| Sampling frequency (Hz) | 28.02691 | lock_in_in_vivo_data_published.mat: Fm; 19166456/analyse_lockin_in_vivo_published.m (release, header comment) | Fm 28.027 (script: 'Fm - in Hz, sampling frequency') | stated |\n| Device | in-house high-density diffuse optical tomography system (CW, LED sources, ava... | https://doi.org/10.1364/BOE.448038 (PMC9045899, Section 2.4 Testing methods > In-vivo visual cortex stimulation) | The high-density diffuse optical tomography measurement system is in-house developed and capable of high dynamic range measurements (up to 7 orders of magnitude). This is enabled by in-house developed avalanche photodiode detection and LED light source modules. | paper |\n| Channel kinds | raw CW light intensity (SNIRF dataType 1, NIRSCWAMPLITUDE) per source-detecto... | 19166456/analyse_lockin_in_vivo_published.m (release, header comment) | detected intensity @750nm, sampled @Fm by 24-bit ADC converted, in the ADC units (from 0 to 16777216) | stated |\n| Channel layout | MATLAB v7.3 arrays amplitude_750 / amplitude_850, detector (4) x source (8) x... | 19166456/analyse_lockin_in_vivo_published.m (release, header comment) | 1st dimension - detector number / 2nd dimension - source number / 3rd dimension - time; HDF5 shapes (14335, 8, 4) | stated |\n- Wavelengths (nm): paper: 'Source points combine two wavelengths of 750 nm and 850 nm using a bifurcated bundle of optical fibres.'\n- Sampling frequency (Hz): paper: 'The measurement frequency for the setup as in Fig. 4 (all pairs) was set to 28 Hz.' The time axis is sample index / Fm\n- Channel kinds: values 9.4e5-2.1e8 (750 nm) and 2.2e6-6.1e8 (850 nm), no zeros or NaN\n- Channel layout: paper text says '4 sources x 8 detectors x 2 wavelengths'; the release script and the array say 8 sources and 4 detectors; the release is followed\n## Known issues\n- Single recording without stimulus timing or optode positions.\n## Optode positions\n- The converted recording files carry no optode positions. Probe layouts or positions kept in other files of the release (for example probeInfo.mat or layout files) are not converted; optodes.tsv lists the optodes with n/a coordinates.\n## Events\n- 0 events over all runs.\n- The converted files carry no events. No events.tsv: the release holds no stimulus timing. Paper: 'A flickering (at 8 Hz) black and white, round checkerboard was displayed ... The protocol was set as: >=30 s of rest followed by 10 epochs of 40 s, built as 20 s of stimulation and 20 s of rest. The visual stimulation is synchronized with the fNIRS measurement through an external PC registering sync signals' (the sync signals are not released). The release script uses 30-90 s of the lock-in time axis as the rest reference ('rest_start_time = 30; rest_stop_time = 90').\n## Known gaps\n- No optode positions are released; source and detector indices are the release's numbers (sources x1-x8, detectors o1-o4 in the script's layout sketch: 'x1 x2 / x6 o4 x8 / o1 o2 / x5 o3 x7 / x3 x4'). All 32 combinations are written; the paper uses 30 mm and 15 mm pairs of this mesh.\n- No stimulus events: the protocol (>=30 s rest, then 10 x [20 s checkerboard + 20 s rest]) is stated by the paper but the onsets are not in the release.\n- Intensities are in ADC units as stated by the script ('in the ADC units (from 0 to 16777216)'), but the values reach 2.10e8 (750 nm) and 6.10e8 (850 nm), above the stated 24-bit range: converted as released.\n- One of the six volunteers of the paper is released.\n## Release contents\nThis release contains the converted BIDS-NIRS recording for `sub-01` (`sub-01/nirs/`), root metadata (`dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, `README`, `LICENSE`), and automated quality-control summaries under `derivatives/neuralreport/`. No separate conversion scripts or raw source archives are bundled; original files remain available at https://doi.org/10.6084/m9.figshare.c.5840273.v2.\n## Source verification\n- Repository record: Wojtkiewicz, Stanislaw; Bejm, Karolina; Liebert, Adam (2022). *Lock-in functional near-infrared spectroscopy for measurement of the haemodynamic brain response*. Figshare collection `https://doi.org/10.6084/m9.figshare.c.5840273.v2` (`CC-BY-4.0`), matching the deposit's `Authors`, `1` subject folder (`sub-01`), and `1` in-vivo visual stimulation recording. Associated article: `doi:10.1364/BOE.448038` (earlier cohort methods/ethics in `PMC6913388`, `doi:10.1364/boe.10.006296`).\n## SNIRF container notes\n- Optode positions are stored as NaN in the SNIRF probe: the conversion kept only positions stored inside the original recording files, and these carried none (earlier versions of these files held zeros, which are not positions). Positions kept elsewhere in the original release (for example probe or layout files) may still be recovered.\n- All 1 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Wojtkiewicz, Stanislaw",
+    "Bejm, Karolina",
+    "Liebert, Adam"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001501",
+  "associated_paper_doi": null,
+  "tasks": [
+    "visualcheckerboard"
+  ],
+  "sessions": [],
+  "total_files": 1,
+  "size_bytes": 7676832,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Liebert, Adam",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:01:53.663172+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 15:07:49"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001501",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001501",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1364/BOE.448038).",
+  "ethics_approvals": [
+    "Earlier study (Bejm et al., 2019, Biomed. Opt. Express 10(12):6296, doi:10.1364/BOE.10.006296, PMC6913388): Ethical approval was obtained from the Commission of Bioethics at Military Institute of Medicine, Poland (permission no.90/WIM/2018) before commencing the study. All volunteers provided a written consent before participation and were treated in accordance with the Declaration of Helsinki.",
+    "The associated 2022 article (doi:10.1364/BOE.448038, PMC9045899) states that its in-vivo data were collected on six healthy volunteers following protocols adopted from that earlier study, and gives no separate ethics statement."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.c.5840273.v2",
+    "https://opticapublishing.figshare.com/collections/Lock-in_functional_near-infrared_spectroscopy_for_measurement_of_the_haemodynamic_brain_response/5840273",
+    "https://doi.org/10.1364/BOE.448038"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "4918002811",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://opticapublishing.figshare.com/collections/Lock-in_functional_near-infrared_spectroscopy_for_measurement_of_the_haemodynamic_brain_response/5840273",
+      "DOI": "10.6084/m9.figshare.c.5840273.v2",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "27ae64d081050dcfe54ca4231ddf8e3da17fb0dd427365c183cb446315cf7e25"
+}

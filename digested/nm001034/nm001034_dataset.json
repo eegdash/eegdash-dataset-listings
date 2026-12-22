@@ -1,0 +1,100 @@
+{
+  "dataset_id": "nm001034",
+  "name": "Fractal-HKB-Code-and-Data",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001034-blue)](https://doi.org/10.82901/nemar.nm001034)\n# Fractal-HKB-Code-and-Data\nNEMAR BIDS-NIRS copy of a public data release (figshare 24986436), converted to SNIRF. Please cite the original release and paper.\n## Dataset type: derivative\n- The release holds region-averaged HbO/HbR time series in one table (all_hemoglobin_data.csv), not raw intensities and not single channels.\n- dataset_description.json therefore says DatasetType \"derivative\".\n## Processing applied before release (as described by the source)\n- From the figshare record: \"Pre SMA (hbo): Oxygenated hemoglobin data in the anterior supplementary motor area (channels in ROI averaged together)\"; the other three columns are described the same way (Pre SMA hbr, SMA Proper hbo, SMA Proper hbr).\n- The record does not describe how the concentrations were computed (filtering, motion correction, conversion). The paper notes that for its figures the average of the first ~8 to 10 s before the trial was subtracted; the released columns are not baseline-subtracted by this copy.\n## Licence and ethics status (2026-12-01)\n- Licence recorded for this deposit: CC-BY-4.0. Matches the CC-BY-4.0 license on the Figshare source record (see `LICENSE`).\n- Ethics approvals recorded in dataset_description.json: The study received approval from the Institutional Review Board at the University of Nebraska Medical Center, and all participants provided written informed consent before participation. (Brink et al. 2024, PNAS, doi:10.1073/pnas.2400687121; Europe PMC PMC11294992).\n## At a glance\n- 15 participant(s); 120 SNIRF recording(s); task(s): apbrown, apiso, appink, apwhite, ipbrown, ipiso, ippink, ipwhite; sampling 10.1725 Hz (converted from the upstream release table, not raw recordings; details in Conversion notes below).\n## Contents of this copy\n- 120 recordings from 15 participant IDs (S001...): one per participant and condition (8 conditions = initial phase AP/IP x metronome noise BROWN/ISO/PINK/WHITE), each about 100 to 160 s at about 10.17 Hz.\n- BIDS task labels are the release's Phase and Noise values joined (for example `apbrown`). events.tsv holds the release's Epoch column: `baseline` (epoch 0), `freq_epoch_1..8`, `post_rest` (epoch 9); these three names were chosen for this copy.\n- Not included: the kinematic table (All_Hand_Position_Data.csv), simulated_data.csv and the R scripts.\n## Channels, optodes and units\n- Four signals per recording: Pre-SMA HbO, Pre-SMA HbR, SMA-Proper HbO, SMA-Proper HbR. Each is an average over several channels of a region, so there is no source-detector pair. They are written as S1_D1 (Pre-SMA) and S2_D2 (SMA Proper); S<k>/D<k> are placeholder labels, not physical optodes, and the optode counts in the sidecars (2/2) count placeholders.\n- optodes.tsv coordinates are n/a.\n- Units: not stated by the release; channels.tsv units are n/a.\n## Citation and contact\nKolby Brink. \"Fractal-HKB-Code-and-Data\". https://doi.org/10.6084/m9.figshare.24986436.v1 (Figshare v1). This deposit is a NIRS-only BIDS conversion of `all_hemoglobin_data.csv` from that release.\n## Source and licence\n- Repository: Figshare, https://doi.org/10.6084/m9.figshare.24986436.v1 (\"Fractal-HKB-Code-and-Data\"), creator Kolby Brink\n- Licence stated by figshare: CC BY 4.0\n- Associated paper: doi:10.1073/pnas.2400687121\n## Ethics\n- \"The study received approval from the Institutional Review Board at the University of Nebraska Medical Center, and all participants provided written informed consent before participation.\" (paper, Methods)\n## Not stated by the source / not in the release\n- Device, wavelengths, optode layout, channel-to-region assignment and units are not in the release files.\n## Conversion notes\n- The table was split by ID, Phase and Noise and written to SNIRF as processed HbO/HbR (dataType 99999); values are unchanged.\n- Acquisition dates are not kept (SNIRF MeasurementDate is the placeholder 1900-01-01).\n## SNIRF container notes\n- `/nirs/probe/wavelengths` holds `[0, 0]`. The source does not state the wavelengths. The two zeros are a placeholder, not acquisition values; they are present only because some readers (for example `mne.io.read_raw_snirf`) require the field before they open a file of concentrations.\n- Optode positions are not given by the source and are stored as NaN in the SNIRF probe.\n- All 120 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.\n## Scope of this converted subset\nThis NEMAR release converts only the fNIRS modality (`all_hemoglobin_data.csv`: 15 participants, 120 SNIRF runs, 4 ROI-averaged HbO/HbR signals at 10.1725 Hz) from the upstream Figshare v1 package `\"Fractal-HKB-Code-and-Data\"` (`10.6084/m9.figshare.24986436.v1`). The upstream hand kinematics table (`All_Hand_Position_Data.csv`), simulated data (`simulated_data.csv`), and R analysis scripts (`hemoglobin_graphs_and_analyses.R`, `kinematic_data_graphs_and_analyses.R`) are not included in this BIDS-NIRS tree and remain available at the Figshare source DOI.\n## File layout\nTop level:\n- `dataset_description.json`: BIDS dataset metadata, source citation, license, and ethics approval.\n- `README.md`: dataset overview, converted subset scope, conversion notes, ethics, and file layout.\n- `CHANGES`: release version history.\n- `LICENSE`: CC-BY-4.0 license text.\n- `participants.tsv`: participant list (15 participants, `participant_id` column).\n- `.bidsignore`: BIDS validator ignore rules for repository metadata directories.\n- `.gitattributes`: git-annex attribute rules for text and metadata files.\n- `.gitignore`: ignores `.nemar/`.\n- `.nemar/metadata.json`: NEMAR platform metadata (title, description, formats, related identifiers).\n- `.github/workflows/`: `bids-validation.yml`, `pr-merge.yml`, `version-check.yml` (NEMAR CI dispatch workflows).\nPer participant (`sub-S001` ... `sub-S020`, 15 directories, no `ses-*` level), in `sub-*/nirs/`:\n- `sub-*_coordsystem.json`: one per participant (15 files); NIRS coordinate system is `Other`, units `n/a`.\n- `sub-*_optodes.tsv`: one per participant (15 files); placeholder S1, S2 (sources) and D1, D2 (detectors), coordinates `n/a`.\n- `sub-*_task-<task>_nirs.snirf`: one SNIRF recording per task (120 files).\n- `sub-*_task-<task>_nirs.json`: NIRS sidecar per recording (120 files).\n- `sub-*_task-<task>_channels.tsv`: four channels per recording (120 files).\n- `sub-*_task-<task>_events.tsv`: epoch events per recording (120 files).\n- `sub-*_task-<task>_events.json`: event column descriptions per recording (120 files).\nNo `ses-*` subdirectories, `sub-*_scans.tsv` tables, or `derivatives/` / `sourcedata/` folders are included in this release.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Kolby Brink"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001034",
+  "associated_paper_doi": null,
+  "tasks": [
+    "apbrown",
+    "apiso",
+    "appink",
+    "apwhite",
+    "ipbrown",
+    "ipiso",
+    "ippink",
+    "ipwhite"
+  ],
+  "sessions": [],
+  "total_files": 120,
+  "size_bytes": 10988019,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 15,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Kolby Brink",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T08:59:11.093294+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 15:11:22"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001034",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001034",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Kolby Brink, \"Fractal-HKB-Code-and-Data\" (Figshare, https://doi.org/10.6084/m9.figshare.24986436.v1) and Brink et al., PNAS 2024 (https://doi.org/10.1073/pnas.2400687121).",
+  "ethics_approvals": [
+    "The study received approval from the Institutional Review Board at the University of Nebraska Medical Center, and all participants provided written informed consent before participation. (Brink et al. 2024, PNAS, doi:10.1073/pnas.2400687121; Europe PMC PMC11294992)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.24986436",
+    "https://doi.org/10.1073/pnas.2400687121"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "Hemoglobin time series as released in all_hemoglobin_data.csv; this copy converts the released table, not a raw recording. The figshare record describes the columns as 'Pre SMA (hbo): Oxygenated hemoglobin data in the anterior supplementary motor area (channels in ROI averaged together)' (and likewise for Pre SMA (hbr), SMA Proper (hbo), SMA Proper (hbr)). The steps from light intensity to these region averages are not described in the figshare record; the associated paper (doi:10.1073/pnas.2400687121) is the reference for the methods."
+    },
+    {
+      "Name": "BIDS-NIRS converter",
+      "Description": "Conversion of the public release to BIDS-NIRS (SNIRF) for a NEMAR BIDS release; no signal processing added."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://figshare.com/articles/dataset/Fractal-HKB-Code-and-Data/24986436/1",
+      "DOI": "10.6084/m9.figshare.24986436.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "a688b11423a994bd2d6e9b8361282d8233bb705e131aacd6380c6d6a71560346"
+}

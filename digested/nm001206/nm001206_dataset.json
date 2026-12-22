@@ -1,0 +1,89 @@
+{
+  "dataset_id": "nm001206",
+  "name": "Infant Sibling Project: Sample Files",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001206-blue)](https://doi.org/10.82901/nemar.nm001206)\n# Infant Sibling Project: Sample Files\nBIDS raw EEG subset converted from Zenodo record `10.5281/zenodo.998965` (https://doi.org/10.5281/zenodo.998965, version 1). License: `CC-BY-4.0` (official license text in `LICENSE`).\n## Overview\nThese EEG recordings were collected through the Infant Sibling Project (ISP), a prospective longitudinal investigation examining infants at high versus low familial risk for autism spectrum disorder over the first 3 years of life, and released on Zenodo as example files for the Batch EEG Automated Processing Pipeline (BEAPP) and Harvard Automated Processing Pipeline for EEG (HAPPE).\n- **Participants:** 8 participants (`sub-01` to `sub-08`), with 0 session subdirectories\n- **Recordings:** 8 continuous BrainVision EEG recordings (`.vhdr`/`.vmrk`/`.eeg`), one per participant\n- **Channels:** **129 channels per recording** (`E01`\u2013`E128` plus vertex reference `E129`, all typed `EEG` with unit `\u00b5V` in `*_channels.tsv`)\n- **Sampling rate:** **250 Hz** (`250.0 Hz` in sidecars and channel TSVs)\n- **Duration:** **3422.0 s (`0.9506 hours`)** total (`sub-01`: 784.0 s; `sub-02`: 752.0 s; `sub-03`: 558.0 s; `sub-04`: 322.0 s; `sub-05`: 284.0 s; `sub-06`: 349.0 s; `sub-07`: 189.0 s; `sub-08`: 184.0 s)\n- **Hardware & power line:** Electrical Geodesics, Inc. (EGI) 128-channel HydroCel Geodesic Sensor Net (+ vertex reference channel `E129`, zero-valued), recorded at 60 Hz mains frequency (Boston, MA)\n## Scope: Included vs. Omitted Upstream Files\nThe upstream Zenodo archive (`10.5281/zenodo.998965`) provides **12** sample baseline `.mat` files (`baselineEEG01.mat`\u2013`baselineEEG12.mat`, collected across 64-channel Geodesic Sensor Net v2.0 and 128-channel HydroCel Geodesic Sensor Net setups at 250 Hz and 500 Hz) and **10** auditory double-oddball `.mff.zip` files (`auditoryEEG01.mff.zip`\u2013`auditoryEEG10.mff.zip`). This BIDS release converts **8** 129-channel, 250 Hz baseline recordings (`sub-01`\u2013`sub-08`). The remaining 4 baseline `.mat` files and all 10 auditory `.mff.zip` archives from the upstream Zenodo release are omitted and remain available at https://doi.org/10.5281/zenodo.998965.\n## Paradigm, Task Label, and Events\nBaseline EEG was collected while a young child sat in a caregiver's lap watching a research assistant blow bubbles or show toys for several minutes. Because young children cannot follow explicit instructions to rest or remain still, `task-rest` is used here solely as a BIDS baseline placeholder label. No discrete stimulus events or annotations exist in these continuous baseline segments, so there are no `*_events.tsv` files and the `.vmrk` marker files contain headers only (zero `Mk` event lines). Exact acquisition dates were altered upstream for de-identification (`sub-XX_scans.tsv` sets `acq_time` to `n/a`).\n## Ethics\nAs stated in the Zenodo source record (`10.5281/zenodo.998965`):\n> \"The Infant Sibling Project was carried out in accordance with the recommendations of the Institutional Review Board at Boston University and Boston Children's Hospital (#X06-08-0374), with written informed consent from all caregivers prior to their child's participation in the study.\"\n## Citation & References\n- Upstream dataset: Levin, A. R., Gabard-Durnam, L. J., Mendez Leal, A. S., O'Leary, H. M., Wilkinson, C. L., Tager-Flusberg, H., & Nelson, C. A. *Infant Sibling Project: Sample Files*. Zenodo, https://doi.org/10.5281/zenodo.998965.\n- Associated ISP publications cited in the Zenodo record:\n  - Levin, A. R., Varcin, K. J., O'Leary, H. M., Tager-Flusberg, H., & Nelson, C. A. (2017). EEG power at 3 months in infants at high familial risk for autism. *J. Neurodev. Disord.* 9, 1\u201313.\n  - Seery, A., Tager-Flusberg, H., & Nelson, C. A. (2014). Event-related potentials to repeated speech in 9-month-old infants at risk for autism spectrum disorder. *J. Neurodev. Disord.* 6, 43.\n## Directory layout\n```\nCHANGES\nLICENSE\nREADME.md\ndataset_description.json\nparticipants.json\nparticipants.tsv\nsub-01/ ... sub-08/\n  sub-XX_scans.tsv\n  eeg/\n    sub-XX_task-rest_channels.tsv\n    sub-XX_task-rest_eeg.eeg\n    sub-XX_task-rest_eeg.json\n    sub-XX_task-rest_eeg.vhdr\n    sub-XX_task-rest_eeg.vmrk\nderivatives/\n  neuralreport/\n    README.md\n    dataset_description.json\n    report.html\n    summary.json\n```\nNo `*_events.tsv` files, `sourcedata`, or conversion `code` directories are included in this release.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Levin, April Robyn",
+    "Gabard-Durnam, Laurel Joy",
+    "Mendez Leal, Adriana Sofia",
+    "O'Leary, Heather Marie",
+    "Wilkinson, Carol Lee",
+    "Tager-Flusberg, Helen",
+    "Nelson, Charles Alexander"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001206",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rest"
+  ],
+  "sessions": [],
+  "total_files": 8,
+  "size_bytes": 441546520,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 8,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Nelson, Charles Alexander",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:00:02.261145+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 02:45:31"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001206",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001206",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Zenodo dataset doi:10.5281/zenodo.998965 (Levin et al., Infant Sibling Project: Sample Files) and the associated Infant Sibling Project studies (Levin et al., 2017, J. Neurodev. Disord. 9:1-13; Seery et al., 2014, J. Neurodev. Disord. 6:43).",
+  "ethics_approvals": [
+    "The Infant Sibling Project was carried out in accordance with the recommendations of the Institutional Review Board at Boston University and Boston Children's Hospital (#X06-08-0374), with written informed consent from all caregivers prior to their child's participation in the study. (Source: https://doi.org/10.5281/zenodo.998965)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.998965"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.998965",
+      "URL": "https://doi.org/10.5281/zenodo.998965",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "40eb94d55d194610c4cff296a0adb4756b2dcba9d909cdf2b1c57f016c7d752d"
+}

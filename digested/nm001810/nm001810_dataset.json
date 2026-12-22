@@ -1,0 +1,86 @@
+{
+  "dataset_id": "nm001810",
+  "name": "Data from P300-based Neurofeedback Training for Attention Enhancement with 4 EEG Electrodes",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001810-blue)](https://doi.org/10.82901/nemar.nm001810)\n# Data from P300-based Neurofeedback Training for Attention Enhancement with 4 EEG Electrodes\nData from P300-based Neurofeedback Training for Attention Enhancement with 4 EEG Electrodes (raw EEG).\nSource: https://doi.org/10.5281/zenodo.13871218 (CC-BY-4.0).\nProtocol paper: https://doi.org/10.2196/46135.\nParticipants: 10 participants (sub-01 through sub-10, matching upstream Subject-1 through Subject-10). Sessions: 0 (each participant has one calibration recording, eight P300 speller runs, and one evaluation recording, with no ses- level).\nConverted recordings: 100 BrainVision EEG recordings in total, sampling rate 500 Hz (500.0 Hz), from the upstream .mat files (calibration-signals.mat -> task-calib, training-run-1..8-raw.mat -> task-p300speller run-01..08, eval-raw.mat -> task-p300eval). Total duration 4.17 hours.\nChannel counts: the 10 task-calib recordings have 16 EEG channels (FC1, FC2, C3, Cz, C4, CP1, CP2, P3, Pz, P4, P7, P8, POz, O1, Oz, O2). The 90 task-p300speller and task-p300eval recordings have 4 EEG channels (Pz, POz, P7, P8). Channel units are n/a in channels.tsv.\nOmitted upstream files: duplicate OpenViBE .ov recordings, calibration-signal1/2.ov, classifier.cfg, log.txt, and Questionnaire scores.csv.\nUnits: Channel units are set to n/a because physical voltage units are not explicitly documented in the upstream Zenodo record.\n## Ethics Approval\nThis study has been approved by the Maynooth University Ethics Committee (BSRESC-2022-2474456) and is registered on ClinicalTrials.\nSource: https://doi.org/10.2196/46135 (PMC10357369)\n## Directory layout\n- `CHANGES`: version history.\n- `LICENSE`: CC-BY-4.0 license text.\n- `README`: this file.\n- `dataset_description.json`: BIDS dataset metadata.\n- `participants.json` and `participants.tsv`: participant list (sub-01 through sub-10).\n- `derivatives/neuralreport/`: NeuralReport quality-control and feasibility report (derivative output, not raw data).\n- `sub-01` through `sub-10`: one folder per participant, each with an `eeg/` folder of BrainVision recordings.\n- `.bidsignore`, `.gitignore`, `.github/`, `.nemar/`: repository metadata, not part of the dataset.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Noble, Sandra-Carina",
+    "Ward, Tomas",
+    "Ringwood, John"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001810",
+  "associated_paper_doi": null,
+  "tasks": [
+    "calib",
+    "p300eval",
+    "p300speller"
+  ],
+  "sessions": [],
+  "total_files": 100,
+  "size_bytes": 202299648,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 10,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Ringwood, John",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:04:08.974122+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 00:42:44"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001810",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001810",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "This study has been approved by the Maynooth University Ethics Committee (BSRESC-2022-2474456) and is registered on ClinicalTrials."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.2196/46135"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5281/zenodo.13871218",
+      "DOI": "10.5281/zenodo.13871218",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "1f4a617853407e194b0c262f1592c92b754f111bb24d0bef4c5828cc274347b0"
+}

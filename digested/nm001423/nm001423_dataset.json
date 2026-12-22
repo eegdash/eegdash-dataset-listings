@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001423",
+  "name": "Resting-State High-Density EEG using EGI GES 300 with 256 Channels of Healthy Elders, People with Subjective and Mild Cognitive Impairment and Alzheimer's Disease",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001423-blue)](https://doi.org/10.82901/nemar.nm001423)\n# Resting-State High-Density EEG using EGI GES 300 with 256 Channels of Healthy Elders, People with Subjective and Mild Cognitive Impairment and Alzheimer's Disease\n## Overview (3-Participant Subset)\nThis NEMAR BIDS-EEG release is a **three-participant subset** (`sub-01`, `sub-02`, `sub-03`; 3 continuous resting-state EEG recordings, 0.5000 hours total) converted from the public Zenodo repository *\"Resting-State High-Density EEG using EGI GES 300 with 256 Channels of Healthy Elders, People with Subjective and Mild Cognitive Impairment and Alzheimer's Disease\"* (https://doi.org/10.5281/zenodo.4316608, Version 1, `CC-BY-4.0`).\n- **Scope vs. full study:** While the study description on Zenodo describes a full clinical cohort of 230 participants recruited at GAADRD / U.H. AHEPA, the public Zenodo archive (`10.5281/zenodo.4316608`) provides four sample `.mat` resting-state recordings. This BIDS release converts three of those four sample files (`sub-01`, `sub-02`, `sub-03`; 1 recording per participant, 257 channels at 250 Hz in BrainVision `.vhdr`/`.vmrk`/`.eeg` format) and omits the fourth sample file. No selection rule for the three converted files, and no reason for omitting the fourth, is recorded in the source or in this release. No participant-level diagnoses or source clinical identifiers are included in the BIDS participant table.\n## Channels and Acquisition\n- **Subjects:** 3 (`sub-01`, `sub-02`, `sub-03`)\n- **Recordings:** 3 continuous BrainVision EEG recordings (`task-rest`, 0.5000 h total)\n- **Channels:** 257 channels per recording (EGI GES 300 high-density EEG, units `\u00b5V`, listed in `*_channels.tsv`)\n- **Sampling rate:** 250 Hz (`*_eeg.json`)\n- **Recording length:** Each release recording is 600 s long (150,000 samples per channel at 250 Hz; each `.eeg` file holds 154,200,000 bytes, i.e. 257 channels x 150,000 samples x 4-byte float). The source describes fifteen-minute resting recordings (\"Fifteen-minute resting EEG activity was recorded for all the participants\", with eyes-open and eyes-closed periods of \"at least 2\u20133 min for each period\"). The four public source sample files are named as filtered and segmented (`.fil.seg..mat`), and the source does not state which portion of the fifteen-minute recording they contain.\n## Source Preprocessing\nThe source describes this preprocessing (verbatim from Zenodo `10.5281/zenodo.4316608`):\n> In detail, the HD-EEG data were analyzed offline in order to detect any artifact, as well as to conduct pre-processing (filtering, segmentation, bad channel replacement) using Net Station 4.3 software (EGI). HD-EEG data were initially filtered with a 5th-order bandpass Butterworth IIR filter of 0.3\u201330 Hz. Once the segmentation was completed, the detection of artifacts was performed by using the Net Station artifact detection tool for the automatic detection of excessive eye blinking and movement. Afterward, the signals were baseline corrected using 200 msec before the start of the experiment period and average re-referenced to transform them into reference-independent values.\nThe release data are converted from those preprocessed source sample files (named `.fil.seg`), not from unprocessed recordings. The source states that the signals were recorded relative to a vertex reference electrode (Cz) with AFz as ground; it does not state separately which of the steps above (artifact detection, baseline correction, average re-reference) are included in the four sample files.\n## Ethics\nSource ethics approval and informed consent (verbatim from Zenodo `10.5281/zenodo.4316608`):\n> The study was carried out in accordance with the Declaration of Helsinki and received approval by the Scientific and Ethics Committee of GAADRD (No56_27/11/2016), and written informed consent was obtained from all participants prior to their participation in the study.\nNo new human-subjects data were collected for this BIDS format conversion.\n## Source and License\n- **Source DOI:** `10.5281/zenodo.4316608` (Version 1, https://doi.org/10.5281/zenodo.4316608)\n- **Authors:** Ioulietta Lazarou, Kostas Georgiadis, Spiros Nikolopoulos, Vangelis Oikonomou, Ioannis Kompatsiaris\n- **License:** `CC-BY-4.0` (see `LICENSE`)\n## File layout\n- `dataset_description.json`: BIDS dataset metadata, source citation, license, and ethics approval.\n- `README.md`: 3-participant subset scope, acquisition summary, ethics, and file layout.\n- `CHANGES`: release version history.\n- `LICENSE`: official CC-BY-4.0 license text.\n- `participants.tsv` / `participants.json`: participant table (3 participants).\n- `sub-01/eeg/` .. `sub-03/eeg/` and `sub-*/sub-*_scans.tsv`: 3 continuous 257-channel 250 Hz BrainVision resting-state EEG recordings with sidecars and channel tables.\n- `derivatives/neuralreport/`: automated NeuralReport quality-control summary.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Lazarou, Ioulietta",
+    "Georgiadis, Kostas",
+    "Nikolopoulos, Spiros",
+    "Oikonomou, Vangelis",
+    "Kompatsiaris, Ioannis"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001423",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rest"
+  ],
+  "sessions": [],
+  "total_files": 3,
+  "size_bytes": 462683195,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 3,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Kompatsiaris, Ioannis",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:00:33.964239+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 17:22:21"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001423",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001423",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Lazarou et al., \"Resting-State High-Density EEG using EGI GES 300 with 256 Channels of Healthy Elders, People with Subjective and Mild Cognitive Impairment and Alzheimer's Disease\" (Zenodo, https://doi.org/10.5281/zenodo.4316608). Note: this NEMAR release is a 3-participant subset.",
+  "ethics_approvals": [
+    "The study was carried out in accordance with the Declaration of Helsinki and received approval by the Scientific and Ethics Committee of GAADRD (No56_27/11/2016), and written informed consent was obtained from all participants prior to their participation in the study. (Source: Zenodo 10.5281/zenodo.4316608)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.4316608"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.4316608",
+      "URL": "https://doi.org/10.5281/zenodo.4316608",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "2aa362cb007034e7589af013d22fd9400daca557dfd56f67878396dc25f44390"
+}

@@ -1,0 +1,90 @@
+{
+  "dataset_id": "nm001156",
+  "name": "EEG data for P300 speller",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001156-blue)](https://doi.org/10.82901/nemar.nm001156)\n# EEG data for P300 speller\n## Dataset overview\nRaw continuous 19-channel scalp EEG recordings (`DatasetType: \"raw\"`, `500.0 Hz`, `0.1\u201380.0 Hz` acquisition bandpass, converted from EEGLAB `.set` to IEEE float32 BrainVision `.vhdr/.vmrk/.eeg`) from 10 healthy right-handed adults (`sub-01`..`sub-10`, `39` session recordings across `ses-01`..`ses-04`, `task-p300speller`) operating a `5x6` Arabic-letter visual P300 speller at Mazloum Hospital, Tripoli, Lebanon:\n- Upstream Zenodo release: Aya Kabbara, https://doi.org/10.5281/zenodo.30084 (`CC0-1.0`, Version `1`)\n- Companion article: Aya Kabbara, Mohamad Khalil, Wassim El-Falou, Hassan Eid, and Mahmoud Hassan (2016), *PLOS ONE* 11(1):e0146282, https://doi.org/10.1371/journal.pone.0146282\nTotal duration across all 39 recordings is `6.9289 hours` (`6.93 hours`) measured directly from the BrainVision headers. Each of the 39 recordings contains `19` EEG channels (`Fp1`, `Fp2`, `F3`, `F4`, `C3`, `C4`, `P3`, `P4`, `O1`, `O2`, `F7`, `F8`, `T3`, `T4`, `T5`, `T6`, `Fz`, `Cz`, `Pz`; `0` EOG, `0` ECG, `0` EMG, `0` MISC, `0` TRIG) sampled at `500.0 Hz` (`EEGReference` is `n/a`; 10 recordings preserve upstream `EEG <Ch>-REF` channel labels in `*_channels.tsv` while 29 use `<Ch>`).\n## Directory layout\n```\n.\n\u251c\u2500\u2500 README\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 events.json\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 sourcedata/\n\u2502   \u2514\u2500\u2500 README\n\u251c\u2500\u2500 derivatives/\n\u2502   \u2514\u2500\u2500 neuralreport/          # NeuralReport QC (README.md, dataset_description.json, report.html, summary.json)\n\u2514\u2500\u2500 sub-01/ ... sub-10/        # 10 subjects; ses-01..ses-04 (sub-09 has ses-01..ses-03; 39 sessions total)\n    \u2514\u2500\u2500 ses-01/ ... ses-04/\n        \u251c\u2500\u2500 sub-<ID>_ses-<SES>_scans.tsv\n        \u2514\u2500\u2500 eeg/\n            \u251c\u2500\u2500 sub-<ID>_ses-<SES>_task-p300speller_eeg.{vhdr,vmrk,eeg,json}\n            \u251c\u2500\u2500 sub-<ID>_ses-<SES>_task-p300speller_channels.tsv\n            \u2514\u2500\u2500 sub-<ID>_ses-<SES>_task-p300speller_events.tsv   # present on 37/39 recordings\n```\n## Task label key and session layout\n- `task-p300speller`: `5x6` Arabic-alphabet visual P300 speller (`11` row/column intensifications repeated `15` times per character; `150 ms` flash, `250 ms` ISI). Sessions `ses-01` and `ses-02` presented separated Arabic characters, while `ses-03` and `ses-04` spelled complete Arabic words (`Subject09` has `ses-01..ses-03` only in Zenodo `30084`).\n- `37` of the `39` session recordings contain embedded event markers (`sub-01_ses-04` and `sub-07_ses-03` have `0` events in the upstream `.set` files and therefore no `*_events.tsv`). During `pybv` BrainVision export, the `12` distinct upstream marker codes (`0`..`11`, `85,470` total events across `37` files) received a `'Comment/'` prefix (`Comment/0`..`Comment/11`), with consistent 1-to-1 numeric `value` codes `1..12` (`Comment/0`=`1` through `Comment/11`=`12`). Because exact per-code stimulus/row/column assignments are not tabulated in the paper, all `12` levels are marked `'not documented upstream'` in root `events.json`.\n## Participant count and omitted files (`sourcedata/README`)\nParticipant count: All 10 right-handed adult participants (5 males, 5 females, ages 20-30 years) in Kabbara et al. (2016) and Zenodo 30084 are present as sub-01..sub-10 (39 session recordings total; Subject09 session 4 is absent in Zenodo 30084). Companion summary `Description.txt` (`1.2 KB`) is omitted from the BIDS tree.\n## Acquisition\nEEG was recorded on a 19-channel `NicoletOne` Neurodiagnostic system (`Natus / Nicolet`, international 10-20 montage, forehead ground, impedance `<5 k\u03a9`, `500.0 Hz`, `50 Hz` mains, `0.1\u201380.0 Hz` hardware bandpass).\n## Quality-control derivatives\n- `derivatives/neuralreport/` contains the 4-file automated BIDS quality-control report (`summary.json`, `report.html`, `dataset_description.json`, and `README.md`) generated during NEMAR curation; it is not upstream data.\n## Licence and ethics approvals\n- Licence: `CC0-1.0` (official CC0 1.0 Universal Public Domain Dedication in `LICENSE`, matching Zenodo `10.5281/zenodo.30084`).\n- Ethics approval (from Kabbara et al., 2016, https://doi.org/10.1371/journal.pone.0146282, recorded verbatim in `dataset_description.json` `EthicsApprovals`): \"This study was approved by the Local Ethics Committee at Mazloum Hospital, Lebanon. Subjects provided written informed consent before their participation.\"",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Aya Kabbara"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001156",
+  "associated_paper_doi": null,
+  "tasks": [
+    "p300speller"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04"
+  ],
+  "total_files": 39,
+  "size_bytes": 953203891,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 10,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Aya Kabbara",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T08:59:57.956762+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 23:28:04"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001156",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001156",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "This study was approved by the Local Ethics Committee at Mazloum Hospital, Lebanon. Subjects provided written informed consent before their participation."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0146282",
+    "https://doi.org/10.5281/zenodo.30084"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.30084",
+      "URL": "https://doi.org/10.5281/zenodo.30084",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "d3863a1871e5b05c13d4148d2b15bad7eec6e8572f423063a7fcaf199dbea08f"
+}

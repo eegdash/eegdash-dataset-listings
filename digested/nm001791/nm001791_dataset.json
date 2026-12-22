@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001791",
+  "name": "EEG Data from a Within-Subjects Study Comparing P300 Speller Performance with Different Electrode Sets",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001791-blue)](https://doi.org/10.82901/nemar.nm001791)\n# EEG Data from a Within-Subjects Study Comparing P300 Speller Performance with Different Electrode Sets\n## Overview\nThis dataset contains raw EEG recordings from 10 participants (`sub-01` through `sub-10`) who completed a P300 speller task using four different electrode sets (`4`, `6`, `8`, and `16` channels) at 500 Hz.\n## Source & License\n- **Source:** https://zenodo.org/records/13870023 (`doi:10.5281/zenodo.13870023`, Version `1`)\n- **Associated Publication:** https://doi.org/10.1109/embc53108.2024.10782158\n- **Authors:** Noble, Sandra-Carina; Ward, Tomas; Ringwood, John\n- **License:** CC-BY-4.0\n## Ethics\nApproved by the Maynooth University Biomedical and Life Sciences Research Ethics Sub-Committee (`BSRESC-2023-36713`), with written informed consent obtained from all participants (Noble, Ward, & Ringwood, IEEE EMBC 2024, `doi:10.1109/embc53108.2024.10782158`).\n## Experimental Design & Label Key\n- `acq-4ch`: Pz, POz, P7, P8\n- `acq-6ch`: Pz, POz, P3, P4, O1, O2\n- `acq-8ch`: Cz, Pz, POz, P3, P4, O1, O2, Oz\n- `acq-16ch`: FC1, FC2, C3, C4, Cz, CP1, CP2, Pz, POz, P3, P4, P7, P8, O1, O2, Oz\n- `run-01`: 3 flashes per row/column (`run-3-raw-*.mat` upstream)\n- `run-02`: 5 flashes per row/column (`run-5-raw-*.mat` upstream)\n- `run-03`: 10 flashes per row/column (`run-10-raw-*.mat` upstream)\n- `lighting_condition` in `participants.tsv`: `natural_light` (`sub-01` to `sub-05`), `artificial_light` (`sub-06` to `sub-10`).\n## File Reconciliation\n- Converted: 120 raw `.mat` EEG runs (10 subjects x 4 electrode sets x 3 runs) to BrainVision format (`.vhdr`, `.vmrk`, `.eeg`).\n- Events: all 120 `*_events.tsv` files map all 25 OpenViBE / BioSig GDF numeric `value` codes 1-to-1 to standardized `trial_type` stimulation identifiers (`OVTK_StimulationId_ExperimentStart`/`Stop`, `SegmentStart`/`Stop`, `TrialStart`/`Stop`, `RestStart`/`Stop`, `VisualStimulationStart`/`Stop`, `Label_01`..`Label_0C`, `Target`/`NonTarget`, and `OVTK_GDF_Incorrect`), documented in root `task-p300speller_events.json`.\n- Omitted: `.ov` OpenViBE duplicates of the same runs, `calibration-signal*.ov` calibration files, `.cfg` classifier/spatial-filter config files, and `log.txt`.\n## File layout\n- `dataset_description.json`: BIDS dataset metadata, source citation, license, and ethics approval.\n- `README.md`: dataset overview, experimental design, electrode set key, ethics, and file layout.\n- `CHANGES`: release version history.\n- `LICENSE`: official CC-BY-4.0 license text.\n- `participants.tsv` / `participants.json`: participant table (10 participants with `lighting_condition`).\n- `task-p300speller_events.json`: event sidecar documenting `trial_type` and numeric `value` codes across all 120 runs.\n- `sub-01/eeg/` .. `sub-10/eeg/`: 120 continuous BrainVision EEG recordings (10 participants \u00d7 4 electrode configurations [4, 6, 8, 16 channels] \u00d7 3 runs, 500 Hz) with sidecars, channel tables, and event tables.\n- `derivatives/neuralreport/`: automated NeuralReport quality-control summary.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.8.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Noble, Sandra-Carina",
+    "Ward, Tomas",
+    "Ringwood, John"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001791",
+  "associated_paper_doi": null,
+  "tasks": [
+    "p300speller"
+  ],
+  "sessions": [],
+  "total_files": 120,
+  "size_bytes": 228056302,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 10,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Ringwood, John",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:03:52.895081+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 00:54:18"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001791",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-p300speller_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001791",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Noble, Ward, & Ringwood, \"EEG Data from a Within-Subjects Study Comparing P300 Speller Performance with Different Electrode Sets\" (Zenodo, https://doi.org/10.5281/zenodo.13870023) and the associated IEEE EMBC 2024 paper (https://doi.org/10.1109/embc53108.2024.10782158).",
+  "ethics_approvals": [
+    "Approved by the Maynooth University Biomedical and Life Sciences Research Ethics Sub-Committee (BSRESC-2023-36713); written informed consent was obtained from all participants (Noble, Ward, & Ringwood, IEEE EMBC 2024, doi:10.1109/embc53108.2024.10782158)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.13870023",
+    "https://doi.org/10.1109/embc53108.2024.10782158"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.13870023",
+      "URL": "https://zenodo.org/records/13870023",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "a08d7b45040443f94c66f17393cc42057da16f9625229cf88c910cde6f715ab2"
+}

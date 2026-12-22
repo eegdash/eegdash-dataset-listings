@@ -1,0 +1,90 @@
+{
+  "dataset_id": "nm001812",
+  "name": "EEG data recorded during spoken and imagined speech interaction with a simulated robot",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001812-blue)](https://doi.org/10.82901/nemar.nm001812)\n# EEG data recorded during spoken and imagined speech interaction with a simulated robot\nThis BIDS dataset contains continuous scalp EEG recordings from **15 healthy adult participants** (`sub-01` through `sub-15`, **15 recordings**, **21.06 hours** total) recorded during spoken (overt) and imagined (silent) speech interaction with a simulated robot navigating a maze.\n## Source and Associated Publication\n- **Upstream Record**: Rekrut, M., & Mohamed Selim, A. *EEG data recorded during spoken and imagined speech interaction with a simulated robot*, Zenodo (`https://zenodo.org/records/15516012`, DOI: `10.5281/zenodo.15516012`, version `1`, `CC-BY-4.0`).\n- **Associated Paper**: Rekrut, M., Selim, A. M., & Kr\u00fcger, A. (2022). Improving Silent Speech BCI Training Procedures Through Transfer from Overt to Silent Speech. *2022 IEEE International Conference on Systems, Man, and Cybernetics (SMC)*, 2650\u20132656.\n- **Included**: All 15 upstream `participant_*.fif` recordings converted to BrainVision BIDS (`sub-01`..`sub-15`, `task-spokenimaginedspeech`).\n- **Omitted**: `all_participants.zip` (duplicate archive of `participant_1..15.fif`).\n## Participants, Paradigm, and Event Coding\n- **Participants**: 15 de-identified healthy adult volunteers (`sub-01` through `sub-15`); no personally identifying information is stored in `participants.tsv` or recording headers.\n- **Task and Trials**: Participants controlled a simulated robot navigating a maze on a screen using five spoken (overt) and imagined (silent) speech commands: movement directions (`\"left\"`, `\"right\"`, `\"up\"`) and manipulation actions (`\"pick\"` for picking up screws, `\"push\"` for pushing boxes).\n- **Event Codes**: No `*_events.tsv` tables are present in this BIDS release; the converted BrainVision `.vmrk` files contain header/segment markers only and do not carry per-trial stimulus/command event annotations. Researchers requiring event timestamps should consult the upstream Zenodo `.fif` annotations (`10.5281/zenodo.15516012`).\n## EEG Equipment and Recording Parameters\n- **Channels**: **67 channels** per recording (**64 EEG** channels arranged according to the extended 10/20 system plus **3 MISC** auxiliary channels), documented in `*_channels.tsv` and `*_eeg.json`.\n- **Sampling Rate and Format**: Continuous EEG sampled at **500.0 Hz**, stored in BrainVision format (`.vhdr`, `.vmrk`, `.eeg`), totaling **21.06 hours** across the 15 participants.\n## Ethics Approval\nThe study was approved by the ethical review board of the Faculty of Mathematics and Computer Science at Saarland University (Source: `https://doi.org/10.5281/zenodo.15516012`).\n## License\nReleased under **CC-BY-4.0** (see `LICENSE` and `dataset_description.json`), matching the upstream Zenodo record.\n## File Layout\n- `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, `README.md`, `LICENSE`: BIDS root metadata and official CC-BY-4.0 license text.\n- `sub-01/`..`sub-15/`: Per-subject `sub-*_scans.tsv` (acquisition dates scrubbed to `n/a`) and `eeg/` subdirectories containing `*_task-spokenimaginedspeech_eeg.{vhdr,vmrk,eeg,json}` and `*_channels.tsv`.\n- `derivatives/neuralreport/`: Quality-control report (`report.html`, `summary.json`, `dataset_description.json`, `README.md`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Rekrut, Maurice",
+    "Mohamed Selim, Abdulrahman"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001812",
+  "associated_paper_doi": null,
+  "tasks": [
+    "spokenimaginedspeech"
+  ],
+  "sessions": [],
+  "total_files": 15,
+  "size_bytes": 10161874664,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 15,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Mohamed Selim, Abdulrahman",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:04:09.988354+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 00:45:58"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001812",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001812",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The study was approved by the ethical review board of the Faculty of Mathematics and Computer Science at Saarland University. (Source: https://doi.org/10.5281/zenodo.15516012)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1109/SMC53654.2022.9945447"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.21.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.15516012",
+      "URL": "https://zenodo.org/records/15516012",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "d0f5a6beee39e7e4cfd27a868999573fd25c1334a94f00f1e3339058ba6f9d0f"
+}

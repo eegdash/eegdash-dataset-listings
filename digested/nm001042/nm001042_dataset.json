@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm001042",
+  "name": "Data for: Synchronized multimodal dataset for central\u2013autonomic coupling in meditation and rest",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001042-blue)](https://doi.org/10.82901/nemar.nm001042)\n# Data for: Synchronized multimodal dataset for central\u2013autonomic coupling in meditation and rest\nNEMAR BIDS-NIRS copy of a public data release (Zenodo v1, record 17735692, DOI 10.5281/zenodo.17735692), converted to SNIRF. Please cite the original release and paper.\n## Dataset type: derivative\n- The release's session files hold deoxy- and oxyhemoglobin series (HbR/HbO) as output by the acquisition system, not light intensities.\n- dataset_description.json therefore says DatasetType \"derivative\". The series are those of the release folder `original_data_and_metada` (the release also has separately filtered data, which are not used here).\n## Processing applied before release (as described by the source)\n- Quoted from About_dataset in the release: \"Row 1 contains time in seconds; the sampling frequency for all rows is 250 Hz. Rows 2-17 (16 rows) correspond to fNIRS data recorded from the frontal region of the head. The fNIRS system consists of four clusters with two receivers (R1 and R2) and eight transmitters (T1-T8), forming measurement pairs R1:T1-T4 and R2:T5-T8. Eight rows represent the 8 channels of HbR (deoxygenated hemoglobin) - odd-numbered channels, and eight rows represent the 8 channels of HbO (oxygenated hemoglobin) - even-numbered channels.\"\n- The release does not describe how HbR/HbO were computed from the optical signal, and gives no wavelengths. The Zenodo description says: \"The release provides raw and minimally processed signals\".\n## Licence and ethics status (2026-12-01)\n- Licence recorded for this deposit: CC-BY-4.0. Redistribution is permitted under the upstream CC-BY-4.0 license (Zenodo v1, 10.5281/zenodo.17735692). The full license text is in the file `LICENSE`.\n- Ethics approval recorded in dataset_description.json (`EthicsApprovals`), quoted from section 5.1.4 of the thesis at http://hdl.handle.net/10084/156897: \"Realizace studie prob\u00edhala v souladu s etick\u00fdmi z\u00e1sadami v\u00fdzkumu s lidsk\u00fdmi subjekty. Studie byla schv\u00e1lena Etickou komis\u00ed, \u010d\u00edslo jednac\u00ed: VSB/24/129126 (viz p\u0159\u00edloha D - dokument o vyj\u00e1d\u0159en\u00ed etick\u00e9 komise).\" (English: The study was carried out in accordance with the ethical principles of research on human subjects. The study was approved by the Ethics Committee, reference number VSB/24/129126 (see Appendix D - the Ethics Committee's opinion document).) The cohort correspondence between this deposit and that thesis is documented in the `## Ethics` section below. The same group's Results in Engineering paper is not quoted there, because it reports a different sample.\n## At a glance\n- 8 participant(s); 41 SNIRF recording(s); task(s): meditation; sampling 250.0 Hz (conversion is signal-identical; details in Conversion below).\n## Contents of this copy\n- 41 recordings from 8 participants (sub-01 to sub-08; sub-05 has 6 runs, the others 5 each), 219.6 to 502.9 s each at 250 Hz, written as runs of the BIDS task `meditation` in the sorted order of the release's session folders. The Zenodo description speaks of 40 recordings (five sessions each); the release folder holds 41 session files.\n- Session protocol (the Zenodo description; the recording durations above show that sessions vary in length): \"1 min resting baseline, 3 min guided breathing meditation, and 1 min recovery\". No events are converted (the release keeps phase markers in separate CSV files).\n- Not included: EEG, pulse waveform, GSR, heart rate and questionnaire data of the release.\n## Channels, optodes and units\n- 16 series per recording: HbR and HbO for 8 transmitter-receiver pairs. Following the release's documentation, odd rows are HbR and even rows are HbO, and the pairs are R1:T1-T4 and R2:T5-T8; they are written with transmitters as sources S1-S8 and receivers as detectors D1-D2.\n- The documentation does not say explicitly which pair each of the 16 rows belongs to; the converter assumed the rows run through T1 to T8 in order, two rows (HbR, HbO) per pair. This order is an assumption.\n- optodes.tsv coordinates are n/a (the release shows the layout only as a figure). Units: not stated by the release; channels.tsv units are n/a.\n## Citation and contact\nTereza Hrncirova, Martin Augustynek, Jan Kubicek, Juliana Alexandra Knocikova, Jana Bahrova, Tomas Zemcik, Malcik Malcik. \"Synchronized multimodal dataset for central-autonomic coupling in meditation and rest\". https://zenodo.org/records/17735692. This deposit is a signal-identical BIDS conversion of that release.\n## Source and licence\n- Repository: Zenodo, https://doi.org/10.5281/zenodo.17735692 (\"Data for: Synchronized multimodal dataset for central-autonomic coupling in meditation and rest\")\n- Creators: Tereza Hrncirova, Martin Augustynek, Jan Kubicek, Juliana Alexandra Knocikova, Jana Bahrova, Tomas Zemcik, Malcik Malcik\n- Licence stated by Zenodo: CC-BY-4.0\n## Ethics\n- The Zenodo record itself carries no ethics statement. The approval is documented in the thesis by Bc. Tereza Hrn\u010d\u00ed\u0159ov\u00e1 (VSB - Technical University of Ostrava, 2025; http://hdl.handle.net/10084/156897; file HRN0034_FEI_N0988A060001_2025.pdf). Section 5.1.4 (\"Etick\u00e9 aspekty a bezpe\u010dnost \u00fa\u010dastn\u00edk\u016f\") states, verbatim: \"Realizace studie prob\u00edhala v souladu s etick\u00fdmi z\u00e1sadami v\u00fdzkumu s lidsk\u00fdmi subjekty. Studie byla schv\u00e1lena Etickou komis\u00ed, \u010d\u00edslo jednac\u00ed: VSB/24/129126 (viz p\u0159\u00edloha D - dokument o vyj\u00e1d\u0159en\u00ed etick\u00e9 komise).\" English translation: \"The study was carried out in accordance with the ethical principles of research on human subjects. The study was approved by the Ethics Committee, reference number VSB/24/129126 (see Appendix D - the Ethics Committee's opinion document).\" The thesis appendices E to G hold the consent form and the Ethics Committee statement. The thesis names prof. Ing. Martin August\u00fdnek, Ph.D. (Department of Cybernetics and Biomedical Engineering, FEI, VSB-TUO) as the ethics sponsor and applicant; he is also an author of this dataset.\n- Cohort match between this deposit and the thesis. The thesis documents this exact Zenodo `17735692` cohort, not the separate *Results in Engineering* paper (doi:10.1016/j.rineng.2025.106481), which reports 14 participants:\n  - Section 5.1.2 (\"Detaily m\u011b\u0159en\u00ed\", pp. 69-70) reports 8 healthy adult participants (6 men, 2 women, about 25 years old), each measured at least 5 times (\"minim\u00e1ln\u011b 40 z\u00e1znam\u016f\" overall). This deposit has 8 participants and 41 recordings (the Zenodo description says 40; the release folder holds 41 session files; see Contents above).\n  - Each measurement is about 1 min baseline, 3 min guided breathing meditation (4-2-4-2 or 6-3-6-3 pattern), and about 1 min recovery. This matches the `1-3-1 min` protocol above.\n  - The thesis records on a g.Nautilus device with 8 LED emitters and 2 photodetectors, giving 16 fNIRS channels at 250 Hz, in MATLAB/Simulink as a `35 x N` array with rows 2-17 for fNIRS. This matches the 16 fNIRS series and the 250 Hz rate of the release.\n- The Results in Engineering paper cites the same committee approval, but its sentence is not quoted in `EthicsApprovals`, because it describes a different sample.\n- A paper by the same group (doi:10.1016/j.rineng.2025.106481) cites the same committee approval, but reports a different sample (14 participants), so its sentence is not quoted in `EthicsApprovals`.\n## Conversion notes\n- Rows 2-17 of each session file were written to SNIRF as processed HbR/HbO (dataType 99999); values are unchanged (the source files contain no missing values).\n- Acquisition dates are not kept (SNIRF MeasurementDate is the placeholder 1900-01-01).\n## SNIRF container notes\n- `/nirs/probe/wavelengths` holds `[0, 0]`. The source does not state the wavelengths. The two zeros are a placeholder, not acquisition values; they are present only because some readers (for example `mne.io.read_raw_snirf`) require the field before they open a file of concentrations.\n- HbO and HbR are in `/nirs/data1`, ordered by source-detector pair. No value was changed.\n- Optode positions are not given by the source and are stored as NaN in the SNIRF probe.\n- Opening the 41 files with `mne.io.read_raw_snirf` or validating them with pysnirf2 was not re-run for this version; the data arrays are not changed from version 1.0.6.\n## Directory layout\n- `README`: this file.\n- `LICENSE`: the official NEMAR CC-BY-4.0 license text (matches `License` in dataset_description.json).\n- `CHANGES`: version history.\n- `dataset_description.json`: BIDS dataset metadata, including `SourceDatasets` and `EthicsApprovals`.\n- `participants.tsv`: the 8 participants (sub-01 to sub-08).\n- `.bidsignore`, `.gitattributes`, `.gitignore`: repository and BIDS-ignore configuration.\n- `.github/workflows/`: the CI workflows (BIDS validation, version check, PR merge).\n- `.nemar/metadata.json`: NEMAR publication metadata.\n- `derivatives/neuralreport/`: NeuralReport QC summary (`README.md`, `dataset_description.json`, `report.html`, `summary.json`).\n- `sub-01/` to `sub-08/nirs/`: per subject, `sub-XX_coordsystem.json`, `sub-XX_optodes.tsv`, and for each run `sub-XX_task-meditation_run-NN_nirs.snirf`, `..._nirs.json` and `..._channels.tsv` (41 recordings in total: sub-05 has 6 runs, the others 5 each).\n## Source archive and release version\nImported from Zenodo release v1 (DOI 10.5281/zenodo.17735692). Only the archive `original_data_and_metada.zip` was converted (HbR/HbO series, modality fNIRS/SNIRF). The separately filtered archive `processed_data.zip` was not used.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Tereza Hrncirova",
+    "Martin Augustynek",
+    "Jan Kubicek",
+    "Juliana Alexandra Knocikova",
+    "Jana Bahrova",
+    "Tomas Zemcik",
+    "Malcik Malcik"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001042",
+  "associated_paper_doi": null,
+  "tasks": [
+    "meditation"
+  ],
+  "sessions": [],
+  "total_files": 41,
+  "size_bytes": 503066651,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 8,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Malcik Malcik",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T08:59:14.155374+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 15:09:46"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001042",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001042",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Zenodo release (doi:10.5281/zenodo.17735692).",
+  "ethics_approvals": [
+    "Realizace studie prob\u00edhala v souladu s etick\u00fdmi z\u00e1sadami v\u00fdzkumu s lidsk\u00fdmi subjekty. Studie byla schv\u00e1lena Etickou komis\u00ed, \u010d\u00edslo jednac\u00ed: VSB/24/129126 (viz p\u0159\u00edloha D - dokument o vyj\u00e1d\u0159en\u00ed etick\u00e9 komise).",
+    "English translation (not a quote; from the thesis section 5.1.4, http://hdl.handle.net/10084/156897): The study was carried out in accordance with the ethical principles of research on human subjects. The study was approved by the Ethics Committee, reference number VSB/24/129126 (see Appendix D, the Ethics Committee's opinion document)."
+  ],
+  "references_and_links": [
+    "https://zenodo.org/records/17735692",
+    "https://doi.org/10.1016/j.rineng.2025.106481",
+    "http://hdl.handle.net/10084/156897"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "HbR/HbO series as stored in the release's per-session MATLAB files (folder original_data_and_metada); this copy converts those series, not light intensities. About_dataset of the release: 'Row 1 contains time in seconds; the sampling frequency for all rows is 250 Hz. Rows 2-17 (16 rows) correspond to fNIRS data recorded from the frontal region of the head. The fNIRS system consists of four clusters with two receivers (R1 and R2) and eight transmitters (T1-T8), forming measurement pairs R1:T1-T4 and R2:T5-T8. Eight rows represent the 8 channels of HbR (deoxygenated hemoglobin) - odd-numbered channels, and eight rows represent the 8 channels of HbO (oxygenated hemoglobin) - even-numbered channels.' The release does not describe how the device computed HbR/HbO. The release's separately filtered and segmented versions (processed_data) are not used."
+    },
+    {
+      "Name": "BIDS-NIRS SNIRF converter",
+      "Description": "Conversion of the public release to BIDS-NIRS (SNIRF) for a NEMAR BIDS release; no signal processing added."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/17735692",
+      "DOI": "10.5281/zenodo.17735692",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "2f0b6d145d307b5be89f983df2f98426279366ba6df36b7b61465fa77de25218"
+}

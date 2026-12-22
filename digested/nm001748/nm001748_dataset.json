@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001748",
+  "name": "Data from: Dissociable neural response signatures for slow amplitude and frequency modulation in human auditory cortex",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001748-blue)](https://doi.org/10.82901/nemar.nm001748)\n# Data from: Dissociable neural response signatures for slow amplitude and frequency modulation in human auditory cortex\nData from: Dissociable neural response signatures for slow amplitude and frequency modulation in human auditory cortex is a raw EEG dataset of passive listening to amplitude-modulated (AM) and frequency-modulated (FM) narrow-band noise (3 Hz modulation). It was collected by Henry & Obleser (2013, PLOS ONE 8(10):e78758, doi:10.1371/journal.pone.0078758) at MPI Leipzig. The original raw recordings are deposited in the Dryad Digital Repository (doi:10.5061/dryad.5922k, version 1, CC0-1.0). This BIDS release was converted from a re-hosted copy at https://huggingface.co/datasets/fabricioslv/omnimind-neuro-henry-obleser-meg-amfm (commit e3c537a55a80a9fc10edf3e60fdc80a0ebd8ee47).\nCitation note: the HuggingFace mirror card lists DOI 10.1371/journal.pone.0035049, which is a typo and does not belong to this study. The article DOI is 10.1371/journal.pone.0078758, and the publication year is 2013.\nSource and scope\n- Original deposit: Dryad doi:10.5061/dryad.5922k (https://datadryad.org/dataset/doi:10.5061/dryad.5922k), licence CC0-1.0. The raw recordings are in HenryObleser_rawdata.zip.\n- Converted input: https://huggingface.co/datasets/fabricioslv/omnimind-neuro-henry-obleser-meg-amfm/tree/e3c537a55a80a9fc10edf3e60fdc80a0ebd8ee47 (commit e3c537a55a80a9fc10edf3e60fdc80a0ebd8ee47), file HenryObleser_rawdata.zip containing 32 TMSi Refa recordings (16 participants x 2 conditions AM/FM). The mirror's licence field is CC-BY-4.0. This release is licensed CC-BY-4.0; the Dryad deposit it derives from is CC0-1.0.\n- The source zip contains 67 files (32 .hdr + 32 .raw + folders). All 32 recordings were converted; no recording was omitted. HF derived_npz_parquet not used.\n- Participants: sixteen participants. Original file IDs 17-31 plus 100/101 correspond to 16 individuals; files 100 FM and 101 AM are merged as sub-100. Zero-padded BIDS labels.\n- Ethics: The procedure was approved of by the ethics committee of the medical faculty of the University of Leipzig and in accordance with the declaration of Helsinki. Written informed consent was obtained from all participants prior to the experiment.\n- Processing: no signal preprocessing. The sidecars record SoftwareFilters as n/a. The only file under derivatives/ is the automated NeuralReport QC report (derivatives/neuralreport/), which contains no signal data.\nConversion and labels\n- Input: TMSi Refa int32 interleaved, 67 channels per header (64 ExG EEG + Nase + 2 bipolar EOG + TRIGGER), 500 Hz, cnt_scale 0.0715 uV.\n- Output: BrainVision binary float32 uV, 66 channels (64 EEG including Nase, plus 2 EOG: EOGH, EOGV). TRIGGER is excluded from the signal and saved as events.tsv. Sampling rate 500 Hz.\n- Counts: 16 participants, 32 recordings (one per participant and task), 66 channels per recording.\n- Task labels: task-am and task-fm from folder names.\n- Measured recording duration: 13.135163 hours (13.1352 h).\n- BIDS validation: not stated here; the CI workflow (bids-validation.yml) runs the central validator on each commit.\nDirectory layout\n- Top level: dataset_description.json, README, CHANGES, LICENSE, participants.tsv, participants.json, .bidsignore, .gitattributes, .gitignore, .github/workflows/ (3 CI workflow files), .nemar/metadata.json (NEMAR platform metadata)\n- sub-017 to sub-031 and sub-100 (16 folders), each with eeg/ containing, per task (task-am and task-fm):\n  - sub-XXX_task-YY_channels.tsv\n  - sub-XXX_task-YY_eeg.eeg (binary data, float32)\n  - sub-XXX_task-YY_eeg.json\n  - sub-XXX_task-YY_eeg.vhdr (BrainVision header)\n  - sub-XXX_task-YY_eeg.vmrk (BrainVision markers)\n  - sub-XXX_task-YY_events.json\n  - sub-XXX_task-YY_events.tsv\n  Every subject folder has the same set of 14 files (7 per task). Total: 224 files under sub-*/.\n- derivatives/neuralreport/: README.md, dataset_description.json, report.html, summary.json (automated QC, not signal data).\n- Total: 32 recordings (.vhdr/.vmrk/.eeg triplets).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Molly J Henry",
+    "Jonas Obleser"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001748",
+  "associated_paper_doi": null,
+  "tasks": [
+    "am",
+    "fm"
+  ],
+  "sessions": [],
+  "total_files": 32,
+  "size_bytes": 6242241526,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 16,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Jonas Obleser",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:03:46.822567+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 15:23:24"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001748",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001748",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite Henry & Obleser (2013), PLOS ONE 8(10):e78758, doi:10.1371/journal.pone.0078758, and the original raw data deposit Henry & Obleser, Dryad Digital Repository, doi:10.5061/dryad.5922k (CC0-1.0).",
+  "ethics_approvals": [
+    "The procedure was approved of by the ethics committee of the medical faculty of the University of Leipzig and in accordance with the declaration of Helsinki. Written informed consent was obtained from all participants prior to the experiment."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0078758",
+    "https://doi.org/10.5061/dryad.5922k",
+    "https://huggingface.co/datasets/fabricioslv/omnimind-neuro-henry-obleser-meg-amfm/tree/e3c537a55a80a9fc10edf3e60fdc80a0ebd8ee47"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5061/dryad.5922k",
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.5922k",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "9cbbdb0cba1697f10442e3814962dd9ca90f7f014b8cb7243bc400a9a9284d35"
+}

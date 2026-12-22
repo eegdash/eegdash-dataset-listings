@@ -1,0 +1,95 @@
+{
+  "dataset_id": "nm001640",
+  "name": "Single-trial assessment of gamma-frequency brain oscillations targeted by transcranial alternating current stimulation (tACS) dataset",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001640-blue)](https://doi.org/10.82901/nemar.nm001640)\n# Single-trial assessment of gamma-frequency brain oscillations targeted by transcranial alternating current stimulation (tACS) dataset\nThis raw human OPM-MEG BIDS conversion contains 76 recordings from the 19 participants distributed from the upstream study. The associated paper reports 21 enrolled adults, with three exclusions; the distributed participants are `sub-p01`, `sub-p02`, `sub-p03`, `sub-p04`, `sub-p05`, `sub-p06`, `sub-p07`, `sub-p08`, `sub-p09`, `sub-p10`, `sub-p11`, `sub-p12`, `sub-p13`, `sub-p14`, `sub-p16`, `sub-p17`, `sub-p18`, `sub-p20`, and `sub-p21`.\nSource: immutable GIN dataset DOI [10.12751/g-node.d672r2](https://doi.gin.g-node.org/10.12751/g-node.d672r2/), published 2025-07-31 under CC BY 4.0. The BIDS `Name` and `Authors` reproduce that registry record.\n## Labels and scope\n- `ses-control` and `ses-exp` reproduce the upstream `control` and `exp` directory names.\n- `task-auditorygamma` summarizes the documented auditory gamma-frequency stimulation task.\n- `acq-nostim` and `acq-stim` reproduce the upstream `no_stim.xdf` and `stim.xdf` filenames.\n- Sixteen OPM channels explicitly listed by the upstream README are retained as MEG, with the documented sound and tACS ADC channels retained as miscellaneous channels. The additional XDF channel `00:04:50` is omitted because the upstream README does not include it in the declared 16-channel OPM list and does not document its role.\nThere are 38 sessions in total (2 sessions per subject: `ses-control`, `ses-exp`), and 76 recordings total (4 recordings per subject: the `acq-nostim` and `acq-stim` recordings in each session). Each of the 76 recordings has exactly 16 MEG channels plus 2 miscellaneous channels, for 18 channels total, and every recording has a sampling rate of exactly 1000 Hz. These counts and rates are repeated in every recording sidecar (`*_meg.json`); no `*_channels.tsv` or `*_scans.tsv` files are present.\nThe XDF container, behavioral `.npy` files, repository metadata, and participant-response values are not distributed in this BIDS tree. Raw ExperimentMarkers codes are preserved in `events.tsv`; their meanings were not documented upstream and are not inferred. The source XDF acquisition datetimes and hostnames are not carried into the FIF files.\nThe upstream GIN record does not state an ethics approval. The associated Jonany et al. paper reports approval by the ethics committee of the Charit\u00e9 \u2013 Universit\u00e4tsmedizin Berlin (EA1/077/18); this verified statement is recorded in `dataset_description.json`.\n## Directory layout\nThe repository contains one root-level README file named `README` (there is no `README.md`), the root metadata files `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, and `LICENSE`, and one directory for each of the 19 listed subjects. Each subject directory contains `ses-control/meg/` and `ses-exp/meg/`. Each session `meg/` directory contains two recordings (`acq-nostim` and `acq-stim`), and for each recording its `.fif`, `*_meg.json`, `*_events.tsv`, and `*_events.json` files; each session also contains one `*_coordsystem.json`. There is no derivatives directory, processing scripts directory, or sourcedata directory.",
+  "recording_modality": [
+    "meg"
+  ],
+  "datatypes": [
+    "meg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.1",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Vincent Jonany",
+    "David Haslacher",
+    "Stephen E. Robinson",
+    "Tilmann Sander-Th\u00f6mmes",
+    "Jan Zerfowski",
+    "Niels Peekhaus",
+    "Peter Kr\u00fcger",
+    "Surjo R. Soekadar"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001640",
+  "associated_paper_doi": null,
+  "tasks": [
+    "auditorygamma"
+  ],
+  "sessions": [
+    "control",
+    "exp"
+  ],
+  "total_files": 76,
+  "size_bytes": 1897047147,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 19,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Surjo R. Soekadar",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:03:25.071388+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 01:51:06"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001640",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001640",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Approved by the ethics committee of the Charit\u00e9 \u2013 Universit\u00e4tsmedizin Berlin (EA1/077/18)."
+  ],
+  "generated_by": [
+    {
+      "Name": "NEMAR XDF-to-FIF conversion",
+      "Version": "1.0"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.12751/g-node.d672r2",
+      "URL": "https://doi.gin.g-node.org/10.12751/g-node.d672r2/",
+      "Version": "published 2025-07-31"
+    }
+  ],
+  "ingestion_fingerprint": "5b9197dec2b16a60b7b0c3a3895b3fb11a38d7af13dd32672053f3c7093674eb"
+}

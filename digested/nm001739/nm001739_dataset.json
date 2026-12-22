@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001739",
+  "name": "Raw EEG data of Schoknecht and Vasishth (2026)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001739-blue)](https://doi.org/10.82901/nemar.nm001739)\n# Raw EEG data of Schoknecht and Vasishth (2026)\n## What this dataset is\nBIDS (raw) EEG dataset: Raw EEG data of Schoknecht and Vasishth (2026). This deposit contains 98 participants (`sub-0001` through `sub-0100`, with literal `sub-006` and absent `sub-0073`), 0 session directories, and 98 BrainVision EEG recordings for task `questions`. Source record: https://zenodo.org/records/23192855.\nThis repository contains the EEG data of the experiment using comprehension questions. The companion experiment using acceptability judgments is available under https://zenodo.org/records/17178030.\n- **Participants:** 98 (`sub-0001`..`sub-0005`, `sub-006`, `sub-0007`..`sub-0072`, `sub-0074`..`sub-0100`), listed in `participants.tsv`\n- **Sessions:** 0 session directories (`sub-*/eeg/` stored directly under each subject folder)\n- **Recordings:** 98 continuous BrainVision EEG recordings (`*_task-questions_eeg.{vhdr,vmrk,eeg}`)\n- **Total recording duration:** 110.1060 hours (396,381.5440 s across all 98 recordings)\n- **Channels:** 31 channels per recording in every `*_channels.tsv` and `*_eeg.json` (`EEGChannelCount=31`; 25 scalp EEG electrodes plus 6 EOG channels `VEOGlo`, `VEOGro`, `HEOGli`, `HEOGre`, `VEOGlu`, `VEOGru`, all typed as `EEG`)\n- **Sampling rate:** `500.0` Hz across all 98 recordings\n- **Events:** 98 `*_events.tsv` files (159 distinct integer `value` trigger codes mapping 1-to-1 to `Stimulus/S*` `trial_type` labels, with shared `*_events.json` column descriptions) and companion `.vmrk` marker files\n## Citation and contact\nSchoknecht, Pia, Vasishth, Shravan. \"Raw EEG data of Schoknecht and Vasishth (2026)\". https://zenodo.org/records/23192855. This deposit is a signal-identical BIDS conversion of that release.\n## Source\n- **Upstream record:** Raw EEG data of Schoknecht and Vasishth (2026), https://doi.org/10.5281/zenodo.23192855 (CC-BY-4.0, Version `2026-10-06`).\n- **Zenodo concept DOI:** https://doi.org/10.5281/zenodo.18746363\n- **Associated preprints:** Schoknecht & Vasishth (2026), https://doi.org/10.31234/osf.io/3b27u_v1; Schoknecht et al. (2025), https://doi.org/10.31219/osf.io/y8jf6_v3\n## Ethics and licence\nThe experiment was approved by the Institutional Review Board of the University of Potsdam (project number 08/2021). Participants gave written informed consent. See Schoknecht & Vasishth (2026), https://doi.org/10.31234/osf.io/3b27u_v1, and Schoknecht et al. (2025), https://doi.org/10.31219/osf.io/y8jf6_v3.\nThe dataset is distributed under the `CC-BY-4.0` licence (see `LICENSE`).\n## What was converted\n- Every BrainVision EEG recording found in the upstream Zenodo release is converted one-to-one into a BIDS recording without altering signal values. Because the original filenames do not use BIDS entities, subject and task labels (`sub-0001`..`sub-0100`, with literal `sub-006` and absent `sub-0073`; `task-questions`) were assigned one-to-one from the upstream release files and documentation.\n- BrainVision files (`.vhdr`, `.vmrk`, `.eeg`) retain original signal data and marker positions; markers are also exported in `*_events.tsv`.\n- Anonymisation edit in BrainVision marker files: the acquisition date/time field of the `New Segment` marker is set to `19000101000000000000` in all 98 `.vmrk` files; marker positions, types, and descriptions are unchanged.\n- The free-text `[Comment]` block of the BrainVision headers (amplifier set-up and impedance table) was emptied (keeping the `[Comment]` section header) in all 98 `.vhdr` headers; channel table, markers, and signal data are unchanged.\n## What was left out\nNon-recording auxiliary files from the upstream Zenodo release are omitted; no per-subject demographics beyond `participant_id` were added (`participants.tsv` lists the 98 subject labels only), and auxiliary analysis scripts, raw source files, and derivative directories are not included.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`, Brain Products amplifier) with BIDS sidecars without altering signal values. All 98 `*_eeg.json` sidecars report 31 EEG channels (`EEGChannelCount=31`) and `SamplingFrequency=500.0` Hz (`PowerLineFrequency`, `EEGReference`, `EEGGround`, `EEGPlacementScheme` set to `n/a`).\n## Directory layout\nTop-level data and metadata files are:\n```text\nLICENSE\ndataset_description.json\nparticipants.tsv\nparticipants.json\nCHANGES\nREADME\nsub-0001/ ... sub-0005/\nsub-006/\nsub-0007/ ... sub-0072/\nsub-0074/ ... sub-0100/\n```\nThere are 98 subject folders total (`sub-006` is named `sub-006` on disk, and `sub-0073` is absent). Each subject folder contains:\n- `sub-XXXX_scans.tsv` (1 row per subject referencing `eeg/sub-XXXX_task-questions_eeg.vhdr` with `acq_time=n/a`; `scans.json` is not present)\n- `eeg/`: `sub-XXXX_task-questions_eeg.vhdr`, `sub-XXXX_task-questions_eeg.vmrk`, `sub-XXXX_task-questions_eeg.eeg`, `sub-XXXX_task-questions_eeg.json`, `sub-XXXX_task-questions_channels.tsv`, `sub-XXXX_task-questions_events.tsv`, and `sub-XXXX_task-questions_events.json`\nRepository configuration at the top level also includes `.bidsignore`, `.gitignore`, `.nemar/`, and `.github/`; no analysis script, auxiliary source, or derivative directories are present.\n## Changes\nSee `CHANGES`.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Schoknecht, Pia",
+    "Vasishth, Shravan"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001739",
+  "associated_paper_doi": null,
+  "tasks": [
+    "questions"
+  ],
+  "sessions": [],
+  "total_files": 98,
+  "size_bytes": 24586290454,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 98,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Vasishth, Shravan",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:03:42.762385+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 03:30:12"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001739",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001739",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Approved by the Institutional Review Board of the University of Potsdam (project number 08/2021; participants gave written informed consent; see Schoknecht & Vasishth, 2026, doi:10.31234/osf.io/3b27u_v1 and Schoknecht et al., 2025, doi:10.31219/osf.io/y8jf6_v3)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.18746363",
+    "https://zenodo.org/records/23192855",
+    "https://doi.org/10.31234/osf.io/3b27u_v1",
+    "https://doi.org/10.31219/osf.io/y8jf6_v3"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.23192855",
+      "URL": "https://zenodo.org/records/23192855",
+      "Version": "2026-10-06"
+    }
+  ],
+  "ingestion_fingerprint": "57c4dda75d05bca2724aab6df6c534ca65fbda751b6f5bba3017b631b5725fd7"
+}

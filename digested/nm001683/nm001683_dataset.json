@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm001683",
+  "name": "NeuXus artifact reduction validation data",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001683-blue)](https://doi.org/10.82901/nemar.nm001683)\n# NeuXus artifact reduction validation data\nRaw (unprocessed) BrainVision EEG recorded simultaneously with fMRI during a motor imagery task, converted to BIDS. There is 1 subject (`sub-01`), 0 sessions, and 1 BrainVision EEG recording (`sub-01_task-motorimagery_eeg.vhdr`). The recording has 32 channels (31 EEG + 1 ECG), a 5000.0 Hz sampling rate, and a duration of 363.1198 s / 0.1009 h. No gradient or other artifact correction has been applied, because the upstream author deposited the data to validate artifact reduction software.\n## Source\nCaetano, G. \"NeuXus artifact reduction validation data\", figshare, version 2, https://doi.org/10.6084/m9.figshare.22561555.v2 (published 2023-04-05). Licence: CC BY 4.0, as stated on the record's DOI metadata. The upstream record states the data were uploaded to validate the EEG artifact reduction tool at https://github.com/LaSEEB/NeuXus/tree/master/examples/mri-artifact-correction.\n## Acquisition (from the upstream description and the BrainVision header)\nEEG acquired with an MR-compatible Brain Products system (32-channel BrainCap-MR) and BrainVision Recorder, 5000 Hz, 0.5 uV resolution, 10 s low cutoff (hardware, as listed in the header), 250 Hz high cutoff, no notch, software filters disabled. fMRI was acquired at the same time in a 3T scanner while the subject performed a motor imagery task. The task label `motorimagery` comes from the upstream description. Channel 32 is ECG. The reference electrode is listed in the header only as \"Ref\"; its location is not documented, so EEGReference is n/a.\n## Conversion scope\nAll upstream files were converted: file.vhdr, file.vmrk, file.eeg (3 of 3). Events (`events.tsv`) are the 287 BrainVision markers of the recording: 182 `SyncStatus/Sync On` (amplifier synchronisation) and 105 `Stimulus/S  N` markers (S 1 to S 12, as named by the recorder; the double space is in the source). The upstream record does not document what the stimulus codes mean, so they are kept as raw codes with no condition labels. The acquisition date was removed from the scans table (acq_time is n/a). Participant age, sex and handedness are not documented upstream (n/a). The power line frequency is not documented upstream (n/a).\n## Events, participants and scans\nEvents are present in `sub-01/eeg/sub-01_task-motorimagery_events.tsv` and described by `sub-01/eeg/sub-01_task-motorimagery_events.json`. The event table contains the raw BrainVision synchronization and stimulus markers. `participants.tsv` and `participants.json` are included. `sub-01/sub-01_scans.tsv` is included; its `acq_time` is anonymized as `n/a`.\n## Ethics\nThe human EEG-fMRI validation study was approved by the Hospital da Luz Ethics Committee (Comissao de Etica do Hospital da Luz, Lisbon, Portugal) in accordance with the Declaration of Helsinki, and written informed consent was obtained from all participants (Caetano et al., NeuroImage 2023, doi:10.1016/j.neuroimage.2023.120353).\n## Derivatives\nNo `derivatives/` directory is present in this repository; the checkout contains the raw BIDS dataset only, with no derivative report artifacts to inspect or cite.\n## Directory layout\n```text\n.\n\u251c\u2500\u2500 .bidsignore\n\u251c\u2500\u2500 .gitattributes\n\u251c\u2500\u2500 .gitignore\n\u251c\u2500\u2500 .nemar\n\u2502   \u2514\u2500\u2500 metadata.json\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 README\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 participants.tsv\n\u2514\u2500\u2500 sub-01\n    \u251c\u2500\u2500 eeg\n    \u2502   \u251c\u2500\u2500 sub-01_space-CapTrak_coordsystem.json\n    \u2502   \u251c\u2500\u2500 sub-01_space-CapTrak_electrodes.json\n    \u2502   \u251c\u2500\u2500 sub-01_space-CapTrak_electrodes.tsv\n    \u2502   \u251c\u2500\u2500 sub-01_task-motorimagery_channels.tsv\n    \u2502   \u251c\u2500\u2500 sub-01_task-motorimagery_eeg.eeg\n    \u2502   \u251c\u2500\u2500 sub-01_task-motorimagery_eeg.json\n    \u2502   \u251c\u2500\u2500 sub-01_task-motorimagery_eeg.vhdr\n    \u2502   \u251c\u2500\u2500 sub-01_task-motorimagery_eeg.vmrk\n    \u2502   \u251c\u2500\u2500 sub-01_task-motorimagery_events.json\n    \u2502   \u2514\u2500\u2500 sub-01_task-motorimagery_events.tsv\n    \u2514\u2500\u2500 sub-01_scans.tsv\n```",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Gustavo Caetano"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001683",
+  "associated_paper_doi": null,
+  "tasks": [
+    "motorimagery"
+  ],
+  "sessions": [],
+  "total_files": 1,
+  "size_bytes": 232454252,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Gustavo Caetano",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:03:38.546431+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 15:42:33"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001683",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001683",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite: Caetano, G. (2023), NeuXus artifact reduction validation data, figshare, doi:10.6084/m9.figshare.22561555.v2; and Caetano et al. (2023), NeuroImage, doi:10.1016/j.neuroimage.2023.120353.",
+  "ethics_approvals": [
+    "The human EEG-fMRI validation study was approved by the Hospital da Luz Ethics Committee (Comissao de Etica do Hospital da Luz, Lisbon, Portugal) in accordance with the Declaration of Helsinki, and written informed consent was obtained from all participants (Caetano et al., NeuroImage 2023, doi:10.1016/j.neuroimage.2023.120353)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.22561555.v2",
+    "https://doi.org/10.1016/j.neuroimage.2023.120353"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/",
+      "Description": "Conversion of the upstream BrainVision files (file.vhdr/.vmrk/.eeg) to BIDS; signals copied unchanged."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.22561555.v2",
+      "URL": "https://doi.org/10.6084/m9.figshare.22561555.v2",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "411ba112422f2abe3e57e61eb379fa997cb4194b2d81d7208ea8cfe5ee8f94e3"
+}

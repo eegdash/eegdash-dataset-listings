@@ -1,0 +1,88 @@
+{
+  "dataset_id": "nm001155",
+  "name": "EEG/EOG/EMG data from a cross sectional study on psychophysiological insomnia and normal sleep subjects",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001155-blue)](https://doi.org/10.82901/nemar.nm001155)\n# EEG/EOG/EMG data from a cross sectional study on psychophysiological insomnia and normal sleep subjects\n## Dataset overview\nOvernight polysomnographic (PSG) recordings (`DatasetType: \"raw\"`) from 22 adults \u2014 11 patients with psychophysiological insomnia (`sub-insomnia01`..`sub-insomnia11`) and 11 healthy sleepers (`sub-normal01`..`sub-normal11`), comprising 14 females and 8 males aged 18\u201363 years (normal: `42.36 \u00b1 15.74` years; insomnia: `44.00 \u00b1 13.27` years) \u2014 recorded at the Sleep Disorders Research Center (SDRC), Kermanshah University of Medical Sciences (KUMS), Kermanshah, Iran:\n- Upstream deposit: Mohammad Rezaei, Hiwa Mohammadi, and Habibolah Khazaie, https://data.mendeley.com/datasets/3hx58k232n/4 (`10.17632/3hx58k232n.4`, `CC-BY-4.0`, 28 root files)\n- Data descriptor: Rezaei et al. (2017), *Data in Brief* 15:314\u2013319, https://doi.org/10.1016/j.dib.2017.09.033\n- Companion analysis paper: Rezaei et al. (2019), *Journal of Medical Signals & Sensors* 9(1):1\u201310, https://doi.org/10.4103/jmss.jmss_51_18\nTotal duration across all 22 EDF recordings (`task-sleep`) is `176.44 hours` (`635,176.0 s`) measured directly from the EDF headers.\n## Participant cohort and `participants.tsv`\nAlthough one sentence of the Mendeley abstract says '60 subjects', both companion articles (Rezaei et al. 2017 *Data in Brief* sec. 1.1 and Rezaei et al. 2019 *JMSS*) and all 22 EDF recordings in the Mendeley v4 archive comprise 22 participants (11 insomnia + 11 normal sleep; 14 females, 8 males, ages 18\u201363 years).\nFor de-identification, `participants.tsv` and `participants.json` in this BIDS release include only `participant_id` (`sub-insomnia01`..`sub-insomnia11`, `sub-normal01`..`sub-normal11`) and `group` (`insomnia` or `normal`). Individual-level demographic, questionnaire, date, and clinical summary columns from the upstream workbook `PSG_Psycho_Normal.xlsx` are omitted from this release.\n## Acquisition, instrument filtering, and channel referencing\nSignals were recorded at `256.0 Hz` (`50 Hz` mains) with a `SOMNOmedics SOMNOscreen plus` PSG system (`SOMNOmedics GmbH, Germany`) using Ag/AgCl 10\u201320 electrodes. Every EDF file contains 24 channels at `256 Hz` in `uV` (`0` flatline channels across all 528 traces): 14 EEG channels (`F3`, `F4`, `C3`, `C4`, `A1`, `A2`, `O1`, `O2`, `C4A1`, `C3A2`, `F3A2`, `F4A1`, `O1A2`, `O2A1`), 6 EOG channels (`EOG1`, `EOG2`, `EOG1A1`, `EOG2A1`, `EOG1A2`, `EOG2A2`), 3 EMG channels (`EMG`, `EMG1`, `EMG2`), and 1 ECG channel (`ECGII`).\n- **Channel referencing (`EEGReference`):** `A1` and `A2` are active unipolar signals in each EDF (`std \u2248 5\u20136 uV`), and linear check confirms `corr(C3 - A2, C3A2) = 0.999998` and `corr(EOG1 - A1, EOG1A1) = 0.999896`. Thus `F3`, `F4`, `C3`, `C4`, `O1`, `O2`, `A1`, `A2`, `EOG1`, and `EOG2` are unipolar channels referenced to the common SOMNOscreen amplifier reference, whereas `F3A2`, `F4A1`, `C3A2`, `C4A1`, `O1A2`, `O2A1`, `EOG1A1`, `EOG2A1`, `EOG1A2`, and `EOG2A2` are pre-derived mastoid-referenced derivations.\n- **Instrument export filtering (`HardwareFilters`):** Rezaei et al. (2017, Section 1.2) state: *\"The EEG data was filtered using the band pass method between 0.1 Hz and 35 Hz. It should be noted that signal filtering was done by SOMNOscreen\u2122plus instrument and the filtered data was exported only, and not completely raw data.\"* (Downstream ICA artifact removal described later in Section 1.2 applies to the authors' MATLAB spectral feature matrices `PSD_*.zip`, whereas these 22 SOMNOscreen EDF exports retain ocular blinks/REMs, ECG, and EMG.) Because the EDF `prefiltering` header field is blank across all 22 files, `low_cutoff` and `high_cutoff` in `*_channels.tsv` are `n/a`, while `HardwareFilters` in `*_eeg.json` records the `0.1\u201335 Hz` SOMNOscreen export bandpass (consistent with observed PSD `<0.2 Hz` slow activity and steep `>35 Hz` attenuation). Sample values in the EDF data records are identical to upstream; only EDF header patient/recording identifiers and start date/time (`01.01.85` / `00.00.00`) were anonymized.\n## Scored sleep stages and microstructure events (`PSG_Outputs.rar`)\nAll 22 subject folders in upstream `PSG_Outputs.rar` (`Sleep Profile.txt`, `Arousal.txt`, `REM.txt`, and `Spindle  K.txt`) were converted into `sub-*/eeg/*_task-sleep_events.tsv` and documented in `task-sleep_events.json` (`53,572` total event rows across the 22 recordings: `21,185` 30 s sleep-stage epochs across `Wake`, `Stage 1`\u2013`Stage 4`, `Rem`, `Movement`, and initial pre-lights-off code `A`; `3,413` `Arousal EEG` / `Arousal EMG` events; `9,502` `REM` / `Blink` events; and `19,472` `Spindle` / `K-Complex` events). Event onsets are relative to each recording start (`t = 0 s`) and boundary 30 s `Sleep Profile.txt` epochs are clipped to `[0, RecordingDuration]`.\n## File Layout\n- `sub-insomnia01/`..`sub-insomnia11/` and `sub-normal01/`..`sub-normal11/`: per-participant directories containing `sub-*_scans.tsv` at each subject root (`filename` and `acq_time=n/a`, 22 files total) and `eeg/` subdirectories with `*_task-sleep_eeg.edf`, `*_task-sleep_eeg.json`, `*_task-sleep_channels.tsv`, and `*_task-sleep_events.tsv`.\n- Root metadata: `dataset_description.json`, `participants.tsv`, `participants.json`, `task-sleep_events.json`, `CHANGES`, `LICENSE`, and `README`.\n- `sourcedata/README`: manifest summarizing upstream Mendeley v4 files converted or omitted from this release.\n- `derivatives/neuralreport/`: automated BIDS quality-control summary (`summary.json`, `report.html`, `dataset_description.json`, and `README.md`) generated during NEMAR curation; it is not part of the upstream Mendeley deposit.\n## Upstream files omitted from BIDS (`sourcedata/README`)\nAs cataloged in `sourcedata/README`, non-BIDS derived files and individual-level workbook tables from Mendeley v4 remain at `10.17632/3hx58k232n.4` and are omitted here: `PSD_Normal_Subjects.zip`, `PSD_Psycophysiological_Insomnia.zip`, `Poincare_Result.xlsx`, `Matlab_Codes.rar`, continuous derived band-power/reliability exports inside `PSG_Outputs.rar` (`Alpha+Beta FFT.txt`, `Delta FFT.txt`, `Sigma FFT.txt`, `Sleep Profile Reliability.txt`), and `PSG_Psycho_Normal.xlsx`.\n## Licence and ethics approvals\n- Licence: `CC-BY-4.0` (matching the upstream Mendeley Data v4 record; see `LICENSE`).\n- Ethics approval (from Rezaei et al., 2019, https://doi.org/10.4103/jmss.jmss_51_18, recorded verbatim in `dataset_description.json` `EthicsApprovals`): \"Ethical approval for this work was done by the Ethics Committee of Kermanshah University of Medical Sciences (KUMS), and informed consent was completed all individuals.\"\n## Verified File Counts\n- **Participants:** 22\n- **EEG Recordings:** 22",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Mohammad Rezaei",
+    "Hiwa Mohammadi",
+    "Habibolah Khazaie"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001155",
+  "associated_paper_doi": null,
+  "tasks": [
+    "sleep"
+  ],
+  "sessions": [],
+  "total_files": 22,
+  "size_bytes": 7807339342,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 22,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Habibolah Khazaie",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T08:59:55.940388+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 13:43:35"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001155",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-sleep_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001155",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Ethical approval for this work was done by the Ethics Committee of Kermanshah University of Medical Sciences (KUMS), and informed consent was completed all individuals."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.dib.2017.09.033",
+    "https://doi.org/10.4103/jmss.jmss_51_18",
+    "https://data.mendeley.com/datasets/3hx58k232n/4"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/3hx58k232n.4",
+      "URL": "https://data.mendeley.com/datasets/3hx58k232n/4",
+      "Version": "4"
+    }
+  ],
+  "ingestion_fingerprint": "f82d5659ca877e8877e96c1c1916008be2bd1c5ea2beb4200c4e8700bdce30a6"
+}

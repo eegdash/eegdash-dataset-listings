@@ -1,0 +1,108 @@
+{
+  "dataset_id": "nm001456",
+  "name": "Attention and Cognitive Workload",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001456-blue)](https://doi.org/10.82901/nemar.nm001456)\n# Attention and Cognitive Workload\n[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1016%2Fj.cmpb.2025.108863-blue)](https://doi.org/10.1016/j.cmpb.2025.108863)\nNEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10.0, SNIRF 1.1). Please cite the original release and associated paper.\n## Original description (repository metadata, shortened)\nWhile executing the proposed tasks, the participants' physiological signals were monitored using two biosignalsplux devices from PLUX Wireless Biosignals, Lisbon, Portugal, with a sampling frequency of 1000 Hz and a resolution of 16 bits (24 bits in the case of fNIRS).\n## At a glance\n- **Participants**: 8 (`sub-01` to `sub-08`), no sessions (`ses-*` folders are not used). `participants.tsv` records age (20\u201327 years, mean 22.9, SD 2.3) and sex (5 F, 3 M) for all 8 participants.\n- **Modality & format**: fNIRS (`nirs/`), 14 SNIRF recordings (`*.snirf`), total duration 8.103 h (486.2 min): 2 runs each for `sub-01`, `sub-04`, `sub-05`, `sub-06`, `sub-07`, `sub-08`, and 1 run each for `sub-02` and `sub-03`.\n- **Sampling rate**: 1000.0 Hz across all 14 recordings.\n- **Channels**: 4 `NIRSCWAMPLITUDE` channels per recording (`S1_D1 660`, `S1_D1 860`, `S2_D2 660`, `S2_D2 860` \u2014 2 source-detector pairs \u00d7 2 wavelengths = 4 channels per recording; 56 channel entries across all 14 recordings).\n- **Tasks**: `task-unknown` across all 14 recordings.\n- **Device (sidecar)**: PLUX biosignalsplux (fNIRS sensor).\n## Contents of this copy\n- Recordings converted: 14 of 14 selected fNIRS table files from the source release; 8 participants; total duration 8.103 h (486.2 min).\n- Per recording (`nirs/`): `*_nirs.snirf`, `*_nirs.json`, `*_channels.tsv`. Per participant (`nirs/`): `*_coordsystem.json`, `*_optodes.tsv`.\n- Other files in the upstream release (32 CSV files, 1 Numbers file, and other non-fNIRS modalities such as EEG, ECG, EDA, RIP, ACC, keyboard/mouse) were not converted and remain available from the source repository.\n- This release contains 14 raw continuous-wave fNIRS SNIRF recordings (4 amplitude channels at 1000 Hz from 8 participants) along with BIDS sidecars and automated quality-control summaries under `derivatives/neuralreport/`; original upstream files are available at https://doi.org/10.6084/m9.figshare.28184417.v3.\n## Directory layout\nFiles present at the root of this dataset:\n- `README`, `CHANGES`, `LICENSE`, `dataset_description.json`, `participants.tsv`, `participants.json`\n- Hidden repository files: `.bidsignore`, `.gitattributes`, `.gitignore`, `.github/`, `.nemar/`\nSubject folders `sub-01` to `sub-08`, each with only a `nirs/` folder (no `ses-*` folders):\n- `sub-XX_coordsystem.json` and `sub-XX_optodes.tsv` (one each per participant)\n- `sub-XX_task-unknown_run-N_nirs.snirf` (raw SNIRF recording), `sub-XX_task-unknown_run-N_nirs.json` (sidecar), and `sub-XX_task-unknown_run-N_channels.tsv` (channel table), one set per run\n- Runs: `run-1` for all 8 participants; `run-2` additionally for `sub-01`, `sub-04`, `sub-05`, `sub-06`, `sub-07`, `sub-08` (14 SNIRF files in total)\n- No `scans.tsv` and no `events.tsv` files are present.\nDerivatives:\n- `derivatives/neuralreport/`: `README.md`, `dataset_description.json`, `report.html`, `summary.json` (automated quality-control report).\n## Participants\nFrom `participants.tsv` (8 participants):\n- Age range: 20\u201327 years (`sub-01`: 27, `sub-02`: 24, `sub-03`: 20, `sub-04`: 24, `sub-05`: 24, `sub-06`: 21, `sub-07`: 22, `sub-08`: 21).\n- Sex: 5 F (`sub-03`, `sub-04`, `sub-05`, `sub-07`, `sub-08`), 3 M (`sub-01`, `sub-02`, `sub-06`).\n## Conversion\n- Signal tables were written to SNIRF 1.1. Raw light-intensity columns became CW amplitude channels (SNIRF dataType 1, `NIRSCWAMPLITUDE`, one channel per source-detector pair and wavelength; 4 channels per recording); values are unchanged. Source/detector indices of each column follow the transmitter/receiver pairs stated by the release; no optode positions are stored (`optodes.tsv` coordinates are `n/a`).\n- PLUX biosignalsplux fNIRS export: space-separated text, header `Timestamp fNIRS_red_AF7 fNIRS_infrared_AF7 fNIRS_red_AF8 fNIRS_infrared_AF8`, one row per sample at 1000 Hz; raw red (660 nm) and infrared (860 nm) light intensity of two sensors (AF7, AF8).\n- No signal was filtered, resampled, cropped, or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector (`time = sample index / 1000 Hz`), and channel list with the source file (all equal).\n- `channels.tsv` units are `n/a` because the source files do not state a physical intensity unit.\n## Data provenance\nAcquisition facts that the recording files do not state, with where each value comes from. Confidence: `stated` (the release), `paper` (associated paper), `device-spec` (manufacturer specification of the named model).\n| Fact | Value | Source | Quote | Confidence |\n|---|---|---|---|---|\n| Wavelengths (nm) | 660, 860 | https://support.pluxbiosignals.com/wp-content/uploads/2021/10/biosignalsplux-FNIRS-Datasheet.pdf | Peak emission: 860 nm (infrared), 660 nm (red) | device-spec |\n| Sampling frequency (Hz) | 1000 | https://api.figshare.com/v2/articles/28184417 | two biosignalsplux devices ... with a sampling frequency of 1000 Hz a resolution of 16 bits (24 bits in the case of fNIRS) | stated |\n| Device | PLUX biosignalsplux fNIRS sensor (2 sensors) | figshare 28184417 | two biosignalsplux devices from PLUX Wireless Biosignals | stated |\n| Channel kinds | raw intensity: red (660 nm), infrared (860 nm) per sensor | file header | Timestamp fNIRS_red_AF7 fNIRS_infrared_AF7 fNIRS_red_AF8 fNIRS_infrared_AF8 | stated |\n| Channel layout | 4 CW amplitude channels per recording (2 source-detector pairs \u00d7 2 wavelengths) | file header | Timestamp fNIRS_red_AF7 fNIRS_infrared_AF7 fNIRS_red_AF8 fNIRS_infrared_AF8 | stated |\n## Optode positions\n- The converted recording files carry no optode positions; `optodes.tsv` lists the optodes with `n/a` coordinates, and optode positions are stored as `NaN` in the SNIRF probe.\n## Events\n- No `events.tsv` files are present (0 events over all runs); the upstream fNIRS files carry no event markers.\n## Known gaps\n- The upstream `Timestamp` column is host Unix epoch time with repeated values; it was not used as the time vector (`time = sample index / 1000 Hz`) and was not converted (it encodes recording dates).\n- Signal unit is not stated in the source release (`n/a`).\n- The source description places the sensors \"around F7 and F8\" while the file column headers say `AF7`/`AF8`; column labels were kept.\n- Task timing (N-back, mental subtraction, and Python tutorial) is not mapped into `events.tsv`; other modalities (EEG, ECG, EDA, RIP, ACC, keyboard/mouse) were not converted.\n- Wavelengths 660/860 nm are taken from the PLUX biosignalsplux fNIRS datasheet of the recording period (`device-spec`), not explicitly stated in the figshare release text.\n## SNIRF container notes\n- All 14 SNIRF files open with `mne.io.read_raw_snirf` and pass the `pysnirf2` validator.\n## Source\n- Repository: figshare (`figshare:28184417`, version 3)\n- Dataset DOI: https://doi.org/10.6084/m9.figshare.28184417.v3\n- URL: https://figshare.com/articles/dataset/Attention_and_Cognitive_Workload_Dataset/28184417\n- Creators (repository metadata): Varandas, Rui; Silveira, In\u00eas; Gamboa, Hugo\n- Publication year: 2025\n- Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)\n- Associated paper: https://doi.org/10.1016/j.cmpb.2025.108863 (*Cognitive Lab: A dataset of biosignals and HCI features for cognitive process investigation*, Computer Methods and Programs in Biomedicine, 2025)\n## Citation and contact\nVarandas, Rui, Silveira, In\u00eas, Gamboa, Hugo. \"Attention and Cognitive Workload\". https://doi.org/10.6084/m9.figshare.28184417.v3 (https://figshare.com/articles/dataset/Attention_and_Cognitive_Workload_Dataset/28184417). This deposit is a BIDS conversion of that release.\n## Licence and ethics status\n- Licence recorded for this deposit: CC-BY-4.0, matching the open licence stated by the source repository.\n- Ethics approvals recorded in `dataset_description.json`: Written informed consent was obtained before participation according to the approved protocol by the Ethics Committee of the NOVA University of Lisbon.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Varandas, Rui",
+    "Silveira, In\u00eas",
+    "Gamboa, Hugo"
+  ],
+  "funding": [
+    "Foundation for Science and Technology, PD/BDE/150304/2019"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001456",
+  "associated_paper_doi": "10.1016/j.cmpb.2025.108863",
+  "tasks": [
+    "unknown"
+  ],
+  "sessions": [],
+  "total_files": 14,
+  "size_bytes": 1167427567,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 8,
+    "ages": [
+      27,
+      24,
+      20,
+      24,
+      24,
+      21,
+      22,
+      21
+    ],
+    "age_min": 20,
+    "age_max": 27,
+    "age_mean": 22.875,
+    "species": null,
+    "sex_distribution": {
+      "m": 3,
+      "f": 5
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Gamboa, Hugo",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:00:39.275672+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 14:02:22"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001456",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001456",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1016/j.cmpb.2025.108863).",
+  "ethics_approvals": [
+    "Written informed consent was obtained before participation according to the approved protocol by the Ethics Committee of the NOVA University of Lisbon."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.28184417.v3",
+    "https://figshare.com/articles/dataset/Attention_and_Cognitive_Workload_Dataset/28184417",
+    "https://doi.org/10.1016/j.cmpb.2025.108863"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "3516bf8f92",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://figshare.com/articles/dataset/Attention_and_Cognitive_Workload_Dataset/28184417",
+      "DOI": "10.6084/m9.figshare.28184417.v3",
+      "Version": "3"
+    }
+  ],
+  "ingestion_fingerprint": "b75f70a678a9fbe394d5c0841540fbebc005ee4339f41c7be35c460e186b0b3b"
+}

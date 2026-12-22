@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm001241",
+  "name": "[Data] EEG-decodability of facial expressions and their stereoscopic depth cues in immersive virtual reality",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001241-blue)](https://doi.org/10.82901/nemar.nm001241)\n# [Data] EEG-decodability of facial expressions and their stereoscopic depth cues in immersive virtual reality\nSource repository: https://edmond.mpg.de/dataset.xhtml?persistentId=doi:10.17617/3.cq2vxx (DOI: 10.17617/3.cq2vxx). Licence: CC0-1.0.\nAssociated publication: Klotzsche et al. (2025), eLife (DOI: 10.7554/eLife.108933; bioRxiv 10.1101/2025.08.18.670974).\nThis derivative BIDS EEG dataset contains 500 Hz BrainVision recordings (64 channels per recording: 60 EEG electrodes referenced to FCz with FPz ground plus 4 EOG channels LO1, LO2, IO1, IO2; hardware low-pass filter 131 Hz) from 33 healthy adult participants (51.0858 hours total) viewing monoscopic and stereoscopic emotional facial expressions in immersive VR. Per the upstream Edmond deposit (`README.txt` and `eioe/vr2f` `clean_raws.py`), `data/eeg/00_raw_fif/` is the authors' minimally cleansed continuous raw EEG cohort (concatenating multi-part runs for S02/S34, removing broken acquisition triggers, renaming facial EOG channels, and attaching the `easycap-M1` montage; S09 had incomplete data upstream and was excluded by the authors).\n## Scope\nAll 33 EEG recordings present in `data/eeg/00_raw_fif/` (`VR2FEM_S01`\u2013`VR2FEM_S08`, `VR2FEM_S10`\u2013`VR2FEM_S34`) are converted to BrainVision BIDS with behavioral metadata from `MainTask/Unity/S001/trial_results.csv`. Epoched/ICA/AutoReject/decoding derivatives (`01_epo/`, `02_ica/`, `03_ar/`, `04_decod/`) and raw Unity eye-tracking/motion trackers are omitted and remain available on Edmond.\n## Label Key\n- `task-faces`: Immersive VR facial expression recognition task across neutral, happy, angry, and surprised expressions in monoscopic and stereoscopic depth conditions.\n## Derivatives (NeuralReport QC)\n- `derivatives/neuralreport/`: automated EEG quality control and feasibility summary (`README.md`, `dataset_description.json`, sanitized inline-SVG `report.html`, and `summary.json`) generated during curation (`NeuralReport` light tier). This directory is not part of the upstream Edmond deposit.\n## Ethics\nThe study was approved by the ethics committee of the Department of Psychology at the Humboldt-Universit\u00e4t zu Berlin and participants provided their written consent prior to participation.\n## Conversion Notes\n- Converted `data/eeg/00_raw_fif/VR2FEM_S*-raw.fif` to BrainVision BIDS (`500 Hz`), scrubbed `meas_date`/`acq_time`, and aligned `trial_results.csv` columns onto 3-digit face onset triggers (`Stimulus/S111`\u2013`Stimulus/S234`).\n- For `sub-S03`, `sub-S06`, `sub-S19`, `sub-S23` and `sub-S32` the recording holds 741 face triggers against 744 rows in `trial_results.csv` (3 trials per subject have no trigger in the upstream `00_raw_fif` file). Rows were aligned by sequence-matching the 3-digit trigger codes to the CSV `marker` column and confirmed against CSV `start_time` intervals; the 3 unmatched CSV trials per subject are not represented in `*_events.tsv`.\n## Authors\n`Authors` in dataset_description.json lists Felix Klotzsche, matching the sole creator listed on the Edmond v1.0 and DataCite records for 10.17617/3.cq2vxx. Separately, the associated paper (eLife 108933) has seven authors: Klotzsche, Nasim, Hofmann, Villringer, Nikulin, Sommer and Gaebler.\n## Event markers\nAll marker strings found in the recordings are listed in `events.json`. Meanings for `Stimulus/S 11`, `S 13`, `S 14`, `S 15`, `S 16` and the face codes `S111`-`S234` come from upstream `data/eeg/00_raw_fif/README.md`. The upstream `data/Subjects/README.md` gives a different order for marker digit 3 (2 angry, 3 happy); this dataset follows `00_raw_fif/README.md`. Rare codes (`S 1`, `S 3`, `S 7`, `S 8`, `S 10`, `S 69`, `S103`, `Master/M  1`, `SyncOn`, `SyncOff`) are kept as recorded and marked as undocumented. `NewSegment_LostSamples: N` markers are recorder segment boundaries with a sample-loss count; two values (1341126662 in sub-S33, 1363214336 in sub-S32) are implausibly large and are kept verbatim.\n## Participants\nFrom eLife 108933: all enrolled volunteers were healthy, young, female adults (thirty-four recruited; age: M = 26.65, SD = 4.56, five left-handed). This BIDS release contains all 33 participants included in the EEG analyses (S09 was excluded upstream due to incomplete recordings; an eye-tracking control subset of seventeen cases with usable gaze data is omitted here).\nSee `sourcedata/README` for the upstream files used and omitted.\n## File organization\n- `dataset_description.json`, `CHANGES`, `LICENSE`, `README.md`, `events.json`, `participants.tsv`, `participants.json`: BIDS root metadata, official CC0-1.0 license text, shared event definitions, and participant table for all 33 included subjects (`sub-S01`\u2013`sub-S08`, `sub-S10`\u2013`sub-S34`).\n- `sub-SXX/sub-SXX_scans.tsv` and `sub-SXX/eeg/`: Per-subject continuous BrainVision EEG recordings (33 recordings, 64 channels per recording at 500 Hz) with `.vhdr`, `.vmrk`, `.eeg`, `*_eeg.json`, `*_channels.tsv`, `*_events.tsv`, and `*_space-CapTrak_electrodes.{tsv,json}` / `*_coordsystem.json`.\n- `sourcedata/README`: Inventory of upstream Edmond files used and omitted.\n- `derivatives/neuralreport/`: Automated NeuralReport QC outputs generated during curation, not part of the upstream Edmond release.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Felix Klotzsche"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001241",
+  "associated_paper_doi": null,
+  "tasks": [
+    "faces"
+  ],
+  "sessions": [],
+  "total_files": 33,
+  "size_bytes": 23555438446,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 33,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "f": 33
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Felix Klotzsche",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:00:06.541963+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 13:45:41"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001241",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001241",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Klotzsche et al. (2025), eLife (doi:10.7554/eLife.108933), and Edmond doi:10.17617/3.cq2vxx.",
+  "ethics_approvals": [
+    "The study was approved by the ethics committee of the Department of Psychology at the Humboldt-Universit\u00e4t zu Berlin and participants provided their written consent prior to participation."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.7554/eLife.108933",
+    "https://doi.org/10.1101/2025.08.18.670974"
+  ],
+  "generated_by": [
+    {
+      "Name": "vr2f clean_raws.py (upstream)",
+      "Description": "Upstream authors concatenated multi-part BrainVision recordings (S02, S34), removed broken acquisition triggers, mapped facial EOG channels (AF7/AF8/FT9/FT10 -> IO1/IO2/LO1/LO2), and attached easycap-M1 montage into data/eeg/00_raw_fif/.",
+      "CodeURL": "https://github.com/eioe/vr2f"
+    },
+    {
+      "Name": "BIDS EEG conversion",
+      "Description": "Converted upstream 00_raw_fif continuous EEG+EOG recordings to BrainVision BIDS, scrubbed meas_date/acq_time, and aligned Unity trial_results.csv metadata onto Stimulus/S1xx-S2xx face onset markers."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17617/3.cq2vxx",
+      "URL": "https://edmond.mpg.de/dataset.xhtml?persistentId=doi:10.17617/3.cq2vxx",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "8d95db814e9cb2739726003d1a13f04b3267f9b335083578af498a49df6ef43a"
+}

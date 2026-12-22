@@ -1,0 +1,115 @@
+{
+  "dataset_id": "nm001238",
+  "name": "MEG_BIDS (Prasad et al., 2021)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001238-blue)](https://doi.org/10.82901/nemar.nm001238)\n# MEG_BIDS (Prasad et al., 2021)\n## What this dataset is\nMEG_BIDS is a BIDS raw MEG dataset of 17 healthy participants, each recorded in two sessions on different days, during motor and cognitive imagery tasks for brain-computer interface research. It contains 17 participants (`sub-1` to `sub-20`, with some IDs omitted), 34 sessions (2 sessions per participant) (`ses-1`, `ses-2`), 34 primary BIDS MEG recordings (task `bcimici`), and 34 auxiliary `_anon_sub-*_ses-*_task-bcimici_meg-1.fif` files that `.bidsignore` lists. Source record: https://springernature.figshare.com/articles/dataset/MEG_BIDS/14176652.\n## MEG acquisition\n- MEG was recorded with a 306-channel Elekta Neuromag system (102 magnetometers and 204 planar gradiometers) at the Northern Ireland Functional Brain Mapping (NIFBM) Facility, Intelligent Systems Research Centre, Ulster University.\n- The system sits in a magnetically shielded room with internal active shielding. Participants were screened for ferromagnetic items before entering it.\n- Fiducial landmarks (left and right pre-auricular points and nasion), five head position indicator (HPI) coils, and additional scalp points were digitised with a Fastrak Polhemus system. Continuous head position estimation started after 20 s of recording.\n- Horizontal and vertical EOG and one ECG channel were recorded alongside the MEG.\n- The signals were filtered online at 0.01\u2013300 Hz and sampled at 1 kHz.\nThe data are organised according to the BIDS specification (http://bids.neuroimaging.io). Analysis code is at https://github.com/sagihaider/MEGBCI2020.git.\n## Channels\nIn 33 of the 34 sessions, each `*_channels.tsv` file lists 322 rows: 306 MEG (204 `MEGGRADPLANAR`, 102 `MEGMAG`), 2 EOG (`EOG001`, `EOG002`), 1 ECG (`ECG003`), 12 MISC (11 `IAS*` internal active shielding channels and `SYS201`) and 1 TRIG (`STI101`), and the sidecar `*_meg.json` reports `MEGChannelCount: 306`, `EOGChannelCount: 2`, `ECGChannelCount: 1` and `MiscChannelCount: 12` (321 typed channels, with `TriggerChannelCount: 0` so `STI101` is listed in `channels.tsv` without being counted in the sidecar). In `sub-2/ses-1`, the FIF recording and `sub-2_ses-1_task-bcimici_channels.tsv` contain 319 channels (306 MEG, 12 MISC and 1 TRIG `STI101`; no EOG or ECG channels are recorded), and `sub-2_ses-1_task-bcimici_meg.json` accordingly reports `MEGChannelCount: 306`, `EOGChannelCount: 0`, `ECGChannelCount: 0` and `MiscChannelCount: 12` (318 typed channels, `TriggerChannelCount: 0`). The sampling frequency is 1000 Hz in every recording and sidecar.\n## Header anonymisation\nAll 68 `.fif` files (the 34 primary `sub-*_ses-*_task-bcimici_meg.fif` files and their 34 split continuation `_anon_sub-*_ses-*_task-bcimici_meg-1.fif` files referenced when recordings exceed the ~2 GiB FIF split limit; combined duration 18.3342 h across the 34 sessions at 1000 Hz) have `subject_info`, `meas_date`, `meas_id.secs`, `experimenter`, `description` and `proj_name` cleared/zeroed, and passed automated header screening with 0 findings. The signal data are unchanged.\n## File organisation\n- Root: `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, `LICENSE`, `README.md`, `.bidsignore`, `.gitattributes`.\n- `derivatives/neuralreport/`: `report.html`, `summary.json`, `README.md`, `dataset_description.json` (lightweight MEG quality-control report).\n- `sub-*/ses-*/sub-*_ses-*_scans.tsv`: one row per session (`acq_time: n/a`), pointing to the MEG file.\n- `sub-*/ses-*/meg/`:\n  - `sub-*_ses-*_coordsystem.json`\n  - `sub-*_ses-*_task-bcimici_channels.tsv`\n  - `sub-*_ses-*_task-bcimici_events.tsv`\n  - `sub-*_ses-*_task-bcimici_meg.fif`\n  - `sub-*_ses-*_task-bcimici_meg.json`\n  - `_anon_sub-*_ses-*_task-bcimici_meg-1.fif` (split continuation FIF file listed in `.bidsignore`)\nThe repository holds 68 `.fif` files in total: 34 primary files and 34 split continuation files.\n## Citation and contact\nRathee, D., Raza, H., Roy, S., and Prasad, G. (2021). A magnetoencephalography dataset for motor and cognitive imagery-based brain-computer interface. *Scientific Data* 8, 120. https://doi.org/10.1038/s41597-021-00899-7\nDataset: Girijesh Prasad, Sujit Roy, Haider Raza, Dheeraj Rathee. \"MEG_BIDS\". https://springernature.figshare.com/articles/dataset/MEG_BIDS/14176652. This repository is a BIDS conversion of that upstream release.\n## Conversion\nThe recordings are packaged as BIDS MEG (`DatasetType`: `raw`) with BIDS sidecars. The signal values are not altered.\n## Licence and ethics status\n- Licence: CC0-1.0, as recorded in `dataset_description.json` and the `LICENSE` file.\n- Ethics: the experimental procedures were approved by the University Research Ethics Committee of Ulster University, Northern Ireland, UK (Rathee et al., 2021, https://doi.org/10.1038/s41597-021-00899-7). The approval statement is recorded in `dataset_description.json` as `EthicsApprovals`.\n## At a glance\n- 17 participants (`sub-1` to `sub-20`, omitting `sub-5`, `sub-8`, `sub-10`); 34 sessions (2 per participant); 34 primary MEG recordings (task `bcimici`) plus 34 split continuation FIF files (68 `.fif` files total; 18.3342 h combined duration).\n- Device (sidecar): Neuromag/Elekta/Megin, 306 MEG channels, 318 typed (319 total) channels in `sub-2/ses-1` and 321 typed (322 total) channels in the other 33 sessions.\n- Sampling frequency: 1000 Hz.\n- Version: 1.0.4.",
+  "recording_modality": [
+    "meg"
+  ],
+  "datatypes": [
+    "meg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.4",
+  "license": "CC0-1.0",
+  "authors": [
+    "Girijesh Prasad",
+    "Sujit Roy",
+    "Haider Raza",
+    "Dheeraj Rathee"
+  ],
+  "funding": [
+    "InvestNI",
+    "DST-UKIERI-2016-17-0128",
+    "ESRC"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001238",
+  "associated_paper_doi": null,
+  "tasks": [
+    "bcimici"
+  ],
+  "sessions": [
+    "1",
+    "2"
+  ],
+  "total_files": 68,
+  "size_bytes": 87741139062,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 17,
+    "ages": [
+      37,
+      23,
+      29,
+      26,
+      30,
+      24,
+      36,
+      27,
+      40,
+      22,
+      36,
+      23,
+      23,
+      23,
+      32,
+      28,
+      32
+    ],
+    "age_min": 22,
+    "age_max": 40,
+    "age_mean": 28.88235294117647,
+    "species": null,
+    "sex_distribution": {
+      "m": 14,
+      "f": 3
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Dheeraj Rathee",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:00:05.511732+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 08:33:06"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001238",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001238",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The experimental procedures were approved by the University Research Ethics Committee of the Ulster University, Northern Ireland, UK. All research procedures were carried out in accordance with approved institutional guidelines and regulations and guidelines of the Helsinki declaration."
+  ],
+  "references_and_links": [
+    "https://springernature.figshare.com/articles/dataset/MEG_BIDS/14176652",
+    "https://doi.org/10.1038/s41597-021-00899-7"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://springernature.figshare.com/articles/dataset/MEG_BIDS/14176652",
+      "DOI": "10.6084/m9.figshare.14176652.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "bd3f35bb8dcaec0d9b38997969b67d42021296a68331cc1914a42fab66bd9c4d"
+}

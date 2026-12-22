@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001681",
+  "name": "Data from Mobile EEG reveals functionally dissociable dynamic processes supporting real-world ambulatory obstacle avoidance: Evidence for early proactive control",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001681-blue)](https://doi.org/10.82901/nemar.nm001681)\n# Data from Mobile EEG reveals functionally dissociable dynamic processes supporting real-world ambulatory obstacle avoidance: Evidence for early proactive control\nMobile EEG obstacle avoidance data converted from epoched EEGLAB .set files into pre-epoched EDF files, one per run (not continuous raw; see below).\n- Source: https://osf.io/7cz5n/ (OSF); DOI https://doi.org/10.17605/osf.io/7cz5n\n- Source study: Mustile et al. (2021), European Journal of Neuroscience, https://doi.org/10.1111/ejn.15120\n- License: CC-BY-4.0\n- Participants: 13\n- EDF recordings: 49 (near/free/far/pre mapped to runs 01-04)\n- Channels per recording: 30 (EEG only; no trigger, EOG, ECG or EMG channels declared)\n- Sampling rate: 500 Hz\n- Hours: 2.849 (concatenated epochs)\n## Important: pre-epoched data, not continuous raw\nThe EDF files are NOT continuous raw acquisitions. The original recordings were epoched in EEGLAB (.set files). In this release, those epochs were concatenated end to end along time into one EDF per run, so the EDFs contain pre-epoched segments joined together. No signal modification was made beyond this concatenation.\n- There are no `*_events.tsv` tables in this release.\n- The original trial boundaries and within-epoch timing tables are unavailable in this converted release. The converted EDFs carry no trigger or marker channel (`TriggerChannelCount: 0`), so trial onsets cannot be recovered from this release.\n- To recover trial boundaries and original timing, use the original epoched EEGLAB `.set` files at https://osf.io/7cz5n/ (source record: https://doi.org/10.17605/osf.io/7cz5n) and the source study at https://doi.org/10.1111/ejn.15120.\n## Ethics\nMustile et al. (2021), *European Journal of Neuroscience*, https://doi.org/10.1111/ejn.15120: the study was approved by the General University Ethics Panel (GUEP) of the University of Stirling. It was conducted in accordance with the Declaration of Helsinki, with written informed consent from all participants.\n## Directory layout\n```\nREADME.md\nCHANGES\nLICENSE\ndataset_description.json\nparticipants.tsv\nparticipants.json\nsub-20/eeg/   sub-20_task-obstacleavoid_run-NN_{eeg.edf,eeg.json,channels.tsv}\nsub-21/eeg/   ...\n...\nsub-32/eeg/   ...\nderivatives/neuralreport/\n    README.md\n    dataset_description.json\n    report.html\n    summary.json\n```\n- Subject labels: `sub-20` through `sub-32` (13 participants).\n- Each subject folder holds `eeg/` only. Recordings are not in any `*_scans.tsv` table; this release has no `*_scans.tsv` or `*_events.tsv` files.\n- Run numbers are per subject: not every participant has all four runs (for example `sub-20` has runs 01 and 04 only). Run counts per run number across the release are 01: 12, 02: 12, 03: 12, 04: 13.\n- `derivatives/neuralreport/` holds the NeuralReport quality-control report (QC passed, 0 bad-channel fraction, same counts as above).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Magda Mustile",
+    "Magdalena Ietswaart",
+    "Dimitrios Kourtis",
+    "Simon Ladouce",
+    "Martin Gareth Edwards",
+    "David I Donaldson"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001681",
+  "associated_paper_doi": null,
+  "tasks": [
+    "obstacleavoid"
+  ],
+  "sessions": [],
+  "total_files": 49,
+  "size_bytes": 308772023,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 13,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "David I Donaldson",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:03:38.531320+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 14:23:10"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001681",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001681",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Source study: Mustile et al. (2021), European Journal of Neuroscience, https://doi.org/10.1111/ejn.15120. Approved by the General University Ethics Panel (GUEP) of the University of Stirling; conducted in accordance with the Declaration of Helsinki with written informed consent from all participants."
+  ],
+  "references_and_links": [
+    "https://osf.io/7cz5n/",
+    "https://doi.org/10.1111/ejn.15120"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/7cz5n/",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "06ed4f9a28f26d6da4bbfb01e59aa11844ae1475166a7aed7c7d844e715e9649"
+}

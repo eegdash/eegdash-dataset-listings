@@ -1,0 +1,92 @@
+{
+  "dataset": "nm000609",
+  "source": "nemar",
+  "digested_at": "2026-12-22T08:58:45.479247+00:00",
+  "record_count": 1,
+  "records_with_integrity_issues": 0,
+  "records": [
+    {
+      "dataset": "nm000609",
+      "data_name": "nm000609_sub-02_task-naming_ieeg.vhdr",
+      "bidspath": "nm000609/sub-02/ieeg/sub-02_task-naming_ieeg.vhdr",
+      "bids_relpath": "sub-02/ieeg/sub-02_task-naming_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "02",
+        "session": null,
+        "task": "naming",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "02",
+        "session": null,
+        "task": "naming",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm000609",
+        "raw_key": "sub-02/ieeg/sub-02_task-naming_ieeg.vhdr",
+        "dep_keys": [
+          "sub-02/ieeg/sub-02_task-naming_channels.tsv",
+          "sub-02/ieeg/sub-02_task-naming_ieeg.json",
+          "sub-02/ieeg/sub-02_space-Other_electrodes.tsv",
+          "sub-02/ieeg/sub-02_space-Other_coordsystem.json",
+          "sub-02/ieeg/sub-02_task-naming_ieeg.eeg",
+          "sub-02/ieeg/sub-02_task-naming_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-02/ieeg/sub-02_task-naming_ieeg.vhdr": "SHA256E-s694--b13d24aef0433ce7c12a5e6957790922d7e10cdfe8102453e3f9bb1962bf6eda.vhdr",
+          "sub-02/ieeg/sub-02_task-naming_ieeg.eeg": "SHA256E-s2768000--628e7d12ce973e3b9349adc9a9c8d2bff29e87432c775ac69f5bcc5aec78752a.eeg"
+        }
+      },
+      "ch_names": [
+        "ECOG_rM1"
+      ],
+      "sampling_frequency": 1000.0,
+      "nchans": 1,
+      "ntimes": 692000,
+      "duration_seconds": 692.0,
+      "digested_at": "2026-12-22T08:58:45.479247+00:00",
+      "participant_tsv": {
+        "species": "homo sapiens",
+        "pathology": "epilepsy"
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "nemar_records",
+        "ntimes": "nemar_records",
+        "ch_names": "mne_bids",
+        "duration_seconds": "sidecar_arithmetic"
+      },
+      "power_line_frequency": 60,
+      "ieeg_reference": "common average of the implanted subdural grid (Gerber et al. 2016, Methods)",
+      "software_filters": {
+        "Resample": {
+          "Description": "acquired at 3051.76 Hz, resampled to 1000 Hz"
+        },
+        "HighPass": {
+          "LowCutoff": 0.5
+        },
+        "CAR": {
+          "Description": "re-referenced to the common average"
+        }
+      },
+      "manufacturer": "Tucker-Davis Technologies",
+      "institution_name": "Stanford School of Medicine",
+      "recording_type": "continuous",
+      "recording_duration": 692.0,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    }
+  ]
+}

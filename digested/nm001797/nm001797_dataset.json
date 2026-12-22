@@ -1,0 +1,88 @@
+{
+  "dataset_id": "nm001797",
+  "name": "Dataset for the study Sensitive period for the plasticity of alpha activity in humans",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001797-blue)](https://doi.org/10.82901/nemar.nm001797)\n# Dataset for the study Sensitive period for the plasticity of alpha activity in humans\nConverted to BIDS: 14 BrainVision EEG recordings from 14 participants (sub-01 to sub-14), totalling 1.2658 hours.\n- Source: https://doi.org/10.5281/zenodo.5547291 (version `Data_campus_DevCogNeurosci2021_zenodo01`)\n- Companion paper: Campus et al. (2021), Developmental Cognitive Neuroscience, https://doi.org/10.1016/j.dcn.2021.100965 (PMC8167822)\n- License: CC-BY-4.0 (see `LICENSE`)\n## Ethics\nThe companion paper states: \"In agreement with institutional ethics, study data are available upon request.\" Neither the paper nor the Zenodo record names an ethics committee, board, or approval reference. This submission does not claim an ethics exemption.\n## Source subset scope\nThe Zenodo deposit contains 101 source EDF files plus a clinical description file. This BIDS submission converts 14 of the 101 EDF files, and all 14 converted recordings are in BrainVision format (`.vhdr`, `.vmrk`, `.eeg`). The 14 recordings were selected from the 101 EDF files as the subset converted for this submission; the source record and this repository do not document a selection criterion, and no per-subject crosswalk to the source EDF file names is included. Individual clinical tables are excluded from `participants.tsv`, so age, sex, handedness, weight and height are `n/a` for every participant.\n## Recording setup\n- Task: resting-state EEG (`task-task`), continuous recording.\n- Sampling rate: 256.0 Hz for all 14 recordings.\n- Channels: 18, 19, 20, or 21 EEG channels per recording (median 19), varying by participant. No EOG, ECG, EMG, misc or trigger channels.\n- Montage: the sidecar states the extended 10/20 system for 11 recordings and `n/a` for 3 recordings (see each `*_eeg.json`).\n- Total duration: 1.2658 hours across the 14 recordings.\n- Events: there are no `*_events.tsv` files, because these are continuous resting-state recordings and the BrainVision marker files contain no event markers.\n## Directory layout\n```\ndataset_description.json\nparticipants.tsv\nparticipants.json\nCHANGES\nLICENSE\nREADME\nsub-01/ ... sub-14/\n    sub-XX_scans.tsv\n    eeg/\n        sub-XX_task-task_eeg.vhdr\n        sub-XX_task-task_eeg.vmrk\n        sub-XX_task-task_eeg.eeg\n        sub-XX_task-task_eeg.json\n        sub-XX_task-task_channels.tsv\nderivatives/neuralreport/\n    README.md\n    dataset_description.json\n    summary.json\n    report.html\n```\nThe `derivatives/neuralreport/` folder is an automatically generated quality-control and feasibility report for the raw recordings. It is not part of the raw data.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Claudio, Campus",
+    "Signorini Sabrina",
+    "Helene, Vitali",
+    "De Giorgis Valentina, ",
+    "Papalia Grazia",
+    "Morelli Federica",
+    "Monica, Gori"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001797",
+  "associated_paper_doi": null,
+  "tasks": [
+    "task"
+  ],
+  "sessions": [],
+  "total_files": 14,
+  "size_bytes": 90760601,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 14,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Monica, Gori",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:04:06.923530+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 12:13:22"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001797",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001797",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "In agreement with institutional ethics, study data are available upon request."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.dcn.2021.100965"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5281/zenodo.5547291",
+      "DOI": "10.5281/zenodo.5547291",
+      "Version": "Data_campus_DevCogNeurosci2021_zenodo01"
+    }
+  ],
+  "ingestion_fingerprint": "dfb61dfc7943090ff7db6bbe4e7a2a0713fdf3e7c79a4ad8ffea8c3fe3dbe028"
+}

@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm001447",
+  "name": "Electroencephalography Dataset From A Visual-Scene And Auditory-Linguistic N400 Study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001447-blue)](https://doi.org/10.82901/nemar.nm001447)\n# Electroencephalography Dataset From A Visual-Scene And Auditory-Linguistic N400 Study\n## Overview\nThis BIDS `raw` electroencephalography (`EEG`) dataset contains all **80** unprocessed continuous BrainVision (`.eeg`/`.vhdr`/`.vmrk`) scalp EEG recordings (**37.40 hours** header-measured duration; sampling rates: 1000 Hz; channel counts: 62 (60 EEG + 2 EOG) and 64 (62 EEG + 2 EOG); **54673** marker events across `task-sentence` (40 runs), `task-visualscene` (40 runs)) from all **40** participants in the visual-scene and auditory-linguistic N300/N400 semantic consistency study by Draschkow, Heikel, V\u00f5, Fiebach, and Sassenhagen (2018).\n## Upstream Source Citation & Rights\n- **Upstream title**: Electroencephalography dataset from a visual-scene and auditory-linguistic N400 study\n- **Upstream creators**: Draschkow, Dejan, Heikel, Edvard, V\u00f5, Melissa L.-H., Fiebach, Christian J., Sassenhagen, Jona\n- **Pinned dataset release**: DOI `10.5281/zenodo.1421347`, Version `1` (https://zenodo.org/records/1421347)\n- **Primary publication**: Draschkow, D., Heikel, E., V\u00f5, M. L.-H., Fiebach, C. J., & Sassenhagen, J. (2018). *No evidence from MVPA for different processes underlying the N300 and N400*. Neuropsychologia, 120, 9-17. https://doi.org/10.1016/j.neuropsychologia.2018.09.016\n- **License**: Creative Commons Attribution 4.0 International (`CC-BY-4.0`)\n## What Was Converted vs. Omitted\n- **Converted**: All **80** raw BrainVision recordings (`n3n4/unprocessed/*`, `37.40 h`) across all **40** participants (anonymized sequentially to `sub-01` through `sub-40` with no crosswalk table retained, `.vhdr` comments and `.vmrk` `New Segment` timestamps anonymized to `19000101000000000000`), BIDS `*_channels.tsv`, `*_eeg.json`, `*_events.tsv` (`54673` markers), `participants.tsv`, and 4-file regular-Git `derivatives/neuralreport/` QC summary.\n- **Omitted**: Precomputed epoched/ICA MNE `.fif` derivative objects (n3n4/ar (40 precomputed epoched/ICA/auxiliary files), n3n4/csv (1 precomputed epoched/ICA/auxiliary files), n3n4/epo (80 precomputed epoched/ICA/auxiliary files), n3n4/eve (80 precomputed epoched/ICA/auxiliary files), n3n4/ica (81 precomputed epoched/ICA/auxiliary files), n3n4/misc (1 precomputed epoched/ICA/auxiliary files), n3n4/raw (80 precomputed epoched/ICA/auxiliary files)) and the outer `n400Data.zip` archive container, which remain available at `10.5281/zenodo.1421347` (https://zenodo.org/records/1421347).\n## Directory layout\n```\n.\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 README.md\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 task-sentence_events.json\n\u251c\u2500\u2500 task-visualscene_events.json\n\u251c\u2500\u2500 sub-01/ \u2026 sub-40/\n\u2502   \u2514\u2500\u2500 eeg/\n\u2502       \u251c\u2500\u2500 sub-XX_task-sentence_eeg.{vhdr,vmrk,eeg,json}\n\u2502       \u251c\u2500\u2500 sub-XX_task-sentence_channels.tsv\n\u2502       \u251c\u2500\u2500 sub-XX_task-sentence_events.tsv\n\u2502       \u251c\u2500\u2500 sub-XX_task-visualscene_eeg.{vhdr,vmrk,eeg,json}\n\u2502       \u251c\u2500\u2500 sub-XX_task-visualscene_channels.tsv\n\u2502       \u2514\u2500\u2500 sub-XX_task-visualscene_events.tsv\n\u2514\u2500\u2500 derivatives/\n    \u2514\u2500\u2500 neuralreport/\n        \u251c\u2500\u2500 README.md\n        \u251c\u2500\u2500 dataset_description.json\n        \u251c\u2500\u2500 report.html\n        \u2514\u2500\u2500 summary.json\n```\nThe `.eeg` and `.vhdr` files are git-annex content links.\n## Ethics Approval\nAll participants were volunteers receiving course credit or financial compensation and had given informed consent according to protocols approved by the local ethics committee (Draschkow et al., 2018, *Neuropsychologia*, https://doi.org/10.1016/j.neuropsychologia.2018.09.016; PsyArXiv preprint https://doi.org/10.31234/osf.io/gjtda).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Draschkow, Dejan",
+    "Heikel, Edvard",
+    "V\u00f5, Melissa L.-H.",
+    "Fiebach, Christian J.",
+    "Sassenhagen, Jona"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001447",
+  "associated_paper_doi": null,
+  "tasks": [
+    "sentence",
+    "visualscene"
+  ],
+  "sessions": [],
+  "total_files": 80,
+  "size_bytes": 24903622157,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 40,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Sassenhagen, Jona",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:00:37.216867+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 16:15:34"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001447",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.tsv",
+      "task-sentence_events.json",
+      "task-visualscene_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001447",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Draschkow, D., Heikel, E., V\u00f5, M. L.-H., Fiebach, C. J., & Sassenhagen, J. (2018, https://doi.org/10.1016/j.neuropsychologia.2018.09.016) and the Zenodo dataset release (https://doi.org/10.5281/zenodo.1421347).",
+  "ethics_approvals": [
+    "All participants had given informed consent according to protocols approved by the local ethics committee (Draschkow et al., 2018, Neuropsychologia, doi:10.1016/j.neuropsychologia.2018.09.016; PsyArXiv preprint doi:10.31234/osf.io/gjtda)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.neuropsychologia.2018.09.016",
+    "https://doi.org/10.31234/osf.io/gjtda",
+    "https://github.com/DejanDraschkow/n3n4",
+    "https://zenodo.org/records/1421347"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.1421347",
+      "URL": "https://zenodo.org/records/1421347",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "2d6814477ef0cba83245a4a96d86f606f37cf9f3af474b5e5fcfa6f5119f6411"
+}

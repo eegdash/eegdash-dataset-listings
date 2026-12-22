@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm001326",
+  "name": "PharmacoMEG 1/f data (Muthukumaraswamy et al., 2018)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001326-blue)](https://doi.org/10.82901/nemar.nm001326)\n# PharmacoMEG 1/f data (Muthukumaraswamy et al., 2018)\n## Overview\nResting-state whole-head CTF MEG recordings (`ManufacturersModelName` `CTF-275`) sampled at `1200 Hz` (sidecar `SamplingFrequency` 1200.0 for all 136 recordings; channel metadata lists a 0\u2013600 Hz band). The per-recording BIDS channel count is `271`, `272`, or `273`, not a fixed `272` (see Recording summary below). The data cover `68` healthy participants with `136` paired active-drug and placebo crossover sessions (`ses-drug`, `ses-placebo`) from four pharmaco-MEG studies: ketamine (`sub-ket01`\u2013`sub-ket18`), LSD (`sub-lsd01`\u2013`sub-lsd15`), perampanel (`sub-pmp01`\u2013`sub-pmp20`), and tiagabine (`sub-tgb01`\u2013`sub-tgb15`). They were converted from FieldTrip `.mat` structures in Harvard Dataverse `10.7910/DVN/9Q1SKM` (`CC0-1.0`; Muthukumaraswamy & Liley, 2018, *NeuroImage*).\n## Recording summary\n- **Participants**: `68` (`participants.tsv`, 68 rows, with `study_cohort` and `drug_regimen`).\n- **Sessions**: `136` (`ses-drug` and `ses-placebo` for each participant).\n- **Recordings**: `136` MEG `.fif` files (`task-rest`, one per session), totalling about `18.67` hours of continuous data (exact sidecar `RecordingDuration` sum: `18.6666` hours).\n- **Sampling rate**: `1200 Hz` for every recording.\n- **Channels per recording**: `271`, `272`, or `273` MEG channels. `MEGChannelCount` in each `*_meg.json` matches the row count of its `*_channels.tsv`. Of the 136 recordings, 72 have `271` channels, 34 have `272`, and 30 have `273`. By cohort: all LSD (30) and perampanel (40) recordings have `271`; all tiagabine (30) recordings have `273`; ketamine (36) recordings have `272`, except that `sub-ket12` and `sub-ket16` each have one `271` session and one `272` session. Every channel is typed `MEGMAG` with a `600.0` Hz high cutoff. The upstream record names the CTF 275-channel system, but the reason each recording exports fewer than 275 channels is not stated in the upstream record, so no reason is given here.\n- **Gradient compensation**: `SoftwareFilters.SpatialCompensation.GradientOrder` is `0` in every `*_meg.json` sidecar. No synthetic third-order gradiometer compensation is recorded there.\n- **Events**: there are no `*_events.tsv` tables. These are continuous resting-state recordings (`RecordingType: \"continuous\"`), with no task event markers. Session identity is given by the `ses-drug` / `ses-placebo` directory and the `*_scans.tsv` files.\n## Subset Scope, Subject De-Identification, and Format Conversion Rationale\nThis NEMAR repository converts all 136 `.mat` recordings deposited in `10.7910/DVN/9Q1SKM` (`KET_*`: 36 files across 18 participants; `LSD_*`: 30 files across 15 participants; `PMP_*`: 40 files across 20 participants; `TGB_*`: 30 files across 15 participants) into header-anonymized BIDS-MEG `.fif` files (`ses-drug` and `ses-placebo`, `task-rest`) with `Manufacturer = \"CTF\"` and `ManufacturersModelName = \"CTF-275\"`. Upstream `<DDMMYY>_<num>` date-coded subject tokens are replaced deterministically by cohort-indexed BIDS participant identifiers (`sub-ket01`..`sub-ket18`, `sub-lsd01`..`sub-lsd15`, `sub-pmp01`..`sub-pmp20`, `sub-tgb01`..`sub-tgb15`). Per Muthukumaraswamy & Liley (2018, Sec. 2.1\u20132.2 & Appendix A), the upstream `.mat` files store continuous 1200 Hz sensor-space MEG (`ft_preprocessing`) after gross-artifact and cardiac/ocular component cleaning in FieldTrip (`DatasetType = \"derivative\"` sensor-space release matching Appendix A).\n## Directory layout\n```\nPharmacoMEG 1/f data (Muthukumaraswamy et al., 2018)/\n\u251c\u2500\u2500 dataset_description.json      # BIDS dataset metadata (Version 1.0.2)\n\u251c\u2500\u2500 README.md                     # this file\n\u251c\u2500\u2500 CHANGES                       # version history\n\u251c\u2500\u2500 LICENSE                       # CC0-1.0 full text\n\u251c\u2500\u2500 participants.tsv              # 68 participants: participant_id, study_cohort, drug_regimen\n\u251c\u2500\u2500 participants.json             # column descriptions\n\u251c\u2500\u2500 .bidsignore\n\u251c\u2500\u2500 sub-<label>/                  # 68 participant folders (sub-ket01..18, sub-lsd01..15, sub-pmp01..20, sub-tgb01..15)\n\u2502   \u2514\u2500\u2500 ses-<drug|placebo>/\n\u2502       \u251c\u2500\u2500 sub-<label>_ses-<drug|placebo>_scans.tsv\n\u2502       \u2514\u2500\u2500 meg/\n\u2502           \u251c\u2500\u2500 sub-<label>_ses-<drug|placebo>_task-rest_meg.fif          # 136 recordings (git-annex content)\n\u2502           \u251c\u2500\u2500 sub-<label>_ses-<drug|placebo>_task-rest_meg.json         # acquisition sidecar\n\u2502           \u251c\u2500\u2500 sub-<label>_ses-<drug|placebo>_task-rest_channels.tsv     # per-channel metadata\n\u2502           \u2514\u2500\u2500 sub-<label>_ses-<drug|placebo>_coordsystem.json           # coordinate system\n\u2514\u2500\u2500 derivatives/\n    \u2514\u2500\u2500 neuralreport/             # NeuralReport quality-control summary (see Derivatives)\n        \u251c\u2500\u2500 README.md\n        \u251c\u2500\u2500 dataset_description.json\n        \u251c\u2500\u2500 report.html\n        \u2514\u2500\u2500 summary.json\n```\n## Derivatives\n- `derivatives/neuralreport/`: Automated quality-control summary (`report.html` self-contained inline SVG, `summary.json`, `dataset_description.json`, `README.md`; 0 external image assets). Generated by NeuralReport.\n## Ethics\nThe four primary pharmaco-MEG studies reanalysed by Muthukumaraswamy & Liley (2018) obtained human research ethics approval and informed consent. Tiagabine (`Nutt et al., 2015`, `10.1016/j.neuropharm.2014.08.017`) and perampanel (`Routley et al., 2017`, `10.1177/0269881117736915`, `PMC5987991`) were approved by the **UK National Research Ethics Service (South East Wales)**. LSD (`Carhart-Harris et al., 2016`, `10.1073/pnas.1518377113`, `PMC4855588`) was approved by the **National Research Ethics Service committee London-West London**. Ketamine (`Muthukumaraswamy et al., 2015`, `10.1523/JNEUROSCI.0903-15.2015`) was approved by a **UK National Health Service research ethics committee**.\n## Source Links\n- Upstream dataset: https://doi.org/10.7910/DVN/9Q1SKM (`CC0-1.0`, version 1)\n- Companion article: https://doi.org/10.1016/j.neuroimage.2018.06.068\n- Primary-study references are listed in `dataset_description.json` under `ReferencesAndLinks`.",
+  "recording_modality": [
+    "meg"
+  ],
+  "datatypes": [
+    "meg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Suresh D. Muthukumaraswamy",
+    "David T. J. Liley"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001326",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rest"
+  ],
+  "sessions": [
+    "drug",
+    "placebo"
+  ],
+  "total_files": 136,
+  "size_bytes": 175203789363,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 68,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "David T. J. Liley",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:00:12.203405+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 05:31:12"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001326",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001326",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "All four primary pharmaco-MEG studies combined in Muthukumaraswamy & Liley (2018, doi:10.1016/j.neuroimage.2018.06.068) obtained human ethics approval and informed consent: tiagabine (Nutt et al., 2015, doi:10.1016/j.neuropharm.2014.08.017) and perampanel (Routley et al., 2017, doi:10.1177/0269881117736915, PMC5987991: 'All procedures were approved by the UK National Research Ethics Service (South East Wales)'); LSD (Carhart-Harris et al., 2016, doi:10.1073/pnas.1518377113, PMC4855588: 'This study was approved by the National Research Ethics Service committee London-West London'); and ketamine (Muthukumaraswamy et al., 2015, doi:10.1523/JNEUROSCI.0903-15.2015, approved by a UK National Health Service research ethics committee)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.neuroimage.2018.06.068",
+    "https://doi.org/10.1016/j.neuropharm.2014.08.017",
+    "https://doi.org/10.1523/JNEUROSCI.0903-15.2015",
+    "https://doi.org/10.1177/0269881117736915",
+    "https://doi.org/10.1073/pnas.1518377113"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.7910/DVN/9Q1SKM",
+      "DOI": "10.7910/DVN/9Q1SKM",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "63c05daac6da3d6197acd4ee322fb80f8b5d6601af9c79dfb013676da7ea8646"
+}

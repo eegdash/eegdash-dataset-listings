@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm001666",
+  "name": "EEG data collected with Emotiv device in people with epilepsy and controls in Guinea-Bissau and Nigeria",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001666-blue)](https://doi.org/10.82901/nemar.nm001666)\n# EEG data collected with Emotiv device in people with epilepsy and controls in Guinea-Bissau and Nigeria\nResting-state EEG recorded with a consumer-grade Emotiv EPOC headset from people with epilepsy and healthy controls in two cohorts, Guinea-Bissau and Nigeria. The recordings were converted from the upstream Emotiv CSV exports to BIDS (BrainVision format). Any preprocessing by the original depositors is not documented upstream.\n## Source\n- Zenodo record: https://zenodo.org/records/1252141\n- Versioned DOI: 10.5281/zenodo.1252141 (version 1.0)\n- Authors (as on the record): Vincent van Hees, Wim Otte\n- License: CC-BY-4.0\n- Related preprint: https://www.biorxiv.org/content/early/2018/05/17/324954\n## Contents\n- 317 subjects: 97 from Guinea-Bissau (`sub-gb001` to `sub-gb097`) and 220 from Nigeria (`sub-ng006` to `sub-ng638`, original subject IDs kept as labels).\n- 317 recordings, one per subject. There are no sessions (`ses-`). Each subject has one `task-rest` BrainVision recording. Only `sub-ng124` carries a run label (`run-01`), on its single recording.\n- Group per participant, from `participants.tsv`: 179 epilepsy and 138 control.\n- The upstream record description gives 163 people with epilepsy and 138 healthy controls (301 total). The upstream metadata files on the same record (`metadata_guineabissau.csv`, `metadata_nigeria.csv`) list 322 recording rows: 97 from Guinea-Bissau and 225 from Nigeria, 179 epilepsy and 143 control. In those files, three Nigeria subject IDs have a second session, and two Nigeria subject IDs have no recording in this deposit. That leaves the 317 deposited subjects, one recording each (179 epilepsy, 138 control). The metadata files thus account for the deposited counts; the 163 epilepsy count in the record description is not explained upstream. The counts above are the deposited ones.\n- Total recording time: 24.25 h.\n## Data format\n- Each recording is a BrainVision set (`.vhdr`, `.eeg`, `.vmrk`), IEEE float32, multiplexed.\n- 16 channels per recording: 14 EEG and 2 MISC.\n  - EEG (14): AF3, AF4, F3, F4, F7, F8, FC5, FC6, O1, O2, P7, P8, T7, T8. Placement follows the extended 10/20 system, with CapTrak coordinates in `*_space-CapTrak_electrodes.tsv`.\n  - MISC (2): GYROX and GYROY, gyroscope signals. Units are not documented upstream.\n- Sampling rate: 128 Hz for all channels (`SamplingFrequency` 128.0 in every `*_eeg.json`).\n- Recording duration varies: 14 s to 478 s per recording. About 5 minutes is typical (109 recordings are between 270 s and 330 s), but the durations are not uniform.\n- Channel units are `n/a`. The upstream record does not state the physical units of the EEG values, so the values are stored as exported.\n## Participants\n`participants.tsv` columns:\n- `participant_id`: BIDS subject label.\n- `group`: `epilepsy` or `control`, from the upstream metadata.\n- `cohort`: `guinea-bissau` or `nigeria`.\n- `original_subject_id`: subject number from the upstream metadata. It matches the numeric part of `participant_id` for every row.\n- `eyes_condition`: the recording protocol for that subject, with values:\n  - `closed` (112)\n  - `open` (108)\n  - `closed-3min-then-open-2min` (84)\n  - `open-3min-then-closed-2min` (13)\n## Task\n`task-rest`: resting-state EEG. The eye condition for each recording is in `eyes_condition`.\n## Directory layout\n```\nREADME.md\nCHANGES\nLICENSE\ndataset_description.json\nparticipants.json\nparticipants.tsv\n.bidsignore\n.gitattributes\n.gitignore\n.nemar/metadata.json\n.github/workflows/bids-validation.yml\n.github/workflows/pr-merge.yml\n.github/workflows/version-check.yml\nsub-gb001/ ... sub-gb097/            (97 subject folders)\nsub-ng006/ ... sub-ng638/            (220 subject folders)\n  sub-XXX/sub-XXX_scans.tsv\n  sub-XXX/eeg/\n    sub-XXX_task-rest_eeg.vhdr|.vmrk|.eeg|.json\n    sub-XXX_task-rest_channels.tsv\n    sub-XXX_space-CapTrak_coordsystem.json\n    sub-XXX_space-CapTrak_electrodes.json|.tsv\nderivatives/neuralreport/            (NeuralReport QC output)\n  README.md\n  dataset_description.json\n  summary.json\n  report.html\n```\nThe raw tree contains no archives, documents, or images. The original upstream ZIP archives and metadata CSVs are not part of this tree; they are available from the Zenodo record above.\n## Derivatives\n`derivatives/neuralreport/` holds the NeuralReport QC summary (`README.md`, `dataset_description.json`, `summary.json`, `report.html`), reconciled to the 317 raw BrainVision EEG recordings across 317 subjects (24.25 h total duration, QC PASS).\n## HowToAcknowledge\nPlease cite 10.5281/zenodo.1252141\n## SourceDatasets\n- DOI 10.5281/zenodo.1252141, version 1.0 (https://zenodo.org/records/1252141)\n## Changes\nSee `CHANGES`.\n## Ethics\nData collection was approved in Guinea-Bissau by organizational boards, local health authorities (Secret\u00e1rio de Sa\u00fade Bissor\u00e3), and the national government (Minist\u00e9rio da Sa\u00fade, Bissau), and in Nigeria by the local health ministry (Izzi Local Government Area) and state government representatives (Ebonyi State House of Assembly, Abakaliki); informed consent was obtained from all adult participants and from parents or caretakers of minors (van Hees et al., 2018, Section 2.3, https://doi.org/10.1101/324954).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Vincent van Hees",
+    "Wim Otte"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001666",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rest"
+  ],
+  "sessions": [],
+  "total_files": 317,
+  "size_bytes": 716789699,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 317,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Wim Otte",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T09:03:31.366580+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 14:08:03"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001666",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001666",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Collected in collaboration with local health workers in Guinea-Bissau and Nigeria.",
+  "how_to_acknowledge": "Please cite 10.5281/zenodo.1252141",
+  "ethics_approvals": [
+    "Data collection was approved in Guinea-Bissau by organizational boards, local health authorities (Secret\u00e1rio de Sa\u00fade Bissor\u00e3), and the national government (Minist\u00e9rio da Sa\u00fade, Bissau), and in Nigeria by the local health ministry (Izzi Local Government Area) and state government representatives (Ebonyi State House of Assembly, Abakaliki); informed consent was obtained from all adult participants and from parents or caretakers of minors (van Hees et al., 2018, Section 2.3, https://doi.org/10.1101/324954)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.1252141",
+    "https://www.biorxiv.org/content/early/2018/05/17/324954"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/1252141",
+      "DOI": "10.5281/zenodo.1252141",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "146f34ed9d84dd969aafaec985c65abb3d7582f5564e3b4a8905ad783c2e6568"
+}

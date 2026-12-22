@@ -1,0 +1,119 @@
+{
+  "dataset_id": "nm001112",
+  "name": "Surface electromyogram (sEMG) dataset recorded from forearm for 9 hand movements and three electrode array positions",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001112-blue)](https://doi.org/10.82901/nemar.nm001112)\n# Surface electromyogram (sEMG) dataset recorded from forearm for 9 hand movements and three electrode array positions\nEight-channel forearm surface EMG of 10 able-bodied adults performing 9 hand movements, each recorded at three positions of the electrode array, converted to BIDS-EMG from the Zenodo record of Miljkovi\u0107 and Isakovi\u0107 (2020).\n## Source\n- Zenodo record 4039550, version 1 (published 2020-09-20; it is the only version of the record): https://doi.org/10.5281/zenodo.4039550. Creators: Nadica Miljkovi\u0107, Milica S. Isakovi\u0107.\n- Licence: CC BY 4.0, as stated on the record; this copy is released under the same licence (`License`: CC-BY-4.0).\n- Article: Miljkovi\u0107, N. and Isakovi\u0107, M.S. (2021). Effect of the sEMG electrode (re)placement and feature set size on the hand movement recognition. *Biomedical Signal Processing and Control* 64:102292, https://doi.org/10.1016/j.bspc.2020.102292 (preprint: https://arxiv.org/abs/2005.02105).\n## Recording (from the record and the article)\n10 healthy volunteers (5 females, 5 males). Eight circular Ag/AgCl surface electrode pairs were placed around the forearm of the dominant arm. Signals were amplified with a gain of 1000 (amplifier by Biovision, Wehrheim, Germany, as named in the article) and sampled at 1000 Hz with 16-bit resolution. Each file holds at least 10 repetitions of one movement, starting from a relaxed resting position. The record and article do not state a reference electrode, hardware filter settings or the unit of the values in the text files.\n## Task labels\nEach recording is one movement at one electrode array position. The BIDS task label is the source movement code followed by the position code, in lower case (source file `ID<n>_<movement>_<position>.txt` -> `task-<movement><position>`), for example `ID1_3F_P1.txt` -> `sub-01_task-3fp1_emg.bdf`.\nSource version: Zenodo record `4039550`, version `v1` (`https://zenodo.org/records/4039550`, DOI: `10.5281/zenodo.4039550`). This conversion covers all 10 subjects and their available forearm sEMG recordings. See [Conversion and what changed](#conversion-and-what-changed) for the conversion notes.\n| Code | Movement (record wording) |\n|---|---|\n| `ps` | spherical power grasp (PS) |\n| `3f` | three finger sphere grasp (3F) |\n| `pp` | two finger prismatic grasp (PP) |\n| `fl` | wrist flexion (FL) |\n| `ex` | wrist extension (EX) |\n| `rd` | radial deviation (RD) |\n| `ud` | ulnar deviation (UD) |\n| `pr` | pronation (PR) |\n| `su` | supination (SU) |\nPositions `p1`, `p2`, `p3` are the three recording positions of the electrode array, P1, P2 and P3 (described in the article).\n## What is in this dataset\n- 10 participants, `sub-01` to `sub-10` = source folders `ID1` to `ID10`.\n- 267 BDF recordings: 27 per participant (9 movements x 3 positions), except `sub-07` with 24, because, as the record states, the three wrist-extension (EX) recordings of ID7 were corrupted.\n- 8 EMG channels per recording, `EMG1` to `EMG8` = source columns CH1 to CH8, 1000 Hz. 6.58 h in total (sum of `RecordingDuration`).\n- There are no event files: the source text files contain no repetition markers.\n## Conversion and what changed\n- The source text values were divided by 1000 (the amplifier gain) and written to BDF with MNE-BIDS. Read back (all 267 files compared on 2026-12-05), every value equals the source value / 1000 to within 3e-7 of the source's own units (the source gives 3 or 6 decimal places). Because the source does not state the unit of its values, `units` in `*_channels.tsv` is `n/a`; MNE and other BDF readers return the stored numbers labelled as volts, which is an assumption of this conversion, not a fact from the source. To recover the source numbers, multiply by 1000.\n- 84 of the 189.6 million source values, in 23 files of ID5 and ID6, are not plain numbers: 47 empty cells and 14 malformed values (for example `0.0.044778`) were written as 0, and 23 values with a doubled decimal point (for example `0..233209`) were read as the number with one point.\n- BDF stores whole seconds, so each file ends with up to 1 s of padding after the last source sample, marked with a `BAD_ACQ_SKIP` annotation; `RecordingDuration` gives the source length.\n- No filtering, resampling or re-referencing was applied. No acquisition date is in the source; the BDF start date is a placeholder (1985-01-01) and `acq_time` is `n/a`.\n- Not included: the record's `movies hand movements.7z` (nine explanatory videos of the movements) and its `README.txt`.\n## Ethics\nThe article (preprint arXiv:2005.02105) states: \"All volunteers signed an Informed Consent and the study was performed in compliance with the Code of Ethics of the University of Belgrade, which provides guidelines for studies involving human beings and is in accordance with the Declaration of Helsinki.\" `EthicsApprovals` quotes this statement verbatim. Neither the record nor the article names an approving committee or an approval number.\n## File organization\n- `dataset_description.json`, `CHANGES`, `LICENSE`, `README`, `participants.tsv`, `participants.json`: BIDS root metadata, official CC-BY-4.0 license text, and participant table (`sub-01` through `sub-10`).\n- `sub-XX/sub-XX_scans.tsv` and `sub-XX/emg/`: Per-subject BIDS-EMG directories holding 267 `.bdf` recordings (8 EMG channels per recording at 1000 Hz) with `*_emg.json` and `*_channels.tsv` sidecars (no `*_events.tsv` files are present).\n- `derivatives/neuralreport/`: Automated NeuralReport quality-control summary (`README.md`, `dataset_description.json`, `report.html`, `summary.json`) generated during curation, not part of the upstream Zenodo release.",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Nadica Miljkovi\u0107",
+    "Milica S. Isakovi\u0107"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001112",
+  "associated_paper_doi": null,
+  "tasks": [
+    "3fp1",
+    "3fp2",
+    "3fp3",
+    "exp1",
+    "exp2",
+    "exp3",
+    "flp1",
+    "flp2",
+    "flp3",
+    "ppp1",
+    "ppp2",
+    "ppp3",
+    "prp1",
+    "prp2",
+    "prp3",
+    "psp1",
+    "psp2",
+    "psp3",
+    "rdp1",
+    "rdp2",
+    "rdp3",
+    "sup1",
+    "sup2",
+    "sup3",
+    "udp1",
+    "udp2",
+    "udp3"
+  ],
+  "sessions": [],
+  "total_files": 267,
+  "size_bytes": 574315493,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 10,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Milica S. Isakovi\u0107",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-22T08:59:48.603859+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-21 15:00:02"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001112",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001112",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the dataset (Miljkovi\u0107, N. and Isakovi\u0107, M.S., 2020, Zenodo, https://doi.org/10.5281/zenodo.4039550) and the article (Miljkovi\u0107, N. and Isakovi\u0107, M.S., 2021, Biomedical Signal Processing and Control 64:102292, https://doi.org/10.1016/j.bspc.2020.102292), as the source record asks.",
+  "ethics_approvals": [
+    "All volunteers signed an Informed Consent and the study was performed in compliance with the Code of Ethics of the University of Belgrade, which provides guidelines for studies involving human beings and is in accordance with the Declaration of Helsinki. (arXiv:2005.02105 / doi:10.1016/j.bspc.2020.102292)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.4039550",
+    "https://doi.org/10.1016/j.bspc.2020.102292",
+    "https://arxiv.org/abs/2005.02105"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/4039550",
+      "DOI": "10.5281/zenodo.4039550",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "5ac48e81a7bdd5644bbd9e077cc49e83dca2f721c1b735b13b2c40dda34dab07"
+}
