@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm002104",
+  "name": "Visual-Evoked Potential (VEP) Event-Related Files from the General Anesthesia and Brain Activity (GABA) Study and Infant Sibling Project (ISP)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm002104-blue)](https://doi.org/10.82901/nemar.nm002104)\n# Visual-Evoked Potential (VEP) Event-Related Files from the General Anesthesia and Brain Activity (GABA) Study and Infant Sibling Project (ISP)\nThis BIDS derivative dataset (`DatasetType: derivative`) contains **14 derived/simulated continuous EEG recordings** (`sub-01` through `sub-14`, 1 recording per subject, **0.1167 hours** total; `29.996 s` / ~30 s per recording) converted to BrainVision format (`.vhdr`, `.vmrk`, `.eeg`) from a 14-file subset of the **Infant Sibling Project (ISP) simulated VEP** files in Zenodo record `10.5281/zenodo.5931539` (version `1`, `CC-BY-4.0`).\n## Source and Subset Scope\n- **Upstream Record**: Monachino, A. D., Lopez, K. L., Underwood, E., Tao, A., Nelson, C., Berde, C., Cornelissen, L., Hensch, T., & Gabard-Durnam, L. *Visual-Evoked Potential (VEP) Event-Related Files from the General Anesthesia and Brain Activity (GABA) Study and Infant Sibling Project (ISP)*, Zenodo (`https://doi.org/10.5281/zenodo.5931539`, version `1`, `CC-BY-4.0`).\n- **Included (ISP Simulated VEP Subset)**: 14 derived/simulated 30-second EEG recordings (`sub-01` to `sub-14`, `250.0 Hz`, `40` channels: 39 spatially-distributed channels plus `CZ`), corresponding to a 14-file subset of `sim-good_a.set`\u2013`sim-good_p.set` (16 files) and/or `sim-artifact_a.set`\u2013`sim-artifact_p.set` (16 files). As documented upstream, these files were created from 30-second ISP baseline EEG segments reduced to 39 spatially-distributed channels (plus `CZ`), with a simulated VEP waveform (`simulated_singleChan.set`, extracted from channel Oz of `simulated_full.set`) added to each channel (and artifact independent components added in `sim-artifact_*`), and subsequently converted to BrainVision format (`Manufacturer: Brain Products` in `*_eeg.json`).\n- **Omitted**: The 5 raw 1000 Hz 128-channel EGI HydroCel recordings from the General Anesthesia and Brain Activity (GABA) study (`a.raw`\u2013`e.raw`), the remaining ISP simulated `.set` files, `simulated_full.set`, `simulated_singleChan.set`, and the HAPPE+ER tutorial files (`HAPPE_pipelineQC_tutorial.csv`, `HAPPE_dataQC_tutorial.csv`, `allSubjects_generatedERPs_tutorial.csv`, `tutorial_SampleParameters.mat`, `tutorial_badChannels.xlsx`, `Tutorial.docx`) are not included in this release.\n## Participants, Paradigm, and Recording Details\n- **Participants**: 14 de-identified infant participants (`sub-01` through `sub-14`) from the Infant Sibling Project (ISP) simulated VEP subset (no personally identifying metadata included in `participants.tsv`).\n- **Paradigm and Event Codes**: Simulated visual-evoked potential (VEP) event-related task (`task-task`). Each `*_events.tsv` (and matching `*_events.json` / `.vmrk` markers) records stimulus onset events at `0.5 s` intervals (`trial_type = VEP`, `value = 1`, `duration = 0.004 s`; corresponding `.vmrk` stimulus marker `S  1`).\n- **Acquisition and Channels**: Derived continuous scalp EEG at **250.0 Hz** across **40 EEG channels** (`EEGChannelCount = 40`: 39 spatially-distributed channels plus `CZ`, BrainVision `.vhdr`/`.vmrk`/`.eeg`, with `space-CapTrak` electrode coordinates in `*_space-CapTrak_electrodes.tsv` and `*_space-CapTrak_coordsystem.json`).\n## Ethics Approval\n\"The Infant Sibling Project was carried out in accordance with the recommendations of the Institutional Review Board at Boston University and Boston Children's Hospital (#X06-08-0374), with written informed consent from all caregivers prior to their child's participation in the study.\" (Source: `https://doi.org/10.5281/zenodo.5931539`)\n## License\nReleased under **CC-BY-4.0** (see `LICENSE` and `dataset_description.json`), matching the upstream Zenodo record (`10.5281/zenodo.5931539`).\n## File Layout\n- `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, `README.md`, `LICENSE`: BIDS root metadata and official CC-BY-4.0 license text.\n- `sub-01/`..`sub-14/`: Per-subject `sub-*_scans.tsv` (acquisition dates scrubbed to `n/a`) and `eeg/` subdirectories containing `*_task-task_eeg.{vhdr,vmrk,eeg,json}`, `*_channels.tsv`, `*_events.{tsv,json}`, and `*_space-CapTrak_{electrodes.tsv,electrodes.json,coordsystem.json}`.\n- `derivatives/neuralreport/`: Quality-control report (`report.html`, `summary.json`, `dataset_description.json`, `README.md`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Monachino, Alexa D.",
+    "Lopez, Kelsie L.",
+    "Underwood, Ellen",
+    "Tao, Alice",
+    "Nelson, Charles",
+    "Berde, Charles",
+    "Cornelissen, Laura",
+    "Hensch, Takao",
+    "Gabard-Durnam, Laurel"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm002104",
+  "associated_paper_doi": null,
+  "tasks": [
+    "task"
+  ],
+  "sessions": [],
+  "total_files": 14,
+  "size_bytes": 17117587,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 14,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Gabard-Durnam, Laurel",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-23T08:58:13.609558+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-23 05:30:02"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm002104",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm002104",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The Infant Sibling Project was carried out in accordance with the recommendations of the Institutional Review Board at Boston University and Boston Children's Hospital (#X06-08-0374), with written informed consent from all caregivers prior to their child's participation in the study. (Source: https://doi.org/10.5281/zenodo.5931539)"
+  ],
+  "generated_by": [
+    {
+      "Name": "HAPPE+ER / NEMAR BIDS conversion",
+      "Description": "14 30-s Infant Sibling Project (ISP) baseline EEG segments reduced to 39 spatially-distributed channels (+ CZ) at 250 Hz with a simulated VEP waveform added (subset of sim-good_*.set / sim-artifact_*.set from Zenodo 5931539), converted to BrainVision BIDS format."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5281/zenodo.5931539",
+      "DOI": "10.5281/zenodo.5931539",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "8f0c742cc1ad0ca8b4d39a0afd3faed1455aae175037d761be400422d01ce8b3"
+}

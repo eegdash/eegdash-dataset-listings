@@ -1,0 +1,128 @@
+{
+  "dataset_id": "nm000913",
+  "name": "Dataset for: Hamann, Anneke &amp; Carstengerdes, Nils. Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement. (in preparation)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000913-blue)](https://doi.org/10.82901/nemar.nm000913)\n# Dataset for: Hamann, Anneke &amp; Carstengerdes, Nils. Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement. (in preparation) [fNIRS subset]\n## Overview\nBIDS-NIRS (`BIDS 1.10.0`, `DatasetType: raw`, SNIRF 1.1) conversion of `31` subjects and `31` SNIRF recordings from the PsychArchives data deposit (`https://doi.org/10.23668/psycharchives.8306`, `CC-BY-SA-4.0`), accompanying the published *Scientific Reports* study (`https://doi.org/10.1038/s41598-023-31264-w`). Each recording has `50` channels (`25` source-detector pairs) sampled at `10.17 Hz` (`10.1725 Hz` in sidecars).\n- **Cohort and recordings (`31` of `31` participants, `31` SNIRF recordings, `49.79` hours):** Converts all `31` participant fNIRS recordings from the upstream MATLAB release (`raw_MF`, `31` `nirs.core.Data` objects acquired on a NIRx NIRSport2 at `10.17 Hz` (`10.1725 Hz` in sidecars), rounded to `10 Hz` in the paper). Each SNIRF file preserves all `50` continuous-wave light-intensity channels (`NIRSCWAMPLITUDE`, `units: n/a`), corresponding to `25` source-detector pairs (`8` sources and `15` detector indices: `17` long-distance pairs across detectors `1\u20137` plus `8` short-distance pairs across detectors `8\u201315`) measured at `760.0` nm and `850.0` nm.\n- **Omitted upstream files:** Companion EEG recordings, behavioural/questionnaire tables (`behavioural_subjective.csv`, SPSS `.sav`), and raw MATLAB container files from the upstream PsychArchives deposit are not included in this BIDS-NIRS repository and remain available at `https://doi.org/10.23668/psycharchives.8306`.\n## Directory layout\n- `sub-MF22/` .. `sub-MF53/` (`31` subjects; `sub-MF38` is absent in the upstream deposit): Each subject directory contains `nirs/` with `*_task-flightfatigue_nirs.snirf`, `*_task-flightfatigue_nirs.json`, `*_task-flightfatigue_channels.tsv`, `*_task-flightfatigue_events.tsv`, `*_optodes.tsv`, and `*_coordsystem.json`.\n- `participants.tsv` and `participants.json`: Participant demographics (`age`, `sex`, `handedness`) for all `31` subjects.\n- `task-flightfatigue_events.json`: Event column descriptions and `trial_type` levels (`start` and experimental blocks `b1`\u2013`b16`).\n- `derivatives/fnirs-montage/`: Optode montage tables and QA summaries, including `montages/` and one `nirs/` directory for each subject.\n- `derivatives/neuralreport/`: 4-file NeuralReport quality-control summary (`dataset_description.json`, `README.md`, `report.html`, and `summary.json`; `31 / 31` recordings loaded, `0` bad channels).\n- `LICENSE`: Official NEMAR `CC-BY-SA-4.0` legal text.\n- `dataset_description.json`, `CHANGES`, `README.md`: Root BIDS metadata and release notes.\n- Repository support files: `.bidsignore`, `.gitattributes`, `.gitignore`, and `.nemar/metadata.json`; `.github/workflows/` contains repository automation.\nThe root contains exactly `31` subject directories (`sub-MF22/` through `sub-MF53/`, with `sub-MF38/` absent) and the directories `derivatives/`, `.nemar/`, and `.github/`; no `sourcedata/` directory is present. Every subject directory contains only its `nirs/` directory and the six recording sidecars listed above.\n## Known issues\nTwo minor discrepancies between the published paper text (`10.1038/s41598-023-31264-w`) and the deposited PsychArchives fNIRS data were identified during verification; the deposited data were preserved verbatim without alteration:\n1. **Detector index count:** The paper describes `8` sources, `7` long-distance detectors, and `8` short-distance channels, whereas the deposited data encode `15` detector indices (`1\u20137` long-distance and `8\u201315` short-distance, one per source).\n2. **Source-detector pair count:** The paper text refers to `15` long-distance channels (Fig. 4), whereas the deposited data contain `25` source-detector pairs (`17` long-distance pairs plus `8` short-distance pairs = `50` dual-wavelength channels at `760` nm and `850` nm).\n## Upstream data citation and published study\n- **Upstream PsychArchives dataset (`SourceDatasets`):** Hamann, Anneke (2022). *Dataset for: Hamann, Anneke & Carstengerdes, Nils. Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement. (in preparation)* (DataCite registered title string: `Dataset for: Hamann, Anneke &amp; Carstengerdes, Nils. Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement. (in preparation)`). PsychArchives, Version `2022`, https://doi.org/10.23668/psycharchives.8306 (`CC-BY-SA-4.0`).\n- **Published study (`ReferencesAndLinks`):** Hamann, A., & Carstengerdes, N. (2023). *Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement*. *Scientific Reports*, 13, 4738, https://doi.org/10.1038/s41598-023-31264-w (`PMC10036528`).\n## Licence and ethics status\n- **Licence recorded for this deposit:** `CC-BY-SA-4.0` (Creative Commons Attribution-ShareAlike 4.0 International, matching PsychArchives `10.23668/psycharchives.8306` and covering the converted BIDS-NIRS files and `derivatives/neuralreport/`; declared in `dataset_description.json`).\n- **Ethics approvals recorded in `dataset_description.json`:** `\"The study was approved by the ethics commission of the German Psychological Society (DGPs)\"` (quoted verbatim from Hamann & Carstengerdes, 2023, `10.1038/s41598-023-31264-w`).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-SA-4.0",
+  "authors": [
+    "Hamann, Anneke"
+  ],
+  "funding": [
+    "Deutsches Zentrum f\u00fcr Luft- und Raumfahrt e. V. (DLR)"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000913",
+  "associated_paper_doi": null,
+  "tasks": [
+    "flightfatigue"
+  ],
+  "sessions": [],
+  "total_files": 31,
+  "size_bytes": 749467960,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 31,
+    "ages": [
+      22,
+      26,
+      28,
+      21,
+      33,
+      28,
+      19,
+      24,
+      30,
+      24,
+      19,
+      20,
+      24,
+      21,
+      22,
+      24,
+      29,
+      25,
+      19,
+      21,
+      23,
+      24,
+      23,
+      27,
+      23,
+      23,
+      25,
+      25,
+      25,
+      28,
+      22
+    ],
+    "age_min": 19,
+    "age_max": 33,
+    "age_mean": 24.096774193548388,
+    "species": null,
+    "sex_distribution": {
+      "o": 31
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Hamann, Anneke",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-23T08:56:57.160310+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-22 16:57:34"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000913",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-flightfatigue_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000913",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the upstream PsychArchives dataset: Hamann, Anneke (2022). \"Dataset for: Hamann, Anneke & Carstengerdes, Nils. Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement. (in preparation)\", PsychArchives, https://doi.org/10.23668/psycharchives.8306 (CC-BY-SA-4.0), and the published study: Hamann, A., & Carstengerdes, N. (2023). \"Assessing the development of mental fatigue during simulated flights with concurrent EEG-fNIRS measurement\", Scientific Reports, 13, 4738, https://doi.org/10.1038/s41598-023-31264-w.",
+  "ethics_approvals": [
+    "The study was approved by the ethics commission of the German Psychological Society (DGPs)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.23668/psycharchives.8306",
+    "https://doi.org/10.1038/s41598-023-31264-w"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (scripts/fnirs_bids)",
+      "Version": "b37f7e9b17",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.23668/psycharchives.8306",
+      "URL": "https://doi.org/10.23668/psycharchives.8306",
+      "Version": "2022"
+    }
+  ],
+  "ingestion_fingerprint": "24fe9acaa205c8c5421d2db1dd05658e50011b82d166be2fc234ad4f58185994"
+}
