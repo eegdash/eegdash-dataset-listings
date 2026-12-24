@@ -1,0 +1,99 @@
+{
+  "dataset_id": "nm000678",
+  "name": "Right Ankle fNIRS MI Dataset",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000678-blue)](https://doi.org/10.82901/nemar.nm000678)\n# Right Ankle fNIRS MI Dataset\n## Overview\nThis BIDS-NIRS 1.10.0 raw dataset contains 12 subjects, 0 sessions, and 12 continuous-wave fNIRS motor-imagery recordings for `task-motorimagery`. Each recording has 40 channels sampled at **10.17 Hz (10.1725 Hz in sidecars)**. Files are stored as SNIRF (`.snirf`) recordings under `sub-p001` through `sub-p012`, one recording per subject.\nThe system is a NIRx NIRSport2 with 8 sources, 8 detectors, 20 source-detector pairs, and wavelengths of 760 nm and 850 nm. Channels are `NIRSCWAMPLITUDE` with units `n/a`. SNIRF measurement dates and NIRx header dates are coarsened to the first day of the recording year.\n## BIDS layout\nEach subject contains:\n```text\nsub-pNNN/nirs/\n  sub-pNNN_coordsystem.json\n  sub-pNNN_optodes.tsv\n  sub-pNNN_task-motorimagery_channels.tsv\n  sub-pNNN_task-motorimagery_events.tsv   (present for sub-p001 through sub-p011; omitted for sub-p012)\n  sub-pNNN_task-motorimagery_nirs.json\n  sub-pNNN_task-motorimagery_nirs.snirf\n```\n`sub-p001` through `sub-p011` (`11` subjects) include `*_events.tsv` with numeric `trial_type` codes (`0` and `1` as stored in the source files; columns documented in `task-motorimagery_events.json`), while `sub-p012/nirs/` does not contain an `*_events.tsv` file.\nThe root also contains `participants.tsv`, `participants.json`, `task-motorimagery_events.json`, `dataset_description.json`, `CHANGES`, and `LICENSE`. Conversion materials are in `code/`; derived montage and quality-control outputs are in `derivatives/fnirs-montage/` and `derivatives/neuralreport/`.\n## Upstream data and study\n- Upstream dataset: Gilani, Hammad; Khan, Haroon; Minhas, Hamza Shabbir; Naseer, Noman; Mirtaheri, Peyman (2025). *Right Ankle fNIRS MI Dataset*. Figshare, Version 1. https://doi.org/10.6084/m9.figshare.29983615.v1\n- Published study: Khan, H., Minhas, H. S., Naseer, N., Nazeer, H., & Mirtaheri, P. (2025). *Open-access fNIRS dataset for motor imagery of lower-limb knee and ankle joint tasks*. *Frontiers in Robotics and AI*. https://doi.org/10.3389/frobt.2025.1695169\n## License and ethics\nThe dataset is licensed `CC-BY-4.0`; the complete license text is in `LICENSE`. Ethics approvals are recorded in `dataset_description.json` for Air University approval numbers `AU/EA/2021/03/003` and `AU/EA/2023/02/008`.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Gilani, Hammad",
+    "Khan, Haroon",
+    "Minhas, Hamza Shabbir",
+    "Naseer, Noman",
+    "Mirtaheri, Peyman"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000678",
+  "associated_paper_doi": null,
+  "tasks": [
+    "motorimagery"
+  ],
+  "sessions": [],
+  "total_files": 12,
+  "size_bytes": 14543968,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 12,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Mirtaheri, Peyman",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-24T10:16:12.066752+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-24 09:42:19"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000678",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-motorimagery_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000678",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original upstream dataset (\"Right Ankle fNIRS MI Dataset\", https://doi.org/10.6084/m9.figshare.29983615.v1, Version 1) and the associated publication (https://doi.org/10.3389/frobt.2025.1695169).",
+  "ethics_approvals": [
+    "Ethical approval for the study was granted by the Ethical Committee at Air University (Approval No. AU/EA/2021/03/003).",
+    "Ethical approval for the study was granted by the Ethical Committee at Air University (Approval No. AU/EA/2023/02/008)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.29983615.v1",
+    "https://figshare.com/articles/dataset/29983615",
+    "https://doi.org/10.3389/frobt.2025.1695169"
+  ],
+  "generated_by": [
+    {
+      "Name": "fNIRS BIDS converter",
+      "Version": "f39c2bb7ec",
+      "CodeURL": "https://github.com/nemarDatasets/nm000678/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.29983615.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.29983615.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "0f2056e6d990933f87d72a707fb2cf9f9d8115209b086cf52bf8b6c3f2afde17"
+}
