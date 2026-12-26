@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm001193",
+  "name": "EEG data for observing the video stimuli",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001193-blue)](https://doi.org/10.82901/nemar.nm001193)\n# EEG data for observing the video stimuli\n## Overview\nThis BIDS EEG dataset contains 34 continuous EDF recordings (12.2 hours in total) from 17 healthy adults (`sub-01` to `sub-17`). Each participant has two sessions (`ses-1`, `ses-2`) of the same video observing task (`task-videoobserving`), with one recording per session. It was converted from version 1 of the Mendeley Data record listed under Source.\nThe data were collected in autumn 2018 at the MIPT Neurorobotics Lab (Dolgoprudny, Moscow Region) for the study *Natural image reconstruction from brain waves: a novel visual BCI system with native feedback* (Rashkov et al., 2019). Participants watched a video made of 117 short clips from five categories, separated by black-screen pauses of 2-3 s.\n## Recording setup\n- **Equipment**: 128-channel MCS EEG cap and NVX-136 amplifier (Medical Computer Systems Ltd.), recorded with NeoRec software.\n- **Sampling rate**: 500 Hz.\n- **Filters**: the EDF headers of the deposited files list a 0.5 Hz high-pass, a 50 Hz low-pass and a 50 Hz notch filter.\n- **Channels**: 131 per recording: 128 scalp EEG channels referenced to the ears (`A1`, `A2`, or both, as given in each channel name) and three additional inputs, `Diff 2`, `Diff 3` and `Diff 4`, typed `MISC`. Upstream does not say what the three inputs measured, and they are flat in many recordings.\n- **Reference caution**: upstream marks `sub-06`, `sub-07`, `sub-10`, `sub-12`, `sub-13` and `sub-17` as \"Re-referencing required\" because their ear signals were inconsistent. The signals here are as deposited and have not been re-referenced.\n- **Bad channels**: `status` in each `*_channels.tsv` is `bad` for channels named in the upstream bad-channel list of that participant. The list is per participant, so it is applied to both sessions.\n- **Bad segment**: upstream notes bad data from 20 to 70 s in `sub-15`, `ses-1`, before the first clip.\n## Events\nEach recording has an `*_events.tsv` with 117 clips (3978 in total), taken from the upstream annotation tables. `onset` and `duration` are in seconds, and `exemplar` is the index of the clip within its category.\n| `trial_type` | Clips per recording | Category |\n|---|---|---|\n| `abstract` | 17 | Abstract forms |\n| `waterfall` | 25 | Waterfalls |\n| `face` | 25 | Faces |\n| `mechanism` | 25 | Goldberg mechanisms |\n| `speed` | 25 | Speed |\n## Conversion\n- The EEG samples are those of the deposited EDF files. The patient, recording and date fields of the EDF headers were anonymized.\n- Not included: the upstream ICA matrices and topographies, the table of sensor positions and the clip screenshots. They remain in the Mendeley Data record. The video itself was not released by the authors for copyright reasons.\n- `derivatives/neuralreport/` holds an automated signal quality summary.\n## Source\n- **Dataset**: Bobe A., Fastovets D., Komarova M., Rashkov G., Alekseev A. (2019). *EEG data for observing the video stimuli*. Mendeley Data, V1. https://doi.org/10.17632/s2dxrv45fr.1 (https://data.mendeley.com/datasets/s2dxrv45fr/1)\n- **Preprint**: Rashkov G., Bobe A., Fastovets D., Komarova M. (2019). *Natural image reconstruction from brain waves: a novel visual BCI system with native feedback*. bioRxiv. https://doi.org/10.1101/787101\n## License\nCC-BY-4.0, as in the source record. The full text is in `LICENSE`.\n## Ethics\nFrom the *Subjects* section of the preprint: \"The human protocol was approved by the local Institutional Ethical Committee (#5 of 18.05.2018).\" The same section states: \"The subjects were informed about the experimental protocol and signed the informed consent form.\"",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Anatoly Bobe",
+    "Dmitry Fastovets",
+    "Maria Komarova",
+    "Grigory Rashkov",
+    "Andrey Alekseev"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001193",
+  "associated_paper_doi": null,
+  "tasks": [
+    "videoobserving"
+  ],
+  "sessions": [
+    "1",
+    "2"
+  ],
+  "total_files": 34,
+  "size_bytes": 5779642384,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 17,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Andrey Alekseev",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:37:46.485225+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 03:16:10"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001193",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-videoobserving_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001193",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The human protocol was approved by the local Institutional Ethical Committee (#5 of 18.05.2018)."
+  ],
+  "references_and_links": [
+    "https://data.mendeley.com/datasets/s2dxrv45fr/1",
+    "https://doi.org/10.1101/787101"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/s2dxrv45fr.1",
+      "URL": "https://data.mendeley.com/datasets/s2dxrv45fr/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "599eb9f2ef5f4b30093fd3dafe0cb5caf9af07804758a46b658cd101ef6b40f9"
+}

@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm001286",
+  "name": "GuttmannFlury2025 \u2014 Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001286-blue)](https://doi.org/10.82901/nemar.nm001286)\n# GuttmannFlury2025 \u2014 Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF)\n## What this dataset is\nBIDS derivative EEG dataset (continuous recordings that were already 50 Hz notch-filtered in the source release): GuttmannFlury2025 \u2014 Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF). This deposit contains 31 participants; 63 sessions; 63 EEG recordings; task(s): ssvep. Source record: https://zenodo.org/records/21905748.\nRe-hosted EEG from the SSVEP paradigm of Guttmann-Flury, Sheng & Zhu (2025), https://doi.org/10.1038/s41597-025-04861-9, originally on Synapse (https://doi.org/10.7303/syn64005218). The Zenodo re-host converted the EEG from Neuroscan CSV to BDF.\nEach recording has 40 trials, 10 for each of the 10, 11, 12 and 13 Hz targets. A trial is a cue period (about 2 s), a short break, the flicker period (about 4.5 s) and a random inter-trial interval. `events.tsv` was built from the cue log (`*_sync.csv`) of each upstream recording and aligned to the hardware trigger pulses on the `Trig` channel (one per trial at cue onset, value = trial number).\n**Known defect in the signal files:** the annotations embedded in the BDF files come from the Zenodo re-host and are wrong (for example `left_hand`, `right_hand`, `event_3`). Do not use them; use `events.tsv`. The description on the Zenodo record also states 8/10/12/15 Hz and 48 trials, which does not match the cue logs or the paper.\nParticipants (as stated on the Zenodo record): 31 healthy volunteers (20 male, 11 female), 1 to 3 sessions each. `participants.tsv` lists subject labels only.\nRecording: Neuroscan Quik-Cap with SynAmps2, 1000 Hz, 50 Hz line frequency, reference M1 (the paper describes it as the right mastoid). Channels: 62 scalp EEG, M1, M2, HEO (EOG) and Trig (66).\n**66 or 67 channels:** every BDF header declares 67 signals. The 67th, `BDF Annotations`, is the text annotation track of the BDF+ format, not a recorded channel, so it is not listed in `channels.tsv` or counted in the 66. It holds the wrong annotations described above.\n**50 Hz notch filter:** the signals are already notch-filtered at 50 Hz. This was measured, not read from metadata: in a 60 s segment of the Oz channel of each of the 63 files, power at 50 Hz is between 0.004 and 0.18 of the mean power at 45 and 55 Hz (median 0.009). The filter was present in the source release: this conversion did not filter the signals. The upstream record and the paper do not mention the filter, so it is not known whether it was applied by the amplifier during recording or in software afterwards. The BDF headers also contain the text `HP:0.0Hz LP:500.0Hz N:50.0Hz`, but this is not evidence of a filter, because common export software (MNE-Python) writes the `N:` value from the mains-frequency setting. The notch is recorded as `SoftwareFilters` in each `*_eeg.json` and in the `notch` column of each `*_channels.tsv`.\n**Why this is labelled a derivative:** the filter cannot be shown to be part of the acquisition, so `DatasetType` is `derivative` and `GeneratedBy` lists the known processing steps. The paper calls the data its authors deposited on Synapse \"raw EEG, eye-tracking, and high-speed video data\", and the Zenodo record describes its own step as a CSV to BDF format conversion with a maximum error of 0.006 \u03bcV. The recordings are continuous, at the 1000 Hz acquisition rate, with all channels present, and neither source reports re-referencing, artifact removal or epoching. Users who need unfiltered data around 50 Hz should not use these files.\nThis BIDS dataset contains 63 recordings (63 BDF) from 31 participants (63 session recordings consolidated by subject ID), 8.1 h of data in total (measured from the file headers).\n## Citation and contact\nGuttmann-Flury, Eva, Sheng, Xinjun, Zhu, Xiangyang. \"GuttmannFlury2025 \u2014 Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF)\". https://zenodo.org/records/21905748. This deposit packages that release into BIDS format.\n## Source\nUpstream record: GuttmannFlury2025 \u2014 Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF), https://doi.org/10.5281/zenodo.21905748 (publication date 2026-08-12, CC0-1.0), retrieved 2026-12-06.\nAssociated publication: https://doi.org/10.1038/s41597-025-04861-9\nParticipant count: 31 healthy subjects (1-3 sessions each, 63 sessions total), matching the 31 subject directories (`sub-SSVEP01`..`sub-SSVEP31`) consolidated by participant ID and session.\n## Overlap with related NEMAR datasets\nThe recordings of participants 1 to 11 (26 of the 63) are also in NEMAR dataset nm000310 as BIDS recordings: `sub-SSVEP01` to `sub-SSVEP11` are `sub-1` to `sub-11` there, and `ses-s01` to `ses-s03` are `ses-0` to `ses-2`. The `sourcedata/` folder of nm000310 also holds the original BDF files for all 63 sessions (the file for participant 20 is incomplete there), with eye-tracking, video and log files. Use this dataset for all 31 participants in BIDS form, use nm000310 for the other modalities, and do not pool the two as independent data. NEMAR datasets nm000136, nm000227, nm000235, nm000265 and nm001449 hold other tasks from the same 31 participants.\n## What was converted\n- Every EEG/physiological recording in BDF format found in the upstream record, one BIDS recording per upstream file. Subject (and, where present, session and run) labels come from the upstream file and folder names; the task label is explained below.\n- BDF recordings retain converted signal values without further filtering, resampling, or channel removal (the 50 Hz notch described above was already present); header date, patient, and recording fields are anonymised.\n- The `acq-bis` and `acq-tri` labels keep the `bis` and `tri` suffixes of the upstream file names; upstream does not explain them. Each such session has only that one SSVEP recording.\n- The task label `ssvep` comes from the upstream record title and the paper's paradigm name.\n## What was left out\nThis deposit holds the EEG recordings only. The upstream record is multimodal, and for each of the 63 recordings it also provides the files below, which are not included here:\n- eye-tracking gaze data from the Tobii TX300 (`*_tobii.csv`)\n- high-speed video of the eye (`*_phantom.avi`) and its annotation file (`*_phantom.xml`)\n- E-Prime stimulus log (`*_eprime.txt`)\n- trial annotations (`*_annotations.json`)\n- cue and synchronisation log (`*_sync.csv`); its cue timing was used to build `events.tsv`, but the file itself is not included\nOne workbook per session (`*.xlsx`, 63 in total) is also left out. All of these files are available from the upstream Zenodo record. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `derivative`) with BIDS sidecars. Events were built from the upstream cue logs. Sidecar sampling frequency: 1000.0 Hz.\n## Licence and ethics\n- Licence recorded for this deposit: CC0-1.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: This study was approved by the Institutional Review Board of Shanghai Jiao Tong University, Protocol No. (IRB HRP E2021216I), date of approval (March 4th, 2021) and enrolled 31 healthy volunteers (11 women, 20 men; mean age 29 \u00b1 7), who provided written consent for anonymized data use.\n## At a glance\n- 31 participants; 63 sessions; 63 EEG recordings; task(s): ssvep; device (sidecar): Neuroscan; sampling 1000.0 Hz (66 channels per recording: 62 scalp EEG + 2 mastoids [M1, M2] + 1 HEO [EOG] + 1 TRIG [Trig]; the BDF+ annotation track is not counted).\n## File Organization\n- `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, `LICENSE`, `README.md`\n- `sub-SSVEP01/`..`sub-SSVEP31/`: 31 participant directories, each containing one to three session directories (`ses-s01/`..`ses-s03/`), for 63 sessions total\n- Each session directory contains one `*_scans.tsv` at its session root and an `eeg/` directory with one 66-channel, 1000 Hz BDF recording (`*_task-ssvep_eeg.bdf`, with `acq-bis` in 5 filenames and `acq-tri` in 1, `sub-SSVEP23` `ses-s02`), its `*_channels.tsv`, `*_eeg.json`, `*_events.tsv`, and `*_events.json` sidecars\n- `derivatives/neuralreport/`: `README.md`, `summary.json`, `dataset_description.json`, and `report.html`",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Guttmann-Flury, Eva",
+    "Sheng, Xinjun",
+    "Zhu, Xiangyang"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001286",
+  "associated_paper_doi": null,
+  "tasks": [
+    "ssvep"
+  ],
+  "sessions": [
+    "s01",
+    "s02",
+    "s03"
+  ],
+  "total_files": 63,
+  "size_bytes": 5750757425,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 31,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Zhu, Xiangyang",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:37:59.937791+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 07:52:38"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001286",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001286",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "This study was approved by the Institutional Review Board of Shanghai Jiao Tong University, Protocol No. (IRB HRP E2021216I), date of approval (March 4th, 2021) and enrolled 31 healthy volunteers (11 women, 20 men; mean age 29 \u00b1 7), who provided written consent for anonymized data use."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-025-04861-9",
+    "https://doi.org/10.7303/syn64005218",
+    "https://zenodo.org/records/21905748"
+  ],
+  "generated_by": [
+    {
+      "Name": "Zenodo re-host conversion",
+      "Description": "EEG converted from Neuroscan CSV to BDF by the authors of the Zenodo record. The signals are notch-filtered at 50 Hz; upstream does not state who applied the filter or at what stage."
+    },
+    {
+      "Name": "NEMAR BIDS conversion",
+      "Description": "BDF files renamed to BIDS, header date and identity fields anonymised, sidecars added, and events built from the upstream cue logs. No filtering, resampling or channel removal."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.21905748",
+      "URL": "https://zenodo.org/records/21905748",
+      "Version": "2026-08-12"
+    }
+  ],
+  "ingestion_fingerprint": "57443dffcf7c5165f33c3224a36b25bc07756d30b3c3ca421789b3d730c9610b"
+}

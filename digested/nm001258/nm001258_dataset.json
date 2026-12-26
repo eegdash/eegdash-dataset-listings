@@ -1,0 +1,88 @@
+{
+  "dataset_id": "nm001258",
+  "name": "EEG-XR: A Cross-Reality EEG Dataset for Neuroergonomic Analysis Across Desktop, Virtual, and Mixed Reality",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001258-blue)](https://doi.org/10.82901/nemar.nm001258)\n# EEG-XR: A Cross-Reality EEG Dataset for Neuroergonomic Analysis Across Desktop, Virtual, and Mixed Reality\n## What this dataset is\nRaw EEG in BIDS (BrainVision). Seventeen healthy adult participants performed the same 6 x 6 row-column visual-stimulation (P300 speller) task on a 24-inch desktop monitor, an Oculus Quest 2 virtual-reality headset and a Microsoft HoloLens 2 mixed-reality headset, in two measurement sessions. 16 channels (F3, Fz, F4, FC1, FC2, C3, Cz, C4, CP1, CP2, P3, Pz, P4, O1, Oz, O2), 500 Hz, right-mastoid reference, forehead ground. 17 subjects, 204 recordings, 20.1 h.\n## Source\nUpstream record: https://doi.org/10.17632/gs3j33khbf.3 (https://data.mendeley.com/datasets/gs3j33khbf/3), CC-BY-4.0. Authors: Syed Muhammad Umair Arif, Adai Shomanov, Min-Ho Lee. This conversion uses version 3; the upstream record has since published version 4 (2026-12-17), which was not used.\n## Labels\nTask = display condition and target string:\n| task | display | target string |\n|---|---|---|\n| descs | desktop monitor | COMPUTER_SCIENCE |\n| deswu | desktop monitor | WORLD_UNIVERSITY |\n| vrcs | virtual reality | COMPUTER_SCIENCE |\n| vrwu | virtual reality | WORLD_UNIVERSITY |\n| mrcs | mixed reality | COMPUTER_SCIENCE |\n| mrwu | mixed reality | WORLD_UNIVERSITY |\nMeasurement session: files without a run entity are upstream session 1; files with `run-2` are upstream session 2. The run entity here marks the session, not a repeated run within one session. Upstream modality order was desktop, VR, MR in session 1 and desktop, MR, VR in session 2, with COMPUTER_SCIENCE before WORLD_UNIVERSITY. Subject `sub-NN` is upstream participant code SNN.\n## Events\nMarker codes, as given in the upstream methods: 4, 8, 12, 16, 20, 24 flash rows and 2, 6, 10, 14, 18, 22 flash columns (`Stimulus/S  N` in `trial_type`). The `value` column of `events.tsv` is an integer index assigned by the conversion software, not the marker code; use `trial_type`. The target character of each flash is not coded in the markers.\n## Data quality\nThe upstream description reports 203 complete recordings and one partial session-1 VR recording of participant S06. By file size this is `sub-06_task-vrwu` (session 1).\n## What was converted and left out\nAll 204 BrainVision recordings are included; signal files are byte-identical to upstream. File names and the references between header, marker and data files were changed, and the date field of the `New Segment` marker was replaced with a placeholder. Upstream per-recording .json files, inventories, preprocessing configurations and code are not included. No demographics are provided in this deposit.\n## Ethics\nThe methods text of the source record (https://doi.org/10.17632/gs3j33khbf.3) says: \"Recruit adult participants with normal or corrected-to-normal vision and obtain written informed consent under an approved institutional ethics protocol.\"\nA 2025 article by two of the dataset authors and other coauthors (https://doi.org/10.1007/s10055-025-01286-y) describes the same three displays, target strings, 16-channel montage and two-session design, and says: \"The P300 Speller experimental study was reviewed and approved by the Institutional Review Board at Nazarbayev University.\" That article recruited 21 participants and analysed the EEG of 13, while this dataset has 17. Neither source says that the two cohorts are the same, so the article's approval is reported here as related information only. `EthicsApprovals` is left unset.\n## License\nCC-BY-4.0, matching the source record. See LICENSE.\n## Citation\nArif, S. M. U., Shomanov, A., Lee, M.-H. EEG-XR: A Cross-Reality EEG Dataset for Neuroergonomic Analysis Across Desktop, Virtual, and Mixed Reality. Mendeley Data, V3. https://doi.org/10.17632/gs3j33khbf.3",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Syed Muhammad Umair Arif",
+    "Adai Shomanov",
+    "Min-Ho Lee"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001258",
+  "associated_paper_doi": null,
+  "tasks": [
+    "descs",
+    "deswu",
+    "mrcs",
+    "mrwu",
+    "vrcs",
+    "vrwu"
+  ],
+  "sessions": [],
+  "total_files": 204,
+  "size_bytes": 1171776845,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 17,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Min-Ho Lee",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:37:55.810968+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 01:56:42"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001258",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001258",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "references_and_links": [
+    "https://data.mendeley.com/datasets/gs3j33khbf/3",
+    "https://doi.org/10.1007/s10055-025-01286-y"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/gs3j33khbf.3",
+      "URL": "https://data.mendeley.com/datasets/gs3j33khbf/3",
+      "Version": "3"
+    }
+  ],
+  "ingestion_fingerprint": "dcb44c9272239a5f590d653f541bd8adde6a65c30fa225dbcc28634e65e6a504"
+}

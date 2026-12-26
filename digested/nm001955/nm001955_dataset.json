@@ -1,0 +1,121 @@
+{
+  "dataset_id": "nm001955",
+  "name": "Data for: The upper bound of the misclassification risk for the long-term myoelectric signal recognition based on the adaptive learning",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001955-blue)](https://doi.org/10.82901/nemar.nm001955)\n# Data for: The upper bound of the misclassification risk for the long-term myoelectric signal recognition based on the adaptive learning\nSurface EMG root-mean-square (RMS) envelope recordings of eight hand and wrist movements, converted to BIDS. This is a **derivative** dataset: the electrodes themselves output a smoothed RMS envelope (0-5 V), not the raw EMG signal.\n## Source\nHuang, Q., Jiang, L., Yang, D., & Liu, H. Mendeley Data, Version 2. https://doi.org/10.17632/j4pm6s3fzy.2 (CC-BY-4.0). Only the raw data folder (`RawEMGData`, 8 subjects x 24 session files) was converted. The classification result folders (`CCSResult`, `RCSResult`, `ZCSResult`) are not included.\nThe acquisition details below come from Huang et al. (2017), Sensors 17(6):1370, https://doi.org/10.3390/s17061370. The Mendeley record does not link this article; it was identified because its protocol matches the record (8 subjects, 24 sessions each recorded every half hour, 4000 samples per session, 500 per motion, 7 channels).\n## Recordings\n- Subjects: 8 (`sub-01` to `sub-08`), able-bodied; the article reports five men and three women, all right-handed, without per-subject values\n- Sessions: 24 per subject (`ses-01` to `ses-24`), one every half hour during one day\n- Recordings: 192 EDF files, `task-handwrist`; the `run` label equals the session number\n- Channels: 7 electrodes (Otto Bock) around the forearm, in volts\n- Sampling rate: 100 Hz; 4000 samples (40 s) per recording; 2.13 hours in total\n- Recordings are **discontinuous**: only samples of contractions above 20 % of the maximum voluntary contraction were kept, so consecutive samples are not necessarily contiguous in real time\n## Events\nColumn 8 of each source file is the motion label. `events.tsv` has one row per 500-sample block, with `trial_type` `motion-<code>` using the source codes 1, 6, 9, 14, 17, 22, 25 and 26. The source does not document which code means which movement. The article lists the eight movements as wrist flexion, wrist extension, ulnar deviation, radial deviation, all finger extension, all finger flexion, thumb-index extension and thumb-index flexion; no code-to-movement mapping is assumed here.\n## Ethics\nQuoted verbatim from Section 2.5.2 of Huang et al. (2017):\n> All the experimental protocols of this study were approved by the Ethical Committee of Harbin Institute of Technology and conformed to the Declaration of Helsinki. All subjects were fully informed about the procedures, risk, and benefits of the study, and written informed consent was obtained from all subjects before the study.\n## Licence\nCC-BY-4.0; see `LICENSE`.\n## Other contents\n`derivatives/neuralreport/` holds an automated quality-control report.",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Qi Huang",
+    "Li Jiang",
+    "Dapeng Yang",
+    "Hong Liu"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001955",
+  "associated_paper_doi": null,
+  "tasks": [
+    "handwrist"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24"
+  ],
+  "total_files": 192,
+  "size_bytes": 11568076,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 8,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Hong Liu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:45:42.252852+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 03:19:34"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001955",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001955",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "All the experimental protocols of this study were approved by the Ethical Committee of Harbin Institute of Technology and conformed to the Declaration of Helsinki. All subjects were fully informed about the procedures, risk, and benefits of the study, and written informed consent was obtained from all subjects before the study (Huang et al., Sensors 2017, doi:10.3390/s17061370)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3390/s17061370",
+    "https://doi.org/10.17632/j4pm6s3fzy.2"
+  ],
+  "generated_by": [
+    {
+      "Name": "Electrode on-board RMS processing (Otto Bock)",
+      "Description": "Electrodes output a smoothed root mean square envelope (0-5 V) instead of the raw EMG signal (Huang et al. 2017, doi:10.3390/s17061370)."
+    },
+    {
+      "Name": "BIDS conversion",
+      "Description": "Upstream .dat columns 1-7 written to EDF at 100 Hz in volts; column 8 written to events.tsv."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/j4pm6s3fzy.2",
+      "URL": "https://doi.org/10.17632/j4pm6s3fzy.2",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "b77bd83677500f69a48fb01a726eb2dee82abaacdd4bebe02a255223a0212eb4"
+}

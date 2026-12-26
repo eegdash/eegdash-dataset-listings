@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001799",
+  "name": "Data from \"Effects of a brief mindfulness-meditation intervention on neural measures of response inhibition in cigarette smokers\", Plos One 2017",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001799-blue)](https://doi.org/10.82901/nemar.nm001799)\n# Data from \"Effects of a brief mindfulness-meditation intervention on neural measures of response inhibition in cigarette smokers\", Plos One 2017\nThis raw BIDS dataset contains exactly **50 participants** (`sub-001`..`sub-050`), **0 sessions**, and **50 continuous BrainVision EEG recordings** (`task-gonogo`, `run-01`) totaling **12.6192 hours**. Recordings use a **512 Hz** sampling frequency and have **48 channels per recording**: **32 scalp EEG** channels, **15 external/physiological EEG-typed** channels (`EXG1`..`EXG8`, `GSR1`, `GSR2`, `Erg1`, `Erg2`, `Resp`, `Plet`, `Temp`), and **1 `Status` TRIG** trigger channel.\n## Task and events\nTo address the 2026-12-18 denial, recordings were relabeled from `task-rest` to `task-gonogo` to match the smoking-related Go/NoGo protocol in doi:10.1371/journal.pone.0191661: 2 blocks of 240 trials featuring smoking and neutral picture cues, approximately 24% NoGo and 76% Go trials, a 200 ms cue, a 1000 ms response window, and a 1000-1500 ms inter-trial interval. All 50 recordings represent the 50-participant release from Zenodo doi:10.5281/zenodo.1044036.\nBioSemi `Status` trigger events were extracted into `sub-*/eeg/*_task-gonogo_run-01_events.tsv` and documented in `task-gonogo_events.json`. The exact mapping is:\n- `1` (`nogo_stim_block1`, 57/subj) and `3` (`nogo_stim_block2`, 58/subj): NoGo stimulus onsets.\n- `2` (`go_stim_block1`, 183/subj) and `4` (`go_stim_block2`, 182/subj): Go stimulus onsets.\n- `10`/`30`: NoGo correct withhold markers at +1000 ms; `11`/`31`: NoGo commission button presses.\n- `20`/`40`: Go omission miss markers at +1000 ms; `21`/`41`: Go correct button presses.\n- `250`, `65786`: recording/task start markers.\n## Ethics\nThe local ethics committee approved the protocol of the study (number 2015\u20137) and participants provided written informed consent.\n## Directory layout\n```text\nLICENSE\ndataset_description.json\nparticipants.tsv\nparticipants.json\ntask-gonogo_events.json\nCHANGES\nREADME.md\nsub-001/ .. sub-050/\n  sub-*/sub-*_scans.tsv\n  sub-*/eeg/sub-*_task-gonogo_run-01_channels.tsv\n  sub-*/eeg/sub-*_task-gonogo_run-01_eeg.eeg\n  sub-*/eeg/sub-*_task-gonogo_run-01_eeg.json\n  sub-*/eeg/sub-*_task-gonogo_run-01_eeg.vhdr\n  sub-*/eeg/sub-*_task-gonogo_run-01_eeg.vmrk\n  sub-*/eeg/sub-*_task-gonogo_run-01_events.tsv\nderivatives/neuralreport/\n```\nThere are no custom conversion script directories (`code`) or archived `sourcedata` directories in this deposit.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Andreu, Catherine Iris",
+    "Cosmelli, Diego",
+    "Slagter, Heleen",
+    "Franken, Ingmar"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001799",
+  "associated_paper_doi": null,
+  "tasks": [
+    "gonogo"
+  ],
+  "sessions": [],
+  "total_files": 50,
+  "size_bytes": 4468662463,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 50,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Franken, Ingmar",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:45:37.154038+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 02:12:14"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001799",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-gonogo_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001799",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original Zenodo release (doi:10.5281/zenodo.1044036) and the associated PLOS ONE publication (Andreu et al., 2018, doi:10.1371/journal.pone.0191661).",
+  "ethics_approvals": [
+    "The local ethics committee approved the protocol of the study (number 2015\u20137) and participants provided written informed consent."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0191661",
+    "https://doi.org/10.5281/zenodo.1044036"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5281/zenodo.1044036",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "8ffbf71e62750f8c1d7eacb023afcad2e609094c259676c8441f59ea483886b5"
+}

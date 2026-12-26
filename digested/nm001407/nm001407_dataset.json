@@ -1,0 +1,91 @@
+{
+  "dataset_id": "nm001407",
+  "name": "Causal relationship between the right auditory cortex and speech-evoked envelope-following response: tDCS-EEG dataset",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001407-blue)](https://doi.org/10.82901/nemar.nm001407)\n# Causal relationship between the right auditory cortex and speech-evoked envelope-following response: tDCS-EEG dataset\nThis dataset holds scalp EEG recorded before and after transcranial direct current stimulation (tDCS) while participants listened to a repeated speech syllable, for measuring the speech-evoked envelope-following response (EFR). It is a BIDS conversion of the BioSemi BDF recordings that the authors shared on GIN.\n## Source\n- Data record: https://gin.g-node.org/guangting-mai/tdcs-eeg_data_cercor-bhab298, commit `a1d41b098596a251e8ee4a8c6782e3c38aa67444`.\n- License: CC0-1.0, as given by the upstream license file at https://gin.g-node.org/guangting-mai/tdcs-eeg_data_cercor-bhab298/raw/master/LICENSE\n- Companion publication: Mai G, Howell P. Causal relationship between the right auditory cortex and speech-evoked envelope-following response: evidence from combined transcranial stimulation and electroencephalography. *Cerebral Cortex* 32(7), 1437-1454. https://doi.org/10.1093/cercor/bhab298\n## Scope\n- The publication reports 90 right-handed, normal-hearing participants (18 to 40 years old) in five tDCS groups of 18. The GIN record contains raw recordings for 5 participants, all from the group that received anodal tDCS over the right auditory cortex. All 110 raw recordings in the record are included here.\n- Age, sex and other participant details are not given per person upstream, so they are `n/a` in `participants.tsv`.\n- The individual average waveforms (one `.mat` file) and their instruction text file on GIN are not included.\n## Experiment\n- **Stimulus:** a 120 ms /i/ syllable with a 136 Hz fundamental frequency, played to one ear at 85 dB SPL, with 120 ms between syllables. Each ear received 3000 sweeps, split into six blocks of 500 (about 2 minutes each).\n- **tDCS:** 1 mA for 25 minutes. The post-tDCS EEG was completed within 45 minutes after stimulation ended.\n- **Task:** passive listening while looking at a fixation cross.\n## File organization\nFiles follow `sub-<label>/ses-<label>/eeg/sub-<label>_ses-<label>_task-efr_acq-<label>_run-<index>_eeg.vhdr`, with the matching `.eeg`, `.vmrk`, `_eeg.json` and `_channels.tsv` files.\n| Entity | Meaning |\n|---|---|\n| `ses-pretDCS`, `ses-posttDCS` | EEG recorded before or after tDCS |\n| `task-efr` | Passive listening to the syllable |\n| `acq-left`, `acq-right` | Ear that received the stimulus |\n| `run-01` to `run-06` | Block number, as in the upstream file name |\nThere are 110 BrainVision recordings converted from BDF, not the full 120. In the pre-tDCS session, `sub-03` has no right-ear block 4, and `sub-05` has only left-ear blocks 1 to 3. Those blocks are absent from the GIN record.\n## Recording setup\n- **System:** BioSemi ActiveTwo, 16384 Hz sampling rate. Ground electrodes were CMS and DRL at parieto-occipital sites.\n- **Channels:** 48 per recording: 32 inputs with cap position names, 8 external electrode inputs (`EXG1` to `EXG8`), 7 auxiliary inputs (types GSR, MISC, RESP, PPG and TEMP) and 1 `Status` trigger channel (type TRIG).\n- **Channel counts in the sidecars:** the count fields in `_eeg.json` cover 43 channels (40 EEG, 2 MISC and 1 trigger). BIDS has no count field for the other 5 channels (2 GSR, 1 RESP, 1 PPG and 1 TEMP), which are listed in `_channels.tsv`.\n- **Which channels carry signal:** the publication reports three active scalp electrodes (Cz, C3 and C4) with bilateral earlobes as reference. In 9 upstream files checked across the five participants, the 32 cap-named inputs, including the one named `Cz`, contained only about 1 microvolt of noise, and the auxiliary inputs were flat. The larger signals were on `EXG1` to `EXG6` (`EXG1` to `EXG5` in one file). The GIN record does not say which electrode was connected to which `EXG` input, so ask the authors before assigning positions.\n- The `status` column in `_channels.tsv` is a default value, not a quality rating.\n## Events\nThere are no `_events.tsv` files, and the `.vmrk` files contain no markers. Stimulus timing is in the `Status` channel: in the files checked, its lower 16 bits switch briefly between 254 and 255 once every 240 ms, which matches the syllable plus the gap. The GIN record does not explain these codes or give the stimulus polarity of each sweep.\n## Ethics\nThe present study was approved by the UCL Research Ethics Committee, and informed consents were obtained from all participants who were recruited for the experiments. (Quoted from the companion publication, https://doi.org/10.1093/cercor/bhab298.)",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Guangting Mai",
+    "Peter Howell"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001407",
+  "associated_paper_doi": null,
+  "tasks": [
+    "efr"
+  ],
+  "sessions": [
+    "posttDCS",
+    "pretDCS"
+  ],
+  "total_files": 110,
+  "size_bytes": 45569804621,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 5,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Peter Howell",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:38:42.664809+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 05:19:12"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001407",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001407",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The present study was approved by the UCL Research Ethics Committee, and informed consents were obtained from all participants who were recruited for the experiments."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1093/cercor/bhab298"
+  ],
+  "generated_by": [
+    {
+      "Name": "BDF to BrainVision conversion",
+      "Description": "BioSemi BDF recordings from the GIN record converted to BrainVision format and organized as BIDS."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://gin.g-node.org/guangting-mai/tdcs-eeg_data_cercor-bhab298",
+      "Version": "a1d41b098596a251e8ee4a8c6782e3c38aa67444"
+    }
+  ],
+  "ingestion_fingerprint": "b55a3c84e67a7b44a8b6210b72c4a4dc6ffb573e880e53723e3f5635ccfe0abd"
+}

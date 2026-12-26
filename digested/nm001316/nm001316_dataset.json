@@ -1,0 +1,133 @@
+{
+  "dataset_id": "nm001316",
+  "name": "ANPHY-Sleep: high-density sleep EEG and polysomnography in healthy adults",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001316-blue)](https://doi.org/10.82901/nemar.nm001316)\n# ANPHY-Sleep: high-density sleep EEG and polysomnography in healthy adults\n## Overview\n**ANPHY-Sleep** (`doi:10.17605/OSF.IO/R26FH`, `CC0-1.0`; Wei et al., *Scientific Data*, 2024, `10.1038/s41597-024-03722-1`) comprises uninterrupted overnight `1,000 Hz` combined **83-channel high-density scalp electroencephalography (`HD-EEG`)** and **American Academy of Sleep Medicine (`AASM`) polysomnography (`PSG`: `EOG`, submental and bilateral anterior tibialis `EMG`, and modified lead-II `ECG`)** recorded from all `29` screened healthy adults (`13` female, `16` male; ages `20\u201344` years, `PSQI < 5`, `AHI <= 15/h`) at the Research Sleep Laboratory of the McGill University Health Centre Research Institute / Montreal Neurological Institute (`29` continuous overnight `EDF+C` recordings, **`217.7975` hours** total), curated into BIDS-EEG format with board-certified 30-second sleep-stage annotations (`*_events.tsv`) and co-registered 3D digitized scalp electrode coordinates (`*_electrodes.tsv`).\n## Cohort, Upstream OSF Inventory, and Header Normalization (`doi:10.17605/OSF.IO/R26FH`)\n- **Complete 29-participant cohort (`sub-EPCTL01`\u2013`sub-EPCTL29`)**: All `29` overnight recordings (`EPCTL01-2025.zip` [`EPCTL01 - fixed.edf`] and `EPCTL02.zip`\u2013`EPCTL29.zip`, `217.7975` hours total continuous recording duration including pre-lights-out/post-awakening `L` epochs; lights-off-to-lights-on `TRT` sums to `201.65` hours across participants, the sum of `trt_min` in `participants.tsv`) are included. Individual demographics and clinical sleep macrostructure metrics (`TRT`, `TST`, sleep efficiency, `SOL`, `REML`, `WASO`, and `N1`/`N2`/`N3`/`REM` durations) from `Details information for healthy subjects.csv` are preserved in `participants.tsv` and documented in `participants.json`.\n- **In-place EDF+C header de-identification & unit normalization**: All `29` upstream recordings are continuous `EDF+C` files (`93` physiological channels at `1000 Hz` + `EDF Annotations`, `60 Hz` line frequency). Fixed `patient_id` (`X X X X`), `recording_id` (`Startdate X X X X`), and `startdate`/`starttime` (`01.01.85` / `00.00.00`) header fields were scrubbed in-place to remove acquisition calendar dates exported by `AnyWave_EDF+_exporter`. In the upstream AnyWave EDF signal headers, `EEG` and `ECG` channels specify `uV` (`[-8000, 8000]`), whereas bipolar `EOG` and surface `EMG` channels contain `'?'` in the 8-byte `physical_dimension` field (`[-10000, 10000]` microvolt range on the Nihon Kohden `JE-120` amplifier; Wei et al., 2024, Table 1); those `'?'` header fields were normalized in-place to `uV` (`\u00b5V` in `*_channels.tsv`) without modifying any 16-bit integer signal samples.\n- **3D electrode coordinates & companion OSF files**: Co-registered group-average 3D scalp coordinates (`x` anterior, `y` left, `z` superior, in `cm`) for all `83` collodion-glued 10-10 electrodes from `Co-registered average positions.pos` are mapped to each participant's exact EDF channel labels in `sub-*_electrodes.tsv` and `sub-*_coordsystem.json`. Downstream MATLAB/Python helper scripts (`Code.zip`) and `High-Density-SleepCleaner` binary channel-by-epoch mask matrices (`Artifact matrix.zip`) are omitted from the raw BIDS tree and remain available at `https://osf.io/r26fh/`.\n- **Authors note**: OSF metadata lists organizational account `ANPHY Lab` (`Birgit Frauscher` lab), while `dataset_description.json` `Authors` lists the full author team documented in `Readme.txt` and Wei et al. (*Scientific Data*, 2024, `10.1038/s41597-024-03722-1`).\n## Channels and AASM Sleep Stage Annotations\n- **Channels (`83` `EEG` + `2` `EOG` + `6` `EMG` + `2` `ECG` = `93` physiological channels at `1000 Hz`, `PowerLineFrequency = 60 Hz`)**: `83` collodion-glued 10-10 scalp electrodes (`Fp1`\u2013`PO8`, `SO1`/`SO2`, `ZY1`/`ZY2`, inferior temporal/frontal/parietal ring `F9`/`F10`/`F11`/`F12`, `FT9`\u2013`FT12`, `T9`/`T10`, `TP9`\u2013`TP12`, `P9`\u2013`P12`), `EOG1`/`EOG2`, submental chin (`ChEMG1`/`ChEMG2`) and bilateral anterior tibialis (`RLEG-`/`RLEG+`, `LLEG-`/`LLEG+`) `EMG`, and modified lead-II torso `ECG1`/`ECG2` recorded on a 256-channel Nihon Kohden `JE-120` system.\n- **Sleep Stage Events (`*_events.tsv` / `events.json`; `26145` total 30-s epochs across `29` nights: `L` (`1948`), `N/A` (`4`), `N1` (`2406`), `N2` (`9874`), `N3` (`4450`), `R` (`3025`), `W` (`4438`))**: Manually scored in Neurotronics `Polysmith 12.0` by a board-certified polysomnography technologist per AASM guidelines (`W` = Wake, `N1` = NREM Stage 1, `N2` = NREM Stage 2, `N3` = NREM Stage 3 slow-wave sleep, `R` = REM sleep, `L` = laboratory lights-on state, `N/A` = unscored/indeterminate epoch).\n## Ethics and Provenance\n- **Ethics Approval** (`10.1038/s41597-024-03722-1`, Methods \u2014 Ethics statement): \"All study participants provided written informed consent to the open publication of the data according to the study protocol approved by the Research Ethics Board of the Montreal Neurological Hospital and Institute (MP-37-2018-3886).\"\n- **Source Dataset (OSF)**: https://osf.io/r26fh/ (`10.17605/OSF.IO/R26FH`, Version `1`, `CC0-1.0`)\n- **Companion Publication**: https://doi.org/10.1038/s41597-024-03722-1\n## Derivatives\n- `derivatives/neuralreport/`: Automated quality-control summary (`report.html` self-contained inline SVG, `summary.json`, `dataset_description.json`, `README.md`; 0 external image assets) generated by `NeuralReport`.\n## File layout\n- `dataset_description.json`: BIDS dataset metadata, source citation, license, and ethics approval.\n- `README.md`: dataset overview, cohort/header normalization notes, channel/event descriptions, ethics, and file layout.\n- `CHANGES`: release version history.\n- `LICENSE`: official CC0-1.0 legal text.\n- `.bidsignore`, `.gitignore`: BIDS validator and git ignore rules.\n- `.github/workflows/` (`bids-validation.yml`, `pr-merge.yml`, `version-check.yml`): CI workflows.\n- `.nemar/metadata.json`: NEMAR publication metadata.\n- `participants.tsv` / `participants.json`: demographics and overnight sleep macrostructure metrics for all 29 participants (`sub-EPCTL01`\u2013`sub-EPCTL29`).\n- `events.json` and `scans.json`: AASM sleep stage event and scan table column definitions.\n- `sub-EPCTL01/` .. `sub-EPCTL29/`: one subject folder per participant, each with `sub-*_scans.tsv` and an `eeg/` folder holding the overnight 1000 Hz 93-channel HD-EEG + PSG EDF+C recording (`*_task-sleep_eeg.edf`, `*_task-sleep_eeg.json`), channel table (`*_task-sleep_channels.tsv`), 30-s AASM event table (`*_task-sleep_events.tsv`), electrode table (`*_electrodes.tsv`) and coordinate system (`*_coordsystem.json`).\n- Counts: 29 participants, 0 sessions (no `ses-*` directories), 29 recordings (one per participant), 93 channels per recording (83 EEG, 2 EOG, 6 EMG, 2 ECG), sampling rate 1000 Hz.\n- `derivatives/neuralreport/`: automated NeuralReport quality-control summary (`README.md`, `report.html`, `summary.json`, `dataset_description.json`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Xiaoyan Wei",
+    "Tamir Avigdor",
+    "Alyssa Ho",
+    "Erica Minato",
+    "Alfonso Garcia-Asensi",
+    "Jessica Royer",
+    "Yingqi Wang",
+    "Katharina Schiller",
+    "Boris C. Bernhardt",
+    "Birgit Frauscher"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001316",
+  "associated_paper_doi": null,
+  "tasks": [
+    "sleep"
+  ],
+  "sessions": [],
+  "total_files": 29,
+  "size_bytes": 145928215299,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 29,
+    "ages": [
+      23,
+      24,
+      27,
+      35,
+      26,
+      20,
+      27,
+      24,
+      32,
+      35,
+      23,
+      32,
+      36,
+      35,
+      34,
+      32,
+      38,
+      43,
+      30,
+      34,
+      31,
+      36,
+      40,
+      36,
+      40,
+      25,
+      36,
+      35,
+      44
+    ],
+    "age_min": 20,
+    "age_max": 44,
+    "age_mean": 32.172413793103445,
+    "species": null,
+    "sex_distribution": {
+      "f": 13,
+      "m": 16
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Birgit Frauscher",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:38:13.132757+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 04:33:12"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001316",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv",
+      "scans.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001316",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite ANPHY-Sleep (Wei et al., 2024; OSF https://doi.org/10.17605/OSF.IO/R26FH) and the associated Scientific Data article (https://doi.org/10.1038/s41597-024-03722-1).",
+  "ethics_approvals": [
+    "All study participants provided written informed consent to the open publication of the data according to the study protocol approved by the Research Ethics Board of the Montreal Neurological Hospital and Institute (MP-37-2018-3886)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-024-03722-1"
+  ],
+  "generated_by": [
+    {
+      "Name": "ANPHY-Sleep EDF+C BIDS converter",
+      "Description": "Curated OSF doi:10.17605/OSF.IO/R26FH overnight 1000 Hz 93-channel HD-EEG+PSG EDF+C recordings with in-place header date scrubbing, '?'->'uV' EOG/EMG physical_dimension header normalization, 30-s AASM sleep stage events, and 83-electrode 3D digitized coordinates."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/r26fh/",
+      "DOI": "10.17605/OSF.IO/R26FH",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "147a64f0fd2cce1ec1418bfd4367d3840d0bf495ca5eea5bbfe10d106f7ce351"
+}

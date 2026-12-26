@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001370",
+  "name": "Invalid and Valid Deductive Processes",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001370-blue)](https://doi.org/10.82901/nemar.nm001370)\n# Invalid and Valid Deductive Processes\n## Overview\nThis dataset contains EEG recordings from a deductive reasoning experiment (valid and invalid deductions) across 20 participants (40 BrainVision recordings).\n## Task, Stimuli, and Events\nParticipants performed a deductive reasoning task evaluating valid and invalid deductive arguments. Stimulus presentation and condition/response markers are recorded in each recording's `*_events.tsv` and BrainVision `.vmrk` marker files.\n## Recording Setup\n- **Format:** BrainVision (`.vhdr`, `.vmrk`, `.eeg`)\n- **Channels:** 64 EEG channels\n- **Sampling Rate:** 200 Hz\n- **Amplifier:** 64-channel amplifier (Neuronic System, Cuba), as reported in the associated publication (PMC10247637)\n## File Layout\nData are organized in BIDS format under `sub-<label>/eeg/` with `_eeg.vhdr`, `_eeg.vmrk`, `_eeg.eeg`, `_eeg.json`, `_channels.tsv`, and `_events.tsv` per recording, plus `dataset_description.json`, `participants.tsv`, `README.md`, and `CHANGES`.\n## Authors Note\nListed authors: Victor Rodriguez, Carmen Requena, Francisco Salto. While the upstream source registry metadata lists a single primary creator, the second and third authors are credited from the associated study/publication.\n## Subject Count Note\nThis BIDS release contains 20 subject folders (`sub-097` through `sub-116`, 2 EEG recordings each: `task-invalid` and `task-valid`, 40 BrainVision EEG recordings total), one per participant label in the upstream Mendeley Data archive (10.17632/gm49mm6whw.1), which holds 40 files (`Invalid_097.mat` to `Invalid_116.mat` and `Valid_097.mat` to `Valid_116.mat`). The archive description says the data come \"from 19 healthy young controls\". The associated publication (PMC10247637, Methods) reports \"19 young right-handed subjects (10 males and 9 females)\" and states: \"One anomalous register was excluded from the final analysis.\" Neither source says which of the 20 labels accounts for the difference between 20 labels and 19 participants.\n## Ethics\nFrom Rodriguez, Requena, & Salto (2023), *Brain Informatics* (`doi:10.1186/s40708-023-00194-8`, `PMC10247637`, Methods): \"All participants signed an informed consent form before their participation in this study, following the guidelines of the Declaration of Helsinki. The project was approved by the University of Le\u00f3n and received the approval of the Ethics Committee (the code of ethics for research is 0-181, dated 11-06-2019).\"\n## Complete File Inventory\n- Root files: `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, `LICENSE`, `README.md`\n- Per-subject: `sub-*/sub-*_scans.tsv` and `sub-*/eeg/` (`_eeg.{vhdr,vmrk,eeg}`, `_eeg.json`, `_channels.tsv`, `_events.tsv`, `_events.json`), one set per recording, for example `sub-097/eeg/sub-097_task-invalid_events.json` and `sub-097/eeg/sub-097_task-valid_events.json`\n- Derivatives: `derivatives/neuralreport/` (`README.md`, `dataset_description.json`, `report.html`, `summary.json`)",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Victor Rodriguez",
+    "Carmen Requena",
+    "Francisco Salto"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001370",
+  "associated_paper_doi": null,
+  "tasks": [
+    "invalid",
+    "valid"
+  ],
+  "sessions": [],
+  "total_files": 40,
+  "size_bytes": 800932067,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Francisco Salto",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:38:27.496750+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 04:36:14"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001370",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001370",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "All participants signed an informed consent form before their participation in this study, following the guidelines of the Declaration of Helsinki. The project was approved by the University of Le\u00f3n and received the approval of the Ethics Committee (the code of ethics for research is 0-181, dated 11-06-2019)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1186/s40708-023-00194-8",
+    "https://data.mendeley.com/datasets/gm49mm6whw/1"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/gm49mm6whw.1",
+      "URL": "https://data.mendeley.com/datasets/gm49mm6whw/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "e4a4564f1ec7f83d488a187db41be0ae322573cae3cbde3361d959c34d3eecf7"
+}

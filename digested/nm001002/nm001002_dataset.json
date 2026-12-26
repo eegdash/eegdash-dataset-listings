@@ -1,0 +1,95 @@
+{
+  "dataset_id": "nm001002",
+  "name": "Intracranial EEG Data for Artifact Classification",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001002-blue)](https://doi.org/10.82901/nemar.nm001002)\n# Intracranial EEG Data for Artifact Classification\n## What this dataset is\nDataset 2 (DS2) of Long et al., 'Intracranial Artifact Classification for Cognitive Neuroscience Research Applications' (NeuroImage 2023), originally released on Figshare under the title *Data for artifactClassification*: 8 minutes (480.0 s) of continuous stereotactic EEG (SEEG) from each of three patients (`sub-01`, `sub-02`, `sub-03`) at the University of Florida Neuromedicine Hospital, recorded during a visual search task, sampled at 1200.0 Hz (`g.HIamp`, Guger Technologies) and re-referenced by the source authors to a bipolar montage (channel names are contact pairs). `DatasetType` is `derivative` because of the bipolar re-referencing.\n## Citation and contact\nSarah Long. \"Data for artifactClassification\". https://figshare.com/articles/dataset/Data_for_artifactClassification/20415867/1 (doi:10.6084/m9.figshare.20415867.v1). This deposit is a signal-identical BIDS conversion of that release.\n## Source and license\n- Source record: https://figshare.com/articles/dataset/Data_for_artifactClassification/20415867 (doi:10.6084/m9.figshare.20415867.v1)\n- License on the source record: CC BY 4.0 (`CC-BY-4.0`)\n- Paper: https://doi.org/10.1016/j.neuroimage.2023.119961\n- Code: https://github.com/longse4/artifactClassification\n## Conversion for NEMAR\nThe three participant recordings were written to BrainVision (`IEEE_FLOAT_32`) without filtering, re-referencing, or resampling beyond the source authors' bipolar montage.\n## Known limitations\n- A fourth recording in the first conversion (`sub-04`) was the acquisition software's `TestSubject.dat` example file, not a participant, and was excluded from the release.\n- Dataset 1 of the paper (3-second labelled segments from Brno and Mayo Clinic) is not part of this dataset.\n- Electrode coordinates (`x`, `y`, `z`, `size`) are not provided by the source (`n/a`; `iEEGCoordinateSystem: \"Other\"`, `iEEGCoordinateUnits: \"n/a\"`).\n- No participant demographics (`participants.tsv` lists `participant_id` only), no session subdirectories (`0` sessions), and no `scans.tsv` file and no processing-script, sourcedata, or derivative directories are present.\n- `task-ieeg` is a placeholder BIDS task label used during conversion because the source files do not encode a task label; the visual search task identity comes from the associated paper for DS2.\n## Ethics\n> We collected dataset 2 (DS2) at the University of Florida (UF) Neuromedicine Hospital with approval from the UF\u2019s Institutional Review Board and in accordance with The Code of Ethics of the World Medical Association (Declaration of Helsinki) for experiments involving humans.\nSource of this statement: Long et al. 2023, doi:10.1016/j.neuroimage.2023.119961 (PMC10461234), checked verbatim on 2026-11-28.\n## How to cite\nCite the figshare record (\"Data for artifactClassification\", doi:10.6084/m9.figshare.20415867.v1) and Long et al., NeuroImage 2023, doi:10.1016/j.neuroimage.2023.119961.\n## Licence and ethics status\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in `dataset_description.json`: We collected dataset 2 (DS2) at the University of Florida (UF) Neuromedicine Hospital with approval from the UF\u2019s Institutional Review Board and in accordance with The Code of Ethics of the World Medical Association (Declaration of Helsinki) for experiments involving humans.\n## At a glance\n- **Subjects / sessions / recordings:** 3 participants (`sub-01`, `sub-02`, `sub-03`), 0 sessions, 3 continuous BrainVision `ieeg` recordings (`task-ieeg`).\n- **Sampling rate and duration:** 1200.0 Hz across all 3 recordings; 480.0 s per recording, total recording duration 1440.0 s (0.4000 hours).\n- **Per-recording channels and events:**\n  - `sub-01`: 95 SEEG channels (89 `good`, 6 `bad`); 831 event rows (`annotator`: `bruzzone`, `mitro`; `detection`: `automatic`, `manual`, including `mitro`'s 109 manual events).\n  - `sub-02`: 88 SEEG channels (81 `good`, 7 `bad`); 1304 event rows (`annotator`: `bruzzone`, `mitro`; `detection`: `automatic`, `manual`).\n  - `sub-03`: 89 SEEG channels (66 `good`, 23 `bad`); 2747 event rows (`annotator`: `bruzzone`, `mitro`; `detection`: `automatic`, `manual`).\n  - **Total events:** 4882 rows across 3 `*_events.tsv` files (`onset`, `duration`, `trial_type`, `channel`, `annotator`, `detection`).\n## File layout\n- `dataset_description.json`: BIDS dataset metadata, source citation, license, and ethics approval.\n- `README.md`: dataset overview, conversion notes, known limitations, ethics, and file layout.\n- `CHANGES`: release version history.\n- `LICENSE`: CC-BY-4.0 license text.\n- `participants.json`: column definitions for `participants.tsv`.\n- `participants.tsv`: participant list (3 participants: `sub-01`, `sub-02`, `sub-03`).\n- `task-ieeg_events.json`: sidecar describing `onset`, `duration`, `trial_type`, `channel`, `annotator` (`bruzzone`, `mitro`), and `detection` (`automatic`, `manual`).\n- `sub-01/ieeg/` .. `sub-03/ieeg/`: 3 continuous bipolar SEEG BrainVision recordings with `sub-XX_task-ieeg_ieeg.{vhdr,vmrk,eeg}`, `sub-XX_task-ieeg_ieeg.json`, `sub-XX_task-ieeg_channels.tsv`, `sub-XX_task-ieeg_events.tsv`, `sub-XX_electrodes.tsv`, and `sub-XX_coordsystem.json`.\n## Event annotations and known omissions (v1.0.12)\n- **Two independent epileptologists:** `events.tsv` includes markings from both source annotators (`bruzzone` and `mitro`, stored in the `annotator` column), including `mitro`'s 109 manually added events in `sub-01`.\n- **Detection method:** the `detection` column separates `automatic` (detector-proposed events, rated independently by both epileptologists) from `manual` (events added by hand).\n- **Onsets and previously missing events:** all event onsets are in seconds (fixing an earlier bug that stored `(floor(t) - 1) / 1200` s and dropped 3 events with `t < 1 s`: 2 in `sub-02` and 1 in `sub-03`).\n- **`class_0`:** events assigned class `0` in the source `.mat` struct; the source `ReadMe.txt` only documents classes `1` (artifact), `2` (pathology), and `3` (physiology), so `class_0` is retained as unclassified.\n- **Channel anatomical labels and SOZ flags:** the source `.mat` files (`CC01.mat`\u2013`CC03.mat`) also contain `anat_mapping` (anatomical labels) and `bipolarSOZ` (1 = SOZ, 0 = not SOZ) fields, which are left out of the BIDS channel/electrode tables in this release.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Sarah Long"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001002",
+  "associated_paper_doi": null,
+  "tasks": [
+    "ieeg"
+  ],
+  "sessions": [],
+  "total_files": 3,
+  "size_bytes": 627046786,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 3,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Sarah Long",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:36:10.178223+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 05:13:08"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001002",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-ieeg_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001002",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Sarah Long, \"Data for artifactClassification\" (Figshare, https://doi.org/10.6084/m9.figshare.20415867.v1) and Long et al., NeuroImage 2023 (https://doi.org/10.1016/j.neuroimage.2023.119961).",
+  "ethics_approvals": [
+    "We collected dataset 2 (DS2) at the University of Florida (UF) Neuromedicine Hospital with approval from the UF\u2019s Institutional Review Board and in accordance with The Code of Ethics of the World Medical Association (Declaration of Helsinki) for experiments involving humans."
+  ],
+  "references_and_links": [
+    "https://figshare.com/articles/dataset/Data_for_artifactClassification/20415867",
+    "https://doi.org/10.1016/j.neuroimage.2023.119961"
+  ],
+  "generated_by": [
+    {
+      "Name": "Source authors' processing (Long et al., NeuroImage 2023, dataset 2)",
+      "Description": "Recorded from depth electrodes at 1200 Hz (g.HIamp, Guger Technologies) and re-referenced using a bipolar montage by the source authors."
+    },
+    {
+      "Name": "BrainVision BIDS converter",
+      "Description": "Conversion of the source files to BrainVision (IEEE float32) with BIDS sidecars; no filtering, re-referencing or resampling was applied in this step."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://figshare.com/articles/dataset/Data_for_artifactClassification/20415867/1",
+      "DOI": "10.6084/m9.figshare.20415867.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "afb4fb9820764bf472945bf586f588cc1cbca489cb4a4332170a3b45595a8c14"
+}

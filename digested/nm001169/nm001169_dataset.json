@@ -1,0 +1,82 @@
+{
+  "dataset_id": "nm001169",
+  "name": "Raw data-Stacked autoencoders as new models for an accurate Alzheimer's disease classification support using resting-state EEG and MRI measurements",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001169-blue)](https://doi.org/10.82901/nemar.nm001169)\n# Raw data-Stacked autoencoders as new models for an accurate Alzheimer's disease classification support using resting-state EEG and MRI measurements\nEyes-closed resting-state EEG recordings released by the IRCCS SDN unit, converted to BIDS: 10 subject labels, 10 EDF recordings, about 0.9 hours in total (from the file headers).\n## Source\nDirezione Scientifica SDN (individual contributor listed on the Mendeley Data page: Giuseppe Noce). Mendeley Data, Version 1. https://doi.org/10.17632/xpx7x9zh4w.1 (CC-BY-4.0), https://data.mendeley.com/datasets/xpx7x9zh4w/1. The record's full description is \"Raw data of the research work (unit SYNLAB SDN)\". It links the article Ferri et al. (2021), Clinical Neurophysiology 132:232-245, https://doi.org/10.1016/j.clinph.2020.09.015.\nAll 10 upstream files (`SDN_001.edf` to `SDN_017.edf`, with gaps in the numbering) were converted, one per subject label. The MRI measurements named in the title are not part of the upstream record or of this dataset.\n## Recordings\n- Task: `task-rest`. The article reports that participants stayed relaxed with eyes closed\n- Channels: 22 channels per recording (19 EEG in the 10-20 system, 2 EOG, 1 ECG)\n- Deposited sampling rate: 128 Hz. The article reports recording rates of 128 to 1024 Hz across clinical units and offline band-pass filtering, down-sampling to 128 Hz and re-referencing for its analysis. The record does not say whether these files were processed before release\n- No event files are provided\n- The record does not say which subjects are patients or controls; `participants.tsv` lists labels only\n## File layout\n```text\ndataset_description.json, participants.tsv, participants.json, README.md, CHANGES, LICENSE\nsub-<label>/sub-<label>_scans.tsv\nsub-<label>/eeg/sub-<label>_task-rest_eeg.edf, _eeg.json, _channels.tsv\nderivatives/neuralreport/   automated quality-control report\n```\n## Conversion\nThe signal data were not filtered, resampled or re-referenced; the EDF header date, patient and recording fields were anonymised.\n## Ethics\nThe linked article states, for its whole clinical, EEG and MRI data (several clinical units):\n> Local institutional ethics committees have endorsed the information collection and the analysis for scientific reasons. In accordance with the World Medical Association Code of Ethics (Declaration of Helsinki), each participant or caregiver subscribed a written informed consent.\nThe statement does not name a committee or a protocol number, so `EthicsApprovals` is left out of `dataset_description.json`. The Mendeley record itself has no ethics statement.\n## Licence\nCC-BY-4.0; see `LICENSE`.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Direzione Scientifica SDN",
+    "Giuseppe Noce"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001169",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rest"
+  ],
+  "sessions": [],
+  "total_files": 10,
+  "size_bytes": 17917517,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 10,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Giuseppe Noce",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:37:30.352200+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 03:23:58"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001169",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001169",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "references_and_links": [
+    "https://doi.org/10.1016/j.clinph.2020.09.015",
+    "https://data.mendeley.com/datasets/xpx7x9zh4w/1"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/xpx7x9zh4w.1",
+      "URL": "https://data.mendeley.com/datasets/xpx7x9zh4w/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "1208a7f84c1d20fdc8527e68d36a52f40689641a7dc63e4362680d68824ec11a"
+}

@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm001449",
+  "name": "GuttmannFlury2025 \u2014 Eye-BCI multimodal dataset: P300 Speller (5-letter) (re-hosted from Synapse, EEG converted to BDF)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001449-blue)](https://doi.org/10.82901/nemar.nm001449)\n# GuttmannFlury2025 \u2014 Eye-BCI multimodal dataset: P300 Speller (5-letter) (re-hosted from Synapse, EEG converted to BDF)\n## Overview\nThis BIDS `raw` electroencephalography (`EEG`) dataset contains the **1000 Hz `.bdf` scalp EEG subset** (**63** sessions/recordings across all **31** healthy adult participants, **13.73 hours** total header-measured duration, **69405** speller events) for the **five-letter P300 visual speller** paradigm from the Eye-BCI multimodal dataset (Guttmann-Flury, Sheng, & Zhu, 2025, *Scientific Data*).\n- **Hardware, sampling rate & channels**: Neuroscan Quik-Cap 65-channel + SynAmps2 amplifier sampled at `1000 Hz`. Each recording has `67` channel rows: `64` EEG (`62` scalp electrodes + mastoid `M1`/`M2`), `1` EOG (`HEO`), `1` trigger (`Trig`), and `1` MISC `BDF Annotations` channel sampled at `16 Hz`; the sidecar counts are `EEGChannelCount: 64`, `EOGChannelCount: 1`, `TriggerChannelCount: 1`, and `MiscChannelCount: 1`. The right-mastoid `M1` is the only reference; `M2` is a recorded channel and was not used as a reference. The line frequency is `50 Hz`. Data are stored in 24-bit `.bdf` format (converted from the originating CC0 Neuroscan CSV waveforms on Synapse `10.7303/syn64005218`).\n## Directory layout\n```text\n.\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 task-p300speller5l_events.json\n\u251c\u2500\u2500 README.md\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 .bidsignore\n\u251c\u2500\u2500 .gitattributes\n\u251c\u2500\u2500 .gitignore\n\u251c\u2500\u2500 sub-01/ .. sub-31/\n\u2502   \u2514\u2500\u2500 ses-01/ (and, where present, ses-02/ and ses-03/)\n\u2502       \u2514\u2500\u2500 eeg/\n\u2502           \u251c\u2500\u2500 *_channels.tsv\n\u2502           \u251c\u2500\u2500 *_eeg.json\n\u2502           \u251c\u2500\u2500 *_eeg.bdf\n\u2502           \u2514\u2500\u2500 *_events.tsv\n\u251c\u2500\u2500 derivatives/\n\u2502   \u2514\u2500\u2500 neuralreport/\n\u2502       \u251c\u2500\u2500 dataset_description.json\n\u2502       \u251c\u2500\u2500 summary.json\n\u2502       \u251c\u2500\u2500 README.md\n\u2502       \u2514\u2500\u2500 report.html\n\u2514\u2500\u2500 .github/\n    \u2514\u2500\u2500 workflows/\n        \u251c\u2500\u2500 bids-validation.yml\n        \u251c\u2500\u2500 pr-merge.yml\n        \u2514\u2500\u2500 version-check.yml\n```\nThere are 31 subject directories and 63 recording directories on disk. The session entries above are a compact representation of those real directories; no additional session or file paths are implied.\n## Recording filters\nAll 63 BDF headers declare `HP:0.0Hz LP:500.0Hz N:50.0Hz` for the 66 signal channels, so the deposited signals carry a **50 Hz notch filter**. The same values are given in `SoftwareFilters` in every `*_eeg.json`. No filter was applied during the BIDS conversion.\nThe dataset is labelled `raw` because it is the continuous recording as released upstream: the Zenodo record describes only a CSV to BDF format conversion, and neither that record nor the paper describes re-referencing, artifact removal, resampling or epoching of the released EEG. Neither source mentions the notch filter, so it is not known whether it was set during acquisition or applied at export. Treat the signals as already notch-filtered at 50 Hz.\n## Channel quality\nNo per-recording channel quality assessment was made, so `status` is `n/a` for every row of `*_channels.tsv`. It does not mean that a channel is good.\nThe paper lists **11 electrodes** \"identified as either malfunctioning or exhibiting bridging\": `PO3`, `F1`, `POz`, `Oz`, `F3`, `O2`, `P8`, `PO7`, `FC3`, `P7` and `P4`. It does not say which sessions or paradigms were affected, and it recommends \"that any channel marked as defective in any session be excluded from the entire analysis\". These 11 channels are kept in the BDF files and marked in the `status_description` column of all 63 `*_channels.tsv` files.\n## Events\nEach trial shows a target letter, a blank screen, a flashing sequence of 18 groups of six symbols (3 of the 18 contain the target), and a random break. There are 50 trials per recording.\n| `trial_type` | Meaning | Count |\n|---|---|---|\n| `welcome` / `goodbye` | Opening and closing screens | 62 / 63 |\n| `target_cue` | Target letter indicated | 3149 |\n| `blank_screen` | Blank screen after the cue | 3149 |\n| `sequence_start` | Start of the flashing sequence | 3150 |\n| `flash_target` | Highlighted group contains the target | 9447 |\n| `flash_nontarget` | Highlighted group does not contain the target | 47235 |\n| `random_break` | Random-length rest | 3150 |\nThe columns `trial`, `target_symbol`, `word`, `sequence` and `flashed_symbols` come from the same upstream cue log. The unhighlighted intervals between flashes are not listed as events.\n- **Do not use the annotations embedded in the BDF files as labels.** The Zenodo re-host wrote `fixation`, `left_hand`, `right_hand`, `event_3` to `event_40` and `rest` into the `BDF Annotations` channel. These names do not describe the speller task: `left_hand` and `right_hand` are simply trial codes 1 and 2, no hand movement or imagery took place, and the `fixation` and `rest` intervals do not match the logged screens. The BDF files keep them unchanged; use `*_events.tsv` instead. Software that reads BDF annotations (for example MNE-Python) will show them.\n- **Trigger codes** (column `trigger_code`): the `Trig` code is the trial number, not an event type, normally sent at the target cue and at the sequence start. The deposited channel has codes for trials 1 to 40 only; trials 41 to 50 are taken from the cue log.\n- **Known gaps**: in `sub-08_ses-01` the log starts during trial 1, so that trial has no target cue or flashes. In `sub-03_ses-01` the `Trig` channel holds 41 codes instead of 80 (two for trial 1, one for each later trial up to 40); its cue log is complete. The upstream log gives the target letter but no word for trials 41 to 50, so `word` is `n/a` there.\n## Upstream Source Citation & Rights\n- **Upstream Zenodo title**: GuttmannFlury2025 \u2014 Eye-BCI multimodal dataset: P300 Speller (5-letter) (re-hosted from Synapse, EEG converted to BDF)\n- **Upstream creators**: Guttmann-Flury, Eva, Sheng, Xinjun, Zhu, Xiangyang\n- **Pinned dataset release**: DOI `10.5281/zenodo.18982867`, Version `1` (https://zenodo.org/records/18982867)\n- **Originating Synapse repository**: DOI `10.7303/syn64005218` (`CC0-1.0` public domain dedication)\n- **Primary publication**: Guttmann-Flury, E., Sheng, X., & Zhu, X. (2025). *Dataset combining EEG, eye-tracking, and high-speed video for ocular activity analysis across BCI paradigms*. Scientific Data, 12, 587. https://doi.org/10.1038/s41597-025-04861-9\n- **License**: Creative Commons Zero v1.0 Universal (`CC0-1.0`, full text in `LICENSE`)\n## What Was Converted vs. Omitted\n- **Converted**: All **63** 1000 Hz `.bdf` EEG recordings (`67` channels per BDF) across all **31** participants (`sub-01` through `sub-31`, `ses-01`..`ses-03`, `task-p300speller5l`, `13.73 h`), `*_channels.tsv`, `*_eeg.json`, `*_events.tsv` (`69405` events rebuilt from the `Cues` column of the upstream `P3005L*_sync.csv` files and checked against the `Trig` channel), `task-p300speller5l_events.json`, `participants.tsv`, and 4-file regular-Git `derivatives/neuralreport/` QC summary. All 256-byte BDF headers were scrubbed to anonymized BIDS sentinels (`X X X X`, `Startdate X X X X`, `01.01.85`).\n- **Omitted**: Identifiable high-speed (~500 fps) ocular video recordings (`*_phantom.avi`), video pupil XMLs, Tobii CSVs, Excel session sheets, and E-Prime logs (.avi (63 files), .csv (126 files, of which the 63 sync files were read to build `*_events.tsv`), .json (63 re-host annotation files), .txt (63 files), .xlsx (63 files), .xml (63 files)) plus outer `S01.zip`..`S31.zip` containers, which remain available at `10.5281/zenodo.18982867` (https://zenodo.org/records/18982867).\n## Source\n- **URL**: https://zenodo.org/records/18982867\n- **DOI**: 10.5281/zenodo.18982867 (Version 1, upstream Zenodo record)\n- The originating Synapse release is DOI 10.7303/syn64005218.\n## Ethics Approval\nVerbatim from Guttmann-Flury, Sheng, & Zhu (2025, `10.1038/s41597-025-04861-9` / `10.7303/syn64005218`):\n> \"This study was approved by the Institutional Review Board of Shanghai Jiao Tong University, Protocol No. (IRB HRP E2021216I), date of approval (March 4th, 2021) and enrolled 31 healthy volunteers (11 women, 20 men; mean age 29 \u00b1 7), who provided written consent for anonymized data use.\"",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Guttmann-Flury, Eva",
+    "Sheng, Xinjun",
+    "Zhu, Xiangyang"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001449",
+  "associated_paper_doi": null,
+  "tasks": [
+    "p300speller5l"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03"
+  ],
+  "total_files": 63,
+  "size_bytes": 9792061487,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 31,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Zhu, Xiangyang",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:39:29.982515+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 03:25:27"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001449",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-p300speller5l_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001449",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Guttmann-Flury, E., Sheng, X., & Zhu, X. (2025). Dataset combining EEG, eye-tracking, and high-speed video for ocular activity analysis across BCI paradigms. Scientific Data, 12, 587 (https://doi.org/10.1038/s41597-025-04861-9), the originating Synapse release (https://doi.org/10.7303/syn64005218), and the Zenodo BDF release (https://doi.org/10.5281/zenodo.18982867).",
+  "ethics_approvals": [
+    "This study was approved by the Institutional Review Board of Shanghai Jiao Tong University, Protocol No. (IRB HRP E2021216I), date of approval (March 4th, 2021) and enrolled 31 healthy volunteers (11 women, 20 men; mean age 29 \u00b1 7), who provided written consent for anonymized data use."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-025-04861-9",
+    "https://doi.org/10.7303/syn64005218",
+    "https://zenodo.org/records/18982867"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.18982867",
+      "URL": "https://zenodo.org/records/18982867",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "27dcdf7c8db2f0264f57ab6047afe5f58a0810d62d284d050e58fb4927ae1cb0"
+}

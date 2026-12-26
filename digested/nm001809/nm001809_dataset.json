@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm001809",
+  "name": "Test-retest of wireless dry-electrode EEG during a dynamic psychomotor virtual reality task.",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001809-blue)](https://doi.org/10.82901/nemar.nm001809)\n# Test-retest of wireless dry-electrode EEG during a dynamic psychomotor virtual reality task.\nThis BIDS dataset contains EEG recorded with a wireless dry-electrode system from 10 participants during a dynamic psychomotor virtual reality (VR) task. Each participant was recorded at two visits, 24 hours apart (test and retest), so the data can be used to assess the test-retest reliability of dry-electrode EEG in an ecologically valid setting. It contains 60 recordings in total, 6 per participant, and no new data were collected for this release.\nThe data were originally released on Mendeley Data (https://data.mendeley.com/datasets/c3sw32zn4m/1, DOI 10.17632/c3sw32zn4m, version 1) and are described in the associated publication (https://doi.org/10.1002/brb3.70448; https://pmc.ncbi.nlm.nih.gov/articles/PMC12034225/). This release reformats the original files to BIDS, version 1.0.4.\n## Contents at a glance\n- **Participants:** 10 (`sub-01` to `sub-10`), with no demographic values released (`participants.tsv` holds `n/a`).\n- **Sessions:** 20 in total (2 per participant: `ses-visit1` (test) and `ses-visit2` (retest, 24 h later)).\n- **Tasks per session:** `restpre`, `vrboxing`, `restpost`.\n- **Recordings:** 60 (6 per participant), about 4.43 hours in total.\n- **Channels:** 8 per recording (`7` EEG + `1` `Trigger`): `36` recordings use `LE` reference (`EEG Pz  -LE`, `EEG F4-LE`, `EEG C4-LE`, `EEG P4-LE`, `EEG P3-LE`, `EEG C3-LE`, `EEG F3-LE`) and `24` recordings use `Pz` reference (`EEG LE-Pz`, `EEG F4-Pz`, `EEG C4-Pz`, `EEG P4-Pz`, `EEG P3-Pz`, `EEG C3-Pz`, `EEG F3-Pz`).\n- **Sampling rate:** 300 Hz.\n- **Filtering:** the archived signals were already pre-filtered at 1 Hz high-pass and 50 Hz low-pass by the DSI-7 system, before release.\n- **Equipment:** Wearable Sensing DSI-7 wireless dry-electrode EEG system.\n## Mapping from the source files\nThe source archive names each recording with a block code and a participant code, for example `p1b1filtered`. The block codes mean the following, per the source description:\n| Source folder | Source code (filename token) | BIDS session | BIDS task | Condition |\n|---|---|---|---|---|\n| Baseline | `b1` | `ses-visit1` | `restpre` | Resting baseline before the VR task (Visit 1, test) |\n| Test | `t1` | `ses-visit1` | `vrboxing` | VR boxing focus-ball task (Visit 1, test) |\n| Baseline | `b2` | `ses-visit1` | `restpost` | Resting period after the VR task (Visit 1, test) |\n| Baseline | `b3` | `ses-visit2` | `restpre` | Resting baseline before the VR task (Visit 2, retest, 24 h later) |\n| Test | `t2` | `ses-visit2` | `vrboxing` | VR boxing focus-ball task (Visit 2, retest) |\n| Baseline | `b4` | `ses-visit2` | `restpost` | Resting period after the VR task (Visit 2, retest) |\nThe participant number in each source filename (`p<N>`) becomes the BIDS subject (`sub-<NN>`). The source tokens for `sub-05` carry an extra trailing digit (for example `p5b12filtered`); these were read as block `b1`, and the same rule was applied to all of its files.\nThe layout is `sub-<NN>/ses-visit<N>/eeg/sub-<NN>_ses-visit<N>_task-<task>_eeg.edf`, with a matching `_eeg.json` and `_channels.tsv`. Each `sub-<NN>/sub-<NN>_scans.tsv` lists that participant's six recordings.\n## What the events and timing are\nThere are no `*_events.tsv` files in this dataset, and no event markers were invented.\n- **Rest recordings** (`restpre`, `restpost`) are the seated, eyes-open rest periods recorded before and after the VR exposure. Their duration is about 62 to 70 seconds.\n- **Task recordings** (`vrboxing`) are continuous recordings over the whole VR protocol. The protocol was three 3-minute focus-ball rounds with 1-minute rests between rounds, about 11 minutes in total. Recording durations range from about 658 to 840 seconds.\n- **Trigger channel:** each recording has a `Trigger` channel listed in `channels.tsv`. This release does not document what it contains. Its content was not checked for this release, so do not treat it as a marker for the rounds or rest periods without checking the signal yourself.\nTiming within a task recording (for example, the round boundaries) is not provided as annotations. Derive it from the signal if you need it.\n## Ethics and consent\nEthical approval was granted by the St Mary's University Ethics Committee (SMU_ETHICS_2023-24_494), in accordance with the ethical standards established in the Declaration of Helsinki. The publication states that informed written consent was provided by all participants. The approval statement is also recorded in `dataset_description.json` under `EthicsApprovals`.\n## Directory layout\n```\n.\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 README\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 sub-01/ ... sub-10/\n\u2502   \u251c\u2500\u2500 sub-<NN>_scans.tsv\n\u2502   \u251c\u2500\u2500 ses-visit1/eeg/\n\u2502   \u2502   \u251c\u2500\u2500 sub-<NN>_ses-visit1_task-restpre_{eeg.edf,eeg.json,channels.tsv}\n\u2502   \u2502   \u251c\u2500\u2500 sub-<NN>_ses-visit1_task-vrboxing_{eeg.edf,eeg.json,channels.tsv}\n\u2502   \u2502   \u2514\u2500\u2500 sub-<NN>_ses-visit1_task-restpost_{eeg.edf,eeg.json,channels.tsv}\n\u2502   \u2514\u2500\u2500 ses-visit2/eeg/\n\u2502       \u2514\u2500\u2500 (same three tasks as ses-visit1)\n\u2514\u2500\u2500 derivatives/neuralreport/   (README.md, dataset_description.json, report.html, summary.json)\n```\n## Notes on the sidecars\n- Each `_eeg.json` sets `TaskName` (`restpre`, `vrboxing` or `restpost`), `TaskDescription`, `Manufacturer` (Wearable Sensing), `ManufacturersModelName` (DSI-7), `SamplingFrequency` (300 Hz), `EEGReference` (`LE` for the 36 `-LE` recordings and `Pz` for the 24 `-Pz` recordings), and `SoftwareFilters` (the 1 to 50 Hz pre-filtering described above).\n- Channel units are \u00b5V for the EEG channels. The `Trigger` channel has no unit.\n- `RecordingDuration` in each sidecar is the length of that recording.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Jazmin Morrone"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001809",
+  "associated_paper_doi": null,
+  "tasks": [
+    "restpost",
+    "restpre",
+    "vrboxing"
+  ],
+  "sessions": [
+    "visit1",
+    "visit2"
+  ],
+  "total_files": 60,
+  "size_bytes": 77001260,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 10,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Jazmin Morrone",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:45:39.198198+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 03:14:48"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001809",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001809",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Ethical approval was granted by the St Mary's University Ethics Committee (SMU_ETHICS_2023-24_494), in accordance with the ethical standards established in the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://data.mendeley.com/datasets/c3sw32zn4m/1",
+    "https://doi.org/10.1002/brb3.70448",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12034225/"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.21.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://data.mendeley.com/datasets/c3sw32zn4m/1",
+      "DOI": "10.17632/c3sw32zn4m",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "f769a9917cac0e0ecc8e2bc49940c93a0c0330621fd0ac390732aecb1971055b"
+}

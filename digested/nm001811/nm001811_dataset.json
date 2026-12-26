@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nm001811",
+  "name": "Investigating Cognitive Demands in Software Testing Activities: An EEG-Based Experimental Study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001811-blue)](https://doi.org/10.82901/nemar.nm001811)\n# Investigating Cognitive Demands in Software Testing Activities: An EEG-Based Experimental Study\nRaw BrainVision EEG recordings from 8 professional software testers, 5 sessions each, collected to study the cognitive demands of software testing activities.\n## Counts\n- **Participants:** 8 (`sub-001` to `sub-008`)\n- **Sessions per participant:** 5 (`ses-IBOE`, `ses-BL01`, `ses-BL02`, `ses-BL03`, `ses-BL04`)\n- **Sessions in total:** 40\n- **EEG recordings:** 40 BrainVision recordings (`.vhdr`, `.vmrk`, `.eeg`), 4.5286 h in total\n- **Channels:** 68 EEG channels in every recording. 34 recordings have no trigger channel (68 channels in total). 6 recordings also have a `Status` trigger channel (69 channels in total).\n- **Sampling rate:** 1000 Hz\n## Task conditions\n| Session | BIDS task | Condition |\n|---|---|---|\n| `ses-IBOE` | `task-baseline` | Resting-state EEG, eyes open (baseline used to normalise activity) |\n| `ses-BL01` | `task-bl01` | Test automation code comprehension |\n| `ses-BL02` | `task-bl02` | Syntax error identification |\n| `ses-BL03` | `task-bl03` | Logic error identification |\n| `ses-BL04` | `task-bl04` | Test case design |\nEach participant completed all five sessions. The mapping of session code to condition follows the source record (https://doi.org/10.5281/zenodo.22583908).\n## Source and ethics\n- **Source dataset:** https://doi.org/10.5281/zenodo.22583908 (version 1), licensed CC-BY-4.0.\n- **Paper:** Silva Farias et al., SAST 2026, https://sol.sbc.org.br/index.php/sast/article/view/45860 (DOI 10.5753/sast.2026.31048).\n- **Ethics:** Approved by the Research Ethics Committee of the School of Nursing at the Federal University of Bahia (UFBA), Salvador, Bahia, Brazil (May 2024; Approval No. 78645624.2.0000.5531), as reported in Silva Farias et al. (SAST 2026, DOI 10.5753/sast.2026.31048).\n## Directory layout\n```\n.\n\u251c\u2500\u2500 README.md\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 sub-001/ ... sub-008/\n\u2502   \u2514\u2500\u2500 ses-IBOE/ ses-BL01/ ses-BL02/ ses-BL03/ ses-BL04/\n\u2502       \u251c\u2500\u2500 sub-00X_ses-YYY_scans.tsv\n\u2502       \u2514\u2500\u2500 eeg/\n\u2502           \u251c\u2500\u2500 sub-00X_ses-YYY_task-<task>_channels.tsv\n\u2502           \u251c\u2500\u2500 sub-00X_ses-YYY_task-<task>_eeg.eeg\n\u2502           \u251c\u2500\u2500 sub-00X_ses-YYY_task-<task>_eeg.json\n\u2502           \u251c\u2500\u2500 sub-00X_ses-YYY_task-<task>_eeg.vhdr\n\u2502           \u251c\u2500\u2500 sub-00X_ses-YYY_task-<task>_eeg.vmrk\n\u2502           \u2514\u2500\u2500 sub-00X_ses-YYY_task-<task>_events.tsv   (present for some recordings)\n\u2514\u2500\u2500 derivatives/\n    \u2514\u2500\u2500 neuralreport/   (QC and feasibility report, see its README)\n```\n`_events.json` and `_events.tsv` sidecars accompany the recordings where an event file was deposited. The `_scans.tsv` files list each recording with `acq_time` set to `n/a`.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Silva Farias, Roselane",
+    "Tavares, Dhyego",
+    "Vivas Miranda, Jos\u00e9 Garcia",
+    "Almeida, Eduardo"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001811",
+  "associated_paper_doi": null,
+  "tasks": [
+    "baseline",
+    "bl01",
+    "bl02",
+    "bl03",
+    "bl04"
+  ],
+  "sessions": [
+    "BL01",
+    "BL02",
+    "BL03",
+    "BL04",
+    "IBOE"
+  ],
+  "total_files": 40,
+  "size_bytes": 4443355259,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 8,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Almeida, Eduardo",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:45:41.218421+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 02:15:54"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001811",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001811",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Approved by the Research Ethics Committee of the School of Nursing at the Federal University of Bahia (UFBA), Salvador, Bahia, Brazil (May 2024; Approval No. 78645624.2.0000.5531). (Silva Farias et al., SAST 2026, doi:10.5753/sast.2026.31048)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5753/sast.2026.31048",
+    "https://sol.sbc.org.br/index.php/sast/article/view/45860",
+    "https://doi.org/10.5281/zenodo.22583908"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5281/zenodo.22583908",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "0448695820de2ddcecba8a616176dba00808141d5ed5a90570e33cb601533613"
+}

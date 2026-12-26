@@ -1,0 +1,90 @@
+{
+  "dataset_id": "nm002328",
+  "name": "iTBS stimulation of the bilateral IFG/IPL alters the oscillatory pattern in ASD",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm002328-blue)](https://doi.org/10.82901/nemar.nm002328)\n# iTBS stimulation of the bilateral IFG/IPL alters the oscillatory pattern in ASD\n## Dataset summary\nEEG converted to BIDS from 6 adolescents with autism spectrum disorder (`sub-01` to `sub-06`), with 2 EEG sessions each (`ses-01`, `ses-02`): 12 `task-itbs` recordings, 5.3861 hours in total. Each recording has 50 channels sampled at 256 Hz.\nThe paper recruited adolescents aged 13 to 18 years and reports a mean age of 14.8 years (SD 1.9), 3 female and 3 male. The source does not link ages or sexes to its numbered recordings, so these fields are `n/a` in `participants.tsv`.\nAll 12 EDF recordings of the source record were converted. Its CARS2 behavioral file and its MATLAB code are not included here.\n## Sessions\n- `ses-01` is the earlier and `ses-02` the later recording of each participant, ordered by the recording dates in the source EDF headers. The source file names do not give the order.\n- According to the paper, EEG was recorded during the first (EEG-1) and last (EEG-2) active stimulation sessions. In the Active/Active arm there were 18 active sessions. In the Waitlist/Active arm 9 sham sessions came first, so EEG-1 was session 10 and EEG-2 was session 18.\n- The source does not state which recordings belong to which arm.\n## Source\n- Source dataset record: https://doi.org/10.5281/zenodo.16970320 (version 1)\n- Converted from upstream version 1 of the Zenodo record.\n- License: CC-BY-4.0\n## Ethics\nThe study was conducted in accordance with the Declaration of Helsinki and approved by the Institutional Review Board of the Christiana Care Hospital in Delaware on 15 August 2024, IRB protocol number 44058. Informed consent was obtained from all subjects and parents involved in the study. See doi:10.3390/brainsci16020192 and PMC12938565.\n## Task and event labels\n- `task-itbs`: Continuous 50-channel EEG acquisition (256 Hz) recorded during the intermittent theta-burst stimulation (iTBS) protocol targeting bilateral IFG/IPL in autism spectrum disorder (ASD) (Assadi et al., *Brain Sciences*, 2026; `https://doi.org/10.3390/brainsci16020192`).\n- Each `*_events.tsv` holds the text annotations of the source EDF+ file: stimulation markers (`start stim`, `stop stim`, `stim`), video and eye-state cues (`watch video`, `stop video`, `eo looking at video`, `ec`) and system markers (Persyst, XLEvent, montage changes). Spelling is kept as in the source. Recording-start and channel-status system messages, and an analyzer marker stamped before the first sample in some files, are left out.\n## Recording details\n- The source record calls its contents \"processed EEG data\" and describes artifact rejection and filtering for the power spectra computed from them. The deposited EDF+ files are full-length recordings with all 50 inputs and the acquisition annotations, and their headers document no filtering, re-referencing or artifact removal. `DatasetType` is therefore `raw`.\n- The paper reports the standard 10-20 electrode placement, impedances below 5 kilo-ohm, and 1 Hz high-pass and 70 Hz low-pass filters. The filter fields in the source EDF headers are empty, so the channel tables give the cutoffs as `n/a`. No filtering or re-referencing was applied in the conversion.\n- The paper describes 21-channel EEG. The source files hold 50 channels: scalp and ear EEG plus eye, muscle, ECG, respiration, oximetry and DC inputs. Types in `*_channels.tsv` were assigned from the channel names; an auxiliary input being listed does not mean a sensor was connected.\n- Channels 29 and 31 are named `F5` and `F6` in some source files and `T1` and `T2` in others. The names are kept as found.\n- `sub-01_ses-01` and `sub-02_ses-01` come from discontinuous EDF+ files, each with one pause (68.96 s and 515.08 s). The samples are stored back to back, a `boundary` event marks the join, and event onsets count stored samples.\n## Directory layout\n```text\n.\n\u251c\u2500\u2500 .bidsignore\n\u251c\u2500\u2500 .nemar/metadata.json\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 README.md\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 derivatives/neuralreport/\n\u2502   \u251c\u2500\u2500 README.md\n\u2502   \u251c\u2500\u2500 dataset_description.json\n\u2502   \u251c\u2500\u2500 report.html\n\u2502   \u2514\u2500\u2500 summary.json\n\u251c\u2500\u2500 sub-01/\n\u251c\u2500\u2500 sub-02/\n\u251c\u2500\u2500 sub-03/\n\u251c\u2500\u2500 sub-04/\n\u251c\u2500\u2500 sub-05/\n\u2514\u2500\u2500 sub-06/\n    \u251c\u2500\u2500 ses-01/\n    \u2514\u2500\u2500 ses-02/\n        \u2514\u2500\u2500 eeg/\n            \u251c\u2500\u2500 sub-XX_ses-YY_task-itbs_channels.tsv\n            \u251c\u2500\u2500 sub-XX_ses-YY_task-itbs_eeg.eeg\n            \u251c\u2500\u2500 sub-XX_ses-YY_task-itbs_eeg.json\n            \u251c\u2500\u2500 sub-XX_ses-YY_task-itbs_eeg.vhdr\n            \u251c\u2500\u2500 sub-XX_ses-YY_task-itbs_eeg.vmrk\n            \u251c\u2500\u2500 sub-XX_ses-YY_task-itbs_events.json\n            \u2514\u2500\u2500 sub-XX_ses-YY_task-itbs_events.tsv\n```\n## De-identification\n- Recording dates and the patient fields of the source EDF headers are not carried over.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Assadi, Mitra",
+    "Koiler, Reza",
+    "Ally, Ryan",
+    "Fischer, Richard",
+    "Scott, Rodney"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm002328",
+  "associated_paper_doi": null,
+  "tasks": [
+    "itbs"
+  ],
+  "sessions": [
+    "01",
+    "02"
+  ],
+  "total_files": 12,
+  "size_bytes": 993133418,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 6,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Scott, Rodney",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:45:45.294956+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 05:08:25"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm002328",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm002328",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The study was conducted in accordance with the Declaration of Helsinki and approved by the Institutional Review Board of the Christiana Care Hospital in Delaware on 15 August 2024, IRB protocol number 44058. Informed consent was obtained from all subjects and parents involved in the study."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3390/brainsci16020192",
+    "https://doi.org/10.5281/zenodo.16970320"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5281/zenodo.16970320",
+      "DOI": "10.5281/zenodo.16970320",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "fb37a3b2b83423f422d8bdd2cd926c57f64ddcd70dac132b675edcfbb42d6726"
+}

@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm001356",
+  "name": "CIRE: A Chinese EEG Dataset for decoding speech intention modulated by prosodic emotion",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001356-blue)](https://doi.org/10.82901/nemar.nm001356)\n# CIRE: A Chinese EEG Dataset for decoding speech intention modulated by prosodic emotion\n## What this dataset is\n**Scope of this NEMAR copy (raw EEG only):** the title above is the published title of the Science Data Bank release (https://doi.org/10.57760/sciencedb.23372, version V4, CC0-1.0). This NEMAR copy contains only the raw, unsegmented continuous EEG recordings from `rawData.zip` (38 participants, 188 EDF recordings across up to five blocks per participant, 51.26 h). It does not include the original spoken audio stimuli or the processed data and feature files (preprocessed 256 Hz EEGLAB EEG, Wav2Vec2 acoustic embeddings and word-level alignment tables), which remain available in the source release.\nRaw continuous scalp EEG (Neuroscan Quik-Cap and SynAmps 2/RT, 1000 Hz, EDF) from 38 Mandarin-speaking university students who listened to spoken Chinese sentences whose prosody conveyed a literal or a non-literal (ironic) attitudinal intention and judged the speaker's intended meaning by key press (`task-CIRE`). This dataset holds the raw, unsegmented recordings only; the source record's preprocessed EEG, audio stimuli, acoustic embeddings and word-level labels are not included. The recordings are raw: no filtering, re-referencing, resampling or epoching was applied.\n## Source\n- Source title: CIRE: A Chinese EEG Dataset for decoding speech intention modulated by prosodic emotion\n- Source record: Zhang, Gaoyan; He, Shengrui; Li, Zhongjie; Dang, Jianwu; Luo, Yingyi (2025). Science Data Bank, version V4, https://doi.org/10.57760/sciencedb.23372 , https://www.scidb.cn/en/detail?dataSetId=4fefa14727964e72a4ae47470b8eb144&version=V4\n- Licence of the source record: CC0 1.0 (public domain dedication). This dataset is distributed under the same licence (`CC0-1.0`).\n- Publication: He, S., Li, Z., Dang, J., Luo, Y., & Zhang, G. (2025). CIRE: A Chinese EEG Dataset for decoding speech intention modulated by prosodic emotion. Scientific Data, 12, 1664. https://doi.org/10.1038/s41597-025-05957-y . Its Data Records section and reference list cite the source record (doi:10.57760/sciencedb.23372).\n## What was converted and what was left out\n- Converted: the raw, unsegmented 1000 Hz EDF recordings of the record's raw data archive (`rawData.zip`), which the publication describes as unprocessed data at the original sampling rate, together with the participant table. The source already used BIDS-style subject and session names, which are kept.\n- Left out: the preprocessed EEG (EEGLAB, 256 Hz), the audio stimuli, the Wav2Vec2 acoustic embeddings and the word-level alignment tables. They remain available in the source record.\n- The EDF signal samples were not modified. The EDF header's patient, recording and start-date fields were anonymised and the physical-dimension text of the channels was normalised to `uV`.\n## Participants, sessions and recordings\n- Participants: 38. The publication states that 40 students were recruited and two were excluded (one for poor EEG signal quality, one for behavioural performance more than three standard deviations below the mean), leaving data from 38 participants; the record holds these 38 (`sub-01` to `sub-38`). `participants.tsv` lists the labels only; per-participant demographics were not included because they could not be checked against the record's participant table. The publication reports for the group: 20 females and 18 males, mean age 21.92 years (SD 1.79), 36 right-handed and 2 left-handed.\n- Sessions: `ses-01` to `ses-05` are the experiment's five blocks as labelled in the source. Two blocks are absent (`sub-05` `ses-02`, `sub-32` `ses-05`); the publication states that use of the emergency stop button led to the exclusion of two blocks.\n- Recordings: 188 continuous recordings (38 participants x 5 blocks, minus 2), 51.26 h in total, measured from the EDF file headers (12 to 26 minutes each).\n- Task label `CIRE`: the source's label for the spoken-utterance intention-judgement task.\n- Events: `events.tsv` lists the EDF annotations of each recording. `trial_type` holds the annotation code as stored in the file (10, 11-14, 21-24, 101, 102, 255). The `value` column is normalized to match the numeric `trial_type` trigger code consistently across all 188 recordings. The record and the publication do not document the meaning of each code.\n## Channels\nEach of the 188 continuous EDF recordings has exactly 123 total channels at 1000 Hz: 122 EEG channels (extended 10-5 positions) plus one EDF annotation track named `EDF Annotations` with type `MISC`. The same 123-channel total is recorded in every recording's `*_channels.tsv` and `*_eeg.json` sidecars (`EEGChannelCount`: 122 and `MiscChannelCount`: 1). The publication describes the recording as made with a 128-channel cap, with AFz as ground and FCz as reference; the source EDF files hold 122 EEG channels plus the annotation channel.\n## Other content\n- `derivatives/neuralreport/`: an automated signal-quality summary (HTML report and JSON summary) computed by NEMAR from the converted recordings. It is not part of the source record.\n## Directory layout\nThe following files and directories are present on disk:\n```text\ndataset_description.json\nLICENSE\nREADME.md\nCHANGES\nparticipants.tsv\nparticipants.json\ntask-CIRE_events.json\nsub-01/\nsub-02/\nsub-03/\nsub-04/\nsub-05/\nsub-06/\nsub-07/\nsub-08/\nsub-09/\nsub-10/\nsub-11/\nsub-12/\nsub-13/\nsub-14/\nsub-15/\nsub-16/\nsub-17/\nsub-18/\nsub-19/\nsub-20/\nsub-21/\nsub-22/\nsub-23/\nsub-24/\nsub-25/\nsub-26/\nsub-27/\nsub-28/\nsub-29/\nsub-30/\nsub-31/\nsub-32/\nsub-33/\nsub-34/\nsub-35/\nsub-36/\nsub-37/\nsub-38/\nderivatives/neuralreport/README.md\nderivatives/neuralreport/dataset_description.json\nderivatives/neuralreport/report.html\nderivatives/neuralreport/summary.json\n```\nThere are no `code` or `sourcedata` paths on disk. `rawData.zip` is in the upstream ScienceDB record and is not stored on disk in this NEMAR copy.\n## Ethics\n`EthicsApprovals` quotes the publication (Methods, Subjects): \"Participants signed written informed consent prior to the experiment, which included their agreement to the use and public release of anonymized data that contain no directly identifiable personal information, and received monetary compensation for their participation. This study was approved by the Ethics Committee of Tianjin University (TJUE-2022-133).\"\n## Citation\nPlease cite the source record (Zhang, He, Li, Dang & Luo, 2025, \"CIRE: A Chinese EEG Dataset for decoding speech intention modulated by prosodic emotion\", Science Data Bank, https://doi.org/10.57760/sciencedb.23372 , version V4) and the publication (https://doi.org/10.1038/s41597-025-05957-y).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Gaoyan Zhang",
+    "Shengrui He",
+    "Zhongjie Li",
+    "Jianwu Dang",
+    "Yingyi Luo"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001356",
+  "associated_paper_doi": null,
+  "tasks": [
+    "CIRE"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05"
+  ],
+  "total_files": 188,
+  "size_bytes": 45057737475,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 38,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Yingyi Luo",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:38:19.385967+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 02:21:02"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001356",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-CIRE_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001356",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the source record (Zhang, He, Li, Dang & Luo, 2025, 'CIRE: A Chinese EEG Dataset for decoding speech intention modulated by prosodic emotion', Science Data Bank, doi:10.57760/sciencedb.23372, version V4) and the publication He, Li, Dang, Luo & Zhang (2025), Scientific Data, doi:10.1038/s41597-025-05957-y.",
+  "ethics_approvals": [
+    "Participants signed written informed consent prior to the experiment, which included their agreement to the use and public release of anonymized data that contain no directly identifiable personal information, and received monetary compensation for their participation. This study was approved by the Ethics Committee of Tianjin University (TJUE-2022-133)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-025-05957-y",
+    "https://doi.org/10.57760/sciencedb.23372"
+  ],
+  "generated_by": [
+    {
+      "Name": "CIRE BIDS-EEG curator",
+      "Description": "Extracted raw 1000 Hz 123-channel continuous EDF BIDS-EEG tree from ScienceDB 10.57760/sciencedb.23372 V4 rawData.zip, scrubbed EDF patient/recording/date header fields, normalized ASCII uV units, and populated Neuroscan SynAmps 2/RT hardware sidecars."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://www.scidb.cn/en/detail?dataSetId=4fefa14727964e72a4ae47470b8eb144&version=V4",
+      "DOI": "10.57760/sciencedb.23372",
+      "Version": "V4"
+    }
+  ],
+  "ingestion_fingerprint": "9a27fd02ca1ecae88473dcfe1c44aceceab5348375b029b79d1e15760da1970a"
+}

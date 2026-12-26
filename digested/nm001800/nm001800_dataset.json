@@ -1,0 +1,90 @@
+{
+  "dataset_id": "nm001800",
+  "name": "DeGennaro_OlderAdults (Scarpelli et al., 2023)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001800-blue)](https://doi.org/10.82901/nemar.nm001800)\n# DeGennaro_OlderAdults (Scarpelli et al., 2023)\n## Overview\nBIDS-EEG conversion of the **Dream EEG and Mentation (DREAM) database Set ID 12 (`DeGennaro_OlderAdults`)** deposited on Figshare (`doi:10.6084/m9.figshare.14500563.v1`, Version 1, `CC-BY-4.0`) by Luigi De Gennaro and Serena Scarpelli.\n- **Participants:** 40 healthy older adults (`sub-01`..`sub-40`)\n- **Recordings:** 40 continuous overnight/late-night polysomnography EEG recordings in BrainVision format (`.vhdr`, `.vmrk`, `.eeg`), totaling **175.2627 hours** (`task-task`)\n- **Channels:** 24 channels per recording (`*_channels.tsv`): 21 scalp/mastoid EEG channels (`Fp1-A1+A2`, `Fp2-A1+A2`, `F3-A1+A2`, `F4-A1+A2`, `Fz-A1+A2`, `F7-A1+A2`, `F8-A1+A2`, `C3-A1+A2`, `C4-A1+A2`, `Cz-A1+A2`, `P3-A1+A2`, `P4-A1+A2`, `Pz-A1+A2`, `T3-A1+A2`, `T4-A1+A2`, `T5-A1+A2`, `T6-A1+A2`, `O1-A1+A2`, `O2-A1+A2`, `A1-A1+A2`, `A2-A1+A2`) plus 3 polygraphic auxiliary channels (`EMG1+`, `EOG1+`, `ECG1+`, stored with `type=EEG` in `*_channels.tsv` and counted in `EEGChannelCount=24` in `*_eeg.json`)\n- **Sampling rate:** 256 Hz (`*_eeg.json`)\n- **Paradigm:** Undisturbed night sleep PSG with provoked morning awakening and free dream-recall report (50% REM, 50% N2; 45% dream experience, 55% no experience).\n## Privacy and De-identification\nAcquisition timestamps in all 40 `sub-*_scans.tsv` files have been replaced with `n/a`.\n## Ethics\nSource ethics approval and informed consent (verbatim from Figshare `10.6084/m9.figshare.14500563.v1`):\n> All the participants signed informed consent before the experimental session. The study protocol (#1128/2016) was approved on 1 December 2016 by the Institutional Ethics Committee of the Department of Psychology of the \"Sapienza\" University of Rome according to the Declaration of Helsinki.\n## Source and License\n- **Source DOI:** `10.6084/m9.figshare.14500563.v1` (Version 1, https://figshare.com/articles/dataset/14500563)\n- **Originating Publications:** Scarpelli et al., *Brain Sciences* 10(6):343 (2020, `doi:10.3390/brainsci10060343`); Scarpelli et al., *Frontiers in Neurology* 10:985 (2019, `doi:10.3389/fneur.2019.00985`); DREAM database paper (*Nature Communications* 2025, `doi:10.1038/s41467-025-61945-1`).\n- **License:** `CC-BY-4.0` (see `LICENSE`)\n## File layout\n- `dataset_description.json`: BIDS dataset metadata, source citation, license, and ethics approval.\n- `README.md`: dataset overview, counts, de-identification note, ethics, and file layout.\n- `CHANGES`: release version history.\n- `LICENSE`: official CC-BY-4.0 license text.\n- `participants.tsv` / `participants.json`: participant table (40 participants).\n- `sub-01/` .. `sub-40/`: 40 continuous 24-channel 256 Hz BrainVision EEG recordings (`eeg/`) and anonymized `*_scans.tsv`.\n- `derivatives/neuralreport/`: automated NeuralReport quality-control summary.\n## Recording System and Label Availability\n- Recording system: `Manufacturer` is set to `Micromed` across all 40 EEG sidecar JSON files.\n- Participant labels: `participants.tsv` has six columns; `sex` is filled for all 40 participants (22 M, 18 F), and `age`, `hand`, `weight` and `height` are `n/a`. Per-participant sleep-stage and dream-report labels summarized from the source publication are not stored in `participants.tsv`.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Scarpelli, Serena",
+    "De Gennaro, Luigi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001800",
+  "associated_paper_doi": null,
+  "tasks": [
+    "task"
+  ],
+  "sessions": [],
+  "total_files": 40,
+  "size_bytes": 15506434075,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 40,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "m": 22,
+      "f": 18
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "De Gennaro, Luigi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:45:37.160770+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 05:12:18"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001800",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001800",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Serena Scarpelli & Luigi De Gennaro, \"DeGennaro_OlderAdults\" (DREAM dataset Set ID 12; Figshare https://doi.org/10.6084/m9.figshare.14500563.v1) and the originating publications (doi:10.3390/brainsci10060343; doi:10.3389/fneur.2019.00985).",
+  "ethics_approvals": [
+    "All the participants signed informed consent before the experimental session. The study protocol (#1128/2016) was approved on 1 December 2016 by the Institutional Ethics Committee of the Department of Psychology of the \"Sapienza\" University of Rome according to the Declaration of Helsinki. (Source: Figshare 10.6084/m9.figshare.14500563.v1)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.14500563.v1",
+    "https://doi.org/10.3390/brainsci10060343",
+    "https://doi.org/10.3389/fneur.2019.00985",
+    "https://doi.org/10.1038/s41467-025-61945-1"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://figshare.com/articles/dataset/14500563",
+      "DOI": "10.6084/m9.figshare.14500563.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "b59ada503e915bdacd30e8879543840766edab2a3367f6d790ec110f0c339be1"
+}

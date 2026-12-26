@@ -1,0 +1,120 @@
+{
+  "dataset_id": "nm001306",
+  "name": "Kinematic, kinetic, EMG and pressure data for daily life locomotion activities",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001306-blue)](https://doi.org/10.82901/nemar.nm001306)\n# Kinematic, kinetic, EMG and pressure data for daily life locomotion activities\nThis raw EMG-only subset contains continuous right-leg surface EMG and synchronized experimenter markers from the locomotion study by Baetens et al. The 156 BDF recordings cover 19 participants, with 80 locomotion runs and 76 maximum voluntary contraction (MVC) trials. Kinematics, kinetics and plantar pressure are available separately in the source release.\n## Source\nBaetens, R., Turcksin, T., Loccufier, M., Chevalier, A., & Verstraten, T. (2026). *Kinematic, kinetic, EMG and pressure data for daily life locomotion activities*. [Figshare Plus, Version 2](https://plus.figshare.com/articles/dataset/Kinematic_kinetic_EMG_and_pressure_data_for_daily_life_locomotion_activities/30294658/2). DOI [10.25452/figshare.plus.30294658.v2](https://doi.org/10.25452/figshare.plus.30294658.v2). License [CC0-1.0](LICENSE).\nThe [companion paper](https://doi.org/10.1038/s41597-026-08739-2) describes the protocol, participant measurements (Table 2) and data limitations.\n## Conversion scope\nThe source study enrolled 20 people. Sensor interference corrupted all EMG channels for one participant, leaving 19 with usable EMG. Each contributed four MVC trials and the first two locomotion runs. Fourteen also contributed runs 03\u201305. The remaining five did not perform those runs.\nThe conversion used the raw session archives, specifically the continuous `Recording*_EMG.csv` and `MVC_*.csv` signals and synchronized `Recording*_Buttons.csv` pulses. Separate synchronization extracts, motion capture, force plates, insoles, processed segments, feature tables, reference trajectories and supplementary documents remain upstream.\n## Recording inventory\nThere are 19 participant directories and no session directories. Each contains an `emg/` directory and a scans table. Each 24-bit BDF has an EMG JSON sidecar and a channels table. Only locomotion runs have events tables.\n| Task | Run | Condition | Recordings |\n| --- | --- | --- | ---: |\n| locomotion | 01 | Level gait at different speeds and directions, turns, postural changes and seated exercises | 19 |\n| locomotion | 02 | Stairs and ramps | 19 |\n| locomotion | 03 | First sequence with added weight and a balance board | 14 |\n| locomotion | 04 | Second sequence with added weight and a plank obstacle | 14 |\n| locomotion | 05 | Continuous transitions between activities | 14 |\n| mvc | 01 | Ankle dorsiflexion | 19 |\n| mvc | 02 | Calf raise | 19 |\n| mvc | 03 | Seated knee extension | 19 |\n| mvc | 04 | Standing leg pull | 19 |\nThe 80 events tables contain 8,554 button pulses. The `value` column uses 1 for fine segment markers (5,926), 2 for rough segment markers (2,299) and 3 for error markers (329). See [events.json](events.json) for definitions.\n## Acquisition and duration\nEight Cometa Pico bipolar sensors recorded the right tibialis anterior, medial and lateral gastrocnemius, vastus medialis and lateralis, rectus femoris, semitendinosus and biceps femoris. The Cometa Wave Plus receiver was synchronized via Vicon Lock Lab. Each recording contains 8 EMG channels sampled at 1000 Hz, retained at 1000 Hz in BDF. The conversion divided the amplified voltage by 1000 to recover skin-referred volts. Channel tables report microvolts (`uV`).\nThe 156 `RecordingDuration` values sum to 22.9453 hours. They measure elapsed time through the last sample. Each BDF ends on a whole-second boundary, for 22.9678 hours in total (22.97 hours rounded). Exclude end padding marked `BAD_ACQ_SKIP` when analyzing the signals.\n## Known signal limitations\nThe source release includes experiment notes for each participant and a trial-level metadata table. Their EMG remarks for the converted participants are listed here and repeated in the `status_description` column of the affected channels tables.\n- **sub-14, locomotion run 02.** Some EMG sensors seem to have come loose, and the data authors do not recommend using the EMG from this recording. The notes do not say which sensors, so all 8 channels are marked `bad`.\n- **sub-11, all recordings.** Sensor 4 (vastus medialis) was a bit loose and sensor 8 (biceps femoris) was positioned a bit too laterally. The authors did not advise against using these data, so the channels stay `good` with the remark attached.\n- **sub-13 and sub-16, all recordings.** The skin under sensors 4\u20138 (vastus medialis, vastus lateralis, rectus femoris, semitendinosus and biceps femoris) was not shaved. These channels also stay `good` with the remark attached.\nOne further problem is visible in the signals but not mentioned in those notes. The rectus femoris channel of sub-11 carries persistent high-amplitude 50 Hz and low-frequency noise in locomotion runs 03 and 04, and is marked `bad` in both.\nAll signals are kept as recorded. `good` means that no exclusion was advised upstream and no such fault was marked here. It is not a guarantee that a channel is free of artifacts.\n## Ethics\nThe [Figshare Plus v2 record](https://doi.org/10.25452/figshare.plus.30294658.v2) states\n> The medical ethics committee of Vrije Universiteit Brussel (VUB) approved the study and all participants signed an informed consent form declaring their data can be published in an open-access repository.\n## Quality control\n[NeuralReport](derivatives/neuralreport/report.html) summarizes the recordings. Its machine-readable results are in [summary.json](derivatives/neuralreport/summary.json).",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Robben Baetens",
+    "Tom Turcksin",
+    "Mia Loccufier",
+    "Am\u00e9lie Chevalier",
+    "Tom Verstraten"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001306",
+  "associated_paper_doi": null,
+  "tasks": [
+    "locomotion",
+    "mvc"
+  ],
+  "sessions": [],
+  "total_files": 156,
+  "size_bytes": 1989920735,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 19,
+    "ages": [
+      23,
+      40,
+      24,
+      28,
+      30,
+      41,
+      24,
+      28,
+      24,
+      26,
+      25,
+      21,
+      21,
+      22,
+      23,
+      26,
+      25,
+      24,
+      24
+    ],
+    "age_min": 21,
+    "age_max": 41,
+    "age_mean": 26.263157894736842,
+    "species": null,
+    "sex_distribution": {
+      "m": 9,
+      "f": 10
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Tom Verstraten",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:38:07.049299+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 03:35:37"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001306",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001306",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Figshare Plus data release: Baetens, R., Turcksin, T., Loccufier, M., Chevalier, A., & Verstraten, T. (2026), \"Kinematic, kinetic, EMG and pressure data for daily life locomotion activities\", Version 2, Figshare Plus, https://doi.org/10.25452/figshare.plus.30294658.v2, and the companion data descriptor: Baetens et al. (2026), Scientific Data (https://doi.org/10.1038/s41597-026-08739-2).",
+  "ethics_approvals": [
+    "The medical ethics committee of Vrije Universiteit Brussel (VUB) approved the study and all participants signed an informed consent form declaring their data can be published in an open-access repository."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-026-08739-2",
+    "https://doi.org/10.25452/figshare.plus.30294658.v2"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.25452/figshare.plus.30294658.v2",
+      "URL": "https://plus.figshare.com/articles/dataset/Kinematic_kinetic_EMG_and_pressure_data_for_daily_life_locomotion_activities/30294658/2",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "6cd995c31218d276a62fa0269e5d8e03e8fcd465e9c37b5a1fc7bd7e743dcb08"
+}

@@ -1,0 +1,90 @@
+{
+  "dataset_id": "nm001806",
+  "name": "IAF, Sleep and Memory (Cross et al., 2020)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001806-blue)](https://doi.org/10.82901/nemar.nm001806)\n# IAF, Sleep and Memory (Cross et al., 2020)\nThis derivative contains eyes-closed resting-state EEG from 22 healthy adults, recorded to estimate individual alpha frequency (IAF) in a study of sleep and declarative memory with emotional and neutral pictures. The design had a sleep session and a wake session one week apart (the paper reports that one participant did not return for the second). A 2-minute eyes-closed rest recording was made before the learning task.\nThe authors published a reduced export of four parieto-occipital derivations (P3-M2, P4-M1, O1-M2, O2-M1) at 512 Hz. The paper describes a polysomnography set-up with more electrodes, sampled at 1064 Hz. It does not separately state the amplifier or sampling rate of the rest recordings.\n## Source\n- OSF record: [IAF, Sleep and Memory](https://doi.org/10.17605/OSF.IO/4M5HR), CC BY 4.0. The snapshot date is **2026-10-29**, the project modification date recorded by OSF and DataCite.\n- The top-level `Resting_EEG/` folder contains all 84 EEGLAB files (42 pairs). The separate top-level `Raw_Data/` folder contains only four CSV tables.\n- Paper: Cross et al. (2020), Neuropsychologia 148, 107660, https://doi.org/10.1016/j.neuropsychologia.2020.107660\n## Files and labels\n- Each participant has a `sub-*/eeg/` directory. For each `task-rest` recording (eyes closed), a `.set` header points to a `.fdt` signal file. The accompanying EEG JSON and channels TSV describe the recording and its four channels.\n- 22 participants, 42 recordings (EEGLAB `.set`/`.fdt`), at most 2 minutes each.\n- The recordings are discontinuous because segments were cut out before the authors published them. Each cut is marked by a `boundary` event inside the `.set` file (894 in total), whose duration gives the removed length. The removed time ranges from approximately 0.75 s to 85.34 s per recording. The remaining signal is joined together, so do not analyse across boundaries.\n- `acq-sleep`: recorded in the sleep-condition session (upstream `S` files). `acq-wake`: recorded in the wake-condition session (upstream `W` files). The order of the two sessions was counterbalanced.\n- Not available upstream: the wake recording of `sub-04` and the sleep recording of `sub-08`.\n- The paper's behavioural analysis has 21 participants. All 22 with a rest recording are kept here.\n## Changes made to the upstream files\n`.fdt` signal files are byte-identical. In each `.set` header the signal-file name and file name were updated to the BIDS names, and the comment field (a local Windows path of the original export) was cleared. Event markers inside the `.set` files are as published. There are no separate events.tsv files. The upstream `history` field records that ERPLAB continuous artifact detection was run (75 \u00b5V threshold) for 41 of the 42 recordings.\n## Not converted\nThe four CSV tables, the five files in `Scripts/` (analysis scripts and MATLAB data) and the original HTML README remain on OSF. This OSF snapshot contains neither sleep polysomnography nor eyes-open rest recordings.\n## Ethics\nThe paper states, \"Ethics for this study was granted by the University of South Australia's Human Research Ethics committee (I.D: 0000032556).\" All participants provided informed consent.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Zachariah Reuben Cross",
+    "Andrew W Corcoran"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001806",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rest"
+  ],
+  "sessions": [],
+  "total_files": 42,
+  "size_bytes": 56356762,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 22,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Andrew W Corcoran",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:45:39.190121+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 04:34:57"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001806",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001806",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Ethics for this study was granted by the University of South Australia's Human Research Ethics committee (I.D: 0000032556)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.neuropsychologia.2020.107660",
+    "https://osf.io/4m5hr/"
+  ],
+  "generated_by": [
+    {
+      "Name": "Upstream EEGLAB export",
+      "Description": "The authors published a 4-channel, 512 Hz EEGLAB export of the eyes-closed rest recordings; NEMAR copy renames the files to BIDS."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.17605/OSF.IO/4M5HR",
+      "DOI": "10.17605/OSF.IO/4M5HR",
+      "Version": "2026-10-29"
+    }
+  ],
+  "ingestion_fingerprint": "5ef30baf5a10a5de7cd4b0178c5cca19f3f62e403028222007ee18a3546c5af6"
+}

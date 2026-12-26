@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm001213",
+  "name": "aamodt_signal_diversity_morning_sleep",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001213-blue)](https://doi.org/10.82901/nemar.nm001213)\n# aamodt_signal_diversity_morning_sleep\nThis BIDS derivative contains all 97 morning sleep EEG trials from 16 participants in the Figshare release. The authors re-referenced and filtered the signals before release. The study examined how EEG signal diversity varied with sleep stage and dream experience after a night of sleep deprivation.\n## Source\n[Figshare version 1](https://figshare.com/articles/dataset/aamodt_signal_diversity_morning_sleep/22085627/1) \u00b7 DOI [10.6084/m9.figshare.22085627.v1](https://doi.org/10.6084/m9.figshare.22085627.v1)\nThe archive `Aamodt_morning_sleep.zip` contains the EDFs and four supporting files. Only the EDFs were converted. The three text files (`README.txt`, `ExperimentalDescription.txt`, `Records-README.txt`) and the trial table (`Records.csv`) remain available on Figshare. The table provides dream-experience codes and final sleep stages for each trial.\nThe authors recruited 17 participants and excluded one who could not sleep. The remaining 16 contributed 97 trials. Each trial ran from permission to fall asleep until an awakening for a dream report. The EDF headers give a total duration of 8.0264 hours, including the trailing silence described in `ExperimentalDescription.txt`. This duration measures recorded time, including padding and wakefulness.\n## Recording inventory\nAll 97 recordings are EDF files with a matching EEG JSON sidecar and channel TSV. Every recording has 65 channels: 62 EEG channels, 2 EOG channels (`VEOGu`, `VEOGl`) and 1 EMG channel (`EMG1`, bipolar chin). Every recording has a sampling frequency of 1000.0 Hz and `RecordingType` `continuous`. There are no session labels. The task label `sleep` denotes the morning sleep trials. Run order follows the upstream case number within each subject: the first recording has no `run-` label and the following ones are `run-2`, `run-3` and so on.\n| Subject | Recordings |\n| --- | ---: |\n| sub-00 | 7 |\n| sub-01 | 7 |\n| sub-02 | 11 |\n| sub-03 | 6 |\n| sub-04 | 6 |\n| sub-05 | 6 |\n| sub-06 | 6 |\n| sub-07 | 6 |\n| sub-08 | 4 |\n| sub-09 | 6 |\n| sub-10 | 5 |\n| sub-11 | 7 |\n| sub-12 | 8 |\n| sub-14 | 6 |\n| sub-15 | 2 |\n| sub-16 | 4 |\n| **Total** | **97** |\nThe per-recording channel TSVs and sidecars are uniform: each channel TSV contains 65 channel rows, and each sidecar reports `SamplingFrequency: 1000.0`, `EEGChannelCount: 62`, `EMGChannelCount: 1`, `EOGChannelCount: 2`, `ECGChannelCount: 0`, `MiscChannelCount: 0`, and `TriggerChannelCount: 0`. The channel TSV channel types are 62 `EEG`, 2 `EOG` and 1 `EMG` in every recording.\n## Events, markers, and acquisition dates\nNo `*_events.tsv`, marker, or event files are included. The EDF+ annotation blocks contain only timekeeping information. The recording sidecars contain no event/marker fields and report zero trigger channels. The 16 subject-level `*_scans.tsv` files list every EDF and use `n/a` for `acq_time`; therefore no exact acquisition dates in `YYYY-MM-DDTHH:MM:SS` format are available in this release.\n## Conversion and provenance\nThe upstream record describes its EDF files as re-referenced to a common average and zero-centred; their prefiltering fields state a fourth-order Butterworth high-pass filter at 0.1 Hz. The acquisition and released sampling rates are both 1000 Hz. This conversion applied no further filtering, resampling, or channel removal. Header date, patient, and recording fields were anonymised during conversion. The task label `sleep` comes from the upstream study description; it is not present in the source filenames. No per-subject demographics were inferred: `participants.tsv` contains only the subject labels, and `participants.json` describes that label field.\nThe recordings belong to the 2021 publication; the 2023 publication is listed by the upstream record as a related study and reports a separate set of sleep trials:\n- Aamodt et al. (2021), \u201cEEG Signal Diversity Varies With Sleep Stage and Aspects of Dream Experience,\u201d *Frontiers in Psychology*, 12, 655884. [doi:10.3389/fpsyg.2021.655884](https://doi.org/10.3389/fpsyg.2021.655884)\n- Aamodt et al. (2023), \u201cEEG Lempel-Ziv complexity varies with sleep stage, but does not seem to track dream experience,\u201d *Frontiers in Human Neuroscience*, 16. [doi:10.3389/fnhum.2022.987714](https://doi.org/10.3389/fnhum.2022.987714)\nEthics approval, quoted from Aamodt et al. (2021) and recorded in `dataset_description.json`: \"The studies involving human participants were reviewed and approved by Regional Committees for Medical and Health Research Ethics - South East, Faculty of Medicine, University of Oslo (ref. 2018/1640). The patients/participants provided their written informed consent to participate in this study.\"\n## Directory layout (excluding hidden files and directories)\n```text\n.\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 README.md\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 derivatives/\n\u2502   \u2514\u2500\u2500 neuralreport/\n\u2502       \u251c\u2500\u2500 README.md\n\u2502       \u251c\u2500\u2500 dataset_description.json\n\u2502       \u251c\u2500\u2500 report.html\n\u2502       \u2514\u2500\u2500 summary.json\n\u251c\u2500\u2500 sub-00/\n\u251c\u2500\u2500 sub-01/\n\u251c\u2500\u2500 sub-02/\n\u251c\u2500\u2500 sub-03/\n\u251c\u2500\u2500 sub-04/\n\u251c\u2500\u2500 sub-05/\n\u251c\u2500\u2500 sub-06/\n\u251c\u2500\u2500 sub-07/\n\u251c\u2500\u2500 sub-08/\n\u251c\u2500\u2500 sub-09/\n\u251c\u2500\u2500 sub-10/\n\u251c\u2500\u2500 sub-11/\n\u251c\u2500\u2500 sub-12/\n\u251c\u2500\u2500 sub-14/\n\u251c\u2500\u2500 sub-15/\n\u2514\u2500\u2500 sub-16/\n```\nEach listed subject directory contains its matching `sub-XX_scans.tsv` and `eeg/` directory. Each `eeg/` directory contains the subject's `sub-XX_task-sleep[_run-N]_eeg.edf`, matching `.json` sidecar, and matching `_channels.tsv` file. There are no processing scripts or `sourcedata/` directories and no session directories. `derivatives/neuralreport/` contains the generated QC report and is not raw input data.\n## Citation and license\nPlease cite the upstream data release and the associated publications listed above. This dataset is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `LICENSE` contains NEMAR\u2019s publication text for this license.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Arnfinn Aamodt",
+    "Andr\u00e9 Sevenius Nilsen",
+    "Benjamin Th\u00fcrer",
+    "Fatemeh HasanzadehMoghadam",
+    "Nils Kauppi",
+    "BJ\u00d8RN JUEL",
+    "Johan Frederik Storm"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001213",
+  "associated_paper_doi": null,
+  "tasks": [
+    "sleep"
+  ],
+  "sessions": [],
+  "total_files": 97,
+  "size_bytes": 3761960910,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 16,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Johan Frederik Storm",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:37:49.575223+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 05:39:33"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001213",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001213",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The studies involving human participants were reviewed and approved by Regional Committees for Medical and Health Research Ethics - South East, Faculty of Medicine, University of Oslo (ref. 2018/1640). The patients/participants provided their written informed consent to participate in this study."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3389/fpsyg.2021.655884",
+    "https://doi.org/10.3389/fnhum.2022.987714",
+    "https://figshare.com/articles/dataset/aamodt_signal_diversity_morning_sleep/22085627/1"
+  ],
+  "generated_by": [
+    {
+      "Name": "Data authors' preprocessing (as released)",
+      "Description": "Common-average re-referencing, zero-centring of the DC offset and a 0.1 Hz high-pass filter, applied before the Figshare release."
+    },
+    {
+      "Name": "NEMAR BIDS conversion",
+      "Description": "EDF files renamed to BIDS and header patient, recording and start-date fields anonymised; signal samples unchanged."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.22085627.v1",
+      "URL": "https://figshare.com/articles/dataset/aamodt_signal_diversity_morning_sleep/22085627/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "671714b368695a9893e52e78255f4f948c881abedf80c0e8a0c52f99b236aaa2"
+}

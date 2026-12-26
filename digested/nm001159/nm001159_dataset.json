@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm001159",
+  "name": "EEG microstate dynamics reveal trait-like differences in large-scale brain networks between ASMR responders and non-responders",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001159-blue)](https://doi.org/10.82901/nemar.nm001159)\n# EEG microstate dynamics reveal trait-like differences in large-scale brain networks between ASMR responders and non-responders\nPreprocessed (derivative) EEG, not raw recordings. This deposit converts the Zenodo record 17386373 to BIDS.\n## Scope\n- 20 participants (`sub-01` to `sub-20`), 75 recordings, 6.3 h.\n- Every upstream file name carries the group code `Neg`; the record does not define it. The associated paper analyses 20 non-responders and 25 responders (49 recruited, 4 excluded), so these files appear to be the **non-responder group only**. No files of a second group are in the record, so the responder vs non-responder comparison in the title cannot be reproduced from this deposit.\n- All 75 `.set` files of the record were converted. The record's analysis scripts (`.m`, `.Rmd`) are not included.\n## Processing already applied by the source authors\nRead from the EEGLAB history of the 75 source files and the associated paper:\n- BioSemi ActiveTwo, 64 channels per recording, except `sub-02_task-negmctrlse`, which has 63 channels (`O2` is absent in the source file); the paper reports 2048 Hz acquisition and off-line down-sampling to 1024 Hz, while the deposited files are at 256 Hz.\n- Re-referenced to the mastoid electrodes (EXG5, EXG6); band-pass 2-40 Hz (paper).\n- Cut into 1 s epochs, linearly detrended, with epochs rejected (all files); ICA components removed and channels interpolated in many files.\n- The remaining epochs are stored end to end as one signal, so each recording is **discontinuous** in time. The single `msEpoch` marker at the first sample is carried over from the source.\n## Conditions (task labels, from upstream file names)\n| task label | recordings | condition in the paper |\n|---|---|---|\n| `negtinglese` | 19 | ASMR Tingle: ASMR audio, report tingles |\n| `negactrlse` | 18 | A Control: non-ASMR audio, report tingles |\n| `negtctrlse` | 19 | S Control (report hand temperature); matched to `TCtrl` by elimination, the record does not define the code |\n| `negmctrlse` | 19 | M Control: ASMR audio, press at absence of sensation |\nOne participant has two versions of the motor-control recording upstream. `acq-alt` is the file the source names with an underscore inside the participant code: a second processed version of the same condition (fewer epochs retained), not a second session. Do not count the two as independent data.\n## Participants\nLabels were assigned by this conversion. Some participants lack one or more conditions upstream. No demographics are provided per participant.\n## Source\nVillena-Gonzalez, Mario. \"EEG microstate dynamics reveal trait-like differences in large-scale brain networks between ASMR responders and non-responders\". https://doi.org/10.5281/zenodo.17386373 (CC-BY-4.0).\nAssociated publication: Alliende et al., Scientific Reports (2026), https://doi.org/10.1038/s41598-026-84435-w.\n## Ethics\nFrom the associated publication: \"The protocol was approved by the Ethics Committee of Pontificia Universidad Cat\u00f3lica de Chile (Protocol No. 190325015).\" The paper also states that all participants gave written informed consent.\n## Licence\nCC-BY-4.0, as stated by the source record. See `LICENSE`.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Villena-Gonzalez, Mario"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001159",
+  "associated_paper_doi": null,
+  "tasks": [
+    "negactrlse",
+    "negmctrlse",
+    "negtctrlse",
+    "negtinglese"
+  ],
+  "sessions": [],
+  "total_files": 75,
+  "size_bytes": 1485106477,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Villena-Gonzalez, Mario",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:37:23.303414+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 02:44:51"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001159",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001159",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The protocol was approved by the Ethics Committee of Pontificia Universidad Cat\u00f3lica de Chile (Protocol No. 190325015)."
+  ],
+  "references_and_links": [
+    "https://zenodo.org/records/17386373",
+    "https://doi.org/10.1038/s41598-026-84435-w"
+  ],
+  "generated_by": [
+    {
+      "Name": "EEGLAB preprocessing by the source authors",
+      "Description": "Offline mastoid re-reference, filtering, 1 s epoching, linear detrending, epoch rejection, ICA component removal and channel interpolation; 256 Hz"
+    },
+    {
+      "Name": "MNE-Python and pybv",
+      "Description": "EEGLAB .set rewritten as BrainVision float32"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/17386373",
+      "DOI": "10.5281/zenodo.17386373",
+      "Version": "17386373"
+    }
+  ],
+  "ingestion_fingerprint": "bb52ce21ed3f3924fe781396c8106b45beaaae62614335e8e6b541f8b9a6caaf"
+}

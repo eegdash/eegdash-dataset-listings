@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm001172",
+  "name": "Overnight Polysomnographic Records of Patients with Chronic Disorders of Consciousness, Part 1",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001172-blue)](https://doi.org/10.82901/nemar.nm001172)\n# Overnight Polysomnographic Records of Patients with Chronic Disorders of Consciousness, Part 1\n**Combined BIDS release of Parts 1 and 2.** This copy contains 38 raw overnight polysomnography recordings from patients with chronic disorders of consciousness. It includes all 23 available EDFs from Part 1 and 15 of the 16 from Part 2. The dataset title follows the first Mendeley record.\n## Dataset overview\nOvernight clinical polysomnographic (PSG) recordings in BIDS `raw` EEG format from adult inpatients with chronic disorders of consciousness (vegetative state / unresponsive wakefulness syndrome and minimally conscious state) resulting from traumatic, anoxic, vascular, or inflammatory brain injury at the Federal Research and Clinical Center of Intensive Care Medicine and Rehabilitology (Moscow, Russia). This repository combines recordings from both parts of the Mendeley Data release by Julia Nekrasova, Mikhail Kanarskii, and Dmitriy Yankevich:\n- Part 1 (*Overnight Polysomnographic Records of Patients with Chronic Disorders of Consciousness, Part 1*, Version 2): https://data.mendeley.com/datasets/7byy6n8fwr/2 (`10.17632/7byy6n8fwr.2`, CC-BY-4.0) \u2014 23 EDF+ recordings (`369.86 hours`)\n- Part 2 (*Overnight Polysomnographic Records of Patients with Chronic Disorders of Consciousness, Part 2*, Version 2): https://data.mendeley.com/datasets/cz4mp794z7/2 (`10.17632/cz4mp794z7.2`, CC-BY-4.0) \u2014 15 of its 16 EDF+ recordings (`226.52 hours`)\n- Companion study: Nekrasova et al. (2020), *Sleep Medicine: X*, https://doi.org/10.1016/j.sleepx.2020.100024\nTotal duration across all 38 EDF+ files (`task-overnightpsg`) is `596.38 hours` measured directly from the EDF headers.\n## Source\nThis dataset redistributes two Mendeley Data records by Julia Nekrasova, Mikhail Kanarskii and Dmitriy Yankevich, both under CC-BY-4.0:\n- Part 1, Version 2: https://data.mendeley.com/datasets/7byy6n8fwr/2, DOI https://doi.org/10.17632/7byy6n8fwr.2\n- Part 2, Version 2: https://data.mendeley.com/datasets/cz4mp794z7/2, DOI https://doi.org/10.17632/cz4mp794z7.2\nThe recordings are described in Nekrasova et al. (2020), *Sleep Medicine: X*, https://doi.org/10.1016/j.sleepx.2020.100024. Both Mendeley records list Julia Nekrasova, Mikhail Kanarskii and Dmitriy Yankevich as contributors. The `Authors` field follows those lists. DataCite lists Julia Nekrasova alone as creator.\nBoth Mendeley records direct readers to the Supplementary Data folder in Part 1 for demographic and clinical information. This BIDS copy omits the supplementary documents and contains no diagnosis, etiology or sleep-stage scores. Its `participants.tsv` contains only `participant_id`.\n## Directory layout\n- Each `sub-*/eeg/` directory contains one EDF+ recording, an EEG JSON sidecar and a channel table. The 37 recordings with markers also have event tables and event dictionaries.\n- The root contains the dataset description, participant table and dictionary, README, licence and change history.\n- `code/events_code_table.json` describes marker codes. The quality-control report is in `derivatives/neuralreport/`.\n## Participant count and scope\nThe study describes 40 patients. Part 1 covers numbers 1\u201324, but its file list has no `10.edf`. Part 2 covers numbers 25\u201340. Its `36.edf` was absent from the original 15-file BIDS conversion of Part 2. The conversion history gives no reason for that omission. The file is listed in the [Part 2 source](https://data.mendeley.com/datasets/cz4mp794z7/2).\nThe 38 subject directories use the two-digit recording numbers, with gaps at 10 and 36. The task label `overnightpsg` denotes overnight polysomnography. The three omitted Word documents in Part 1 cover demographic and clinical characteristics, radiological characterization and software for sleep pattern analysis.\n## Acquisition, channel layouts, and sampling rates\nRecordings were collected overnight (afternoon/evening to the following morning) using a `SOMNOmedics SOMNOscreen plus` PSG system (`50 Hz` mains) with six Ag/AgCl 10-20 scalp EEG electrodes (`F3`, `F4`, `C3`, `C4`, `O1`, `O2`) referenced to earlobe electrodes (`A1`, `A2`), cross-montage EOG (`EOG1`, `EOG2`), deltoid EMG, and optional bipolar ECG (`ECG 2`). Across the 38 EDF+ files, total stored signal channels vary according to which unipolar/bipolar derivations and auxiliary sensors were exported:\n- `24` channels in `29` recordings: unipolar (`F3, F4, C3, C4, O1, O2, A1, A2, EOG1, EOG2`) and bipolar (`F3:A2, F4:A1, C3:A2, C4:A1, O1:A2, O2:A1, EOG1:A2, EOG2:A1, EOG1:A1, EOG2:A2`) derivations, `EMG`, `EMG+`, `EMG-`, and `ECG 2`.\n- `23` channels in `7` recordings: identical layout without `ECG 2` (`ECG 2` is present in `30` of the `38` files).\n- `9` channels in `1` recording (`sub-25`): `EMG` plus the 8 unipolar channels (`EOG1, EOG2, F3, F4, C3, C4, O1, O2`; no `:A1/:A2` bipolar derivations).\n- `25` channels in `1` recording (`sub-35`): the 24-channel layout plus photoplethysmogram `Pleth` (typed `MISC`, `128 Hz`, units `n/a`).\n`SamplingFrequency: 256.0` in `*_eeg.json` reflects the highest channel sampling rate in each EDF+ data record, while exact per-channel rates are recorded in `*_channels.tsv`: scalp `EEG` channels are `128 Hz` across recordings except `sub-07` where `A2` and `O1` are `64 Hz`; `EOG2` derivations are `128 Hz`; `EOG1` is `256 Hz` in `22` recordings and `128 Hz` in `16`; its derivations `EOG1:A1` and `EOG1:A2`, absent from `sub-25`, are `256 Hz` in `21` recordings and `128 Hz` in `16`; `EMG`, `EMG+`, `EMG-`, and `ECG 2` are `256 Hz`; and `sub-35` `Pleth` is `128 Hz`. Per-channel filter settings (`HP:0.2Hz LP:35.0Hz` on EEG, `HP:0.2Hz LP:10.0Hz` on EOG, `HP:10.0Hz` + `50 Hz` notch on EMG, `HP:0.2Hz LP:1000.0Hz` + `50 Hz` notch on ECG) come from the EDF+ channel headers. The channel tables give the high-pass and low-pass settings and units (`uV`, or `n/a` for `Pleth`). Only the EDF+ headers give the notch settings. EDF header patient/recording fields were anonymized, the header start date was set to `01.01.85` and the start time to `00.00.00`. The original time of day cannot be recovered from these headers.\n## Events and quality-control derivatives\n- `*_events.tsv` and `*_events.json` preserve the EDF+ annotation markers present in 37 of the 38 files (`code/events_code_table.json`): specifically `37` instances of `'\u0421\u0442\u0430\u0440\u0442 \u0438\u0437\u043c\u0435\u0440\u0435\u043d\u0438\u044f'` (`value=1`, \"Start of measurement\", Russian SOMNOscreen system label decoded from CP1251 to UTF-8, one at the start of each of the 37 annotated files) and `5` instances of `'Patient Marker'` (`value=2`) (zero patient-identifying strings).\n- `derivatives/neuralreport/` contains the 4-file automated BIDS quality-control report (`summary.json`, `report.html`, `dataset_description.json`, and `README.md`) generated during NEMAR curation; it is not upstream data.\n## Licence and ethics approvals\n- Licence: `CC-BY-4.0` (matching both upstream Mendeley Data v2 records).\n- Ethics approval (from Nekrasova et al., 2020, https://doi.org/10.1016/j.sleepx.2020.100024, recorded verbatim in `dataset_description.json` `EthicsApprovals`): \"This study was carried out in compliance with the Declaration of Helsinki and was approved by the Ethical Committee of Federal Research and Clinical Center of Intensive Care Medicine and Rehabilitology. Patients\u2019 relatives provided written informed consent for the participation in the study.\"",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Julia Nekrasova",
+    "Mikhail Kanarskii",
+    "Dmitriy Yankevich"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001172",
+  "associated_paper_doi": null,
+  "tasks": [
+    "overnightpsg"
+  ],
+  "sessions": [],
+  "total_files": 38,
+  "size_bytes": 16162145830,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 38,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Dmitriy Yankevich",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:37:33.372254+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 02:38:41"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001172",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001172",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite both Mendeley Data records (10.17632/7byy6n8fwr.2 and 10.17632/cz4mp794z7.2) and the accompanying study (10.1016/j.sleepx.2020.100024).",
+  "ethics_approvals": [
+    "This study was carried out in compliance with the Declaration of Helsinki and was approved by the Ethical Committee of Federal Research and Clinical Center of Intensive Care Medicine and Rehabilitology. Patients\u2019 relatives provided written informed consent for the participation in the study."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.sleepx.2020.100024",
+    "https://data.mendeley.com/datasets/7byy6n8fwr/2",
+    "https://data.mendeley.com/datasets/cz4mp794z7/2"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/7byy6n8fwr.2",
+      "URL": "https://data.mendeley.com/datasets/7byy6n8fwr/2",
+      "Version": "2"
+    },
+    {
+      "DOI": "10.17632/cz4mp794z7.2",
+      "URL": "https://data.mendeley.com/datasets/cz4mp794z7/2",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "0307718dc18c8c17b37a5f2c38a402948a4d2198f44b86be7135dea9247b0860"
+}

@@ -1,0 +1,103 @@
+{
+  "dataset_id": "nm001161",
+  "name": "Frontal Cortex Hyperactivation and Gamma Desynchrony in Fragile X Syndrome: Correlates of Auditory Hypersensitivity",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001161-blue)](https://doi.org/10.82901/nemar.nm001161)\n# Frontal Cortex Hyperactivation and Gamma Desynchrony in Fragile X Syndrome: Correlates of Auditory Hypersensitivity\n## Overview (Source-Localized BIDS-EEG Derivative)\nSource-localized BIDS-EEG derivative (`BIDS 1.10.0`, `DatasetType: derivative`, BrainVision `.vhdr`/`.vmrk`/`.eeg` in `IEEE_FLOAT_32` at `500.0 Hz`) of **Frontal Cortex Hyperactivation and Gamma Desynchrony in Fragile X Syndrome: Correlates of Auditory Hypersensitivity** (`https://doi.org/10.5281/zenodo.14967041`, `v1`, `CC-BY-4.0`), accompanying Pedapati, Ethridge, Liu, Liu, Sweeney, DeStefano, Miyakoshi, Razak, Schmitt, Moore, Gilbert, Wu, Smith, Shaffer, Dominick, Horn, Binder, & Erickson (2025, *PLOS ONE*, `20`(5), `e0306157`, `https://doi.org/10.1371/journal.pone.0306157`; preprint `https://doi.org/10.1101/2024.06.13.598957`).\n- **Participants (`75` of `75` study & Zenodo subjects):** `36` individuals with Fragile X Syndrome (`FXS`; `23` males, `13` females, aged `10`\u2013`53` years) and `39` age- and sex-matched typically developing controls (`TDC`; `22` males, `17` females, aged `12`\u2013`57` years) = **`75` participant folders (`sub-D0179` through `sub-D3478`)**, with per-subject `group` (`FXS` / `TDC`) and `sex` (`M` / `F`) populated in `participants.tsv` from upstream `chirpsource_grouplist.csv`.\n- **Task naming key (`task-chirp` vs. upstream `chirp-ST_postcomp`):** Upstream EEGLAB files are named `D<XXXX>_chirp-ST_postcomp.set`, where `chirp` denotes the passive auditory chirp listening task and `-ST_postcomp` denotes the processing export stage (`ST` = single-trial epoched export, `postcomp` = post-ICA artifact-component removal). In BIDS, the task entity is named `task-chirp` (`sub-D<XXXX>_task-chirp_eeg.*`).\n- **Epoched trial structure and events (`10696` trials across `75` recordings, `9.662012` hours):** Every recording consists of concatenated `1,626`-sample (`3.252 s` at `500.0 Hz`, spanning `-500 ms` pre-stimulus baseline to `+2,750 ms` post-stimulus) artifact-free single trials (`66`\u2013`195` retained trials per participant out of `200` presented chirps; `10696` total trials across all `75` files). All `75` `*_eeg.json` sidecars set `RecordingType: \"epoched\"` and `EpochLength: 3.252`, and all `75` `*_events.tsv` files (described by `task-chirp_events.json`) mark every `1,626`-sample `epoch_start` boundary and `+0.500 s` `auditory_chirp` (`2.000 s` duration) stimulus onset. Automated quality-control summaries are provided in `derivatives/neuralreport/`.\n## Original scalp acquisition, cortical source localization, and channel units\n- **Original scalp EEG acquisition (`1000.0 Hz`, Cincinnati Children's Hospital Medical Center, `60 Hz` mains):** Recorded continuously using a **Magstim/EGI NetAmp 400** amplifier with a `128`-channel **HydroCel Geodesic Sensor Net** (`Cz` online reference, `1000 Hz`) while participants listened diotically (`65 dB SPL`) to `200` repetitions of a `2000 ms` `0`\u2013`100 Hz` linearly amplitude-modulated pink-noise chirp (`1500`\u2013`2000 ms` ISI) during silent video viewing (raw scalp EEG is archived separately in NDAR `#1227`).\n- **Upstream preprocessing and cortical source localization (`500.0 Hz`, `68` Desikan-Killiany nodes):** Zero-phase `0.5`\u2013`120 Hz` bandpass and `60 Hz` notch filtering, spherical-spline bad-channel interpolation in `BESA 6.1`, ocular/cardiac/muscle artifact removal via extended-infomax ICA in `EEGLAB 2021a`, average re-referencing, segmentation into `-500` to `+2750 ms` (`1,626`-sample) artifact-free trials resampled to `500.0 Hz`, and depth-weighted minimum-norm estimation (`wMNE`) in `Brainstorm` / `OpenMEEG` (`ICBM152` 3-shell BEM, `15,002` cortical vertices parcellated into `68` Desikan-Killiany cortical nodes: `banksstsL/R` through `transversetemporalL/R`).\n- **Source-node units (`units: n/a` in `*_channels.tsv`):** Because the `68` channels represent Brainstorm depth-weighted MNE cortical source dipole time series rather than scalp voltages and the upstream EEGLAB `.set` export carries no explicit physical unit string, `units` in all `75` `*_channels.tsv` files is set to `n/a` (note that `pybv` requires a nominal `\u00b5V` unit token with `0.1` resolution in `.vhdr` `[Channel Infos]` so MNE/BrainVision readers recover the exact upstream `.set` `float32` values to `6.0e-08` relative precision).\n## Citation, licence, and ethics (`2026-12-06`)\n- **Source dataset (`SourceDatasets`):** Ernest V. Pedapati (2025). *Frontal Cortex Hyperactivation and Gamma Desynchrony in Fragile X Syndrome: Correlates of Auditory Hypersensitivity* (`v1`). Zenodo, `https://doi.org/10.5281/zenodo.14967041`.\n- **Associated publications:** Pedapati et al. (2025, *PLOS ONE*, `https://doi.org/10.1371/journal.pone.0306157`); preprint `https://doi.org/10.1101/2024.06.13.598957`.\n- **Licence:** `CC-BY-4.0` (Creative Commons Attribution 4.0 International; see `LICENSE`).\n- **Ethics approvals (`EthicsApprovals`):** `\"All procedures were approved by the Cincinnati Children\u2019s Hospital Institutional Board (IRB 2015\u20138425).\"` (verbatim from Materials and methods of Pedapati et al., 2025, `https://doi.org/10.1371/journal.pone.0306157`, `PMC12091838`).\n## Directory layout\n```\nCHANGES\nLICENSE                         CC-BY-4.0 licence text\nREADME\ndataset_description.json\nparticipants.tsv                participant_id, sex, group (75 rows)\nparticipants.json\ntask-chirp_events.json          events.tsv column and trial_type descriptions\nderivatives/\n  neuralreport/                 automated QC report: README.md, summary.json,\n                                dataset_description.json, report.html\nsub-D0179/ ... sub-D3478/       75 participant folders\n  sub-<ID>_scans.tsv\n  eeg/\n    sub-<ID>_task-chirp_eeg.vhdr    BrainVision header\n    sub-<ID>_task-chirp_eeg.vmrk    BrainVision markers\n    sub-<ID>_task-chirp_eeg.eeg     BrainVision data (IEEE_FLOAT_32)\n    sub-<ID>_task-chirp_eeg.json    recording sidecar\n    sub-<ID>_task-chirp_channels.tsv\n    sub-<ID>_task-chirp_events.tsv  epoch_start and auditory_chirp events\n```\nHidden platform metadata (`.bidsignore`, `.gitignore`, `.nemar/`, `.github/`) is not part of the BIDS dataset.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Ernest V. Pedapati"
+  ],
+  "funding": [
+    "National Institutes of Health (NIH) Fragile X Center U54HD082008",
+    "National Institutes of Health (NIH) Fragile X Center U54HD104461"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001161",
+  "associated_paper_doi": null,
+  "tasks": [
+    "chirp"
+  ],
+  "sessions": [],
+  "total_files": 75,
+  "size_bytes": 4732818948,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 75,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "f": 30,
+      "m": 45
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Ernest V. Pedapati",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:37:26.322592+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 02:00:54"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001161",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-chirp_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001161",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "All procedures were approved by the Cincinnati Children\u2019s Hospital Institutional Board (IRB 2015\u20138425)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0306157",
+    "https://doi.org/10.1101/2024.06.13.598957",
+    "https://doi.org/10.5281/zenodo.14967041",
+    "https://github.com/cincibrainlab/vhtp"
+  ],
+  "generated_by": [
+    {
+      "Name": "BESA 6.1 / EEGLAB 2021a / Brainstorm + OpenMEEG (upstream pipeline)",
+      "Description": "128-channel HydroCel EGI NetAmp 400 scalp EEG (1000 Hz, Cz reference) -> 0.5-120 Hz bandpass + 60 Hz notch, BESA spherical-spline interpolation, EEGLAB extended-infomax ICA, average reference, 3250 ms auditory-chirp trials (-500 to 2750 ms, resampled to 500 Hz), and Brainstorm/OpenMEEG depth-weighted MNE source localization parcellated into 68 Desikan-Killiany cortical nodes."
+    },
+    {
+      "Name": "MNE-Python + pybv",
+      "Description": "Upstream source-localized EEGLAB .set files converted to BrainVision (.vhdr/.vmrk/.eeg, IEEE_FLOAT_32) preserving float32 sample values."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.14967041",
+      "URL": "https://doi.org/10.5281/zenodo.14967041",
+      "Version": "v1"
+    }
+  ],
+  "ingestion_fingerprint": "6acccb079f6844beae1214dede21f3cf931a8342addedd122118ac9e4a415cd1"
+}

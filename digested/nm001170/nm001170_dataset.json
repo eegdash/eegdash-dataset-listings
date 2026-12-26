@@ -1,0 +1,86 @@
+{
+  "dataset_id": "nm001170",
+  "name": "EEG Dataset for Grip-Force-Level Motor Imagery",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001170-blue)](https://doi.org/10.82901/nemar.nm001170)\n# EEG Dataset for Grip-Force-Level Motor Imagery\n## What this dataset is\nBIDS (raw) EEG dataset: EEG Dataset for Grip-Force-Level Motor Imagery. This deposit contains 1 participant(s); 3 EEG recording(s); task(s): gripforce (2 runs), rest (1 recording). Source record: https://zenodo.org/doi/10.5281/zenodo.21470456.\nThis BIDS dataset contains 3 recordings from 1 subject label, 0.9 h of data in total (measured from the file headers).\n## Citation and contact\nZhao, Jialing. \"EEG Dataset for Grip-Force-Level Motor Imagery\". https://zenodo.org/doi/10.5281/zenodo.21470456. This deposit is a BIDS conversion of that release (recordings rewritten as BrainVision float32; see What was converted).\n## Source\nUpstream record: EEG Dataset for Grip-Force-Level Motor Imagery, https://doi.org/10.5281/zenodo.21470456 (CC-BY-4.0), retrieved 2026-12-05.\nAssociated publication: https://doi.org/10.21203/rs.3.rs-10454191/v1\nParticipant count: the preprint reports 12 participants; the upstream record holds three files for one participant, and only those are here.\n## What was converted\n- Every recording file of the type above found in the upstream record, one BIDS recording per upstream file. The task label `gripforce` is taken from the study title and protocol, `rest` from the upstream file name marked REST, and run numbers from the upstream file names.\n- The 3 upstream recording files (Neuroscan CNT) were read with `mne.io.read_raw_cnt` and rewritten as BrainVision files (`.vhdr/.vmrk/.eeg`, IEEE float32) with MNE-Python and mne-bids. Sampling rate, channel names and units come from the source files (calibrated \u00b5V stored in the CNT header); sampling rate(s) in this release: 1000 Hz. Read back from the BrainVision files, the first and the last 30 000 samples of every recording agree with the source to float32 precision (largest relative difference 4.1e-08).\n- No filtering, resampling, re-referencing or channel removal was applied here. All channels are typed EEG.\n- Recording dates and subject fields were removed from the headers. Electrode coordinates that the file readers derive from default layouts are not included.\n- 300 event markers stored in the source files are written to `events.tsv` and the `.vmrk` files. Their values are the codes stored in the files; neither the upstream record nor the preprint says which code means which condition.\n## Ethics\nFrom the associated preprint (https://doi.org/10.21203/rs.3.rs-10454191/v1): \"The study was approved by the Ethics Committee of Tianjin University of Technology and Education (approval no. 2025-08).\" The preprint also states that all participants provided written informed consent.\n## What was left out\nEverything in the upstream record that is not one of the recording files above (see the record for its file list). See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.\n## Conversion\nPackaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars; signal values were carried over to float32 as described in What was converted. Sidecar sampling frequency: 1000.0 Hz.\n## Licence and ethics status (2026-12-05)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: the approval quoted under Ethics.\n## At a glance\n- 1 participant(s); 3 EEG recording(s); task(s): gripforce, rest; device (sidecar): Neuroscan; sampling 1000.0 Hz (values carried over to float32; details in What was converted).\n## File layout\n- Channels per recording (rows of `channels.tsv`): 60 channels in 3 recording(s).\n- `sub-<label>/eeg/`: recordings with `eeg.json`, `channels.tsv`, `events.tsv` and `events.json`; `sub-<label>/sub-<label>_scans.tsv` lists them.\n- `derivatives/neuralreport/`: automated quality-control report.\n- `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, `LICENSE`.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Zhao, Jialing"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001170",
+  "associated_paper_doi": null,
+  "tasks": [
+    "gripforce",
+    "rest"
+  ],
+  "sessions": [],
+  "total_files": 3,
+  "size_bytes": 800254388,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Zhao, Jialing",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:37:32.362578+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 02:43:18"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001170",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001170",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study was approved by the Ethics Committee of Tianjin University of Technology and Education (approval no. 2025-08)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.21203/rs.3.rs-10454191/v1",
+    "https://zenodo.org/doi/10.5281/zenodo.21470456",
+    "https://doi.org/10.9734/jerr/2026/v28i92010"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.21470456",
+      "URL": "https://zenodo.org/doi/10.5281/zenodo.21470456",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "d28717eed3ddd884e3e5fa800738b898e56e0ca8721195c03b1ed3e04689f41b"
+}

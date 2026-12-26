@@ -1,0 +1,95 @@
+{
+  "dataset_id": "nm001212",
+  "name": "Pinprick-induced gamma-band oscillations are not a useful electrophysiological marker of pinprick hypersensitivity in humans: EEG dataset.",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001212-blue)](https://doi.org/10.82901/nemar.nm001212)\n# Pinprick-induced gamma-band oscillations are not a useful electrophysiological marker of pinprick hypersensitivity in humans: EEG dataset.\nContinuous EEG, re-referenced to the nose by the source authors, of healthy volunteers during robot-controlled mechanical pinprick stimulation of the right volar forearm, before and after high-frequency electrical stimulation (HFS) of the skin (Gousset et al., Clinical Neurophysiology, 2023). Task `pinprickprehfs` is the recording before HFS and `pinprickposthfs` the recording after HFS, following the upstream file names.\n## Contents\n- 20 participants, 40 EEG recordings, 9.0 hours in total (from the sidecar `RecordingDuration` values).\n- Task label(s): pinprickprehfs, pinprickposthfs. There are no sessions.\n- Channels: 2 recording(s) with 64 channels; 28 recording(s) with 65 channels; 10 recording(s) with 73 channels.\n- Subject labels follow the upstream file numbering; no participant was added, merged or split.\n## Signals\nThe source EEGLAB `.set` files (1024 Hz) were rewritten as BrainVision (IEEE float32) with MNE-Python and pybv; sample values agree to float32 precision. EEG was acquired at 1024 Hz with a 64-electrode BioSemi system (10-10 layout). The source authors re-referenced it offline to an external nose electrode before deposition, so the dataset is marked as a derivative; the upstream record otherwise calls the signals raw. Every recording has 64 EEG channels; the number of additional external inputs (EXG, typed MISC) and the presence of a Status channel differ between recordings as in the source files (see Channels above and `channels.tsv`).\n## Events\n`trial_type` in `events.tsv` keeps the marker names of the source files; `value` is an integer code assigned in this conversion, the same for each name in every recording. The upstream record does not document the marker names.\n## Not included\nThe upstream archive provides no per-participant demographics; `participants.tsv` lists subject labels only. The paper reports 4 men and 16 women aged 19-35 years.\n## Channel types and sampling rates\nChannel types in `channels.tsv`: EEG, MISC, TRIG. EEG sidecar `SamplingFrequency` values: 1024 Hz.\n## Directory layout\n- `dataset_description.json`, `participants.tsv`, `participants.json`, `README`, `CHANGES`, `LICENSE` at the top level.\n- `sub-<label>/eeg/`: signal files with their `_eeg.json`, `_channels.tsv` and `_events.tsv`/`.json` files; `sub-<label>/*_scans.tsv` lists them.\n- `derivatives/neuralreport/`: automated signal quality report.\n## Source\nUpstream record: https://figshare.com/articles/dataset/EEG_dataset_Pinprick-induced_gamma-band_oscillations_are_not_a_useful_electrophysiological_marker_of_pinprick_hypersensitivity_in_humans/23690877/2 (DOI 10.6084/m9.figshare.23690877.v2, version 2), CC-BY-4.0. The figshare API record states no licence; CC-BY-4.0 is taken from the DataCite rights of the record DOI.\nAssociated publication: https://doi.org/10.1016/j.clinph.2023.06.018\nPlease cite the upstream record and the associated publication. Record creators: Emanuel van den broeke.\n## Ethics\nThe associated paper (https://doi.org/10.1016/j.clinph.2023.06.018) states: \"Approval for the experiment was obtained from the local Ethical Committee (Commission d\u2019\u00c9thique Biom\u00e9dicale Hospitalo-Facultaire) of the Universit\u00e9 catholique de Louvain (UCL) (B403201316436).\" It also states that all participants signed an informed consent form.\n## Licence\nCC-BY-4.0, see `LICENSE`.\n## Quality report\n`derivatives/neuralreport/` holds an automated signal quality report.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Emanuel van den broeke"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001212",
+  "associated_paper_doi": null,
+  "tasks": [
+    "pinprickposthfs",
+    "pinprickprehfs"
+  ],
+  "sessions": [],
+  "total_files": 40,
+  "size_bytes": 8906199742,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Emanuel van den broeke",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:37:49.568338+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 02:40:41"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001212",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001212",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Approval for the experiment was obtained from the local Ethical Committee (Commission d\u2019\u00c9thique Biom\u00e9dicale Hospitalo-Facultaire) of the Universit\u00e9 catholique de Louvain (UCL) (B403201316436)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.clinph.2023.06.018",
+    "https://figshare.com/articles/dataset/EEG_dataset_Pinprick-induced_gamma-band_oscillations_are_not_a_useful_electrophysiological_marker_of_pinprick_hypersensitivity_in_humans/23690877/2"
+  ],
+  "generated_by": [
+    {
+      "Name": "Source authors' processing",
+      "Description": "Offline re-referencing of the continuous EEG to the nose electrode before upstream deposition."
+    },
+    {
+      "Name": "NEMAR BIDS conversion",
+      "Description": "EEGLAB .set files rewritten as BrainVision (IEEE float32) with MNE-Python and pybv; no filtering, resampling or re-referencing in this step."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.23690877.v2",
+      "URL": "https://figshare.com/articles/dataset/EEG_dataset_Pinprick-induced_gamma-band_oscillations_are_not_a_useful_electrophysiological_marker_of_pinprick_hypersensitivity_in_humans/23690877/2",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "7b73bb0389ec1dc748296cf1fac5915f8b744c8c6da9a44de07d060623ac9896"
+}

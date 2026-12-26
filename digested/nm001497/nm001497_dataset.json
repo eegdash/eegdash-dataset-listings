@@ -1,0 +1,99 @@
+{
+  "dataset_id": "nm001497",
+  "name": "Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001497-blue)](https://doi.org/10.82901/nemar.nm001497)\n# Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level\n## Overview\nIntracranial human recording dataset for one participant (`sub-01`) recorded with two Utah microelectrode arrays (`acq-A1lfp`, `acq-A2lfp`, and `acq-A2raw`, corresponding to arrays A1 and A2), comprising 11 BrainVision iEEG recordings (8 LFP recordings at 1000.0 Hz and 3 broadband recordings at 30000.0 Hz).\n- **Subjects:** 1 (`sub-01`)\n- **Sessions:** 0 session directories (`sub-01/ieeg/` stored directly under `sub-01/`)\n- **Recordings:** 11 BrainVision iEEG recordings (`sub-01_task-position_acq-A1lfp`, `sub-01_task-position_acq-A2lfp_run-01`..`run-02`, `sub-01_task-position_acq-A2raw_run-01`..`run-02`, `sub-01_task-rf_acq-A1lfp_run-01`..`run-02`, `sub-01_task-rf_acq-A2lfp_run-01`..`run-02`, `sub-01_task-size_acq-A2lfp`, and `sub-01_task-size_acq-A2raw`)\n- **Channel counts:** 99 channels in every recording (96 `SEEG` microelectrode channels + 3 `ADC` channels)\n- **Sampling rates (Hz):** `1000.0` Hz (8 `acq-A1lfp` and `acq-A2lfp` recordings) and `30000.0` Hz (3 `acq-A2raw` recordings)\n- **Total recording duration:** 2.0847 hours (7504.9528 s across all 11 recordings)\n## Directory layout\n- `dataset_description.json`, `LICENSE`, `README.md`, `CHANGES`: dataset metadata, official `CC-BY-4.0` license text, documentation, and changelog\n- `participants.tsv`, `participants.json`, `scans.json`: participant table (`sub-01`, `group=patient`, redacted `age`/`sex`) and scan column descriptions\n- `sub-01/sub-01_scans.tsv`: scan inventory listing all 11 BrainVision recordings (`acq_time=n/a`)\n- `sub-01/ieeg/`: 11 BrainVision triplets (`.vhdr`, `.vmrk`, `.eeg`), 11 `*_channels.tsv` sidecars, 11 `*_ieeg.json` sidecars, 2 `*_electrodes.tsv` files, and 2 `*_coordsystem.json` files (0 `*_events.tsv` files and no `derivatives/` directory are included in this release)\n## Source & Known Issues\n- **Upstream sources:** Figshare records `10.6084/m9.figshare.30311629.v1` and `10.6084/m9.figshare.30337921.v1`, associated with Vanhoyland et al. (2026), *Scientific Reports*, `doi:10.1038/s41598-026-43946-2`.\n- **Conversion & omitted upstream files:** Eleven upstream Blackrock `.ns2` (1000.0 Hz) and `.ns6` (30000.0 Hz) files were losslessly converted to BrainVision `INT_16` format. Non-BIDS auxiliary files from the upstream archives (`.nev`, `.nex5`, `.mat`, `ReadMe`), stimulus/event tables (`0` `*_events.tsv`), and `derivatives/` reports are not included in this BIDS dataset.\n- **Redactions & naming alignment:** Acquisition timestamps in `sub-01/sub-01_scans.tsv` and `age`/`sex` in `participants.tsv` are redacted (`n/a`), and `participants.tsv` `group` is set to `patient` to reflect only what the Figshare source records publish. Both `acq-A1lfp` and `acq-A2*` recordings are stored under `sub-01` because both arrays were implanted in the same patient (Vanhoyland et al., 2026); the eight `acq-A2*` `.vhdr` headers previously retained `sub-02_` `DataFile`/`MarkerFile` strings until corrected to `sub-01_` in `1.0.6` (matching the `.vmrk` headers).\n## Ethics\nEthical approval for semi-chronic microelectrode recordings using the Utah array in patients undergoing invasive epilepsy monitoring was granted by the local ethical committee (Ethische Commissie Onderzoek UZ/KU Leuven), study number `s53126`, and written informed consent was obtained prior to participation (Vanhoyland et al., 2026, `doi:10.1038/s41598-026-43946-2`).",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Micha\u00ebl Vanhoyland"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001497",
+  "associated_paper_doi": null,
+  "tasks": [
+    "position",
+    "rf",
+    "size"
+  ],
+  "sessions": [],
+  "total_files": 11,
+  "size_bytes": 11492319619,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Micha\u00ebl Vanhoyland",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:45:00.372878+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 04:22:57"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001497",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "scans.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001497",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the Figshare records doi:10.6084/m9.figshare.30311629.v1 and doi:10.6084/m9.figshare.30337921.v1 (Micha\u00ebl Vanhoyland) and the associated article Vanhoyland et al. (2026), 'Human lateral occipital complex is invariant for position and size transformations at the single-neuron level', Scientific Reports, doi:10.1038/s41598-026-43946-2.",
+  "ethics_approvals": [
+    "Approved by the local ethical committee (Ethische Commissie Onderzoek UZ/KU Leuven), study number s53126, for semi-chronic microelectrode recordings using the Utah array in patients undergoing invasive epilepsy monitoring; written informed consent was obtained from the patient (Vanhoyland et al., 2026, doi:10.1038/s41598-026-43946-2)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.30311629.v1",
+    "https://doi.org/10.6084/m9.figshare.30337921.v1",
+    "https://doi.org/10.1038/s41598-026-43946-2"
+  ],
+  "generated_by": [
+    {
+      "Name": "Blackrock NSx-to-BIDS BrainVision converter",
+      "Description": "Lossless repackaging of 11 Blackrock NSx files (8 .ns2 LFP at 1000.0 Hz and 3 .ns6 broadband at 30000.0 Hz) into BrainVision INT_16 (count x NSx resolution); upstream auxiliary files and non-BIDS analysis scripts are not bundled in this BIDS release."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://figshare.com/articles/dataset/30311629",
+      "DOI": "10.6084/m9.figshare.30311629.v1",
+      "Version": "figshare version 1 (2025-10-09T11:59:09Z)"
+    },
+    {
+      "URL": "https://figshare.com/articles/dataset/30337921",
+      "DOI": "10.6084/m9.figshare.30337921.v1",
+      "Version": "figshare version 1 (2025-10-11T20:00:02Z); receptive-field files only"
+    }
+  ],
+  "ingestion_fingerprint": "739fbe75cd5cf9b943fdf32dcda1e9e902ad158768684ab00c3acbed3ff0c170"
+}

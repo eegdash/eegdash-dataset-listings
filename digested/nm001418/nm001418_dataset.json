@@ -1,0 +1,94 @@
+{
+  "dataset_id": "nm001418",
+  "name": "EEG-BCI Dataset for \"Continuous Tracking using Deep Learning-based Decoding for Non-invasive Brain-Computer Interface\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001418-blue)](https://doi.org/10.82901/nemar.nm001418)\n# EEG-BCI Dataset for \"Continuous Tracking using Deep Learning-based Decoding for Non-invasive Brain-Computer Interface\"\nSource repository: https://kilthub.cmu.edu/articles/dataset/EEG-BCI_Dataset_for_Continuous_Tracking_using_Deep_Learning-based_Decoding_for_Non-invasive_Brain-Computer_Interface_/25360300/1 (`doi:10.1184/R1/25360300.v1`, Version `1`, Licence: `CC-BY-4.0`).\nCompanion publication: Forenzo, D., Zhu, H., Shanahan, J., Lim, J., & He, B. (2024), *Continuous tracking using deep learning-based decoding for noninvasive brain\u2013computer interface*, PNAS Nexus, 3(4), pgae145 (`doi:10.1093/pnasnexus/pgae145`).\n## Scope of This BIDS Conversion\n- **Participants**: 28 healthy human participants (`sub-S01`..`sub-S14` Main 8-session substudy; `sub-S15`..`sub-S28` Transfer Learning 4-session substudy).\n- **Continuous EEG Recordings**: 2178 62-channel 1,000 Hz Compumedics Neuroscan Quik-Cap (`SynAmps 2/RT`, `M1`/`M2` mastoids not recorded upstream) EEG runs (`eeg/*_task-continuouspursuit_acq-*_run-*_eeg.edf`) totaling **192.2914 hours** across online decoders (`acq-ar`, `acq-eg`, `acq-pn`, `acq-dl`, `acq-tl`, `acq-cl`, `acq-chance`) with 60-second `TrialStart`/`TrialEnd` annotations.\n- **Upstream Notes & Omitted Auxiliary Fields**: Auxiliary 25 Hz 2D screen-coordinate vectors (`cursorpos`, `targetpos`, `cursorvel`, `postimes`) inside the MATLAB `.mat` structs and `README.pdf` remain at `doi:10.1184/R1/25360300.v1`; six runs documented in `README.pdf` as uncollected during live experiments (`S02 Se04 PN R02-04`, `S07 Se05 AR R03-04`, `S09 Se01 Chance R01`) are absent upstream.\n## Ethics\nThis study was approved by the Institutional Review Board at Carnegie Mellon University and each subject provided written consent to the protocol before participating.\n## Recording Summary & File Organization\n- **Participants**: 28 (`sub-S01`..`sub-S28`)\n- **Sessions**: 168 sessions (`ses-Se01`..`ses-Se08`; 8 sessions for `sub-S01`..`sub-S14`, 4 sessions for `sub-S15`..`sub-S28`)\n- **Recordings**: 2178 continuous EDF files (`task-continuouspursuit`, 192.2914 h total)\n- **Channels & Sampling Rate**: 62 EEG channels per recording at 1000 Hz\n### Directory layout\nThe repository contains these dataset files and directories:\n```text\n.\n\u251c\u2500\u2500 .bidsignore\n\u251c\u2500\u2500 .gitattributes\n\u251c\u2500\u2500 .gitignore\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 README.md\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 .nemar/metadata.json\n\u251c\u2500\u2500 sub-S01/ .. sub-S14/\n\u2502   \u2514\u2500\u2500 ses-Se01/ .. ses-Se08/   (8 sessions per subject)\n\u2502       \u251c\u2500\u2500 sub-S*_ses-Se*_scans.tsv\n\u2502       \u2514\u2500\u2500 eeg/                 (the five files below per recording)\n\u2502           \u251c\u2500\u2500 *_eeg.edf\n\u2502           \u251c\u2500\u2500 *_eeg.json\n\u2502           \u251c\u2500\u2500 *_channels.tsv\n\u2502           \u251c\u2500\u2500 *_events.tsv\n\u2502           \u2514\u2500\u2500 *_events.json\n\u251c\u2500\u2500 sub-S15/ .. sub-S28/\n\u2502   \u2514\u2500\u2500 ses-Se01/ .. ses-Se04/   (4 sessions per subject)\n\u2502       \u251c\u2500\u2500 sub-S*_ses-Se*_scans.tsv\n\u2502       \u2514\u2500\u2500 eeg/                 (same five recording file patterns)\n\u2514\u2500\u2500 derivatives/neuralreport/\n    \u251c\u2500\u2500 README.md\n    \u251c\u2500\u2500 dataset_description.json\n    \u251c\u2500\u2500 report.html\n    \u2514\u2500\u2500 summary.json\n```\nThere are 2,178 matching recording sets, each containing the EDF and four BIDS\nsidecars shown above, and 168 session-level `scans.tsv` files.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Dylan Forenzo",
+    "Bin He"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001418",
+  "associated_paper_doi": null,
+  "tasks": [
+    "continuouspursuit"
+  ],
+  "sessions": [
+    "Se01",
+    "Se02",
+    "Se03",
+    "Se04",
+    "Se05",
+    "Se06",
+    "Se07",
+    "Se08"
+  ],
+  "total_files": 2178,
+  "size_bytes": 85913385989,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 28,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Bin He",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-26T08:38:51.757942+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 02:34:26"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001418",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001418",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Forenzo, D., Zhu, H., Shanahan, J., Lim, J., & He, B. (2024), 'Continuous tracking using deep learning-based decoding for noninvasive brain-computer interface', PNAS Nexus, 3(4), pgae145 (doi:10.1093/pnasnexus/pgae145) and CMU KiltHub v1 (doi:10.1184/R1/25360300.v1).",
+  "ethics_approvals": [
+    "This study was approved by the Institutional Review Board at Carnegie Mellon University and each subject provided written consent to the protocol before participating."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1093/pnasnexus/pgae145",
+    "https://kilthub.cmu.edu/articles/dataset/EEG-BCI_Dataset_for_Continuous_Tracking_using_Deep_Learning-based_Decoding_for_Non-invasive_Brain-Computer_Interface_/25360300/1"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.1184/R1/25360300.v1",
+      "URL": "https://kilthub.cmu.edu/articles/dataset/EEG-BCI_Dataset_for_Continuous_Tracking_using_Deep_Learning-based_Decoding_for_Non-invasive_Brain-Computer_Interface_/25360300/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "4ba8aa64ca61ca49bbeb602d88636c1a27d1a0d5c2367e8300f49a8ba46d7ee9"
+}
