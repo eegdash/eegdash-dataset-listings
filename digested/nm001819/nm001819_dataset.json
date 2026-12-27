@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001819",
+  "name": "Motor imagery EEG data of the same joint",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001819-blue)](https://doi.org/10.82901/nemar.nm001819)\n# Motor imagery EEG data of the same joint\nThree-class motor imagery EEG from seven participants, recorded with an Emotiv EPOC+ headset (14 EEG electrodes, international 10-20 system, 128 Hz), with CMS and DRL reference electrodes. The task involved imagining shoulder abduction, extension or flexion.\n## Source\nZenodo, record 4699203, https://zenodo.org/records/4699203, DOI 10.5281/zenodo.4699203, license CC BY 4.0. The only upstream file is dataset.zip.\nThe accompanying paper, [Li et al. (2021)](https://doi.org/10.7717/peerj.12027), cites this deposit in its data availability statement.\n## Recording scope\nEach of the seven participant folders corresponds to one participant in participants.tsv. The 427 BrainVision recordings total 2,236 seconds (37.3 minutes). Three participants have 60 recordings each, two have 61 each, one has 62 and one has 63.\nThe paper describes 60 trials per participant for classifier training (420 in total). The archive contains seven additional recordings by count. It does not identify the training subset. All recordings are included, including one two-second recording. Runs are four, five or six seconds long otherwise.\n## Conversion\nThe archive contains 415 EEG EDF files and 421 EEG CSV files. Of these, 409 EDF and CSV pairs have matching participant and acquisition time. Each pair contributes one run from the EDF. Six EDF files and twelve CSV files have no counterpart and each contributes one run. The conversion omits 11 separate motion EDF files and the original archive.\nEach run retains the 14 EEG channels in microvolts, GYROX, GYROY and the INTERPOLATED flag. The conversion omits sample counters, contact quality, markers, sync and timestamps. It removes acquisition dates and times and preserves the device DC offset without filtering, re-referencing or resampling. Acquisition and stored sampling rates are both 128 Hz.\n## Task and events\n`task-motorimagery` covers all three shoulder imagery conditions. `run-NN` orders recordings by acquisition time within a participant. The paper describes randomized cues. The EDF marker channels are zero and the archive provides no class key or cue times relative to these short files. No class assignments or events tables were inferred.\n## Ethics\nLi et al. (2021), experimental methods, https://doi.org/10.7717/peerj.12027\n> All subjects had given written informed consent before the experiment. The study was approved by the Scientific Research Ethics and Technology Safety committee of Northeast Electric Power University.\n## Channel count and directory layout\n- **Channels per recording:** 17 channels per recording (verified from `*_channels.tsv` sidecars).\n- **Directory layout:**\n  - `dataset_description.json`, `README.md`, `CHANGES`, `LICENSE`, `participants.tsv`, `participants.json`: BIDS root metadata and license.\n  - `sub-*/`: subject directories containing BIDS recordings, sidecars, and channel tables (no events.tsv tables are included).\n  - `derivatives/neuralreport/`: automated signal-quality report tracked in regular Git.\n## Channel quality and constant-signal annotations\n- All 427 recordings were scanned for constant/flat channels (`std == 0` or `ptp == 0`).\n- **`sub-07_task-motorimagery_run-11`:** channel `T8` has a constant signal and is marked `status=bad` (`status_description=constant signal`) in its `*_channels.tsv`.\n- **All 427 recordings:** the `INTERPOLATED` channel is constant and is marked `status=bad` (`status_description=constant signal`) in every `*_channels.tsv`. All other channels are marked `status=good` (`status_description=n/a`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Jixian Li",
+    "Shan Gaun",
+    "Fuwang Wang",
+    "Zhen Yuan",
+    "Xiaogang Kang",
+    "Bin Lu"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001819",
+  "associated_paper_doi": null,
+  "tasks": [
+    "motorimagery"
+  ],
+  "sessions": [],
+  "total_files": 427,
+  "size_bytes": 20409066,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 7,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Bin Lu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-27T09:01:58.846356+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 18:31:16"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001819",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001819",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The study was approved by the Scientific Research Ethics and Technology Safety committee of Northeast Electric Power University."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.7717/peerj.12027"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/4699203",
+      "DOI": "10.5281/zenodo.4699203",
+      "Version": "4699203"
+    }
+  ],
+  "ingestion_fingerprint": "e1a82e5a4d855c4f3c7169424dd1a4e42b9032e43ab0129e0fa7aa523421cbdb"
+}

@@ -1,0 +1,94 @@
+{
+  "dataset_id": "nm001788",
+  "name": "Hybrid Tibialis Dataset (Mamidanna et al., 2025)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001788-blue)](https://doi.org/10.82901/nemar.nm001788)\n# Hybrid Tibialis Dataset (Mamidanna et al., 2025)\nThis derivative contains 12 hybrid surface EMG examples of isometric tibialis anterior contractions from the MUniverse benchmark. Each example combines simulated motor-unit spike trains with experimentally measured motor-unit action potentials. The examples represent generated contractions, not individual people.\n## Source\nPranav Mamidanna (2025). [Hybrid Tibialis Dataset](https://doi.org/10.7910/DVN/YHTGGA), Harvard Dataverse, version 1.0, DOI 10.7910/DVN/YHTGGA. The dataset is licensed under CC-BY-4.0. The source record credits Robin Rohlen and Dimitrios Halatsis with curation.\nThe [MUniverse paper](https://doi.org/10.52202/085713-5020) describes the hybrid set in sections 4.1 and 4.2. The authors extracted 1,031 motor-unit action potentials from 256-channel recordings of eight participants in [Avrillon et al.](https://doi.org/10.7554/eLife.97085.3). They sampled from that library and convolved the selected waveforms with generated spike trains. Movement profile, effort and noise varied across simulations.\n## Scope and labels\nThe paper reports 100 hybrid recordings. The earlier conversion retained the first 128 channels of 12 signals. This release covers those same 12 examples. The other 88 examples, additional channels, source archives, individual donor recordings and ground-truth spike trains are outside this release. The original file selection cannot be reconstructed from the retained metadata.\nEach `sub-` label identifies one generated example in conversion order. The rows in `participants.tsv` index these examples. They carry no donor assignments or demographic attributes. The label `task-isometric` denotes simulated isometric contraction and `run-01` is the only run per example. Effort and movement profile are unspecified at the example level.\n## Signal representation\nUse the 12 BDF files under `sub-*/emg/`. Each contains 128 EMG channels in microvolts at 2048 Hz, the rate in the retained headers and the [MUniverse hybrid configuration](https://github.com/dfarinagroup/muniverse/blob/9a6b92d4f5dc9003cb58eb28a234c599b2058741/src/muniverse/configs/hybrid_tibialis.json). The [experimental study](https://doi.org/10.7554/eLife.97085) reports surface EMG acquisition at 2048 Hz with an EMG-Quattrocento system (OT Bioelettronica). The hybrid configuration describes ankle bands for ground and reference. Synthesis has no acquisition device or physical reference of its own. BDF dates and times are fixed placeholders. The 12 signals total 404 seconds (0.1122 hours).\nThe earlier converter multiplied MNE voltage values by one million before passing them to pybv, which expected volts and applied the conversion to microvolts again. The BDF conversion divides the BrainVision header-scaled microvolt values by one million and quantizes them to 24 bits with a separate range per file. It preserves sample order and sampling frequency.\nThe 36 annex pointers comprise 12 BDF files, 12 legacy BrainVision signal files (`.eeg`) and 12 BrainVision headers (`.vhdr`). The latter two groups belong to 12 triplets in `sourcedata/` with 12 plain-text marker files (`.vmrk`). Their legacy EEG filenames and amplitude scaling are incorrect. They are copies of the same signals and must not be counted again. The quality report in `derivatives/neuralreport/` uses the BDF files.\n## Events\nThe BDF files contain no annotations and the legacy marker files contain no marker entries. This subset has no event tables or spike-train labels.\n## Ethics\nThe approvals below concern the experimental recordings used to build the waveform library. Avrillon et al. report the following in [Methods, Participants](https://elifesciences.org/articles/97085#s4-1).\n> The study was reviewed and approved by Imperial College London (Study 18IC4685) and Comit\u00e9 de Protection des Personnes Ouest III (Study 23.00453.000166) and followed the standards of the declaration of Helsinki. Participants provided their informed written consent before starting the experimental session.\nThe MUniverse authors state in their NeurIPS checklist, item 15 (institutional review board approvals), that the following applies to the original experiments from which the waveform library was drawn.\n> All original experiments (whose datasets we repurpose) were conducted with informed consent, approved by an IRB, and complied with the Declaration of Helsinki.",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.11.1",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Mamidanna, Pranav"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001788",
+  "associated_paper_doi": null,
+  "tasks": [
+    "isometric"
+  ],
+  "sessions": [],
+  "total_files": 12,
+  "size_bytes": 741993418,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 12,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Mamidanna, Pranav",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-27T09:01:54.553134+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 18:27:11"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001788",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001788",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The study was reviewed and approved by Imperial College London (Study 18IC4685) and Comit\u00e9 de Protection des Personnes Ouest III (Study 23.00453.000166) and followed the standards of the declaration of Helsinki. Participants provided their informed written consent before starting the experimental session."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.52202/085713-5020",
+    "https://doi.org/10.7554/eLife.97085.3",
+    "https://doi.org/10.7554/eLife.97085"
+  ],
+  "generated_by": [
+    {
+      "Name": "MUniverse",
+      "Description": "Hybrid EMG synthesis with experimental motor-unit action potentials and simulated spike trains."
+    },
+    {
+      "Name": "BIDS EMG conversion",
+      "Description": "Recovery of microvolt scale from the existing BrainVision subset and encoding as 24-bit BDF."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.7910/DVN/YHTGGA",
+      "DOI": "10.7910/DVN/YHTGGA",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "9bc41eaef17330c604aa3450566e657dc0051668ade15e15bd4a880220ad797f"
+}

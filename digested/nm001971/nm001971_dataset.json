@@ -1,0 +1,100 @@
+{
+  "dataset_id": "nm001971",
+  "name": "Estimation of Emotional Arousal Changes of a Group of Individuals during Movie Screening Using Steady-State Visual-Evoked Potential",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001971-blue)](https://doi.org/10.82901/nemar.nm001971)\n# Estimation of Emotional Arousal Changes of a Group of Individuals during Movie Screening Using Steady-State Visual-Evoked Potential\nThis is a derivative EEG dataset: a BIDS conversion of signals that the source authors had already down-sampled (2048 Hz to 512 Hz) and re-referenced to Cz. It holds 11-channel EEG from six healthy adult men who watched two emotionally arousing movie clips over a flickering background that evoked a 6 Hz steady-state visual evoked potential (SSVEP).\n## Source\n- Dataset: Park, Kim, Han and Im (2021), figshare, version 1, https://doi.org/10.6084/m9.figshare.15067200.v1\n- Paper: Park et al. (2021), *Frontiers in Neuroinformatics* 15:731236, https://doi.org/10.3389/fninf.2021.731236\n- License: CC-BY-4.0 (see `LICENSE`)\n## Paradigm\nThe task label `ssvep` denotes movie viewing with a flickering background. Participants sat 70 cm from a 24-inch LCD monitor. The background was a video of six images of scattered red/green dots shown at 6 frames per second. The movie clips were superimposed on it. After each clip, participants reported the two scenes that impressed them most.\n| `trial_type` | Marker | Clip | Length |\n|---|---|---|---|\n| `fear` | 1 | edited from *Ju-on 2* (2003) | 275 s |\n| `nervous` | 2 | edited from *Bang! You're Dead* (1985) | 270 s |\n## Contents\n- 6 participants (`sub-01` to `sub-06`), 1 task (`ssvep`), 6 recordings in BrainVision format, 545 s each.\n- 11 EEG channels: Fp1, Fp2, F3, Fz, F4, PO3, POz, PO4, O1, Oz, O2.\n- Sampling rate: 512 Hz as deposited; 2048 Hz at acquisition with a BioSemi ActiveTwo system.\n- Reference after preprocessing: Cz. During acquisition, the BioSemi system used common mode sense (CMS) and driven right leg (DRL) electrodes.\nEach recording joins two separate segments: `fear` (0 to 275 s) and `nervous` (275 to 545 s). The signal is not continuous across 275 s, where a New Segment marker is placed, so do not filter or epoch across that point. The segments follow the field order in `Data.mat` (`Fear`, then `Nervous`). The converter assigned marker codes 1 and 2 at the clip boundaries. The paper says the viewing order was randomized across participants, and the source does not give each participant's order.\n## Scope\n- Converted: all EEG in `Data.mat` (both clips, all six participants). The title says \"a Group\" because the study averages the SSVEP response over these six participants.\n- Not converted: `Questionnaire.mat` (scene choices of 37 viewers) and `Data_Description.docx` (the data dictionary). The 37 viewers comprise the six EEG participants and 31 additional viewers who completed the survey without EEG recording.\n## Notes on the signals\n- Figshare does not specify the amplitude unit, so the channel tables list it as `n/a`. The BrainVision headers use \u00b5V as a storage convention. Each sample retains its source value rounded to float32, without rescaling. Treat absolute amplitudes as uncalibrated. Large DC offsets are present.\n- The paper's methods describe O1, Oz and O2 only; the deposited file has all 11 channels listed above.\n- The power-line frequency is 60 Hz, which is visible in the spectra.\n## Ethics\nAll experimental protocols were approved by the institutional review board of Hanyang University (IRB No. HYI-14-167-11) according to the Declaration of Helsinki.\nThe paper also states: \"Following a thorough explanation of the study protocol, all participants signed an informed consent form.\"\n## Quality control\n`derivatives/neuralreport/` holds an automated signal quality report.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Seonghun Park",
+    "Do-Won Kim",
+    "Chang-Hee Han",
+    "Chang-Hwan Im"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001971",
+  "associated_paper_doi": null,
+  "tasks": [
+    "ssvep"
+  ],
+  "sessions": [],
+  "total_files": 6,
+  "size_bytes": 73834363,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 6,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "m": 6
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Chang-Hwan Im",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-27T09:02:00.909939+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 15:00:43"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001971",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001971",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Source: https://doi.org/10.6084/m9.figshare.15067200.v1",
+  "how_to_acknowledge": "Please cite https://doi.org/10.6084/m9.figshare.15067200.v1 and Park et al. (2021), Frontiers in Neuroinformatics 15:731236 (https://doi.org/10.3389/fninf.2021.731236).",
+  "ethics_approvals": [
+    "All experimental protocols were approved by the institutional review board of Hanyang University (IRB No. HYI-14-167-11) according to the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.15067200.v1",
+    "https://doi.org/10.3389/fninf.2021.731236"
+  ],
+  "generated_by": [
+    {
+      "Name": "Source authors' preprocessing",
+      "Description": "Down-sampling from 2048 Hz to 512 Hz, re-referencing to Cz and segmentation to the two movie clips, done before the figshare deposit."
+    },
+    {
+      "Name": "BIDS conversion",
+      "Description": "Data.mat rewritten as one BrainVision file per participant (32-bit float), without filtering or resampling."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.6084/m9.figshare.15067200.v1",
+      "DOI": "10.6084/m9.figshare.15067200.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "e31fd543422a4c3d4b8191d328c7474539ee5833cc69387b8e50b8fa01c2dcb9"
+}

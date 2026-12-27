@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm001198",
+  "name": "SSVEP-recognition (Minami et al., 2019)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001198-blue)](https://doi.org/10.82901/nemar.nm001198)\n# SSVEP-recognition (Minami et al., 2019)\nThis EEG derivative contains 44 continuous BrainVision recordings from 11 participants. Minami and colleagues measured steady-state visually evoked potentials (SSVEPs) as participants tried to recognize ambiguous images. The source signals were downsampled from 512 Hz to 200 Hz before conversion to BIDS.\n## Source\nTetsuto Minami (2019), *SSVEP-recognition*, [Figshare version 1](https://figshare.com/articles/dataset/SSVEP-recognition/9970619/1), DOI [10.6084/m9.figshare.9970619.v1](https://doi.org/10.6084/m9.figshare.9970619.v1). DataCite lists [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for this release. The license text is in `LICENSE`.\nThe companion paper is Minami, Azuma and Nakauchi (2020), [Steady-state visually evoked potential is modulated by the difference of recognition condition](https://doi.org/10.1371/journal.pone.0235309), *PLOS ONE*.\n## Scope and task\nThe paper reports 15 participants. The authors excluded one for poor performance and three for movement artifacts. The Figshare release contains 11 participants with four blocks each. All 44 EEGLAB `.set` and `.fdt` pairs are represented here as BrainVision triplets (`.vhdr`, `.vmrk`, `.eeg`). The original EEGLAB files remain on Figshare. The recordings total 28,817 seconds (8.005 hours).\n`task-ssveprecognition` denotes the recognition experiment. Runs `run-1` through `run-4` correspond in order to source blocks `exp1` through `exp4`. Each block comprised 30 trials. After fixation, participants viewed a binary image followed by its grayscale counterpart. Each image flickered at 7.5 Hz for 2.5 seconds. Participants reported recognition after each image.\n## Acquisition and conversion\nThe authors recorded 64 scalp EEG channels with a BioSemi ActiveTwo amplifier at 512 Hz using the CMS/DRL reference system. They also measured horizontal and vertical eye movements. The eight EXG inputs are labeled MISC because the source does not identify the individual EOG connections. The Status trigger channel brings the total to 73 channels.\nThe continuous EEGLAB files contain resampled signals at 200 Hz. BrainVision stores the samples as 32-bit floating-point values. The Status waveform was resampled along with the EEG. The source provides no discrete event list or trigger code key, so the marker files contain no trial markers and no events tables are supplied.\n## Quality control\nThe automated NeuralReport summary and HTML report in `derivatives/neuralreport/` were generated from the converted recordings.\n## Ethics\nFrom the Participants section of [Minami et al. (2020)](https://doi.org/10.1371/journal.pone.0235309)\n> The experimental procedures were approved by the Committee for Human Research of Toyohashi University of Technology, and the experiment was strictly conducted in accordance with the approved guidelines of the committee.\n## Directory Layout\nData follow standard BIDS organization: each participant folder `sub-<label>/` contains recording files alongside JSON/TSV sidecars. Root-level files include `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, `LICENSE`, and `README`. Quality-control outputs are stored under `derivatives/neuralreport/`.\n## Authorship Note\nThe upstream Figshare deposit lists Tetsuto Minami as the sole repository creator. Kodai Azuma and Shigeki Nakauchi are included in `dataset_description.json` `Authors` (matching `.nemar/metadata.json`) as co-authors of the associated publication.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Tetsuto Minami",
+    "Kodai Azuma",
+    "Shigeki Nakauchi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001198",
+  "associated_paper_doi": null,
+  "tasks": [
+    "ssveprecognition"
+  ],
+  "sessions": [],
+  "total_files": 44,
+  "size_bytes": 1683431904,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 11,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Shigeki Nakauchi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-27T08:59:49.602335+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 18:29:02"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001198",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001198",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Tetsuto Minami, SSVEP-recognition, Figshare, version 1 (https://doi.org/10.6084/m9.figshare.9970619.v1), and Minami, Azuma and Nakauchi (2020), https://doi.org/10.1371/journal.pone.0235309.",
+  "ethics_approvals": [
+    "The experimental procedures were approved by the Committee for Human Research of Toyohashi University of Technology, and the experiment was strictly conducted in accordance with the approved guidelines of the committee."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0235309",
+    "https://figshare.com/articles/dataset/SSVEP-recognition/9970619/1"
+  ],
+  "generated_by": [
+    {
+      "Name": "EEGLAB toolbox (upstream resampling, Minami et al. 2020)",
+      "Version": "14.1.2",
+      "Description": "Continuous 512 Hz BioSemi ActiveTwo BDF recordings downsampled to 200 Hz via EEGLAB pop_resample prior to trial epoching."
+    },
+    {
+      "Name": "MNE-BIDS / pybv BrainVision conversion",
+      "Description": "Converted upstream EEGLAB .set/.fdt files to IEEE float32 BrainVision (.vhdr/.vmrk/.eeg) BIDS format."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.9970619.v1",
+      "URL": "https://figshare.com/articles/dataset/SSVEP-recognition/9970619/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "5fabfe428baf6cdbfce5a145a6c1e75ec25b75cdf16a56914d3b99cd3984917e"
+}

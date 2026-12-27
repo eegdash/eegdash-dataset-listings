@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm001742",
+  "name": "EEG/MEG recordings using german audio book",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001742-blue)](https://doi.org/10.82901/nemar.nm001742)\n# EEG/MEG recordings using german audio book\nThis BIDS repository is the MEG subset and only contains the MEG recordings of the upstream study.\nThis BIDS derivative contains 29 continuous, preprocessed MEG recordings from 29 participants. Each file contains 248 magnetometers sampled at 200 Hz. Together they cover 30.8684 hours, including pauses in the listening task.\n## Source\nAchim Schilling, Patrick Krauss and Nikola K\u00f6lbl, \u201cEEG/MEG recordings using german audio book\u201d, Zenodo, version 1. The dataset DOI is https://doi.org/10.5281/zenodo.15744486 and the release is available at https://zenodo.org/records/15744486.\nThe associated study is K\u00f6lbl et al., \u201cPrediction, syntax and semantic grounding in the brain and large language models\u201d, https://doi.org/10.1038/s41598-026-41532-0. Its Methods section describes the participants, apparatus, task and preprocessing.\n## Scope and task\nThe Zenodo release contains 87 FIF files. This conversion includes all 29 processed MEG files (`*_fixed_ICA_prep_raw.fif`). It omits the 29 separate EEG files (`*_EEGdata_raw.fif`) and 29 separate stimulus files (`*_stimuli_channel_raw.fif`) to provide the MEG series alone. There are no EEG channels, gradiometers, trigger channels or event tables in this derivative.\nThe source reports four unusable acquisitions due to setup problems. The remaining 29 participants each have one recording and one row in `participants.tsv`. The gaps in the labels reflect those exclusions. The label `task-audiobook` denotes listening to continuous German speech from the audiobook *Vakuum* by Phillip P. Peterson, presented in segments.\n## Acquisition and preprocessing\nThe study used a 4D Neuroimaging Magnes 3600WH MEG system. The authors describe interpolation of faulty sensors, 1\u201320 Hz bandpass filtering, downsampling to 200 Hz and ICA artifact removal with MNE-Python. They removed the two highest-variance components and components correlated with EOG or ECG. The paper reports the downsampled rate without giving the original MEG acquisition rate.\nThis conversion preserves the 200 Hz samples from the processed release. The FIF headers use the Neuromag head coordinate convention. The coordinate frame describes the stored geometry and does not identify the device manufacturer.\n## Privacy\nThe source numbers participants in measurement order. The labels preserve that order. The conversion removed the measurement date tag and cleared timestamps and machine identifiers in the FIF file and measurement IDs. Acquisition times in the scan tables are `n/a`.\n## Ethics\nThe study reports the following approval in its Methods section.\n> The study protocol was approved by the Ethics Committee of the University Hospital Erlangen (No: 22-361-2, PK).\n## File layout\n- `dataset_description.json`, `CHANGES` and `LICENSE` document provenance, revisions and terms.\n- `participants.tsv` and `participants.json` list participants and describe the columns.\n- Each `sub-*/` folder contains a `*_scans.tsv` inventory. Its `meg/` folder contains the `*_meg.fif` recording, `*_meg.json` acquisition and processing metadata, `*_channels.tsv` sensor list and `*_coordsystem.json` coordinate information.\n- `derivatives/neuralreport/` contains the quality report in `report.html`, with `summary.json`, `README.md` and `dataset_description.json`.\n- `.bidsignore`, `.gitattributes`, `.gitignore`, `.github/workflows/` and `.nemar/metadata.json` support validation, storage and repository management.\n## License\nThe data are distributed under Creative Commons Attribution 4.0 International (CC-BY-4.0). See `LICENSE` and cite the Zenodo release above.",
+  "recording_modality": [
+    "meg"
+  ],
+  "datatypes": [
+    "meg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Schilling, Achim",
+    "Krauss, Patrick",
+    "K\u00f6lbl, Nikola"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001742",
+  "associated_paper_doi": null,
+  "tasks": [
+    "audiobook"
+  ],
+  "sessions": [],
+  "total_files": 29,
+  "size_bytes": 22055040100,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 29,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "K\u00f6lbl, Nikola",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-27T09:01:49.405201+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 18:08:08"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001742",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001742",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study protocol was approved by the Ethics Committee of the University Hospital Erlangen (No: 22-361-2, PK)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.15744486",
+    "https://doi.org/10.1038/s41598-026-41532-0",
+    "https://zenodo.org/records/15744486"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-Python",
+      "Version": "1.8.0",
+      "Description": "The source authors interpolated faulty sensors, filtered at 1\u201320 Hz, downsampled to 200 Hz and removed artifacts with ICA."
+    },
+    {
+      "Name": "BIDS conversion",
+      "Description": "Packaged the processed MEG files and removed acquisition times and machine identifiers from FIF headers."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5281/zenodo.15744486",
+      "DOI": "10.5281/zenodo.15744486",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "1daeac47f037a6f9edb3192f8e1c010a813d2f9dd47dff14e251a64410a982ab"
+}

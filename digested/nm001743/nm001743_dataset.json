@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm001743",
+  "name": "137_Clean-data_EEG (Turoman et al., 2022)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001743-blue)](https://doi.org/10.82901/nemar.nm001743)\n# 137_Clean-data_EEG (Turoman et al., 2022)\nThis BIDS derivative contains preprocessed, epoched EEG from 20 school-aged children who played a working memory game. The label `task-wm` covers visual, spatial and verbal conditions.\n## Source\nTuroman, Fiave, DeBettencourt and Vergauwe deposited *137_Clean-data_EEG* on Zenodo. This conversion uses [record 8425851](https://zenodo.org/records/8425851), the third release in the Zenodo version history, DOI [10.5281/zenodo.8425851](https://doi.org/10.5281/zenodo.8425851), under CC-BY-4.0.\nThe [Cortex paper](https://doi.org/10.1016/j.cortex.2023.10.019) reports five exclusions and a final sample of 20 children. All 20 EEGLAB recordings from that final sample are included, one per participant. The source text inventory is omitted because its filenames contain testing dates and participant codes. Raw recordings and the excluded participants are outside this release.\n## Acquisition and processing\nThe authors recorded 64 EEG channels with a BioSemi ActiveTwo system at 2048 Hz, referenced online to Cz. They downsampled to 500 Hz, re-referenced to the average, filtered at 1\u201340 Hz, interpolated bad channels, segmented trials, rejected bad epochs and ICA components, corrected the baseline and removed EOG channels.\nFor this conversion, the EEGLAB dataset and file names use BIDS labels. The current files omit local paths, comments, command history and file creation timestamps. The six values in each EEGLAB `etc.T0` clock vector are zero. The preprocessing script (archived in OSF project `hrwtb`, file `6372653007a7d420f7b95dec`) specifies a baseline from \u2212300 to 0 ms.\n## Epochs and events\nEach of the 6,067 retained epochs has 1,650 samples at 500 Hz. Sample times run from \u22120.300 to 2.998 seconds relative to stimulus onset. Each epoch contributes 3.300 seconds of samples, for 20,021.1 seconds (5.5614 hours) across the dataset. Individual recordings contain 202 to 371 epochs. These durations exclude the gaps between trials.\nEEGLAB stores 12,129 events in the recordings. There are no separate events tables. The authors\u2019 analysis script (archived in OSF project `hrwtb`, file `63e52c453db09503f71cf417`) groups the stimulus codes at time zero as follows.\n| Working memory content | Onset labels | Epochs |\n| --- | --- | ---: |\n| Visual | `condition 1`, `condition 2` | 1,999 |\n| Spatial | `condition 3`, `condition 4` | 2,035 |\n| Verbal | `condition 5`, `condition 6` | 2,033 |\nIn 6,062 epochs, a second marker appears about one second after onset. Its numeric code is the onset code plus ten (`condition 11` through `condition 16`). Five spatial epochs contain only `condition 4`. Count trials using the onset markers alone.\nSee `derivatives/neuralreport/report.html` for signal quality checks.\n## Ethics\nThe [full-text study preprint](https://pmc.ncbi.nlm.nih.gov/articles/PMC9934641/) reports the following in Methods.\n> All research procedures were approved by the University of Geneva Ethical Commission (approval code: CUREG_2021-05-49). Informed consent was obtained from parents/caregivers and verbal assent was obtained from children before participating in the study.\n## File Layout\n```text\ndataset_description.json\nparticipants.tsv\nparticipants.json\nREADME.md\nCHANGES\nLICENSE\nsub-<label>/\n  eeg/\n    sub-<label>_task-wm_eeg.set\n    sub-<label>_task-wm_eeg.json\n    sub-<label>_task-wm_channels.tsv\nderivatives/\n  neuralreport/\n    report.html\n```",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Turoman, Nora",
+    "Fiave, Prosper Agbesi",
+    "DeBettencourt, Megan",
+    "Vergauwe, Evie"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001743",
+  "associated_paper_doi": null,
+  "tasks": [
+    "wm"
+  ],
+  "sessions": [],
+  "total_files": 20,
+  "size_bytes": 5140425233,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Vergauwe, Evie",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-27T09:01:49.417969+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 21:20:20"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001743",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001743",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "All research procedures were approved by the University of Geneva Ethical Commission (approval code: CUREG_2021-05-49). Informed consent was obtained from parents/caregivers and verbal assent was obtained from children before participating in the study."
+  ],
+  "references_and_links": [
+    "Turoman N, Fiave PA, DeBettencourt M, Vergauwe E (2022). 137_Clean-data_EEG. Zenodo. https://doi.org/10.5281/zenodo.8425851",
+    "Turoman N, Fiave PA, Zahnd C, deBettencourt MT, Vergauwe E (2023). Decoding the content of working memory in school-aged children. Cortex. https://doi.org/10.1016/j.cortex.2023.10.019"
+  ],
+  "generated_by": [
+    {
+      "Name": "Manual",
+      "Description": "The source authors downsampled the EEG, applied an average reference and a 1\u201340 Hz bandpass filter, interpolated bad channels, epoched the data, rejected bad epochs and ICA components, corrected the baseline and removed EOG channels."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/8425851",
+      "DOI": "10.5281/zenodo.8425851",
+      "Version": "3"
+    }
+  ],
+  "ingestion_fingerprint": "2ad2831b1b1311d151687b143a9219ba674481c7334c812946e483a2b4156a99"
+}

@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm001165",
+  "name": "EEG Dataset and Processing script Associated with the Manuscript, \"Using the Time-varying Drift Rate, the Signal Suppression and the Utility Maximisation to Account for Road Crossing Decisions\".",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001165-blue)](https://doi.org/10.82901/nemar.nm001165)\n# EEG Dataset and Processing script Associated with the Manuscript, \"Using the Time-varying Drift Rate, the Signal Suppression and the Utility Maximisation to Account for Road Crossing Decisions\".\nThis BIDS derivative contains continuous EEG from all 24 laboratory participants in Experiment 2 of Lin et al.'s virtual road-crossing study. It includes all 24 downsampled BDF recordings, one per participant, totalling 14.926389 hours. The behavioural archive (`eeg_data.zip`) and processing scripts (`eeg_scripts.zip`) remain on Zenodo. The online experiment is outside the scope of this collection.\n## Source\nYi Shin Lin, Jac Billington, Aravinda Ramakrishnan Srinivasan, Matteo Leonetti and Gustav Markkula. Zenodo, v2, [10.5281/zenodo.8346121](https://doi.org/10.5281/zenodo.8346121). The [dataset record](https://zenodo.org/records/8346121) licenses the files under CC-BY-4.0.\nThe [companion manuscript](https://doi.org/10.31234/osf.io/h5qwa) describes the EEG experiment on pp. 36\u201337. Appendix D links to the earlier release of the same record. The two archives have identical checksums across releases, and v2 adds the BDF files used here.\n## Task and acquisition\n`task-roadcrossing` denotes the first-person pedestrian decision task in Unity. Participants completed a practice block followed by four test blocks of 32 trials. The task varied vehicle approach direction (left or right) and time to arrival (2.5, 3, 3.5 or 4 seconds).\nThe authors acquired EEG with BioSemi ActiveTwo at 1024 Hz and immediately reduced the sampling rate to 256 Hz with ActiTools 9.01. The BDF headers specify a 52 Hz low-pass filter. These recordings precede the later interpolation, average referencing, filtering and artifact correction described in the paper. The BDF identification fields and start timestamps use anonymized placeholders. The scans tables omit acquisition times (`n/a`).\nEach file has 73 channels. The 64 scalp EEG channels use the BioSemi CMS/DRL acquisition system. EXG1\u20132 and EXG3\u20134 measure horizontal and vertical eye movements, respectively (4 EOG). EXG5\u20136 are mastoid electrodes and EXG7\u20138 are unused auxiliary inputs (4 MISC). Status is the digital trigger channel (1 TRIG).\n## Events and quality control\nThe 18,640 event rows record nonzero states of the low byte of Status at the first sample or at a change of state. Returns to zero are omitted. Values are hardware codes, not corrected behavioral responses. The authors' label correction script discusses timing and code ambiguities.\nThe light-tier NeuralReport in [report.html](derivatives/neuralreport/report.html) is stored directly in Git. Its [summary](derivatives/neuralreport/summary.json) gives the inventory for all 24 recordings. The automated report uses a subset for its event analysis and does not establish a task response.\nThe HTML file is part of the Git checkout and opens without an annex download. Its SHA-256 checksum is `3698c009792537ffa8f94fc6f25718878459f45a6166784d7006e15337faa8a8`. The BDF recordings remain in the annex.\n## Ethics\nLin et al. state on p. 15, in the Experiment 1 methods alongside the recruitment criteria per experiment:\n> The study received ethical approval from the School of Psychology Research Ethics Committee at the University of Leeds on 24 January 2021 under the reference number PSYC-199.\nThe authors refer to the ethics plan for the experiments on p. 16 and describe the laboratory EEG procedure on p. 36.\n## Directory layout\n```text\ndataset_description.json       Dataset metadata and provenance\nREADME.md                      This documentation\nCHANGES                        Version history\nLICENSE                        License text\nparticipants.tsv/json          Subject inventory and column definitions\nderivatives/neuralreport/      QC report\nsub-*/                         Per-subject BIDS data directories\n```",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Yi Shin Lin",
+    "Jac Billington",
+    "Aravinda Ramakrishnan Srinivasan",
+    "Matteo Leonetti",
+    "Gustav Markkula"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001165",
+  "associated_paper_doi": null,
+  "tasks": [
+    "roadcrossing"
+  ],
+  "sessions": [],
+  "total_files": 24,
+  "size_bytes": 3013793907,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 24,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Matteo Leonetti",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-27T08:59:38.341228+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 16:11:15"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001165",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "channels.json",
+      "events.json",
+      "participants.json",
+      "participants.tsv",
+      "scans.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001165",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study received ethical approval from the School of Psychology Research Ethics Committee at the University of Leeds on 24 January 2021 under the reference number PSYC-199."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.31234/osf.io/h5qwa",
+    "https://doi.org/10.5281/zenodo.8346121"
+  ],
+  "generated_by": [
+    {
+      "Name": "BioSemi ActiTools decimation (upstream)",
+      "Version": "9.01",
+      "Description": "Decimated 1024 Hz BioSemi ActiveTwo recordings to 256 Hz BDF files immediately after acquisition."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.8346121",
+      "URL": "https://zenodo.org/records/8346121",
+      "Version": "v2"
+    }
+  ],
+  "ingestion_fingerprint": "002d548919fc4b61cc25c8f70d2497e3beb8e7242709ff32fff645a5b64badef"
+}

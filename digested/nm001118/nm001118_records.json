@@ -1,0 +1,5186 @@
+{
+  "dataset": "nm001118",
+  "source": "nemar",
+  "digested_at": "2026-12-27T08:59:25.927145+00:00",
+  "record_count": 39,
+  "records_with_integrity_issues": 0,
+  "records": [
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-01_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-01/eeg/sub-01_task-sleep_eeg.edf",
+      "bids_relpath": "sub-01/eeg/sub-01_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "01",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "01",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-01/eeg/sub-01_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-01/eeg/sub-01_task-sleep_channels.tsv",
+          "sub-01/eeg/sub-01_task-sleep_events.tsv",
+          "sub-01/eeg/sub-01_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-01/eeg/sub-01_task-sleep_eeg.edf": "SHA256E-s244803814--48393c20c0dfa117fef12852d8c6468c9ca53716b15cf25a6906c48f27b07ce2.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "Light",
+        "Battery",
+        "Sum Effort",
+        "Abdomen"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 22,
+      "ntimes": 5507840,
+      "duration_seconds": 21515.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 5.98
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 21515.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "Light",
+        "Battery",
+        "Sum Effort",
+        "Abdomen"
+      ],
+      "bad_channels_count": 14,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-02_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-02/eeg/sub-02_task-sleep_eeg.edf",
+      "bids_relpath": "sub-02/eeg/sub-02_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "02",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "02",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-02/eeg/sub-02_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-02/eeg/sub-02_task-sleep_channels.tsv",
+          "sub-02/eeg/sub-02_task-sleep_events.tsv",
+          "sub-02/eeg/sub-02_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-02/eeg/sub-02_task-sleep_eeg.edf": "SHA256E-s381510484--f24d5975ac2c3a62400d630bcd1c69f9121ee16663038285640d7bbff5bed906.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Abdomen",
+        "Pos.",
+        "Sum Effort",
+        "Light",
+        "Battery"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 22,
+      "ntimes": 8583680,
+      "duration_seconds": 33530.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 9.31
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 33530.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [
+        "PLMr"
+      ],
+      "bad_channels_count": 1,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-03_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-03/eeg/sub-03_task-sleep_eeg.edf",
+      "bids_relpath": "sub-03/eeg/sub-03_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "03",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "03",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-03/eeg/sub-03_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-03/eeg/sub-03_task-sleep_channels.tsv",
+          "sub-03/eeg/sub-03_task-sleep_events.tsv",
+          "sub-03/eeg/sub-03_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-03/eeg/sub-03_task-sleep_eeg.edf": "SHA256E-s161757248--b506dded307ceab0b5bb079006cd98c10a40f4a53b86563dfe0239bf2ce8bb50.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "Light",
+        "Battery",
+        "Sum Effort",
+        "Abdomen"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 23,
+      "ntimes": 7479808,
+      "duration_seconds": 29218.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 8.12
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 29218.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-04_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-04/eeg/sub-04_task-sleep_eeg.edf",
+      "bids_relpath": "sub-04/eeg/sub-04_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "04",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "04",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-04/eeg/sub-04_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-04/eeg/sub-04_task-sleep_channels.tsv",
+          "sub-04/eeg/sub-04_task-sleep_events.tsv",
+          "sub-04/eeg/sub-04_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-04/eeg/sub-04_task-sleep_eeg.edf": "SHA256E-s154639840--2d635c8551dbbabffa72d77f5636c3250ac7dd0b03127f93c0c21d387d55dc67.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Abdomen",
+        "Pos.",
+        "Sum Effort",
+        "Light",
+        "Battery"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 22,
+      "ntimes": 7879424,
+      "duration_seconds": 30779.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 8.55
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 30779.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-05_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-05/eeg/sub-05_task-sleep_eeg.edf",
+      "bids_relpath": "sub-05/eeg/sub-05_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "05",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "05",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-05/eeg/sub-05_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-05/eeg/sub-05_task-sleep_channels.tsv",
+          "sub-05/eeg/sub-05_task-sleep_events.tsv",
+          "sub-05/eeg/sub-05_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-05/eeg/sub-05_task-sleep_eeg.edf": "SHA256E-s124998240--d2b6fd71b8b0dbaa418b18fcc35d24f11b4302d903768df79e1fe633f6329670.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Abdomen",
+        "Pos.",
+        "Sum Effort",
+        "Light",
+        "Battery"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 22,
+      "ntimes": 6369024,
+      "duration_seconds": 24879.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 6.91
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 24879.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-06_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-06/eeg/sub-06_task-sleep_eeg.edf",
+      "bids_relpath": "sub-06/eeg/sub-06_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "06",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "06",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-06/eeg/sub-06_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-06/eeg/sub-06_task-sleep_channels.tsv",
+          "sub-06/eeg/sub-06_task-sleep_events.tsv",
+          "sub-06/eeg/sub-06_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-06/eeg/sub-06_task-sleep_eeg.edf": "SHA256E-s168478784--0db1193a64a591807cafb5a657411d965a2a18033fcb4db7a23b54c93a8beaf6.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "Light",
+        "Battery",
+        "F4:M1",
+        "F3:M2",
+        "RIP Abdomen",
+        "PLMl",
+        "RIP Thorax",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 27,
+      "ntimes": 7285248,
+      "duration_seconds": 28458.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 7.91
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 28458.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-07_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-07/eeg/sub-07_task-sleep_eeg.edf",
+      "bids_relpath": "sub-07/eeg/sub-07_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "07",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "07",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-07/eeg/sub-07_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-07/eeg/sub-07_task-sleep_channels.tsv",
+          "sub-07/eeg/sub-07_task-sleep_events.tsv",
+          "sub-07/eeg/sub-07_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-07/eeg/sub-07_task-sleep_eeg.edf": "SHA256E-s164644512--2f42f47df54f6a16ea2671daeb2845631e675b432b4425f1fea837e2408c2c87.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "Light",
+        "Battery",
+        "F4:M1",
+        "F3:M2",
+        "RIP Abdomen",
+        "PLMl",
+        "RIP Thorax"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 25,
+      "ntimes": 7276800,
+      "duration_seconds": 28425.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 7.9
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 28425.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-08_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-08/eeg/sub-08_task-sleep_eeg.edf",
+      "bids_relpath": "sub-08/eeg/sub-08_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "08",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "08",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-08/eeg/sub-08_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-08/eeg/sub-08_task-sleep_channels.tsv",
+          "sub-08/eeg/sub-08_task-sleep_events.tsv",
+          "sub-08/eeg/sub-08_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-08/eeg/sub-08_task-sleep_eeg.edf": "SHA256E-s179433280--4f75092dbd75c1ac811e564820c7dae96775b018e5e0a795d5bb7e0551abfacf.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "Light",
+        "Battery",
+        "F4:M1",
+        "F3:M2",
+        "RIP Abdomen"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 23,
+      "ntimes": 8394240,
+      "duration_seconds": 32790.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 9.11
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 32790.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-09_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-09/eeg/sub-09_task-sleep_eeg.edf",
+      "bids_relpath": "sub-09/eeg/sub-09_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "09",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "09",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-09/eeg/sub-09_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-09/eeg/sub-09_task-sleep_channels.tsv",
+          "sub-09/eeg/sub-09_task-sleep_events.tsv",
+          "sub-09/eeg/sub-09_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-09/eeg/sub-09_task-sleep_eeg.edf": "SHA256E-s129620320--634c92d783a7fbb42ed5c198f7bb7bc4929038f5390544c64a0cdc892bd4d4fc.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Abdomen",
+        "Pos.",
+        "Sum Effort",
+        "Light",
+        "Battery"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 22,
+      "ntimes": 6604544,
+      "duration_seconds": 25799.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 7.17
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 25799.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-10_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-10/eeg/sub-10_task-sleep_eeg.edf",
+      "bids_relpath": "sub-10/eeg/sub-10_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "10",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "10",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-10/eeg/sub-10_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-10/eeg/sub-10_task-sleep_channels.tsv",
+          "sub-10/eeg/sub-10_task-sleep_events.tsv",
+          "sub-10/eeg/sub-10_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-10/eeg/sub-10_task-sleep_eeg.edf": "SHA256E-s156948832--46d230a76d93e83baf88f6aa535ac5b71abfda9a9f68c1ec67ddc1ede9dc9a4c.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "Light",
+        "Battery",
+        "F4:M1",
+        "F3:M2",
+        "RIP Abdomen"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 23,
+      "ntimes": 7342336,
+      "duration_seconds": 28681.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 7.97
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 28681.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-11_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-11/eeg/sub-11_task-sleep_eeg.edf",
+      "bids_relpath": "sub-11/eeg/sub-11_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "11",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "11",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-11/eeg/sub-11_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-11/eeg/sub-11_task-sleep_channels.tsv",
+          "sub-11/eeg/sub-11_task-sleep_events.tsv",
+          "sub-11/eeg/sub-11_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-11/eeg/sub-11_task-sleep_eeg.edf": "SHA256E-s157659904--f3321c33ea3f43cc22c07512a6a568622d72880a11ba1d6b79119b2e33a1c593.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "Light",
+        "Battery"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 21,
+      "ntimes": 7462912,
+      "duration_seconds": 29152.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 8.1
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 29152.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-12_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-12/eeg/sub-12_task-sleep_eeg.edf",
+      "bids_relpath": "sub-12/eeg/sub-12_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "12",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "12",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-12/eeg/sub-12_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-12/eeg/sub-12_task-sleep_channels.tsv",
+          "sub-12/eeg/sub-12_task-sleep_events.tsv",
+          "sub-12/eeg/sub-12_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-12/eeg/sub-12_task-sleep_eeg.edf": "SHA256E-s179466912--f29866fc6cdda375b1d03e3f45492c04ebf62d450a0b24f1b64c1bbdd042966f.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 7142656,
+      "duration_seconds": 27901.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 7.75
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 27901.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-13_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-13/eeg/sub-13_task-sleep_eeg.edf",
+      "bids_relpath": "sub-13/eeg/sub-13_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "13",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "13",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-13/eeg/sub-13_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-13/eeg/sub-13_task-sleep_channels.tsv",
+          "sub-13/eeg/sub-13_task-sleep_events.tsv",
+          "sub-13/eeg/sub-13_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-13/eeg/sub-13_task-sleep_eeg.edf": "SHA256E-s272702528--07d3edf4c7793db15a5e3bff87aeef04eddf202096a9568f8f7698de22868ea7.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "Chin 1",
+        "Chin 2",
+        "ECG",
+        "PLM l",
+        "PLM r",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Accu",
+        "Activit",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 512.0,
+      "nchans": 26,
+      "ntimes": 13024256,
+      "duration_seconds": 25438.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 7.07
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Accu: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 25438.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-14_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-14/eeg/sub-14_task-sleep_eeg.edf",
+      "bids_relpath": "sub-14/eeg/sub-14_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "14",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "14",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-14/eeg/sub-14_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-14/eeg/sub-14_task-sleep_channels.tsv",
+          "sub-14/eeg/sub-14_task-sleep_events.tsv",
+          "sub-14/eeg/sub-14_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-14/eeg/sub-14_task-sleep_eeg.edf": "SHA256E-s161554048--7c13ec0dccdf3155ea465900495fc3637242e039638783d0b6d69c1c6950f4be.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "Light",
+        "Battery"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 20,
+      "ntimes": 8446976,
+      "duration_seconds": 32996.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 9.17
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 32996.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-15_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-15/eeg/sub-15_task-sleep_eeg.edf",
+      "bids_relpath": "sub-15/eeg/sub-15_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "15",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "15",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-15/eeg/sub-15_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-15/eeg/sub-15_task-sleep_channels.tsv",
+          "sub-15/eeg/sub-15_task-sleep_events.tsv",
+          "sub-15/eeg/sub-15_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-15/eeg/sub-15_task-sleep_eeg.edf": "SHA256E-s169844640--b8476ec98962ce37e7a509f0f849184c8173ac45a17dbc89ce36f5c5570d9e57.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 6759680,
+      "duration_seconds": 26405.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 7.33
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 26405.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-16_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-16/eeg/sub-16_task-sleep_eeg.edf",
+      "bids_relpath": "sub-16/eeg/sub-16_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "16",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "16",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-16/eeg/sub-16_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-16/eeg/sub-16_task-sleep_channels.tsv",
+          "sub-16/eeg/sub-16_task-sleep_events.tsv",
+          "sub-16/eeg/sub-16_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-16/eeg/sub-16_task-sleep_eeg.edf": "SHA256E-s169791616--64479a0d5c446f8dcf2e3038c012f9bae253653e948f153019dc770061b18cd8.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "Light",
+        "Battery",
+        "F4:M1",
+        "F3:M2",
+        "RIP Abdomen"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 23,
+      "ntimes": 7943168,
+      "duration_seconds": 31028.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 8.62
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 31028.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-17_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-17/eeg/sub-17_task-sleep_eeg.edf",
+      "bids_relpath": "sub-17/eeg/sub-17_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "17",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "17",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-17/eeg/sub-17_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-17/eeg/sub-17_task-sleep_channels.tsv",
+          "sub-17/eeg/sub-17_task-sleep_events.tsv",
+          "sub-17/eeg/sub-17_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-17/eeg/sub-17_task-sleep_eeg.edf": "SHA256E-s346456128--088c6ff118e37c6f18d3e7c9d4ee534ce139601a52c74b1f177f9b8f7ea83d8e.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "Chin 1",
+        "Chin 2",
+        "ECG",
+        "PLM l",
+        "PLM r",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Accu",
+        "Activit",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 512.0,
+      "nchans": 26,
+      "ntimes": 16546816,
+      "duration_seconds": 32318.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 8.98
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Accu: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 32318.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-18_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-18/eeg/sub-18_task-sleep_eeg.edf",
+      "bids_relpath": "sub-18/eeg/sub-18_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "18",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "18",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-18/eeg/sub-18_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-18/eeg/sub-18_task-sleep_channels.tsv",
+          "sub-18/eeg/sub-18_task-sleep_events.tsv",
+          "sub-18/eeg/sub-18_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-18/eeg/sub-18_task-sleep_eeg.edf": "SHA256E-s115883104--10946920809cd147d550086ae002e0ef7beb227618fee3247bffddb3e16dcb5c.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "Light",
+        "Battery"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 21,
+      "ntimes": 5485312,
+      "duration_seconds": 21427.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 5.95
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 21427.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-19_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-19/eeg/sub-19_task-sleep_eeg.edf",
+      "bids_relpath": "sub-19/eeg/sub-19_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "19",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "19",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-19/eeg/sub-19_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-19/eeg/sub-19_task-sleep_channels.tsv",
+          "sub-19/eeg/sub-19_task-sleep_events.tsv",
+          "sub-19/eeg/sub-19_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-19/eeg/sub-19_task-sleep_eeg.edf": "SHA256E-s165166208--7b3c7bcac36813087616c4fb43113d18da667eef79706c2ba58e00e797cafaa8.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "Light",
+        "Battery"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 21,
+      "ntimes": 7818240,
+      "duration_seconds": 30540.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 8.48
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 30540.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-20_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-20/eeg/sub-20_task-sleep_eeg.edf",
+      "bids_relpath": "sub-20/eeg/sub-20_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "20",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "20",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-20/eeg/sub-20_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-20/eeg/sub-20_task-sleep_channels.tsv",
+          "sub-20/eeg/sub-20_task-sleep_events.tsv",
+          "sub-20/eeg/sub-20_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-20/eeg/sub-20_task-sleep_eeg.edf": "SHA256E-s148606912--5f00df7c9ac52e414dc4c03f355d0ff55e8e7d56489cdc8ff845f52cc243a368.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "Light",
+        "Battery"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 21,
+      "ntimes": 7034368,
+      "duration_seconds": 27478.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 7.63
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 27478.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [
+        "EMG2"
+      ],
+      "bad_channels_count": 1,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-21_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-21/eeg/sub-21_task-sleep_eeg.edf",
+      "bids_relpath": "sub-21/eeg/sub-21_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "21",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "21",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-21/eeg/sub-21_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-21/eeg/sub-21_task-sleep_channels.tsv",
+          "sub-21/eeg/sub-21_task-sleep_events.tsv",
+          "sub-21/eeg/sub-21_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-21/eeg/sub-21_task-sleep_eeg.edf": "SHA256E-s177003456--59a56a20fdcd6b5c480632e299dc60773da8c965fea32835662d39fd0ba4b4e9.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 7044608,
+      "duration_seconds": 27518.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 7.64
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 27518.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-22_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-22/eeg/sub-22_task-sleep_eeg.edf",
+      "bids_relpath": "sub-22/eeg/sub-22_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "22",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "22",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-22/eeg/sub-22_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-22/eeg/sub-22_task-sleep_channels.tsv",
+          "sub-22/eeg/sub-22_task-sleep_events.tsv",
+          "sub-22/eeg/sub-22_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-22/eeg/sub-22_task-sleep_eeg.edf": "SHA256E-s192260160--8ab4d5bf87b8e9feac1f7b389c007adbce50e1023ca92cdb8de045dcb5dfd495.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 7651840,
+      "duration_seconds": 29890.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 8.3
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 29890.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-23_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-23/eeg/sub-23_task-sleep_eeg.edf",
+      "bids_relpath": "sub-23/eeg/sub-23_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "23",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "23",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-23/eeg/sub-23_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-23/eeg/sub-23_task-sleep_channels.tsv",
+          "sub-23/eeg/sub-23_task-sleep_events.tsv",
+          "sub-23/eeg/sub-23_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-23/eeg/sub-23_task-sleep_eeg.edf": "SHA256E-s182271264--30f905b74f29bc1fea7e9e8712de34ea29ec226d51b80e766acdc38b782f3ad7.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 7254272,
+      "duration_seconds": 28337.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 7.87
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 28337.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-24_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-24/eeg/sub-24_task-sleep_eeg.edf",
+      "bids_relpath": "sub-24/eeg/sub-24_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "24",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "24",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-24/eeg/sub-24_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-24/eeg/sub-24_task-sleep_channels.tsv",
+          "sub-24/eeg/sub-24_task-sleep_events.tsv",
+          "sub-24/eeg/sub-24_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-24/eeg/sub-24_task-sleep_eeg.edf": "SHA256E-s168281664--13c1f6b26c3ae5dbd71d8c6b3626ab846e0726d8fcd79e7743b7edcf62ad4f3b.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 6697472,
+      "duration_seconds": 26162.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 7.27
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 26162.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-25_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-25/eeg/sub-25_task-sleep_eeg.edf",
+      "bids_relpath": "sub-25/eeg/sub-25_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "25",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "25",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-25/eeg/sub-25_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-25/eeg/sub-25_task-sleep_channels.tsv",
+          "sub-25/eeg/sub-25_task-sleep_events.tsv",
+          "sub-25/eeg/sub-25_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-25/eeg/sub-25_task-sleep_eeg.edf": "SHA256E-s199521888--64f762e09e1949085f75db931724a56414a68747122646837c7011f6999d3308.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 7940864,
+      "duration_seconds": 31019.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 8.62
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 31019.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-26_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-26/eeg/sub-26_task-sleep_eeg.edf",
+      "bids_relpath": "sub-26/eeg/sub-26_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "26",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "26",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-26/eeg/sub-26_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-26/eeg/sub-26_task-sleep_channels.tsv",
+          "sub-26/eeg/sub-26_task-sleep_events.tsv",
+          "sub-26/eeg/sub-26_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-26/eeg/sub-26_task-sleep_eeg.edf": "SHA256E-s174205536--62904115e0b35cd9f58c2c157ec82a67473b0b50141b1251653177bd16a3091c.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 6933248,
+      "duration_seconds": 27083.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 7.52
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 27083.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-27_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-27/eeg/sub-27_task-sleep_eeg.edf",
+      "bids_relpath": "sub-27/eeg/sub-27_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "27",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "27",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-27/eeg/sub-27_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-27/eeg/sub-27_task-sleep_channels.tsv",
+          "sub-27/eeg/sub-27_task-sleep_events.tsv",
+          "sub-27/eeg/sub-27_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-27/eeg/sub-27_task-sleep_eeg.edf": "SHA256E-s173851456--b1c73ef15727b1613e5fd7a012ff8bd09dd740940590d42ae5c5077464642b2a.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "Light",
+        "Battery"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 21,
+      "ntimes": 8229376,
+      "duration_seconds": 32146.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 8.93
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 32146.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-29_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-29/eeg/sub-29_task-sleep_eeg.edf",
+      "bids_relpath": "sub-29/eeg/sub-29_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "29",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "29",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-29/eeg/sub-29_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-29/eeg/sub-29_task-sleep_channels.tsv",
+          "sub-29/eeg/sub-29_task-sleep_events.tsv",
+          "sub-29/eeg/sub-29_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-29/eeg/sub-29_task-sleep_eeg.edf": "SHA256E-s186104736--d6662805b71c78efa1c30b318b68581c8cc5f6da045579eaa1396d92ec920093.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 7406848,
+      "duration_seconds": 28933.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 8.04
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 28933.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-30_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-30/eeg/sub-30_task-sleep_eeg.edf",
+      "bids_relpath": "sub-30/eeg/sub-30_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "30",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "30",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-30/eeg/sub-30_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-30/eeg/sub-30_task-sleep_channels.tsv",
+          "sub-30/eeg/sub-30_task-sleep_events.tsv",
+          "sub-30/eeg/sub-30_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-30/eeg/sub-30_task-sleep_eeg.edf": "SHA256E-s192002880--2d3d410f45000dc0cc0b3f2385ee9a928c7f28f2ce03cc0db1f47937f1b694f0.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 7641600,
+      "duration_seconds": 29850.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 8.29
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 29850.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-31_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-31/eeg/sub-31_task-sleep_eeg.edf",
+      "bids_relpath": "sub-31/eeg/sub-31_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "31",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "31",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-31/eeg/sub-31_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-31/eeg/sub-31_task-sleep_channels.tsv",
+          "sub-31/eeg/sub-31_task-sleep_events.tsv",
+          "sub-31/eeg/sub-31_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-31/eeg/sub-31_task-sleep_eeg.edf": "SHA256E-s201168480--d08fa8e9842f4e884e45626236c640a213073b23ba307aaf4513a8b74e17aa73.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 8006400,
+      "duration_seconds": 31275.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 8.69
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 31275.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-32_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-32/eeg/sub-32_task-sleep_eeg.edf",
+      "bids_relpath": "sub-32/eeg/sub-32_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "32",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "32",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-32/eeg/sub-32_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-32/eeg/sub-32_task-sleep_channels.tsv",
+          "sub-32/eeg/sub-32_task-sleep_events.tsv",
+          "sub-32/eeg/sub-32_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-32/eeg/sub-32_task-sleep_eeg.edf": "SHA256E-s195476160--6b735727d99c17400920395e67dd646811e2bf3b3fee805304166cdcb02073a3.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 7779840,
+      "duration_seconds": 30390.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 8.44
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 30390.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-33_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-33/eeg/sub-33_task-sleep_eeg.edf",
+      "bids_relpath": "sub-33/eeg/sub-33_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "33",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "33",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-33/eeg/sub-33_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-33/eeg/sub-33_task-sleep_channels.tsv",
+          "sub-33/eeg/sub-33_task-sleep_events.tsv",
+          "sub-33/eeg/sub-33_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-33/eeg/sub-33_task-sleep_eeg.edf": "SHA256E-s179235360--856a1936ed72a678e285ca0a13322cb43a05d75b4cb5dfcf3ecce6836be5fe5c.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 7133440,
+      "duration_seconds": 27865.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 7.74
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 27865.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-34_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-34/eeg/sub-34_task-sleep_eeg.edf",
+      "bids_relpath": "sub-34/eeg/sub-34_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "34",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "34",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-34/eeg/sub-34_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-34/eeg/sub-34_task-sleep_channels.tsv",
+          "sub-34/eeg/sub-34_task-sleep_events.tsv",
+          "sub-34/eeg/sub-34_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-34/eeg/sub-34_task-sleep_eeg.edf": "SHA256E-s183930720--1af7c7d560da26f6bd7d422e08a77b2edb0f2892b888212a97710c9b5b6ddbb8.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 7320320,
+      "duration_seconds": 28595.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 7.94
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 28595.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-35_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-35/eeg/sub-35_task-sleep_eeg.edf",
+      "bids_relpath": "sub-35/eeg/sub-35_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "35",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "35",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-35/eeg/sub-35_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-35/eeg/sub-35_task-sleep_channels.tsv",
+          "sub-35/eeg/sub-35_task-sleep_events.tsv",
+          "sub-35/eeg/sub-35_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-35/eeg/sub-35_task-sleep_eeg.edf": "SHA256E-s175041696--ba270e3bbf8ac6b36f80610b3358e30b1df43a74e5392344da4b2d4ecf0cb3b4.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 6966528,
+      "duration_seconds": 27213.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 7.56
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 27213.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-36_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-36/eeg/sub-36_task-sleep_eeg.edf",
+      "bids_relpath": "sub-36/eeg/sub-36_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "36",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "36",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-36/eeg/sub-36_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-36/eeg/sub-36_task-sleep_channels.tsv",
+          "sub-36/eeg/sub-36_task-sleep_events.tsv",
+          "sub-36/eeg/sub-36_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-36/eeg/sub-36_task-sleep_eeg.edf": "SHA256E-s151822176--cbb894e6b633eba37e5b4c83eb7fa1443d5188e445b5e0861af7b61f079315a5.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 6042368,
+      "duration_seconds": 23603.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 6.56
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 23603.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-37_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-37/eeg/sub-37_task-sleep_eeg.edf",
+      "bids_relpath": "sub-37/eeg/sub-37_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "37",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "37",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-37/eeg/sub-37_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-37/eeg/sub-37_task-sleep_channels.tsv",
+          "sub-37/eeg/sub-37_task-sleep_events.tsv",
+          "sub-37/eeg/sub-37_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-37/eeg/sub-37_task-sleep_eeg.edf": "SHA256E-s91039776--10e7f5c8d88a98a4e2e75ed33dced3a135effa463e55c6a1ca069f88406089e2.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 3623168,
+      "duration_seconds": 14153.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 3.93
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 14153.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-38_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-38/eeg/sub-38_task-sleep_eeg.edf",
+      "bids_relpath": "sub-38/eeg/sub-38_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "38",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "38",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-38/eeg/sub-38_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-38/eeg/sub-38_task-sleep_channels.tsv",
+          "sub-38/eeg/sub-38_task-sleep_events.tsv",
+          "sub-38/eeg/sub-38_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-38/eeg/sub-38_task-sleep_eeg.edf": "SHA256E-s184644672--48b292c1f1a1a58fdd8474da4aef4aa3c232a08745c82dca4e9951851f8dbc45.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 7348736,
+      "duration_seconds": 28706.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 7.97
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 28706.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-39_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-39/eeg/sub-39_task-sleep_eeg.edf",
+      "bids_relpath": "sub-39/eeg/sub-39_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "39",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "39",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-39/eeg/sub-39_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-39/eeg/sub-39_task-sleep_channels.tsv",
+          "sub-39/eeg/sub-39_task-sleep_events.tsv",
+          "sub-39/eeg/sub-39_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-39/eeg/sub-39_task-sleep_eeg.edf": "SHA256E-s190793664--d182606f284b78343c369abac85fb53d252b1f2bb52ce007ed240fe836991f35.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 7593472,
+      "duration_seconds": 29662.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 8.24
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 29662.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    },
+    {
+      "dataset": "nm001118",
+      "data_name": "nm001118_sub-40_task-sleep_eeg.edf",
+      "bidspath": "nm001118/sub-40/eeg/sub-40_task-sleep_eeg.edf",
+      "bids_relpath": "sub-40/eeg/sub-40_task-sleep_eeg.edf",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".edf",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "40",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "40",
+        "session": null,
+        "task": "sleep",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm001118",
+        "raw_key": "sub-40/eeg/sub-40_task-sleep_eeg.edf",
+        "dep_keys": [
+          "sub-40/eeg/sub-40_task-sleep_channels.tsv",
+          "sub-40/eeg/sub-40_task-sleep_events.tsv",
+          "sub-40/eeg/sub-40_task-sleep_eeg.json"
+        ],
+        "annex_keys": {
+          "sub-40/eeg/sub-40_task-sleep_eeg.edf": "SHA256E-s196961952--0c66136d26a56c6652e0c09a06a2ba91d258f93c75dfd44793cddbe4464aa7ad.edf"
+        }
+      },
+      "ch_names": [
+        "E1:M2",
+        "E2:M2",
+        "F4:M1",
+        "F3:M2",
+        "C4:M1",
+        "C3:M2",
+        "O2:M1",
+        "O1:M2",
+        "EMG",
+        "EMG2",
+        "ECG 2",
+        "PLMl",
+        "PLMr",
+        "Snore",
+        "Pressure Snore",
+        "Pressure Flow",
+        "Flow Th",
+        "Thorax",
+        "RIP Abdomen",
+        "SPO2",
+        "Pulse",
+        "Pleth",
+        "Pos.",
+        "RIP Thorax",
+        "Light",
+        "Battery",
+        "Move.",
+        "Sum RIPs"
+      ],
+      "sampling_frequency": 256.0,
+      "nchans": 28,
+      "ntimes": 7838976,
+      "duration_seconds": 30621.0,
+      "digested_at": "2026-12-27T08:59:25.927145+00:00",
+      "participant_tsv": {
+        "species": "Homo sapiens",
+        "clinical_group": "ischemic stroke",
+        "recording_hours": 8.51
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "remote_header",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "_header_issues": [
+        "Battery: reads up to 4.8 V (header 'mV')"
+      ],
+      "power_line_frequency": 50,
+      "eeg_reference": "bilateral mastoids (M1/M2), named in each EEG channel label",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "EEG, EOG and EMG channels": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.2
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 35
+          },
+          "NotchFilter": {
+            "CutoffFrequency": 50
+          }
+        },
+        "ECG channel": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.3
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 70
+          },
+          "NotchFilter": {
+            "CutoffFrequency": "enabled, frequency not stated"
+          }
+        },
+        "Respiratory channels (thoracoabdominal belts, nasal pressure, thermistor)": {
+          "HighpassFilter": {
+            "CutoffFrequency": 0.1
+          },
+          "LowpassFilter": {
+            "CutoffFrequency": 15
+          }
+        }
+      },
+      "manufacturer": "SOMNOmedics GmbH",
+      "manufacturers_model_name": "SOMNOscreen plus",
+      "eeg_placement_scheme": "n/a",
+      "institution_name": "National Institute of Mental Health and Neurosciences (NIMHANS)",
+      "recording_type": "continuous",
+      "recording_duration": 30621.0,
+      "eeg_ground": "n/a",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    }
+  ]
+}

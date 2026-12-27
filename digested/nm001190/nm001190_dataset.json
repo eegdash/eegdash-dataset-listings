@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm001190",
+  "name": "The causal role of the somatosensory cortex in prosocial behavior - EEG dataset",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001190-blue)](https://doi.org/10.82901/nemar.nm001190)\n# The causal role of the somatosensory cortex in prosocial behavior - EEG dataset\n## What this dataset is\nThis dataset holds raw, continuous EEG recordings of 32 participants who performed a costly helping task while their brain activity was recorded. It is the EEG experiment (Experiment 1) of Gallo et al., \"The causal role of the somatosensory cortex in prosocial behaviour\", eLife 2018;7:e32740 (https://doi.org/10.7554/eLife.32740). The upstream record describes it with the words \"Participants performed a costly helping paradigm while their brain activity was recorded. For more information about the paradigm see the associate pubblication. For more infomation about the data see README.txt\" (spelling as printed there).\nIn the task, each trial began with a 1 s fixation cross and a video of a confederate who received a painful stimulation on the right hand (InputMovie). The participant, endowed with 6 euro per trial, then chose with a foot pedal how much of that money to give up to reduce the intensity of the next stimulation, and finally saw a 2 s video of the confederate's response to the second stimulation (OutputMovie), according to the Materials and methods of the paper. In the Hand condition the participant saw a belt swat on the confederate's hand and only the hand's reaction. In the Face condition the participant saw an electroshock on the hand with a visible facial expression and no hand movement. The paper states that the Face and Hand videos were shown in separate sessions with a long break (about 20 minutes) in between, in an order randomised across participants.\nThe recordings were made with a Brain Products actiCHamp amplifier at 500 Hz; the original headers name the recording software as PyCorder versions 1.0.4 to 1.0.8 (given per recording as `SoftwareVersions` in the sidecars). The paper reports 64 active channels in 10-20 positioning with the ground electrode on Fz.\n## Source\n- Upstream record: \"The causal role of the somatosensory cortex in prosocial behavior - EEG dataset\", Zenodo record 1213584, DOI https://doi.org/10.5281/zenodo.1213584 (https://zenodo.org/records/1213584), published 2018-04-06, licence CC-BY-4.0, retrieved 2026-12-06. This is the only version of that record. The record's own version field reads \"Toolbox Fieldtrip 20160401 on Matlab R2014a\", which names the analysis software and not a data revision.\n- `SourceDatasets` in dataset_description.json cites this DOI and this URL, and this README, CHANGES and `ReferencesAndLinks` cite the same record.\n- The record holds three files: README.txt (255 bytes), Raw_Data.zip (10,520,822,348 bytes, 64 BrainVision recordings of three files each) and Preprocessed.zip (20,803,548,028 bytes, 64 MATLAB `.mat` files).\n- Associated publication: https://doi.org/10.7554/eLife.32740\n- Authors are the 13 creators listed by the Zenodo record, in its order.\n## Participants and recordings\n- Participants: 32 (`sub-part1` to `sub-part32`). Each label is the participant number from the upstream file names, which start with `part<N>_`. This equals the 32 tested participants in Table 1 of the paper (EEG experiment: 32 tested, 4 excluded from the analyses, mean age 25 years with SD 5, 16 men and 16 women). Three of the four exclusions were because participants did not sufficiently believe the cover story and one because of an EEG failure. The upstream record does not say which participants these were, so all 32 are kept, and no per-participant demographics were added (`participants.tsv` lists the labels only).\n- Recordings: 64 BrainVision recordings (64 `.eeg`, 64 `.vhdr`, 64 `.vmrk`), 26.95 hours in total, measured from the file sizes and header sampling intervals (48,508,975 samples per channel at 500 Hz, 97,018 s). Face recordings add up to 14.28 hours and Hand recordings to 12.67 hours. Each recording is counted once.\n- Face and Hand recordings: every label other than `sub-part5` has one Face and one Hand recording (62 recordings in all, 31 of each). Participant `sub-part5` has two Face recordings and no Hand recording: the upstream record contains no Hand recording for part5.\n- The Face recording of `sub-part5` is stored upstream in two files, `part5_moral_face` and `part5_moral_face_2ndpart`, which are `task-moralface_run-1` and `task-moralface_run-2` here. They hold 97 and 104 `Stimulus` markers (201 together), and 29 of the 31 other Face recordings hold 208 each (the other two hold 159 and 346).\n### Label key\n| BIDS label | Upstream name | Meaning |\n|---|---|---|\n| `task-moralface` | `part<N>_moral_face` | costly helping paradigm, Face condition (confederate's pain visible in the facial expression) |\n| `task-moralhand` | `part<N>_moral_hand` | costly helping paradigm, Hand condition (confederate's pain visible only in the hand's reaction) |\n| `run-1`, `run-2` (only `sub-part5`, Face) | `part5_moral_face`, `part5_moral_face_2ndpart` | first and second file of the Face session of that participant |\nThe word \"moral\" comes from the upstream file names; the paper describes the paradigm as a costly helping task that induces a moral dilemma. There are no session labels: the paper's two sessions (Face and Hand) are the two tasks.\n## Channels\n- 54 recordings (all of `sub-part6` to `sub-part32`) have 64 channels. 10 recordings (all of `sub-part1` to `sub-part5`) have 160 channels in the upstream files. In those 10 recordings channels 65 to 160 are listed as \"Disconnected!\" in the impedance table of the original headers, and their mean level is about +/-0.41 V in windows at the start, middle and end of each recording (three windows of 50,000 samples). They are kept in the files and marked `bad` in `channels.tsv` with type MISC and a reason; `EEGChannelCount` is 64 and `MiscChannelCount` is 96 for those recordings. No channel of any of the 64 recordings is flat (zero variance) in all three of those windows.\n- The upstream files name the channels Ch1 to Ch64 (Ch1 to Ch160) with unit microvolt and give no electrode labels, so none could be added. No electrode positions are included. The paper states 10-20 positioning (recorded as `EEGPlacementScheme`) and the ground on Fz (`EEGGround`). The original headers say \"Reference channel: none\" (56 recordings) or leave it blank (8 recordings) and the paper does not name a recording reference, so `EEGReference` is n/a; the paper re-referenced to the common average off-line.\n- The headers have no EOG, EMG, ECG, respiration or trigger channels, and none are described in the paper's EEG methods.\n## Events\n- `events.tsv` lists every marker of the matching `.vmrk` file: 12,306 `Stimulus` markers and 174 `New Segment` markers (12,480 rows in total across the 64 recordings). `sample` is the BrainVision position minus one, `onset` is `sample` divided by 500, and `duration` is the marker size (1 data point, 0.002 s).\n- `trial_type` is the marker type and description as recorded, for example `Stimulus/S 68`. `value` is the number in the marker description (68 for `S 68`) and n/a for `New Segment`. The marker descriptions are the trigger codes as recorded; the earlier version of this dataset held converter running numbers in `value` instead (see CHANGES).\n- The meaning of the numeric trigger codes is not documented in the upstream record, its README.txt or the paper, so none is given here.\n## Processing, and what was converted\n- Converted: the 64 recordings of Raw_Data.zip (192 files). The paper states that the signals were digitized at 500 Hz and stored for off-line processing. The headers record no filter. The 64 `.eeg` data files have the same size and CRC-32 checksum as the corresponding members of Raw_Data.zip (compared against the zip directory), so the sampling rate is 500 Hz both at acquisition and in this dataset. `DatasetType` is `raw`.\n- Not converted: Preprocessed.zip (64 MATLAB `.mat` files, the authors' analysis products, left out because this dataset is the raw recordings and the files are MATLAB containers) and README.txt. According to the paper, the off-line analysis low-pass filtered at 60 Hz, band-stop filtered 49.5-50.5 Hz and harmonics, re-referenced to the common average, segmented into epochs, rejected artefact trials and corrected blinks with independent component analysis. These steps describe the authors' off-line analysis. No filter is recorded in the Raw_Data headers, and the power spectra of two of the recordings (`sub-part6` Face and `sub-part20` Hand) show a strong 50 Hz line-noise peak, so `SoftwareFilters` and `HardwareFilters` are n/a. In those two recordings the average over the 64 channels at each sample is not close to zero (its standard deviation is about as large as that of a single channel, and the channel offsets are tens of millivolts), so they are not common-average referenced. Upstream's README.txt gives the paper title, a contact, the two folder names \"raw data\" and \"preprocessed data\", and says that the scripts are provided in the publication. The zip archives themselves are not part of this deposit.\n- Header edits (the only changes to the BrainVision files): file names and the `DataFile`/`MarkerFile` references inside the `.vhdr` and `.vmrk` files were changed to the BIDS names; the free text under `[Comment]` in all 64 `.vhdr` files (amplifier and module serial numbers, software versions, impedance table) was emptied and the `[Comment]` section header kept; the date and time field of every `New Segment` marker in all 64 `.vmrk` files was rewritten so that the date is 1900-01-01 and the time of day is the offset from the first `New Segment` marker of the recording (that marker reads 19000101000000000000), which removes the real recording date. Line endings and all other bytes of the 64 `.vhdr` and 64 `.vmrk` files are those of the upstream files (a previous version of this dataset had converted the line endings; see CHANGES). Channel tables, marker positions, marker types and descriptions are unchanged.\n- The sidecar files (`*_eeg.json`, `*_channels.tsv`, `*_events.*`, `*_scans.tsv`, `participants.*`) were written by the conversion from the headers, the markers and the paper. `acq_time` in `*_scans.tsv` is n/a because the recording dates were removed.\n- `PowerLineFrequency` is 50 because the paper removed line noise with a band-stop at 49.5-50.5 Hz and its harmonics. `low_cutoff` and `high_cutoff` in `channels.tsv` are n/a because the files record no filter.\n## Ethics\n`EthicsApprovals` in dataset_description.json is the sentence \"All studies have been approved by the Ethics Committee of the University of Amsterdam, The Netherlands (project identifiers: 2016-BC-7394, 2016-BC-7130, 2017-EXT-8467, 2016-PSY-6485, 2014-EXT-3476, and 2014-EXT-3432).\" from the Participants part of the Materials and methods of Gallo et al., eLife 2018;7:e32740. The same section states that all participants received monetary compensation and gave their informed consent. The sentence covers all the experiments of the paper, including the EEG experiment.\n## Licence\nCC-BY-4.0, the licence of Zenodo record 1213584 (Zenodo licence id `cc-by-4.0`, and the record's DataCite rights entry \"Creative Commons Attribution 4.0\"). Please cite the Zenodo record and the paper.\n## Citation\nGallo, Selene; Paracampo, Riccardo; M\u00fcller-Pinzler, Laura; Severo, Mario Carlo; Bl\u00f6mer, Laila; Fernandes-Henriques, Carolina; Henschel, Anna; Lammes, Balint Kallista; Maskaljunas, Tatjana; Suttrup, Judith; Avenanti, Alessio; Keysers, Christian; Gazzola, Valeria. \"The causal role of the somatosensory cortex in prosocial behavior - EEG dataset\". Zenodo, 2018. https://doi.org/10.5281/zenodo.1213584. Contact given in the upstream README.txt: Valeria Gazzola.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Gallo, Selene",
+    "Paracampo, Riccardo",
+    "M\u00fcller-Pinzler, Laura",
+    "Severo, Mario Carlo",
+    "Bl\u00f6mer, Laila",
+    "Fernandes-Henriques, Carolina",
+    "Henschel, Anna",
+    "Lammes, Balint Kallista",
+    "Maskaljunas, Tatjana",
+    "Suttrup, Judith",
+    "Avenanti, Alessio",
+    "Keysers, Christian",
+    "Gazzola, Valeria"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001190",
+  "associated_paper_doi": null,
+  "tasks": [
+    "moralface",
+    "moralhand"
+  ],
+  "sessions": [],
+  "total_files": 64,
+  "size_bytes": 15832847917,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 32,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Gazzola, Valeria",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-27T08:59:46.530533+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 20:17:16"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001190",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001190",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Zenodo record 10.5281/zenodo.1213584 (Gallo et al., 2018) and the associated publication, Gallo et al., eLife 2018;7:e32740, doi:10.7554/elife.32740.",
+  "ethics_approvals": [
+    "All studies have been approved by the Ethics Committee of the University of Amsterdam, The Netherlands (project identifiers: 2016-BC-7394, 2016-BC-7130, 2017-EXT-8467, 2016-PSY-6485, 2014-EXT-3476, and 2014-EXT-3432)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.7554/elife.32740",
+    "https://doi.org/10.5281/zenodo.1213584"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.1213584",
+      "URL": "https://zenodo.org/records/1213584",
+      "Version": "Toolbox Fieldtrip 20160401 on Matlab R2014a"
+    }
+  ],
+  "ingestion_fingerprint": "8ce67cfb55fff614ba8e7603503dc0864095e7a839ad1ab571d7d4e6267e4af5"
+}

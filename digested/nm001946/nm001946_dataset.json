@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm001946",
+  "name": "LFP data for \"Global context rapidly shapes sensory responses in V1\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001946-blue)](https://doi.org/10.82901/nemar.nm001946)\n# LFP data for \"Global context rapidly shapes sensory responses in V1\"\nThis derivative contains trial-aligned local field potentials (LFPs) from mouse primary visual cortex (V1) during visual stimulation. Each BrainVision file stores trials side by side. Read each trace as one 1.35-second trial from a single bipolar site. Counting traces as independent electrodes or concatenating them as uninterrupted experimental time would give misleading results.\n## Source\nJordan Hamm, [Zenodo release 1](https://zenodo.org/records/21517243), DOI [10.5281/zenodo.21517243](https://doi.org/10.5281/zenodo.21517243). The source and this derivative are licensed under CC BY 4.0 (see LICENSE). The [Cell Reports paper](https://doi.org/10.1016/j.celrep.2026.118151) describes the experiment, animal care and acquisition.\n## Scope and labels\nAll 66 MATLAB files contribute their V1 voltage matrix (`erp1`). The source filenames identify 21 mice across 33 sessions. Each session includes one control matrix and one oddball matrix. We matched the exports to source files by comparing SHA-256 hashes of the signal bytes with each matrix multiplied by ten and written as float32 in MATLAB column order. The paper reports nine mice for Figure 1 and 13 for the DREADD LFP experiment. One of the 13 lacked V1 data and contributed only to the ACa analysis. This leaves 12 DREADD mice with V1 recordings. We grouped both conditions and all sessions of each mouse under one subject label.\n- Nine mice have one `ses-pre` session each, corresponding to the source pre group.\n- Twelve DREADDs mice have two sessions each. In `ses-1sal`, `ses-2sal`, `ses-1dcz` and `ses-2dcz`, the digit gives the source session number. The suffix denotes saline or deschloroclozapine (DCZ).\n- `task-visualControl` identifies the 33 control runs (`controlrun`, random grating orientations). `task-visualOddball` identifies the 33 test runs (`testrun`, oddball sequences).\n- `ieeg` indicates intracortical acquisition. `acq-V1LFP` identifies the V1 local field potential.\nThe export also includes the stimulus identities (`trials1`) and threshold flags (`rej`) for each matrix. It omits ACa voltage, time-frequency arrays and axes, locomotion signals, MATLAB containers and the separate imaging dataset.\n## File organization and BIDS directory layout\nEach `sub-*/ses-*/ieeg/` directory contains both tasks for one mouse session. For each task, open the BrainVision header (`.vhdr`) alongside the signal file (`.eeg`) and marker file (`.vmrk`). The matching iEEG JSON describes acquisition and epoch timing. Channel and event tables describe the traces. The electrode table and coordinate system JSON apply to both tasks. The session scans table lists both headers.\nAt the dataset root, `participants.tsv` lists mice and the two task-specific event dictionaries define the codes. The quality report is in `derivatives/neuralreport/report.html`.\n## Reading a matrix\nThe paper describes a bipolar V1 electrode and a Warner Instruments DP-304A differential amplifier (0\u2013500 Hz, gain 1,000), with Digitimer D400 mains noise cancellation. The electrode tables describe the two contacts as V1a and V1b without assigning polarity. Individual contact coordinates and sizes are unavailable.\nAcquisition and export both use 1000 Hz. Each trace spans 1,350 samples from \u2212500 ms to just before +850 ms relative to stimulus onset. Sample 501 in one-based indexing is time zero. Correcting the BrainVision sampling interval to 1,000 microseconds required no resampling. The header resolution of 0.1 reverses the export scaling. Neither Zenodo nor the paper establishes the physical voltage unit of the stored matrix. The headers and channel tables therefore use `n/a`. Do not interpret the values as calibrated microvolts.\nThe custom `EpochLayout` field in each iEEG JSON separates the number of sites (one) from the trial count. Its zero-based stimulus sample index is 500. Both tables use a one-based `trial_index` to identify the row of `erp1` within the file. The `group` value V1 links every row to the same pair of contacts in the session electrode table.\nEach file holds 344, 348 or 350 parallel epochs from a single site. The sidecars describe these data as epoched with an epoch length of 1.35 seconds. The MISC entries in the channel table identify storage rows, one per trial in the original order of `erp1`. NeuralReport counts these rows as channels and sums the 66 file lengths (89.1 seconds). Summing the durations of all 22,900 trial windows gives 8.5875 hours. Neither total measures elapsed experiment time.\n### Load one bipolar channel per epoch\n[The Python reader](code/read_epochs.py) returns an array with axes **trial \u00d7 bipolar site \u00d7 time**. The middle dimension is always 1. It checks the header against both tables and the epoch layout and applies the header resolution once. It requires Python 3.9 or later and NumPy. From the dataset root with recording content downloaded, run\n```python\nfrom pathlib import Path\nimport sys\nsys.path.insert(0, \"code\")\nfrom read_epochs import read_epochs\nheader = next(Path(\".\").glob(\"sub-*/ses-*/ieeg/*_ieeg.vhdr\"))\nepochs, seconds, codes, rejected = read_epochs(header)\nprint(epochs.shape, seconds[500])  # (number of trials, 1, 1350), 0.0\naccepted = epochs[~rejected]\naccepted_codes = codes[~rejected]\n```\nThe reader preserves the trial order and leaves the files unchanged. Applying the source rejection flags across the dataset retains 21,791 epochs. Use the original event rows for trial counts. NeuralReport's light analysis uses a subject subset and interprets the stored rows as channels. Its channel metrics cannot assess electrode quality here.\n## Trial annotations\nEach `events.tsv` row marks a stimulus onset on the trace named in `channel`. Match it to `name` in the corresponding `channels.tsv`. The shared onset of 0.5 seconds is relative to each trial window. Zero duration marks a point event. Stimulus offsets and absolute experiment times are unavailable in these tables. The BrainVision marker files are empty of events.\n- `rejected` repeats the source threshold flag. Exclude the 1,109 traces marked 1 when applying that criterion. All traces remain in the files.\n- `stimulus_code` preserves the integer in `trials1`. For controls, codes 1 through 8 denote 90\u00b0, 0\u00b0, 22.5\u00b0, 67.5\u00b0, 45\u00b0, 135\u00b0, 157.5\u00b0 and 112.5\u00b0, respectively. For oddball runs, Zenodo defines 1 as redundant and 2 as deviant. The matrices also contain 198 entries each for codes 3 and 4.\n- The [authors\u2019 analysis scripts](https://github.com/hammjordan/Anterior-cingulate-feedback-facilitates-rapid-global-context-modulation-in-primary-visual-cortex/tree/36c38ead58a04e6a96806cede8df940c551ebae1) distinguish local and global context. In `LFP_analyse_figure1.m` and `DREADDs_LFP_figure_4.m`, the V1 contrasts compare control responses with oddball categories 2 (locally deviant, globally redundant), 3 (locally redundant, globally deviant) and 4 (deviant at both levels). The tables preserve the original codes before the scripts select and balance trials.\n- The article describes 250-trial trains in its standard oddball protocol. The counts here follow the deposited matrices. No sequence boundaries were inferred from the article.\n| Task | Trial windows | Flagged | Retained after threshold |\n| --- | ---: | ---: | ---: |\n| Control | 11,352 | 540 | 10,812 |\n| Oddball | 11,548 | 569 | 10,979 |\n| Total | 22,900 | 1,109 | 21,791 |\n## Animal ethics\nThe article states the following in its experimental model section.\n> Experiments were carried out under the guidance and supervision of the Georgia State University (GSU) Division of Animal Resources (protocol number A21066) and the Nathan S. Kline Institute (NKI) Division of Animal Resources (protocol number AP2024-753-NKI). All procedures were approved via Institutional Animal Care and Use Committees (IACUCs) at GSU and NKI.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Hamm, Jordan"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001946",
+  "associated_paper_doi": null,
+  "tasks": [
+    "visualControl",
+    "visualOddball"
+  ],
+  "sessions": [
+    "1dcz",
+    "1sal",
+    "2dcz",
+    "2sal",
+    "pre"
+  ],
+  "total_files": 66,
+  "size_bytes": 127188752,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 21,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Hamm, Jordan",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-27T09:01:59.875570+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 19:56:16"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001946",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "channels.json",
+      "electrodes.json",
+      "participants.json",
+      "participants.tsv",
+      "scans.json",
+      "task-visualControl_events.json",
+      "task-visualOddball_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001946",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Experiments were carried out under the guidance and supervision of the Georgia State University (GSU) Division of Animal Resources (protocol number A21066) and the Nathan S. Kline Institute (NKI) Division of Animal Resources (protocol number AP2024-753-NKI). All procedures were approved via Institutional Animal Care and Use Committees (IACUCs) at GSU and NKI."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.celrep.2026.118151"
+  ],
+  "generated_by": [
+    {
+      "Name": "pybv",
+      "Version": "0.8.1",
+      "Description": "BrainVision export of epoched V1 LFP voltage matrices with trials in parallel. The sampling interval was corrected to 1000 microseconds without resampling."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/21517243",
+      "DOI": "10.5281/zenodo.21517243",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "4d05f9bcdaea502025003aa6853f901bc5e209ec266d3e9774eaff45ce814bd2"
+}

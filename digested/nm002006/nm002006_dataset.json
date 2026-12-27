@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm002006",
+  "name": "Linares_Dataset (Beltrame et al., 2018)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm002006-blue)](https://doi.org/10.82901/nemar.nm002006)\n# Linares_Dataset (Beltrame et al., 2018)\nThis derivative contains forearm muscle near-infrared spectroscopy (NIRS) from 12 healthy participants during photobiomodulation. The measurements describe local oxygenation over the flexor carpi ulnaris. They have no EEG reference and do not measure brain activity.\n## Source\nThomas Beltrame, *Linares_Dataset*, Figshare version 1, DOI 10.6084/m9.figshare.7396085.v1, https://doi.org/10.6084/m9.figshare.7396085.v1. The [versioned DataCite record](https://api.datacite.org/dois/10.6084/m9.figshare.7396085.v1) specifies CC-BY-4.0. See LICENSE for the terms.\nThe study is [Linares et al. (2020)](https://doi.org/10.1007/s10103-019-02861-x). Chapter 4 of the [first author's thesis](https://hdl.handle.net/20.500.14289/14362) identifies the paper by DOI and provides its Portuguese text with additional methods. Only Study 1 is represented here.\n## Scope and processing\nThe sole source file, `Linares_Dataset.csv`, contributes all 11,373 rows. Each participant has one continuous SNIRF file at 1 Hz. Elapsed seconds define the time axis independently for each series. The combined sample duration is 11,373 seconds (3.1592 hours). The CSV itself and the original participant identifiers are omitted.\nThe Artinis Medical Systems Oxymon System acquired continuous-wave NIRS at 10 Hz using 762 and 844 nm light. The authors exported at 1 Hz by linear interpolation and averaged the measurements at 30 and 35 mm. The deposit provides neither the raw intensities nor separate traces for each distance.\nEach SNIRF data block contains O2Hb (HbO) and HHb (HbR) in micromoles per litre. The two auxiliary arrays preserve the supplied tHb (sum) and DiffHb (difference) with their original rounding. The two channel rows describe the primary signals. Each combines both wavelengths. S1 and D1 represent one virtual pair for the average. Their local coordinates encode only the mean separation of 32.5 mm and have no anatomical interpretation. The epoch timestamp is a fixed anonymization placeholder.\n## Task and events\n`task-photobiomodulation` covers placebo and four 40-second LED exposures. Each events table groups consecutive rows with the same nonempty Comments value. PRE and POST mark periods before and after exposure, POST/PRE spans the interval between placebo and the first intervention, PLACEBO marks sham exposure, and INTERVENTION_01 through INTERVENTION_04 identify successive LED exposures. The 65 samples with empty comments remain in the signals without an event label.\n## Ethics\nStudy 1, section 4.2, pp. 50\u201351 of the thesis, states in Portuguese\n> Os dados foram coletados em setembro de 2017 e foi realizado de acordo com os princ\u00edpios da Declara\u00e7\u00e3o de Helsinque (1964), aprovado pelo Comit\u00ea de \u00c9tica em Pesquisa em Seres Humanos da Universidade Federal de S\u00e3o Carlos, S\u00e3o Carlos, SP , Brasil, sob n\u00famero de protocolo 13573013.1.0000.5504 e realizado de acordo com as normas que regulamentam as pesquisas envolvendo seres humanos (Resolu\u00e7\u00e3o 466 de 2012, Conselho Nacional de Sa\u00fade). Ap\u00f3s concordarem em participar do estudo, todos os participantes assinaram um termo de consentimento livre e esclarecido.\n## Quality control and earlier conversion\nThe NeuralReport under `derivatives/neuralreport/` covers the 12 SNIRF files and their two primary channels. The earlier BrainVision export joined participants and treated elapsed time as a voltage. Its files are retained under `sourcedata/legacy/` for preservation only. Disregard its EEG labels, device metadata, units and sampling rate. It adds no participants or recording time.\n## Directory layout\n- `participants.tsv` and `participants.json` define the 12 participant labels.\n- `sub-*/nirs/` contains one SNIRF recording, its acquisition JSON, a channels table and an events table per participant.\n- The three root `task-photobiomodulation_*.json` files describe shared fields and event labels.\n- `derivatives/neuralreport/` contains the HTML report, summary JSON, derivative description and README.\n- `sourcedata/legacy/` contains the superseded BrainVision files, channel and scan tables and a corrected sidecar. BrainVision was an export format. The instrument was the Artinis Oxymon System.",
+  "recording_modality": [
+    "eeg",
+    "fnirs"
+  ],
+  "datatypes": [
+    "eeg",
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Beltrame, Thomas"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm002006",
+  "associated_paper_doi": null,
+  "tasks": [
+    "linaresdataset",
+    "photobiomodulation"
+  ],
+  "sessions": [],
+  "total_files": 13,
+  "size_bytes": 1361867,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 12,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Beltrame, Thomas",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-27T09:02:01.925562+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 15:36:38"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm002006",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-photobiomodulation_channels.json",
+      "task-photobiomodulation_events.json",
+      "task-photobiomodulation_nirs.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm002006",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Beltrame, T. (10.6084/m9.figshare.7396085.v1) and Linares, S. N., Beltrame, T., Ferraresi, C., Galdino, G. A. T., & Catai, A. M. (2020), Lasers in Medical Science, doi:10.1007/s10103-019-02861-x.",
+  "ethics_approvals": [
+    "Os dados foram coletados em setembro de 2017 e foi realizado de acordo com os princ\u00edpios da Declara\u00e7\u00e3o de Helsinque (1964), aprovado pelo Comit\u00ea de \u00c9tica em Pesquisa em Seres Humanos da Universidade Federal de S\u00e3o Carlos, S\u00e3o Carlos, SP , Brasil, sob n\u00famero de protocolo 13573013.1.0000.5504 e realizado de acordo com as normas que regulamentam as pesquisas envolvendo seres humanos (Resolu\u00e7\u00e3o 466 de 2012, Conselho Nacional de Sa\u00fade). Ap\u00f3s concordarem em participar do estudo, todos os participantes assinaram um termo de consentimento livre e esclarecido."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.7396085.v1",
+    "https://doi.org/10.1007/s10103-019-02861-x",
+    "https://hdl.handle.net/20.500.14289/14362"
+  ],
+  "generated_by": [
+    {
+      "Name": "Linares CSV to SNIRF",
+      "Version": "1.0.0",
+      "Description": "Split the 1 Hz concentration traces by participant and encode contiguous comment intervals as events."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.6084/m9.figshare.7396085.v1",
+      "DOI": "10.6084/m9.figshare.7396085.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "8586fff87c77e37fbee10d51e110a4b118066595e499a4bb7c96661af40edbe8"
+}

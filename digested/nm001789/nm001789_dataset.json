@@ -1,0 +1,100 @@
+{
+  "dataset_id": "nm001789",
+  "name": "Avoiding sedentary behaviors requires more cortical resources than avoiding physical activity",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001789-blue)](https://doi.org/10.82901/nemar.nm001789)\n# Avoiding sedentary behaviors requires more cortical resources than avoiding physical activity\nThis EEG derivative contains 290 event-related potential (ERP) averages from the manikin approach\u2013avoidance task. Each of the 29 participants contributes ten condition averages. The files contain neither continuous raw EEG nor individual trials.\n## Source\nCheval and colleagues released the data on [Zenodo, version 1](https://zenodo.org/records/1169140), DOI [10.5281/zenodo.1169140](https://doi.org/10.5281/zenodo.1169140), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [study report](https://doi.org/10.1016/j.neuropsychologia.2018.07.029) describes the experiment and processing.\n## Scope and participant grouping\nAll 290 EDF files in `ERP_by_subject_by_condition_data.zip` are represented in BrainVision format. The other 13 Zenodo files contain behavioral and self-report material, a workbook, analysis files, task software and stimuli. They are outside this EEG conversion. The paper reports that eight of 37 eligible volunteers were excluded after recording malfunctions, leaving the 29 people represented here.\nEach distinct participant prefix in the EDF filenames defines one pseudonymous subject. We matched each exported waveform to its source by reproducing the BrainVision sample encoding and comparing SHA-256 digests. All 290 matches were unique. This corrects the earlier conversion that counted each condition as a separate person. Each subject's scans table lists the ten headers.\n## Condition key\n`task-manikin` denotes movement of a manikin toward or away from a stimulus. The `acq` label combines the source action and stimulus codes to distinguish condition averages within this task. Each row below contributes two files per person.\n| Stimulus | Approach | Avoid |\n| --- | --- | --- |\n| Physical activity | AppAP | EvAP |\n| Sedentary behavior | AppSED | EvSED |\n| Neutral squares | AppCarre | EvCarre |\n| Neutral circles | AppRond | EvRond |\n| Neutral, shape unspecified | AppNeutre | EvNeutre |\nThe source distinguishes the Neutre averages from the two shape-specific averages. Their exact weighting is unspecified. No trial markers were reconstructed.\n## Acquisition and timing\nThe study used a BioSemi ActiveTwo system at 1,024 Hz with 64 scalp channels and an earlobe reference electrode. The four additional eye electrodes described in the paper are absent from these exports. The authors report downsampling to 512 Hz, a 0.1\u201330 Hz passband, interpolation of noisy electrodes, ocular correction, artifact rejection, baseline correction and averaging by condition.\nEach file stores 64 EEG channels in microvolts and 1,024 samples per channel at 512 Hz. The two seconds per file describe storage length. The paper describes an ERP analysis window from 200 ms before to 1,000 ms after stimulus onset. In 128 files all channels become constant before the final sample. We retained the entire export without inferring onset or trimming possible padding. Summing these lengths would not measure time spent recording participants.\n## Ethics\nThe Participants section of the study report states, \u201cThe University of Geneva Ethics committee approved this research and informed consent process.\u201d\n## File organization\nThe root `participants.tsv` lists one row per person and `participants.json` defines the identifier. Each `sub-<label>/` directory contains a scans table and an `eeg/` directory. Under `eeg/`, open the BrainVision `.vhdr` header for the desired condition. Its `.eeg` companion holds the samples and the `.vmrk` file contains no trial markers. The matching EEG JSON sidecar describes acquisition and processing, and the channels TSV lists the 64 electrodes. The `derivatives/neuralreport/` directory contains the quality report and its summary.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Cheval, Boris",
+    "Tipura, Eda",
+    "Burra, Nicolas",
+    "Frossard, Jaromil",
+    "Orsholits, Dan",
+    "Radel, R\u00e9mi",
+    "Boisgontier, Matthieu P."
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001789",
+  "associated_paper_doi": null,
+  "tasks": [
+    "manikin"
+  ],
+  "sessions": [],
+  "total_files": 290,
+  "size_bytes": 78116490,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 29,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Boisgontier, Matthieu P.",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-27T09:01:55.570899+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 13:01:21"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001789",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001789",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The University of Geneva Ethics committee approved this research and informed consent process."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.neuropsychologia.2018.07.029"
+  ],
+  "generated_by": [
+    {
+      "Name": "Brain Vision Analyzer",
+      "Version": "2",
+      "Description": "EEG processing and condition averaging as described by Cheval et al."
+    },
+    {
+      "Name": "pybv",
+      "Version": "0.8.1",
+      "Description": "BrainVision export of the deposited ERP waveforms"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/1169140",
+      "DOI": "10.5281/zenodo.1169140",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "fa84f11e625d9df00d1e24fd9d789bc67f3442e71ddbe01587007f5bc45e959b"
+}

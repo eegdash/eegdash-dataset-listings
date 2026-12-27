@@ -1,0 +1,85 @@
+{
+  "dataset_id": "nm001181",
+  "name": "Replication Data for: Implicit semantic processing as revealed by RSA applied to EEG",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001181-blue)](https://doi.org/10.82901/nemar.nm001181)\n# Replication Data for: Implicit semantic processing as revealed by RSA applied to EEG\nThe original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about sourcedata/ describe earlier versions.\n## Dataset overview\nRaw continuous 63-channel scalp EEG recordings (`DatasetType: \"raw\"`, `1000.0 Hz`, IEEE float32 BrainVision) from 14 adult participants (`sub-0110`..`sub-0126` and `sub-0132`, `task-semanticlocalization`) viewing 100 colour object images across 10 semantic categories in two 10-block runs \u2014 one explicit semantic categorization run (manmade vs natural) and one spatial localization run \u2014 at UniDistance Suisse:\n- Converted source deposit: Vincent Weber, Harvard Dataverse v1.0 (2024-03-04), https://doi.org/10.7910/DVN/LF5LID (`10.7910/DVN/LF5LID`, `CC0-1.0`)\n- Companion article: Weber et al. (2024), *iScience* 27(11):111149, https://doi.org/10.1016/j.isci.2024.111149 (note: the article's Key Resources Table also lists an alternative Zenodo deposit `https://zenodo.org/records/10776597`, `10.5281/zenodo.10776597`, under `CC-BY-4.0`; this NEMAR dataset converts the Harvard Dataverse `10.7910/DVN/LF5LID` v1.0 `CC0-1.0` release)\nTotal duration across all 14 raw `.eeg` recordings is `21.22 hours` measured directly from the BrainVision headers.\n## Task label mapping and marker structure\n- `task-semanticlocalization`: Every continuous BrainVision recording spans both experimental runs of 10 blocks each described in Weber et al. (2024) \u2014 one spatial localization task run and one semantic categorization task run, separated by a second `New Segment` marker at ~45\u201358 minutes (counterbalanced run order per participant is not encoded in the `.vmrk` markers). Upstream filenames use prefix `vd_` for 13 participants (`vd_0110`..`vd_0126`) and `clp_` for `sub-0132` (`clp_0132`), which differs only in filename prefix and shares the identical two-segment, `Stimulus/S  1`, `S  2`, `S  4`, `S  8` marker structure. Because neither the Dataverse record nor the companion paper documents the mapping of numeric trigger codes `S  1`, `S  2`, `S  4`, and `S  8`, those levels are marked `'not documented upstream'` in root `events.json` (`value` holds the sequential MNE event type ID 1\u20135).\n## Participant count and omitted files (`upstream Dataverse documentation`)\nParticipant count: Weber et al. (2024) recruited 19 participants and reported analyses on 15 right-handed participants (ages 19-58 years, 7 females), whereas the Harvard Dataverse LF5LID v1.0 deposit provides raw BrainVision recordings (.eeg/.vhdr/.vmrk) for 14 participants (sub-0110..sub-0126 and sub-0132) without specifying which 15th reported participant's raw .eeg file was not uploaded. No per-subject demographic table is included (`participants.tsv` lists the 14 `sub-*` IDs).\nAs detailed in `upstream Dataverse documentation`, non-raw files in Harvard Dataverse `LF5LID` v1.0 are omitted here: preprocessed/averaged exports (`.mat`, `.set`, `.fdt`, `.erp`, and `.avg`, including `vd_0113-S1.vhdr/.vmrk/.avg`, which is a marker-segmented averaged ERP export for `sub-0113` whose raw recording `vd_0113.eeg` is already deposited), `28` `.csv` files, `artefactSummary` `.txt` logs, and `standard-10-5-cap385.elp`.\n## Acquisition and anonymization\nEEG was recorded at `1000.0 Hz` (`50 Hz` mains, `DC\u2013280 Hz` hardware passband; `low_cutoff = 0.0`, `high_cutoff = 280.0` in `*_channels.tsv`) with a 63-channel `Brain Products actiCHamp` amplifier (`BrainVision Recorder 1.21`). `.eeg` binary sample streams are byte-identical to upstream; in each `.vmrk` file, the first `New Segment` timestamp was anonymized to `19000101000000000000` (`1900-01-01 00:00:00`), while the second `New Segment` marker preserves its elapsed recording offset (~45\u201358 minutes into `1900-01-01`).\n## Quality-control derivatives\n- `derivatives/neuralreport/` contains the 4-file automated BIDS quality-control report (`summary.json`, `report.html`, `dataset_description.json`, and `README.md`) generated during NEMAR curation; it is not upstream data.\n## Licence and ethics approvals\n- Licence: `CC0-1.0` (matching Harvard Dataverse `10.7910/DVN/LF5LID` v1.0).\n- Ethics approval (from Weber et al., 2024, https://doi.org/10.1016/j.isci.2024.111149, recorded verbatim in `dataset_description.json` `EthicsApprovals`): \"The study was approved by the Ethics Committee of the UniDistance Suisse (ref. 2019-11-02). Written informed consent was obtained from each participant.\"",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Vincent Weber"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001181",
+  "associated_paper_doi": null,
+  "tasks": [
+    "semanticlocalization"
+  ],
+  "sessions": [],
+  "total_files": 14,
+  "size_bytes": 19256905133,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 14,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Vincent Weber",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-27T08:59:43.446193+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 19:54:19"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001181",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001181",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The study was approved by the Ethics Committee of the UniDistance Suisse (ref. 2019-11-02). Written informed consent was obtained from each participant."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.isci.2024.111149",
+    "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/LF5LID"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.7910/DVN/LF5LID",
+      "URL": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/LF5LID",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "a6dd35fe426a002665bf03d1476b753e6cc3dc0a0c2ea03ed70bb396f8d67d7f"
+}

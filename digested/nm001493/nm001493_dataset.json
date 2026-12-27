@@ -1,0 +1,104 @@
+{
+  "dataset_id": "nm001493",
+  "name": "Prediction of Individual Autism Diagnostic Observation Schedule (ADOS) scores based on neural responses during live eye-to-eye contact",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001493-blue)](https://doi.org/10.82901/nemar.nm001493)\n# Prediction of Individual Autism Diagnostic Observation Schedule (ADOS) scores based on neural responses during live eye-to-eye contact\n[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1038%2Fs41598--024--53942--z-blue)](https://doi.org/10.1038/s41598-024-53942-z)\n## Overview\nThis is a derivative BIDS-NIRS dataset (BIDS 1.10.0) with 36 participants and 144 SNIRF recordings, 7.938 hours in total. Each participant has two runs of each of two tasks, `EyeEye` and `EyeVideo`. In `EyeEye`, participants looked at a live partner\u2019s eyes. In `EyeVideo`, they looked at the partner\u2019s eyes in a prerecorded video. Both tasks alternated gaze between the eyes and an LED. All 144 runs from the two groups are included. The recordings come from a Shimadzu LABNIRS system.\n`DatasetType` is `derivative` because the source release holds oxygenated (HbO) and deoxygenated (HbR) haemoglobin concentration changes, not measured light intensities. This copy keeps the released values unchanged. The release does not say how they were computed from the measured intensities or whether they were preprocessed further.\n## Source\n- Repository: Dryad, version 4\n- URL: https://datadryad.org/dataset/doi:10.5061/dryad.w6m905qvp\n- DOI: https://doi.org/10.5061/dryad.w6m905qvp\n- [Dryad version 4 file manifest](https://datadryad.org/api/v2/versions/255335/files) for `ASDSVM.zip` and `README.md`\n- Creators: Joy Hirsch, Xian Zhang, Adam Noah, Rahul Singh, James McPartland\n- Publication year: 2023\n- Associated paper: Support vector machine prediction of individual Autism Diagnostic Observation Schedule (ADOS) scores based on neural responses during live eye-to-eye contact. Scientific Reports, 2024. https://doi.org/10.1038/s41598-024-53942-z\n- The release names an earlier paper as the original publication of these data: Hirsch et al., PLoS ONE, 2022. https://doi.org/10.1371/journal.pone.0265798\nPlease cite the Dryad release and the associated paper.\n## Licence\nCC0-1.0, as stated by the Dryad record. The full text is in `LICENSE`.\n## Ethics\nThe associated paper states, under \"Ethical approval and guidelines\":\n> \"All participants provided written and verbal informed consent in accordance with guidelines and regulations approved by the Yale University Human Investigation Committee (HIC #1512016895) and were paid for their participation.\"\n`EthicsApprovals` in `dataset_description.json` holds the same sentence.\n## Participants\n- The 36 participants are 17 adults with autism spectrum disorder (`sub-ASD##`) and 19 typically developed adults (`sub-TD##`). The `group` column of `participants.tsv` gives the group.\n- Labels retain the group and number from Dryad. The archive\u2019s `readme.txt` attributes gaps in the numbering to recording errors or difficulty following the protocol.\n- The release holds no age or sex for individual participants. The paper reports a mean age of 25 (SD 4.9) years for the ASD group and 26 (SD 5.8) years for the TD group.\n- Individual ADOS scores are not included in this copy.\n## Recordings\n| Property | Value |\n|---|---|\n| Sampling rate | 27.7778 Hz (27.78 Hz rounded) in 104 recordings and 30.303 Hz (30.3 Hz rounded) in 40 recordings |\n| Data channels per recording | 120, 122 or 126 (HbO and HbR for 60, 61 or 63 measurement channels) |\n| Channel types | 8824 `NIRSCWHBO` and 8824 `NIRSCWHBR` over all recordings |\n| Units | mM.cm (concentration change multiplied by path length) |\n| Wavelengths | 780, 805 and 830 nm, from the 2022 paper |\n| Source-detector distance | 3 cm nominal, from the 2022 paper |\n- Dryad gives no unit. The `mM.cm` label in the channel tables is inferred from the [Shimadzu LABNIRS brochure](https://www.shimadzu.com/an/sites/shimadzu.com.an/files/pim/pim_document_file/brochures/22410/c297-e089.pdf), pages 4 and 13. The conversion did not change the scale of the values.\n- The 2024 paper gives a sampling rate of 30 samples per second. The rates above come from the time column of each recording.\n- The papers describe 54 (2024) and 58 (2022) channels per participant. The released files hold 60, 61 or 63, and all are kept.\nThe recording lengths range from 195.624 to 244.296 seconds. The total duration counts every sample, including time outside the scheduled blocks. The SNIRF fields `MeasurementDate` and `MeasurementTime` use the same placeholders (`1985-01-01` and `00:00:00Z`) throughout. Use the time vector within each run for event alignment.\n| Sampling rate (Hz) | Measurement channels | HbO and HbR columns combined | Runs |\n|---|---:|---:|---:|\n| 27.7778 | 61 | 122 | 64 |\n| 27.7778 | 63 | 126 | 40 |\n| 30.303 | 60 | 120 | 40 |\n## Events\n- `events.tsv` holds six events per run, 864 in total, at 10, 40, 70, 100, 130 and 160 s, all labelled `face_gaze_block`.\n- These onsets are the block schedule stated by the release, not triggers recorded in the files.\n- Durations are `n/a` because the sources disagree. The paper and the Dryad README describe 18 s of alternating 3 s periods followed by 12 s of rest; the text file inside the release says 15 s.\n## Conversion\nThe steps below describe the conversion of the Dryad tables. This repository contains the converted files and their metadata. The conversion scripts are unavailable here.\n- Each headerless text table (time, then HbO and HbR for each channel) became one SNIRF 1.1 file. No signal was filtered, resampled, cropped or rescaled.\n- Each run has one time value per sample. The SNIRF time vector uses a uniform step of 36 ms (104 runs) or 33 ms (40 runs).\n- The source time column has 5 significant digits, so the time vector was rebuilt from its first value and first step. The SNIRF auxiliary channel `source_time_col_s` preserves the original time column. Across all 144 runs, the largest absolute difference between that column and the uniform time vector is 5 ms.\n- The tables name no source-detector pairs. Source and detector numbers therefore repeat the channel number (`S1_D1`, `S2_D2`, ...) and do not identify physical optodes.\n## Source files and omissions\nThe Dryad archive contains 183 files. The conversion used all 144 recording tables (72 live and 72 video) and the block schedule in `onset.txt`. The original files remain on Dryad.\n- Dryad describes the 36 `*_xyz.txt` tables as MNI coordinates with one row per channel. They do not resolve the individual source and detector positions needed for the probe. Coordinates in `*_optodes.tsv` are `n/a` and SNIRF probe positions are NaN.\n- `ADOS4ASD.txt` contains individual clinical scores and is outside the scope of this recording conversion.\n- The archive\u2019s `readme.txt` and the separate Dryad `README.md` document the file layout and protocol.\n## File organization\n- Root files: `dataset_description.json`, `participants.tsv`, `participants.json`, `task-EyeEye_events.json`, `task-EyeVideo_events.json`, `README.md`, `CHANGES` and `LICENSE`.\n- `sub-*/nirs/`: SNIRF recordings with their `*_nirs.json`, `*_channels.tsv`, `*_events.tsv`, `*_optodes.tsv` and `*_coordsystem.json` files.\n- `derivatives/neuralreport/`: an automated signal-quality report generated during curation. It is not part of the Dryad release.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Hirsch, Joy",
+    "Zhang, Xian",
+    "Noah, Adam",
+    "Singh, Rahul",
+    "McPartland, James"
+  ],
+  "funding": [
+    "National Institute of Mental Health, R01MH111629"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001493",
+  "associated_paper_doi": "10.1038/s41598-024-53942-z",
+  "tasks": [
+    "EyeEye",
+    "EyeVideo"
+  ],
+  "sessions": [],
+  "total_files": 144,
+  "size_bytes": 873729091,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 36,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "McPartland, James",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-27T09:00:26.235173+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 17:51:54"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001493",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-EyeEye_events.json",
+      "task-EyeVideo_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001493",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1038/s41598-024-53942-z).",
+  "ethics_approvals": [
+    "All participants provided written and verbal informed consent in accordance with guidelines and regulations approved by the Yale University Human Investigation Committee (HIC #1512016895) and were paid for their participation."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5061/dryad.w6m905qvp",
+    "https://datadryad.org/dataset/doi:10.5061/dryad.w6m905qvp",
+    "https://doi.org/10.1038/s41598-024-53942-z"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes as text tables and no measured light intensities; this copy converts the released values unchanged. The release does not say how the values were computed from the measured intensities or whether they were preprocessed further."
+    },
+    {
+      "Name": "fNIRS table-to-BIDS converter",
+      "Description": "Conversion of the released text tables to SNIRF 1.1 and BIDS-NIRS. The conversion code is not included in this repository."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.w6m905qvp",
+      "DOI": "10.5061/dryad.w6m905qvp",
+      "Version": "4"
+    }
+  ],
+  "ingestion_fingerprint": "0631ca500c056a37804bdbdedc8f48cb25ce8ae3535a6ec604d0a22b7b9a6b74"
+}

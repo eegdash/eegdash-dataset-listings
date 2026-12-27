@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm001176",
+  "name": "The Dry Truth: Hair-Wetting Improves Dry Electrode EEG Signal Quality",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001176-blue)](https://doi.org/10.82901/nemar.nm001176)\n# The Dry Truth: Hair-Wetting Improves Dry Electrode EEG Signal Quality\n## Dataset summary\nThis BIDS EEG deposit contains 132 original, unmodified EDF EEG recordings from 22 participants (`sub-01` through `sub-22`). The recordings use the `restec` and `resteo` tasks and have a sampling frequency of 500 Hz. The EDF recordings total 39,687 seconds (11.024167 hours). Each EEG sidecar reports the full duration in seconds, calculated from the number and duration of the EDF data records.\nThe `acq-` label is the electrode condition, as named in the source filenames:\n| Label | Condition | Cap | EEG channels | Recordings |\n| --- | --- | --- | --- | --- |\n| `acq-dry` | Dry electrodes without additional preparation | ANT Neuro Waveguard touch | 32 | 44 |\n| `acq-wet` | Dry electrodes after wetting the hair with tap water, without conductive gel | ANT Neuro Waveguard touch | 32 | 44 |\n| `acq-gel` | Conventional gel electrodes after drying the hair | ANT Neuro Waveguard original | 63 | 44 |\n`task-resteo` is eyes open and `task-restec` is eyes closed. The 32-channel configuration covers 88 recordings and the 63-channel configuration covers 44 recordings; all channels are EEG. The preprint describes the gel cap as having 64 electrodes; the source EDF files contain 63 EEG channels. The preprint reports an ear-linked reference for the dry and wet conditions and does not state the reference for the gel condition.\nThe EDF+ annotation `BAD_ACQ_SKIP` is present in 129 of the 132 EDF files, and those 129 recordings have an `*_events.tsv` file. The EDF patient and recording fields are anonymised in the source files.\n## What was converted\nThe 132 EDF files are byte-identical to the 132 `*_raw.edf` files of the source release, without filtering, resampling, or channel removal. The release also holds 132 EEGLAB `.set` files (band-pass filtered between 0.5 and 45 Hz and downsampled to 250 Hz) and 264 electrode impedance JSON files; these are not included here.\nThe source EDF files store the signals in coarse steps, one step size per file. In 96 of the 132 files the step is larger than 1 microvolt: all 44 `acq-dry` files (6.9 to 8.0), 43 of 44 `acq-wet` files (up to 8.9) and 9 of 44 `acq-gel` files (up to 7.5). This limits the resolution of small signals and differs between the electrode conditions.\nEach participant completed resting-state EEG recordings (approximately 5 minutes eyes-open `resteo` and 5 minutes eyes-closed `restec` per condition) across three conditions in a fixed order: dry electrodes without additional preparation (`dry`), dry electrodes after wetting the hair with tap water without conductive gel (`wet`), and conventional gel-based electrodes after drying the hair (`gel`). Electrode impedance was checked before and after each recording.\n## Ethics and license\nThe associated preprint (Participants section) states: \"All participants provided informed consent in accordance with the Declaration of Helsinki, and the study was approved by the institutional ethics committee.\"\nThis dataset is released under the CC-BY-4.0 license. See [LICENSE](LICENSE).\n## Source\nThe source record is [The Dry Truth: Hair-Wetting Improves Dry Electrode EEG Signal Quality](https://zenodo.org/records/23602729), version 1, DOI [10.5281/zenodo.23602729](https://doi.org/10.5281/zenodo.23602729).\nZenodo classifies this record as a publication. Its single archive, `DryTruth.zip`, contains the EEG recordings and impedance measurements described above. The [Zenodo record](https://zenodo.org/records/23602729) and [DataCite registration](https://api.datacite.org/dois/10.5281/zenodo.23602729) both list Creative Commons Attribution 4.0 International.\nThe associated preprint is available at DOI [10.64898/2026.09.21.753100](https://doi.org/10.64898/2026.09.21.753100) (bioRxiv, 2026).\n## Directory layout\n```text\n.\n\u251c\u2500\u2500 .bidsignore\n\u251c\u2500\u2500 .gitattributes\n\u251c\u2500\u2500 .gitignore\n\u251c\u2500\u2500 .nemar/\n\u2502   \u2514\u2500\u2500 metadata.json\n\u251c\u2500\u2500 .github/workflows/\n\u2502   \u251c\u2500\u2500 bids-validation.yml\n\u2502   \u251c\u2500\u2500 pr-merge.yml\n\u2502   \u2514\u2500\u2500 version-check.yml\n\u251c\u2500\u2500 README.md\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 derivatives/neuralreport/\n\u2502   \u251c\u2500\u2500 README.md\n\u2502   \u251c\u2500\u2500 dataset_description.json\n\u2502   \u251c\u2500\u2500 report.html\n\u2502   \u2514\u2500\u2500 summary.json\n\u2514\u2500\u2500 sub-01/ ... sub-22/\n    \u251c\u2500\u2500 sub-*_scans.tsv\n    \u2514\u2500\u2500 eeg/\n        \u251c\u2500\u2500 *_eeg.edf\n        \u251c\u2500\u2500 *_eeg.json\n        \u251c\u2500\u2500 *_channels.tsv\n        \u251c\u2500\u2500 *_events.tsv       (where present)\n        \u2514\u2500\u2500 *_events.json      (where present)\n```\nEach subject directory contains one `sub-*_scans.tsv` file. The `eeg/` files are organized by task (`restec`, `resteo`) and electrode condition (`acq-dry`, `acq-wet`, `acq-gel`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Huang, Yingqi",
+    "Michela, Abele",
+    "F\u00e9rat, Victor",
+    "Colangelo, Cristina",
+    "Senziani, Kishen",
+    "Castonguay, Laurence",
+    "Vulli\u00e9moz, Serge",
+    "Ros, Tomas"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001176",
+  "associated_paper_doi": null,
+  "tasks": [
+    "restec",
+    "resteo"
+  ],
+  "sessions": [],
+  "total_files": 132,
+  "size_bytes": 1683505641,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 22,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Ros, Tomas",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-27T08:59:41.411575+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 18:17:01"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001176",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001176",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "All participants provided informed consent in accordance with the Declaration of Helsinki, and the study was approved by the institutional ethics committee."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.64898/2026.09.21.753100",
+    "https://zenodo.org/records/23602729"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.23602729",
+      "URL": "https://zenodo.org/records/23602729",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "5da86149482b759e69e3dd7b367ef52178a5ac70a3c882017b7a6e253c2b270d"
+}

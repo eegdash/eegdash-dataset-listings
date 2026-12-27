@@ -1,0 +1,87 @@
+{
+  "dataset_id": "nm001803",
+  "name": "DeGennaro_YoungAdults (Scarpelli et al., 2023)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001803-blue)](https://doi.org/10.82901/nemar.nm001803)\n# DeGennaro_YoungAdults (Scarpelli et al., 2023)\nThis raw BIDS dataset is a conversion of the DeGennaro_YoungAdults sleep EEG dataset from the DREAM (Dream EEG and Mentation) collection. It contains 62 participants, each with one BrainVision recording of about 5 minutes (5.17 hours in total).\n## Source\n- Record: \"DeGennaro_YoungAdults\", Serena Scarpelli and Luigi De Gennaro, Figshare, version 1.\n- DOI: https://doi.org/10.6084/m9.figshare.14899506.v1\n- License: CC-BY-4.0, as stated in the `README.txt` inside the source archive.\n- Related publication: Marzano et al. (2011), Journal of Neuroscience, 31(18), 6674-6683, https://doi.org/10.1523/JNEUROSCI.0412-11.2011\n## Included and excluded recordings\nThe Figshare archive `Dream_YoungAdults.zip` lists 65 EDF recordings from 65 participants. This conversion includes the 62 recordings that passed extraction and integrity checks. Two EDF entries have invalid ZIP headers and a third fails its CRC-32 check and contains severe noise from about 185 seconds onward. The three excluded files are `DG05.edf`, `DG41.edf` and `DM02.edf`. The remaining participant labels were kept unchanged after the exclusion, leaving a gap in the numbering.\nThe source cohort included 35 men and 30 women. The 62 participants in this release comprise 35 men and 27 women. The archive, source documents and original participant table are excluded.\n## Protocol\nParticipants were university students who slept in the laboratory for two consecutive nights, one for adaptation and one for baseline. Each recording (`task-sleep`) covers the end of the second night: the last 5 minutes of REM or stage 2 sleep before a provoked morning awakening. The source EDF files contain no annotation channel, so there are no `*_events.tsv` files.\n## Recording setup\n- Device: VEGA 24 polygraph (Esaote Biomedica).\n- Channels: 21 per recording (19 EEG channels of the 10-20 system, 1 horizontal EOG, 1 submental EMG).\n- EEG reference: averaged mastoids.\n- The source EDF and BrainVision files both use 128 Hz (38,400 samples per channel over 300 seconds).\n- Analog filters: EEG high-pass time constant 0.3 s and low-pass 30 Hz, EOG time constant 1 s and EMG time constant 0.03 s. The `low_cutoff` values in the `*_channels.tsv` files are calculated from these time constants as 1/(2 x pi x time constant). The source gives no low-pass value for EOG and EMG, so it is `n/a`.\nThe source authors converted the recordings from text to EDF. This conversion changed the format from EDF to BrainVision and applied no filtering, re-referencing or resampling.\n## Ethics\nThe Figshare record and its `ExperimentalDescription.txt` state: \"The protocol of the present study was approved by the local Institutional Ethics Committee and was conducted in accordance with the Declaration of Helsinki. All subjects had previously given their written informed consent for the collection and treatment of data.\"\n## Files\n- `participants.tsv` and `participants.json`: the table has one row per participant and the JSON describes its columns. Apart from the participant label, only `sex` has values. The fields `age`, `hand`, `weight` and `height` are `n/a`.\n- `sub-XX/sub-XX_scans.tsv`: scan list, with `acq_time` set to `n/a`.\n- `sub-XX/eeg/`: the BrainVision recording (`.vhdr`, `.vmrk`, `.eeg`), its `_eeg.json` sidecar and its `_channels.tsv` table.\n- `derivatives/neuralreport/`: automated signal-quality report made from this dataset. It is not part of the source recordings.\nAges, sleep stages and dream-recall outcomes are not included here. They are in `Records.csv` in the source archive. This dataset does not provide a table linking participant labels to source file names.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Scarpelli, Serena",
+    "De Gennaro, Luigi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001803",
+  "associated_paper_doi": null,
+  "tasks": [
+    "sleep"
+  ],
+  "sessions": [],
+  "total_files": 62,
+  "size_bytes": 200373146,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 62,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "m": 35,
+      "f": 27
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "De Gennaro, Luigi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-27T09:01:56.711130+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 13:18:53"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001803",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001803",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The protocol of the present study was approved by the local Institutional Ethics Committee and was conducted in accordance with the Declaration of Helsinki. All subjects had previously given their written informed consent for the collection and treatment of data."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.14899506.v1",
+    "Marzano, C., Ferrara, M., Mauro, F., Moroni, F., Gorgoni, M., Tempesta, D., Cipolli, C., & De Gennaro, L. (2011). Recalling and forgetting dreams: theta and alpha oscillations during sleep predict subsequent dream recall. Journal of Neuroscience, 31(18), 6674-6683. https://doi.org/10.1523/JNEUROSCI.0412-11.2011"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.14899506.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.14899506.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "2c615485d9752af3cccbdaba5053d547bc447818503cafb0b9d14524c934b350"
+}

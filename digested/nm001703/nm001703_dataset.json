@@ -1,0 +1,85 @@
+{
+  "dataset_id": "nm001703",
+  "name": "Chinese Semantic-Syntactic Violation ERP",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001703-blue)](https://doi.org/10.82901/nemar.nm001703)\n# Chinese Semantic-Syntactic Violation ERP\n## Source\nZenodo record https://zenodo.org/records/18362006, DOI 10.5281/zenodo.18362006 (version 1, published 2026-01-24, retrieved 2026-12-15)\nCreative Commons Attribution 4.0 (CC-BY-4.0)\nCreator Chaochen Chen (Tongji University)\nThis BIDS conversion covers all 13 participants and 15 recordings from the upstream Zenodo record.\nNo upstream files were omitted. The 45 BrainVision source files (`*.vhdr`/`*.eeg`/`*.vmrk`) were renamed\nto BIDS naming conventions and placed in subject-level `eeg/` folders. Inside the text headers and marker\nfiles, the file pointers were updated to the new names and recording timestamps, impedance measurement times, equipment serial numbers and local workspace paths were removed.\n## Study description\nThis dataset investigates the N400 (semantic) and P600 (syntactic) event-related potential (ERP)\ncomponents elicited by violations in Chinese sentences.\n**Participants**: 13 healthy, right-handed native Chinese speakers (11 male, 2 female), aged 22-26 years.\nThe author notes hardware issues for `sub-02` and advises excluding that participant prior to analysis\n(see `participants.tsv`).\n**Task** (`task-violation`): Sentences were presented word-by-word (400 ms/word, 100 ms blank interval).\nZenodo describes 64 trials per condition. The numbers in the trigger codes identify stimuli as follows.\n- Correct sentences (`S1` marker)\n- Semantic violations (`S2` marker)\n- Syntactic violations (`S4` marker)\nResponse markers are `S7` (correct button press) and `S8` (incorrect button press)\nThe marker files also contain a fourth stimulus code, `S3` (826 events across the 15 recordings), whose meaning\nthe source does not document. It is kept under an explicit \"not documented\" label.\nTwo participants have two recordings each. The run labels distinguish those files within a participant.\nAcross both runs, `sub-01` has 60 correct,\n58 semantic-violation and 56 syntactic-violation markers. All other participants have 64 per condition.\n**EEG system**: Brain Products actiCHamp Plus, actiCAP slim/snap 64-channel cap,\ninternational 10-20 system, 500 Hz (as stated in the source record). The recording headers identify the amplifier\nas \"actiCHamp (5001)\" and give FCz as the online reference. The ground was a separate electrode (`Gnd`) whose scalp\nposition is not stated. AFz is a recorded EEG channel.\nThe release contains raw continuous EEG with the original FCz reference. Software filters were disabled.\nThe amplifier passband was DC to 140 Hz. Zenodo describes the preprocessing used for analysis.\n## Event labels\n| value | trial_type | description |\n|-------|-----------|-------------|\n| 1     | correct_sentence_critical_word | Critical word in a correct sentence |\n| 2     | semantic_violation_critical_word | Critical word with semantic violation |\n| 3     | stimulus_code_3_not_documented_upstream | Stimulus code whose meaning is not documented in the source (826 events) |\n| 4     | syntactic_violation_critical_word | Critical word with syntactic violation |\n| 7     | correct_button_press | Correct button press |\n| 8     | incorrect_button_press | Incorrect button press |\nThe 6,592 stimulus and response rows use seconds from the first sample. BrainVision counts samples\nfrom one, so each onset is (marker position \u2212 1) / 500. A zero duration marks a trigger instant.\nThe 26 New Segment markers remain in the marker files and are excluded from the task tables.\nEach recording has 63 BIDS channels (FCz, the online reference, is not stored as a channel, sampling rate 500 Hz as deposited).\n## Quality report\n`derivatives/neuralreport/` contains an automatically generated quality-control report covering file loading, metadata\nand timeline checks. It does not assess signal quality or ERP effects.\n## Ethics\nChen et al. (2026, https://doi.org/10.12677/csa.2026.165189) name their self-collected dataset\nin [section 4.1, pp. 357\u2013358](https://pdf.hanspub.org/csa_1544118.pdf#page=8). The\n[declaration on p. 362](https://pdf.hanspub.org/csa_1544118.pdf#page=13) states the following.\n> \u672c\u7814\u7a76\u81ea\u91c7\u6570\u636e\u96c6\u7684\u5b9e\u9a8c\u6d41\u7a0b\u7ecf\u4e0a\u6d77\u517b\u5fd7\u5eb7\u590d\u533b\u9662\u4f26\u7406\u5ba1\u67e5\u59d4\u5458\u4f1a\u6279\u51c6(\u6279\u51c6\u53f7\uff1a\u517b\u5fd7\u4f26\u5ba1\u5b57\u30142023\u3015036 \u53f7)\uff0c\u6240\u6709\u53d7\u8bd5\u8005\u5747\u7b7e\u7f72\u77e5\u60c5\u540c\u610f\u4e66\uff0c\u7814\u7a76\u9075\u5faa\u300a\u8d6b\u5c14\u8f9b\u57fa\u5ba3\u8a00\u300b\u3002\nEnglish translation (ours): \"The experimental procedure for the self-collected dataset in this study was approved by the\nEthics Review Committee of Shanghai Yangzhi Rehabilitation Hospital (approval number: Yangzhi Lunshenzi [2023] No. 036);\nall participants signed informed consent forms, and the study followed the Declaration of Helsinki.\"\nThe Zenodo creator and the first author indexed by [OpenAlex](https://openalex.org/W7162799832)\nshare ORCID [0009-0004-5297-6854](https://orcid.org/0009-0004-5297-6854). The paper uses the Zenodo title,\n\"Chinese Semantic-Syntactic Violation ERP\", with the same amplifier, cap, sampling rate, markers, conditions and\nplanned trial counts. The paper reports 12 participants (10 male, 2 female, aged 22-26 years). The Zenodo release contains 13\n(11 male, 2 female, aged 22-26 years). The paper does not explain the difference or cite the Zenodo record.\nThe declaration describes the study reported in the paper. Its coverage of all 13 released participants\ncannot be confirmed from the paper alone.\n## Citation\nChen, C. (2026). Chinese Semantic-Syntactic Violation ERP (Version 1) [Data set]. Zenodo.\nhttps://doi.org/10.5281/zenodo.18362006\nAssociated paper (in Chinese):\nChen, C., Ji, H., Bai, Z., & Li, J. (2026). MAML-Based Rapid Adaptation for Few-Shot Cross-Subject ERP Classification.\nComputer Science and Application, 16(5), 350-364. https://doi.org/10.12677/csa.2026.165189",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Chen, Chaochen"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001703",
+  "associated_paper_doi": null,
+  "tasks": [
+    "violation"
+  ],
+  "sessions": [],
+  "total_files": 15,
+  "size_bytes": 2414699688,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 13,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Chen, Chaochen",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-27T09:01:48.253764+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-26 13:25:27"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001703",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-violation_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001703",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "\u672c\u7814\u7a76\u81ea\u91c7\u6570\u636e\u96c6\u7684\u5b9e\u9a8c\u6d41\u7a0b\u7ecf\u4e0a\u6d77\u517b\u5fd7\u5eb7\u590d\u533b\u9662\u4f26\u7406\u5ba1\u67e5\u59d4\u5458\u4f1a\u6279\u51c6(\u6279\u51c6\u53f7\uff1a\u517b\u5fd7\u4f26\u5ba1\u5b57\u30142023\u3015036 \u53f7)\uff0c\u6240\u6709\u53d7\u8bd5\u8005\u5747\u7b7e\u7f72\u77e5\u60c5\u540c\u610f\u4e66\uff0c\u7814\u7a76\u9075\u5faa\u300a\u8d6b\u5c14\u8f9b\u57fa\u5ba3\u8a00\u300b\u3002"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.18362006",
+    "https://doi.org/10.12677/csa.2026.165189",
+    "https://pdf.hanspub.org/csa_1544118.pdf"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.18362006",
+      "URL": "https://zenodo.org/records/18362006",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "ff6642fd4dde156fd89fa7601959fea134af3efb5058e8671f4af3c65d2091c5"
+}
