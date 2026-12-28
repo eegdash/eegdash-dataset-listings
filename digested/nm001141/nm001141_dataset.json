@@ -1,0 +1,91 @@
+{
+  "dataset_id": "nm001141",
+  "name": "Similarity Judgments Predict N400 Amplitude Differences between Taxonomic Category Members and Thematic Associates",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001141-blue)](https://doi.org/10.82901/nemar.nm001141)\n# Similarity Judgments Predict N400 Amplitude Differences between Taxonomic Category Members and Thematic Associates\nThis raw EEG dataset contains 60 continuous BrainVision recordings from 58 participants during sequential word reading. The recordings total 32.14 hours at 500 Hz. The study examined whether judgments of similarity predict differences in the N400 response to taxonomically and thematically related words.\n## Source\nGarrett Honke, Kenneth J. Kurtz and Sarah Laszlo released the data at https://osf.io/ctzhk (DOI 10.17605/osf.io/ctzhk). The project has no numbered release. The source version 2020-02-10 is the OSF modification date for the snapshot retrieved on 2026-12-05.\nThe associated [Neuropsychologia paper](https://doi.org/10.1016/j.neuropsychologia.2020.107388) describes the study and analysis. A [preprint](https://doi.org/10.31234/osf.io/dfhjv) is also available.\n## Participants and recordings\nThe paper reports that three of 61 recruits were excluded because of experimenter error during EEG collection. The 58 participants in the upstream participant list match the 58 rows of `participants.tsv`. Of these, 56 have one recording each. For two participants, the source provides two files each. The labels `run-01` and `run-02` distinguish the first and second files in each pair. Their temporal separation is unknown, so the files remain separate.\nThe presentation script schedules 400 trials. Of the 60 recordings, 48 have 400 trial-start markers and 12 have fewer. Neither pair of runs totals 400 trial starts. Three original headers describe pauses due to a BrainAmp USB connection interruption.\n## Task label\n`task-wordreading` denotes the sequential word reading phase. Participants viewed words and pseudowords and pressed a button when they detected a pseudoword. The semantic relations between successive words were incidental to this decision. The subsequent triad similarity judgments were collected separately.\n## Recording inventory and privacy\nThe current revision contains 60 `.vhdr` headers, 60 `.vmrk` marker files and 60 distinct `.eeg` signal files. Each header names its matching signal and marker file. The 60 earlier header versions in Git history use the previous task label. They describe the same signals and do not add recordings.\nThe current headers contain no free-text acquisition comments. The 58 headers with a `[Comment]` section retain only an empty section. The other two had no such section. All 60 marker files use the fixed placeholder `19000101000000000000` for the New Segment timestamp. Acquisition times in the scan tables are `n/a`.\n## Acquisition and conversion\nThe source contains 60 raw BrainVision recordings in `data/eeg_data/raw/`. The 60 signal files match the source checksums. The conversion preserved the original 16-bit samples at 500 Hz with a resolution of 0.1 microvolt. It updated filenames and internal file references. The offline re-referencing, filtering, blink correction and artifact rejection described in the paper apply to the ERP analysis. This dataset contains the raw signals before those steps.\nThe study used a Brain Products BrainAmp DC amplifier with a 250 Hz low-pass filter and a 10 s high-pass time constant. The online reference for EEG and EOG was the left mastoid. The paper describes an elastic EasyCap with 26 scalp electrodes. In 58 original headers the acquisition notes indicate that the notch and software filters were off. The other two lacked this information, so their sidecars report `SoftwareFilters` as `n/a`.\nEach recording has 30 channels (27 EEG channels: 26 scalp channels and the right mastoid, plus 3 EOG channels (`LE`, `LHE` and `RHE`). The channel tables follow the header labels and give units in microvolts. The source location file orders labels differently, so this conversion omits electrode coordinates.\nRecording durations use the full sample count divided by 500 Hz. The [NeuralReport summary](derivatives/neuralreport/report.html) covers recording metadata and timelines.\n## Events\nThe event tables contain one row per Stimulus marker, 118,750 rows in total. They exclude New Segment markers. The `marker` column holds the marker text as recorded. The event sidecars document the `trial_type` labels using the presentation script and bin definitions.\nA trial starts with 100, followed by the stimulus code, item code (1\u201380), category code (1\u20136) and end marker 99. Stimulus codes distinguish unrelated words (10\u201322), pseudowords (23 or 27), taxonomic category members (110 or 111) and thematic associates (220 or 222). Button presses (255) can occur anywhere. Codes with ambiguous roles outside complete sequences are marked `unassigned_code`. These are the original codes, as given in the `marker` column.\nThe `value` column is numeric. It equals the original code, except where that code is used for more than one role. There, one value per `trial_type` replaces it, so that each value has a single meaning. This affects 46,721 of the 118,750 rows.\n| `value` | `trial_type` | Rows changed | Original codes |\n| --- | --- | ---: | --- |\n| 1001 | `unrelated_reg` | 13,668 (all) | 10 to 21 |\n| 1002 | `cat_code` | 22,772 (all) | 1 to 6 |\n| 1003 | `item_code` | 5,701 of 22,772 | 20 of the codes 1 to 27 |\n| 1004 | `unassigned_code` | 33 (all) | 1 to 23 |\n| 1005 | `pseudowords` | 4,547 (all) | 23 and 27 |\n## What was left out\nOf 281 upstream files, the conversion used all 180 raw BrainVision files and omitted the other 101 files. These include the pre-processed ERP data and R data files, the behavioural similarity judgment data, the demographics and assessment data, the experiment materials (presentation code, stimulus lists, questionnaires), the analysis scripts and fitted models, and the preprint and its sources. They remain at https://osf.io/ctzhk.\n## Ethics\nThe study was approved by the Internal Review Board of Binghamton University.\nThis sentence is quoted word for word from the Participants section of the paper (doi:10.1016/j.neuropsychologia.2020.107388). It is also the value of `EthicsApprovals` in `dataset_description.json`.\n## Licence\nCC0 1.0 Universal. The OSF project states the licence \"CC0 1.0 Universal\" and DataCite lists \"Creative Commons Zero v1.0 Universal\" for doi:10.17605/osf.io/ctzhk. `License` in `dataset_description.json` is `CC0-1.0`.\n## File organization\nThe dataset follows the BIDS-EEG directory layout:\n- `dataset_description.json`, `participants.tsv`, `participants.json`, `LICENSE`, `README.md`, `CHANGES`\n- `sub-XX/eeg/` containing the BrainVision recording triplet (`_eeg.vhdr`, `_eeg.vmrk`, `_eeg.eeg`) and sidecars (`_eeg.json`, `_channels.tsv`, `_events.tsv`, `_events.json`)\n- `derivatives/neuralreport/report.html` containing the NeuralReport summary",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Garrett Honke",
+    "Kenneth J. Kurtz",
+    "Sarah Laszlo"
+  ],
+  "funding": [
+    "NSF CAREER-1252975",
+    "NSF TWC SBE-1422417",
+    "NSF TWC SBE-1564046"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001141",
+  "associated_paper_doi": null,
+  "tasks": [
+    "wordreading"
+  ],
+  "sessions": [],
+  "total_files": 60,
+  "size_bytes": 3480459208,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 58,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Sarah Laszlo",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-28T09:51:21.281327+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-27 19:39:53"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001141",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001141",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release (doi:10.17605/osf.io/ctzhk) and the associated publication (doi:10.1016/j.neuropsychologia.2020.107388).",
+  "ethics_approvals": [
+    "The study was approved by the Internal Review Board of Binghamton University."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.neuropsychologia.2020.107388",
+    "https://osf.io/ctzhk",
+    "https://doi.org/10.31234/osf.io/dfhjv"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/osf.io/ctzhk",
+      "URL": "https://osf.io/ctzhk",
+      "Version": "2020-02-10"
+    }
+  ],
+  "ingestion_fingerprint": "08f9ebc11ead4ffa09cfa981e535bd74db8087dcd9ebefd7183b30c65d3623a2"
+}

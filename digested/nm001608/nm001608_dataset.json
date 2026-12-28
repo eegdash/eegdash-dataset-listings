@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm001608",
+  "name": "Singh2020: EEG Parkinson's Classification Dataset with Pedaling Task",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001608-blue)](https://doi.org/10.82901/nemar.nm001608)\n# Singh2020: EEG Parkinson's Classification Dataset with Pedaling Task\nThis raw BIDS dataset contains continuous BrainVision EEG and ankle accelerometry from a lower-limb pedaling study. The 39 recordings span 3.320767 hours, one recording per participant. The study included 26 people with Parkinson\u2019s disease and 13 controls.\n## Source\nThe conversion uses all 39 BrainVision triplets in `raw_data/` at [jalauer/Singh2020](https://huggingface.co/datasets/jalauer/Singh2020/tree/7a78668238998fadcb6520d3ceda1e60dbaf7fd1), revision `7a78668238998fadcb6520d3ceda1e60dbaf7fd1`. All 39 signal files have distinct SHA-256 checksums matching the pinned release. The conversion excludes the processed MATLAB files, the modeling table with participant information, scripts and study documents.\n## Redistribution rights\nThe [University of New Mexico PRED+CT downloads page](https://predict.cs.unm.edu/downloads.php) lists **d011, PD Gait** and gives the following terms under \u201cAdditional Information\u201d on that same page (original spelling).\n> This database and its contents are made available under the Public Domian Dedication and License v1.0.\nThe notice links to [Open Data Commons PDDL 1.0](https://opendatacommons.org/licenses/pddl/1.0/). It covers the registry and its contents. The [project FAQ](https://predict.cs.unm.edu/help.php) identifies study coauthor James F. Cavanagh as one of the two project leads and states \u201cAll downloads are fully open source without registration.\u201d\nThe d011 row names Arun Singh and Kumar Narayanan, cites grant NINDS R01100849 and links to the [study article](https://www.sciencedirect.com/science/article/pii/S1388245720300092). It describes a BrainVision lower-limb pedaling task with 26 patients and 13 controls. The [paper\u2019s acknowledgments](https://doi.org/10.1016/j.clinph.2019.12.399) cite the same grant and identify both distribution sites.\n> All data and code for this study will be available on-line at narayanan.lab.uiowa.edu or PREDiCT.\nThe [Iowa lab\u2019s dataset list](https://narayanan.lab.uiowa.edu/datasets) links the paper to [Code/Dataset](https://bit.ly/3aTu766). That link and the [d011 download](https://bit.ly/32dsmMS) point to the same PD Gait folder in Cavanagh\u2019s University of New Mexico OneDrive. The file checksums above refer to the pinned [Hugging Face mirror](https://huggingface.co/datasets/jalauer/Singh2020/blob/7a78668238998fadcb6520d3ceda1e60dbaf7fd1/README.md). Its uploader disclaims ownership and attributes PDDL 1.0 to the original authors. The full PDDL-1.0 text is in `LICENSE`.\n## File layout\nEach participant has a single `sub-*/eeg/` directory. The BrainVision header (`.vhdr`) points to the signal (`.eeg`) and markers (`.vmrk`). The EEG JSON sidecar describes acquisition. The channels and events tables list the signal columns and marker timing, respectively. The root `participants.tsv` contains only participant labels.\n## Task and signals\nIn `task-pedaling`, a small black circle warned participants to prepare. A green circle prompted one pedal rotation. The event tables contain 2,128 warning cues (code 1), 2,120 GO cues (code 2) and five additional segment boundaries. The first segment marker in each recording remains in the marker file. Event durations describe the one-sample markers. The paper reports a 0.5-second display for the warning cue.\nThe study used a 64-channel cap with a Brain Products actiCHamp amplifier, Pz as online reference and FPz as ground. Each recording has 66 channels in total, comprising 63 EEG channels and three left-ankle accelerometer axes (X, Y and Z, classified as MISC). The accelerometer unit label `C` comes from the BrainVision headers. Acquisition and stored sampling rates are both 500 Hz. The analysis steps described in the paper, including epoching and average referencing, apply to the processed data excluded here.\nThe original BrainVision headers list DC to 140 Hz with the notch filter off for all 66 channels. The software filter table lists a 10 s low-cutoff time constant for the 63 EEG channels and no filter for the accelerometer. The paper reports a 0.1 Hz high-pass filter. As the headers give the software setting in seconds, the EEG `low_cutoff` field in hertz is marked `n/a`. The sidecars preserve the original time constant.\nThe header and marker files refer to the BIDS signal filenames. The electrode layout comment retains the layout filename without the acquisition computer\u2019s directory path. All 44 New Segment timestamps use the placeholder `19000101000000000000`. The quality report is in `derivatives/neuralreport/report.html`.\n## Ethics\nSection 2.1 of [Singh et al. (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8112379/) reports approval and consent in separate sentences.\n> All protocols were approved by the University of Iowa Office of the Institutional Review Board (IRB).\n> All subjects provided written informed consent.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "PDDL-1.0",
+  "authors": [
+    "Arun Singh",
+    "Rachel C. Cole",
+    "Arturo I. Espinoza",
+    "Darin Brown",
+    "James F. Cavanagh",
+    "Nandakumar S. Narayanan"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001608",
+  "associated_paper_doi": null,
+  "tasks": [
+    "pedaling"
+  ],
+  "sessions": [],
+  "total_files": 39,
+  "size_bytes": 1578734462,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 39,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Nandakumar S. Narayanan",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-28T10:05:35.956822+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-27 19:34:08"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001608",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001608",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "All protocols were approved by the University of Iowa Office of the Institutional Review Board (IRB)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.clinph.2019.12.399",
+    "https://narayanan.lab.uiowa.edu/datasets",
+    "https://huggingface.co/datasets/jalauer/Singh2020/tree/7a78668238998fadcb6520d3ceda1e60dbaf7fd1",
+    "https://predict.cs.unm.edu/downloads.php",
+    "https://predict.cs.unm.edu/help.php",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8112379/",
+    "https://opendatacommons.org/licenses/pddl/1.0/",
+    "https://huggingface.co/datasets/jalauer/Singh2020/blob/7a78668238998fadcb6520d3ceda1e60dbaf7fd1/README.md"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://huggingface.co/datasets/jalauer/Singh2020/tree/7a78668238998fadcb6520d3ceda1e60dbaf7fd1",
+      "Version": "7a78668238998fadcb6520d3ceda1e60dbaf7fd1"
+    }
+  ],
+  "ingestion_fingerprint": "04f84275de09adad20c5bf09caa291cae8a2c564a42819c4bf17778fc1d8d902"
+}

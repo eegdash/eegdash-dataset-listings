@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm002125",
+  "name": "MOV-AAD: Multimodal Auditory Attention Dataset: EEG-only subset from the moving multi-conversation listening task",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm002125-blue)](https://doi.org/10.82901/nemar.nm002125)\n# MOV-AAD: Multimodal Auditory Attention Dataset: EEG-only subset from the moving multi-conversation listening task\nThis derivative dataset contains EEG from the MOV-AAD multi-conversation task in BrainVision format. The source provides the unprocessed EEG already cut into trials, and this release joins those trials into one recording per participant. Each of the 50 participants has one file series with 64 EEG channels at 1200 Hz. The 50 recordings contain 34.97 hours of EEG in total.\n## Source\nThe [official MOV-AAD dataset](https://huggingface.co/datasets/naplabdataset/mov-aad) is available under CC BY 4.0. The source revision is [4d334ac8268cf38d5e2e8156070afbd32c7476fd](https://huggingface.co/datasets/naplabdataset/mov-aad/tree/4d334ac8268cf38d5e2e8156070afbd32c7476fd). The same license applies to this EEG export. See LICENSE for the terms.\nThe [dataset card at this revision](https://huggingface.co/datasets/naplabdataset/mov-aad/blob/4d334ac8268cf38d5e2e8156070afbd32c7476fd/README.md) lists the license as `cc-by-4.0`. Its access section describes the upload as ongoing, but the public [multi-conversation folder](https://huggingface.co/datasets/naplabdataset/mov-aad/tree/4d334ac8268cf38d5e2e8156070afbd32c7476fd/MC/MC_recordings) contains the 50 MATLAB files used here. The EEG in this export comes from the public Hugging Face release. The authors require approval for access to their separate Google Drive archive.\nThe source card credits Xiaomin He, Vishal Choudhari, Tristan J. Spratt, Aarya Raghavan, Richard T. Lee and Nima Mesgarani. When reusing these recordings, cite the dataset revision above and the [Interspeech paper](https://doi.org/10.21437/Interspeech.2026-3556). The DOI identifies the paper, which describes the study and acquisition in sections 2.1\u20132.4.\n## Task and scope\nThe label `task-movaad` denotes the multi-conversation condition (MC). Participants followed the conversation that started first and pressed a button when they heard a repeated word in that conversation. A competing conversation began three seconds after the target conversation. Both streams moved in space against background noise (He et al., section 2.3). The export covers all 50 MATLAB recordings in `MC/MC_recordings`. The readme in that folder describes 28 trials per participant. In the pinned release, however, the `data/eeg_raw` array in each file contains 56 trial entries, consistent with the dataset card and the paper.\nThe 50 recordings contain 2,800 trials lasting 40 to 50 seconds each. Each BrainVision recording combines 56 trials into one 2,518-second stream (3,021,600 samples per channel). Each `events.tsv` file gives the onset and duration of the 56 trials in that stream, taken from the lengths of the source `data.eeg_raw` arrays. These events mark whole trials. They do not identify individual word repetitions or button presses. The BrainVision marker files themselves contain no trial boundaries. Trials were joined end to end, so the signal can jump at each boundary, and the sidecars set `RecordingType` to `discontinuous`. The source stores a 3-second baseline for each trial in a separate `baseline_3s_data` field, which this release does not include.\nTo extract a trial, start at the zero-based `sample` in the events table and read `duration \u00d7 1200` samples per channel. The `onset` column measures seconds from the start of the joined recording. It excludes pauses between trials, so it cannot be used to recover elapsed session time.\nThe source also provides a separate `eeg_processed` field with filtering, detrending and channel interpolation. This release excludes that field, other physiological signals, gaze, audio, trajectories, behavioral responses, source scripts and the repeated-sentence, localization and single-conversation tasks. The participant table contains numeric BIDS labels with demographic fields marked `n/a`.\n## File layout\nStart with `participants.tsv` and its column definitions in `participants.json`. Each participant directory contains a scans table and an `eeg/` directory. Open the BrainVision header (`.vhdr`) to load its signal file (`.eeg`) and marker file (`.vmrk`). The EEG JSON sidecar describes acquisition, and the channels table lists the 64 channels in recording order. For trial boundaries, read the participant\u2019s events table together with `task-movaad_events.json` at the dataset root. The quality control report is in `derivatives/neuralreport/report.html`.\n## Acquisition\nThe investigators used a g.tec g.HIamp amplifier at 1200 Hz with a 60 Hz hardware notch filter. The export preserves the sampling rate. The acquisition reference is undocumented in the source materials reviewed and is marked `n/a`. Channel names are numbered in the export. The BrainVision header specifies a resolution of 0.1 \u00b5V per stored unit.\n## Ethics\nHe et al., section 2.1, report the following.\n> The study protocol was approved by the Institutional Review Board of the authors\u2019 university.\n> Written informed consent was obtained prior to participation, and all participants were compensated.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Xiaomin He",
+    "Vishal Choudhari",
+    "Tristan J. Spratt",
+    "Aarya Raghavan",
+    "Richard T. Lee",
+    "Nima Mesgarani"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm002125",
+  "associated_paper_doi": null,
+  "tasks": [
+    "movaad"
+  ],
+  "sessions": [],
+  "total_files": 50,
+  "size_bytes": 38677108942,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 50,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Nima Mesgarani",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-28T10:08:20.941109+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-27 19:38:15"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm002125",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-movaad_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm002125",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the MOV-AAD dataset revision listed in SourceDatasets and the paper by He et al. (2026), MOV-AAD: A Large-Scale Multimodal Dataset for Auditory Attention Decoding During Moving Conversations, https://doi.org/10.21437/Interspeech.2026-3556.",
+  "ethics_approvals": [
+    "The study protocol was approved by the Institutional Review Board of the authors\u2019 university.",
+    "Written informed consent was obtained prior to participation, and all participants were compensated."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.21437/Interspeech.2026-3556"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/",
+      "Description": "BrainVision export of the multi-conversation EEG trials as one time series per participant."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://huggingface.co/datasets/naplabdataset/mov-aad",
+      "Version": "4d334ac8268cf38d5e2e8156070afbd32c7476fd"
+    }
+  ],
+  "ingestion_fingerprint": "72f65857f27b9d2a540e8b73c1dc1ac6b0df61914c14fd4c61dcb415dc0ad227"
+}

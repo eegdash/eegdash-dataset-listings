@@ -1,0 +1,91 @@
+{
+  "dataset_id": "nm002040",
+  "name": "Shining new light on sensory brain activation and physiological measurement in seals using wearable optical technology",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm002040-blue)](https://doi.org/10.82901/nemar.nm002040)\n# Shining new light on sensory brain activation and physiological measurement in seals using wearable optical technology\nThis raw fNIRS dataset contains ten tactile recordings from five juvenile grey seals (*Halichoerus grypus*). Each seal contributed two runs of whisker stimulation.\n## Source\nMcKnight and colleagues deposited [Figshare version 1](https://doi.org/10.6084/m9.figshare.14207933.v1) under CC-BY-4.0 (see LICENSE and the [DataCite rights record](https://api.datacite.org/dois/10.6084/m9.figshare.14207933.v1)). The [study paper](https://doi.org/10.1098/rstb.2020.0224) describes the protocol and analysis.\n## Recording scope and identity\nOf the 29 Homer .nirs files on Figshare, this conversion includes the ten tactile recordings. It preserves their intensity matrices, probe layout and stimulus markers in SNIRF. Homer processing results, auxiliary arrays, the analysis script (fNIRSAnalysis.asv) and the outlier table (outlier.xlsx) are excluded.\nThe tactile filenames identify the same five animals across two runs. Each row of participants.tsv represents one seal. Both recordings for that seal share one subject directory. The label `task-tactile` denotes whisker stimulation and `run-01` and `run-02` follow the source run numbers. The events tables preserve the original marker spelling, including L and R, without inferring which side of the animal was stimulated.\nThe other 19 recordings remain on Figshare. The ten visual runs (torchlight) and nine acoustic runs (sound) are numbered within each task. The available source materials do not link those run numbers to individual seals. These runs are excluded from the BIDS tree and NeuralReport.\n## Acquisition and conversion\nThe Artinis Medical Systems BV Brite24 sampled at 10 Hz. The conversion retains that rate and all 56 intensity traces per recording (16 sources, 8 detectors, 28 pairs at two wavelengths). The source files specify 758 and 839.5 nm. The paper describes nominal 760 and 850 nm light sources and analyzes 20 long pairs after excluding eight short pairs. Its 5 Hz analysis downsampling is separate from these recordings.\nThe 10 included tactile recordings span 0.9432 hours in total. SNIRF dates and clock times are fixed placeholders. Relative sample times and marker onsets are in seconds. Zero event duration denotes a point marker.\n## Animal ethics\nThe paper's Ethics section states\n> Procedures for capture, handling and housing of animals conformed to the Animals (Scientific Procedures) Act 1986, under the Sea Mammal Research Units' Home Office licence (no. 70/7806) and were performed by personnel deemed competent under EU directive of the protection of animals used for scientific purposes.\n## Recording Setup\nEach SNIRF recording contains 56 channels per recording.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "McKnight, J. Chris",
+    "Ruesch, Alexander",
+    "Bennett, Kimberley",
+    "Bronkhorst, Mathijs",
+    "Balfour, Steve",
+    "Moss, Simon",
+    "Milne, Ryan",
+    "Tyack, Peter",
+    "Kainerstorfer, Jana",
+    "Hastie, Gordon D."
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm002040",
+  "associated_paper_doi": null,
+  "tasks": [
+    "tactile"
+  ],
+  "sessions": [],
+  "total_files": 10,
+  "size_bytes": 16809474,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 5,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Hastie, Gordon D.",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-28T10:08:16.865514+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-27 19:15:14"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm002040",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm002040",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Procedures for capture, handling and housing of animals conformed to the Animals (Scientific Procedures) Act 1986, under the Sea Mammal Research Units' Home Office licence (no. 70/7806) and were performed by personnel deemed competent under EU directive of the protection of animals used for scientific purposes."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1098/rstb.2020.0224"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.6084/m9.figshare.14207933.v1",
+      "DOI": "10.6084/m9.figshare.14207933.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "f553b7e7bd71a815001294cd4b98d8afffb90285cf06a32535cff83f66c85efd"
+}

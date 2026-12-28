@@ -1,0 +1,90 @@
+{
+  "dataset_id": "nm001606",
+  "name": "Revisiting Your Memory: Human EEG during Resting Baseline and Autobiographical Recall (EEG-AffectiveMemory dataset)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001606-blue)](https://doi.org/10.82901/nemar.nm001606)\n# Revisiting Your Memory: Human EEG during Resting Baseline and Autobiographical Recall (EEG-AffectiveMemory dataset)\nBIDS raw EEG subset of the EEG-AffectiveMemory release, pinned at https://huggingface.co/datasets/kwonjoon/Revisiting-Your-Memory/tree/ad9dd4e72bca91773894938e7ff37e7a79c79a1d. The upstream release states CC-BY-NC-4.0 and identifies 10 human participants.\n## Dataset at a glance\n- 9 subjects: `sub-01` to `sub-06`, `sub-08` to `sub-10`\n- 16 BrainVision recordings (`.vhdr`), with 0 session subdirectories\n- Sampling rate: 500 Hz\n- 23 channels per recording: 19 scalp `EEG` (uV), `EXT` (`MISC`, uV) and 3 accelerometer axes `X`, `Y`, `Z` (`MISC`, mm/s^2)\n- System: Neuroelectrics Enobio 20; 60 Hz mains (upstream `.info` files)\n- Total recording duration: 2580 s (0.716667 hours)\n## Included scope\nThis deposit converts every EDF file in the pinned release: 16 raw recordings from 9 participant labels. Task key: `baseline` is the upstream `base` recording; `memoryrecall` is the upstream `task` autobiographical memory-recall recording. Seven subjects have both tasks; `sub-04` and `sub-05` have baseline only.\nThe conversion stored the EDF samples as BrainVision float32 without additional filtering, resampling or rereferencing. The BrainVision headers specify \u00b5V for the 19 scalp channels and EXT, and mm/s^2 for the three motion axes. The acquisition reference is unspecified in the available documentation, so EEGReference is n/a. The 23 channel names are identical across all 16 recordings. Nineteen channels are scalp EEG. `EXT` is the amplifier's external input. `X`, `Y`, `Z` are the accelerometer axes; the upstream `.info` files give a native accelerometer rate of 100 Hz, and the upstream EDF stores them at 500 Hz. Their values are those of the upstream EDF, whose header labels them mm/s^2, but they are not calibrated: in the six recordings compared, the median of the dominant axis (Y) is about 1300 times smaller than in the matching upstream `.easy` file (about -7 against about -9000 mm/s^2). Use these axes for relative movement only. `EXT` is constant in 14 of the 16 recordings. `P8` holds one constant value throughout the memoryrecall recording of `sub-08` and is marked bad there; its baseline recording has a signal. The upstream EDF header lists a 0.1 Hz high-pass for the EEG channels; this conversion added no filter. No acquisition date or source EDF identity header was copied. All 16 deposited BrainVision signal files have distinct SHA-256 checksums.\n## Tasks and events\nKwon et al. (Section 3.1) describe eyes-closed rest for signal quality calibration and eyes-closed autobiographical recall. During recall, participants held key 1 for positive affect, key 3 for negative affect and neither key for neutral affect.\nRead the event annotations from the BIDS `*_events.tsv` files. The BrainVision `.vmrk` files contain no marker entries. The upstream trigger table defines `Trigger#7` as start and `Trigger#9` as finish. These triggers occur inside the recording and do not mark the first and last samples.\n- All seven recall tables contain both triggers and include affect events coded as `Trigger#1` (positive) or `Trigger#3` (negative). The rows record individual triggers with zero duration. They do not specify how long a key was held.\n- Eight baseline tables contain only a start trigger. The other baseline (`sub-02`) has no event table or event sidecar.\n## Omitted scope\nThe source lists 20 raw recording sets across 10 participants. Four sets lack an EDF file. The upstream `.easy`, `.nedf`, `.info`, preprocessed EEGLAB, normalized CSV, decoded matrices, participant-authored memory text, sketches/images, spreadsheet, and repository illustrations are not included. This prevents inclusion of redundant derivatives, unread native formats, or potentially identifying autobiographical material. The source describes 10 participants, but `sub-07` has no EDF files in the pinned release; `sub-04` and `sub-05` have baseline EDF only. Those labels/recordings are therefore outside this EDF-only subset. No participant crosswalk or demographics were added.\n## Directory layout\n```\n.bidsignore\n.gitattributes\n.gitignore\n.nemar/\n  metadata.json\nCHANGES\nLICENSE\nREADME.md\ndataset_description.json\nparticipants.json\nparticipants.tsv\nderivatives/\n  neuralreport/\n    README.md\n    dataset_description.json\n    report.html\n    summary.json\nsub-01/\n  sub-01_scans.tsv\n  eeg/\n    sub-01_task-baseline_channels.tsv\n    sub-01_task-baseline_eeg.eeg\n    sub-01_task-baseline_eeg.json\n    sub-01_task-baseline_eeg.vhdr\n    sub-01_task-baseline_eeg.vmrk\n    sub-01_task-baseline_events.json\n    sub-01_task-baseline_events.tsv\n    sub-01_task-memoryrecall_channels.tsv\n    sub-01_task-memoryrecall_eeg.eeg\n    sub-01_task-memoryrecall_eeg.json\n    sub-01_task-memoryrecall_eeg.vhdr\n    sub-01_task-memoryrecall_eeg.vmrk\n    sub-01_task-memoryrecall_events.json\n    sub-01_task-memoryrecall_events.tsv\nsub-02/ ... sub-03/ ... sub-06/ ... sub-08/ ... sub-09/ ... sub-10/\n  (same layout as sub-01 except for the two absent baseline event files for sub-02)\nsub-04/\n  sub-04_scans.tsv\n  eeg/   (baseline recording only, same file pattern as sub-01 baseline)\nsub-05/\n  sub-05_scans.tsv\n  eeg/   (baseline recording only, same file pattern as sub-01 baseline)\n```\nEach `sub-XX/` folder has a `sub-XX_scans.tsv` at its root, listing that subject's `.vhdr` files under `eeg/`. `derivatives/neuralreport/` holds an automatically generated quality-control report (`report.html`, `summary.json`); it contains no recordings. There are no `sourcedata` or `code` directories. `participants.tsv` lists the 9 participant labels, and `participants.json` describes its one column.\n## Source\nSource: https://huggingface.co/datasets/kwonjoon/Revisiting-Your-Memory/tree/ad9dd4e72bca91773894938e7ff37e7a79c79a1d. Dataset authors: Joonwoo Kwon, Heehwan Wang, Jinwoo Lee, Sooyoung Kim, Shinjae Yoo, Yuewei Lin, Jiook Cha. The release cites Kwon et al. (2025), *Revisiting Your Memory: Reconstruction of Affect-Contextualized Memory via EEG-guided Audiovisual Generation*, arXiv:2412.05296.\n## Licence\nThe dataset card lists CC-BY-NC-4.0 (see `LICENSE`) and includes the following instruction for human data.\n> Use them for research only and do not attempt to identify participants.\n## Ethics\nThe companion paper (Kwon et al., 2025, arXiv:2412.05296, Section 3) states: \"All participants provided written informed consent before the experiments. All procedures were approved by the Institutional Review Board of Seoul National University.\" The second sentence is recorded in `dataset_description.json` as `EthicsApprovals`.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-NC-4.0",
+  "authors": [
+    "Joonwoo Kwon",
+    "Heehwan Wang",
+    "Jinwoo Lee",
+    "Sooyoung Kim",
+    "Shinjae Yoo",
+    "Yuewei Lin",
+    "Jiook Cha"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001606",
+  "associated_paper_doi": null,
+  "tasks": [
+    "baseline",
+    "memoryrecall"
+  ],
+  "sessions": [],
+  "total_files": 16,
+  "size_bytes": 119259548,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 9,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Jiook Cha",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-28T10:05:34.934422+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-27 19:47:49"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001606",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001606",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Kwon et al. (2025), Revisiting Your Memory: Reconstruction of Affect-Contextualized Memory via EEG-guided Audiovisual Generation.",
+  "ethics_approvals": [
+    "All procedures were approved by the Institutional Review Board of Seoul National University."
+  ],
+  "references_and_links": [
+    "https://arxiv.org/abs/2412.05296",
+    "https://huggingface.co/datasets/kwonjoon/Revisiting-Your-Memory/tree/ad9dd4e72bca91773894938e7ff37e7a79c79a1d"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://huggingface.co/datasets/kwonjoon/Revisiting-Your-Memory/tree/ad9dd4e72bca91773894938e7ff37e7a79c79a1d",
+      "Version": "ad9dd4e72bca91773894938e7ff37e7a79c79a1d"
+    }
+  ],
+  "ingestion_fingerprint": "a1f86bdee4755813f59fe5486c4c5edd4fa82760a2d747b870c57f04c8a5c302"
+}
