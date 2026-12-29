@@ -1,0 +1,94 @@
+{
+  "dataset_id": "nm000661",
+  "name": "Prefrontal fNIRS during a Stroop stress task in a study of tACS and sham stimulation",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000661-blue)](https://doi.org/10.82901/nemar.nm000661)\n# Prefrontal fNIRS during a Stroop stress task in a study of tACS and sham stimulation\nThis BIDS-NIRS release contains raw prefrontal fNIRS intensities recorded during the Stroop Color-Word Task in a study of stress before and after tACS or sham stimulation.\n## Source\nM. N. Afzal Khan (2025), *tACS and Sham Data.zip* (title at the source), Figshare, version 1. https://doi.org/10.6084/m9.figshare.28309157.v1\nThe source dataset, DOI 10.6084/m9.figshare.28309157.v1 (version 1), is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). Its [DataCite record](https://api.datacite.org/dois/10.6084/m9.figshare.28309157.v1), read on 2026-12-29 (UTC), gives the licence identifier `cc-by-4.0` and the link to the [licence text](https://creativecommons.org/licenses/by/4.0/legalcode). This licence allows sharing the data, also in changed form, if the authors are credited and changes are indicated. The changes made here are described under \"Acquisition and conversion\", and this copy has the same licence (see `LICENSE`). An earlier check found the licence fields of the Figshare API empty, so this statement rests on the DataCite record.\nPlease cite the dataset and the [study by Khan et al.](https://doi.org/10.1371/journal.pone.0319702).\n## Scope and task labels\nThe paper reports 40 participants. The archive contains 39 participant folders with two directly accessible SNIRF recordings each. All 78 recordings are represented here under 39 participant labels, with no session directories. This version has exactly 78 SNIRF files, one per recording. The conversion excluded duplicate formats, archive copies and three recordings in a nested day archive that could not be assigned to a participant. Of 81 distinct candidate recordings, the 78 assigned runs account for the entire BIDS collection. Four additional files in the nested archive duplicated selected runs. The ZIP and paper are linked above.\n`task-stroop` denotes the stress task. Within each participant, `run-1` and `run-2` distinguish the two recordings. The folder structure does not establish stimulation group or which run preceded stimulation. The event tables retain 3,650 markers with 10-second durations. Values 1 through 5 in `trial_type` are source trigger codes with undocumented meanings.\n## Acquisition and conversion\nThe paper reports 10.17 Hz acquisition with a NIRSport2. The NIRS sidecars give 10.1725 Hz and identify NIRx Medizintechnik GmbH as manufacturer. Each recording has 40 continuous-wave intensity channels from 20 source\u2013detector pairs at 760 and 850 nm, using eight sources and seven detectors over the prefrontal cortex. Fpz is a placement landmark. The paper's haemoglobin conversion and filtering are separate from these raw recordings.\nThe conversion retained the signal samples and time vectors. SNIRF subject labels follow the BIDS labels. All SNIRF files use the same standard placeholder date and midnight time. These values carry no information about the order of visits. Use the relative time vectors and event onsets.\n## Channel status\nFourteen channel series are marked `bad` in `*_channels.tsv`; the signals are unchanged. A series is marked if it is below 0.1 % of the median channel in the same recording, or below 1 % without a visible heartbeat.\n- `S1_D1` and `S1_D2` at 850 nm in both runs of `sub-25`, `sub-26` and `sub-27`: below 0.1 %, almost no light and mostly noise. No other series is below this limit.\n- `S7_D7` at 760 nm in `sub-06` run-1 and `S6_D5` at 760 nm in `sub-16` run-2: 0.6 and 0.5 %, no heartbeat.\nSeven more series are below 1 % but show a heartbeat, so they stay `good`: `S1_D1` and `S7_D7` at 760 nm in `sub-02` run-2, `S6_D5` at 760 nm in `sub-16` run-1, `sub-18` run-2 and `sub-39` run-1, `S6_D5` at 850 nm in `sub-18` run-2, and `S3_D2` at 760 nm in `sub-38` run-1.\n`sub-17` run-1 is usable only until about minute 11. All events lie before that point, and all channels are good up to there. Afterwards the light changes abruptly and stays so for the remaining 23 minutes: most channels are dark and four are at their upper limit. Cut this part before computing averages over the whole recording. `sub-02` run-2 and `sub-09` run-2 change in a similar way in about the last half minute and the last two minutes, after their last event.\n## Ethics\nFrom the Participants section of the paper linked above,\n> A consent form was signed before the experiment commenced. The study was conducted in accordance with the latest Helsinki Declaration, after obtaining authorization from the Institutional Review Board (IRB) of the American University of Sharjah [52].\n## Supporting files\n- `code/README` describes the conversion, processing scripts and quality checks.\n- `derivatives/fnirs-montage/` gives template optode and channel positions.\n- `derivatives/neuralreport/` contains the quality report.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Khan, M. N. Afzal"
+  ],
+  "funding": [
+    "American University of Sharjah, FRG-23-C-E05"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000661",
+  "associated_paper_doi": null,
+  "tasks": [
+    "stroop"
+  ],
+  "sessions": [],
+  "total_files": 78,
+  "size_bytes": 169704102,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 39,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Khan, M. N. Afzal",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:51.411674+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 04:58:35"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000661",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-stroop_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000661",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1371/journal.pone.0319702).",
+  "ethics_approvals": [
+    "The study was conducted in accordance with the latest Helsinki Declaration, after obtaining authorization from the Institutional Review Board (IRB) of the American University of Sharjah [52]."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.28309157.v1",
+    "https://doi.org/10.1371/journal.pone.0319702"
+  ],
+  "generated_by": [
+    {
+      "Name": "BIDS-NIRS converter (scripts/fnirs_bids)",
+      "Version": "e51079b965",
+      "Description": "Conversion of Figshare SNIRF intensity recordings to BIDS-NIRS using code/conversion/scripts/fnirs_bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.28309157.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.28309157.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "c9dd75f7561fd55b245acb94efddaa1b6676cc3cccd16d4e251a840a8b892fa4"
+}

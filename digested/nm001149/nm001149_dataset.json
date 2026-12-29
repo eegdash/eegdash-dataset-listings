@@ -1,0 +1,85 @@
+{
+  "dataset_id": "nm001149",
+  "name": "Shared Components Interfere With Fraction Magnitude Verification",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001149-blue)](https://doi.org/10.82901/nemar.nm001149)\n# Shared Components Interfere With Fraction Magnitude Verification\nThis raw EEG dataset contains one continuous BrainVision recording for each of 24 participants who judged whether two fractions had the same value. Together the recordings span 15.963828 hours at 500 Hz.\n## Source\nBrian Rivera, *Shared Components Interfere With Fraction Magnitude Verification*, Harvard Dataverse, version 1.0. [Dataset record](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/DPDVR9) \u00b7 [DOI 10.7910/DVN/DPDVR9](https://doi.org/10.7910/DVN/DPDVR9). The release carries the CC0-1.0 dedication reproduced in LICENSE.\nRivera and Soylu (2021) describe the experiment in [Incongruity in fraction verification elicits N270 and P300 ERP effects](https://doi.org/10.1016/j.neuropsychologia.2021.108015), *Neuropsychologia* 161, 108015.\n## Scope\nThe study recruited 25 undergraduates and excluded one because of an EEG system problem. All 24 EEGLAB `.set` and `.fdt` pairs in the release were converted to BrainVision format with float32 samples. This copy omits the original EEGLAB files, the MATLAB analysis script `HD_FMV_AnalysisScript.m` and the operating system file `.DS_Store`. The original files remain available from Harvard Dataverse.\n## Task and events\n`task-fractionverification` identifies the fraction magnitude verification task. Participants saw a probe fraction followed by a target and pressed a button to indicate a match or mismatch in numerical value.\nThe 24 marker files contain 59,397 entries, including recording boundaries and equipment comments. The event tables use the BrainVision marker type and description together as `trial_type`, hence the `Comment/` prefix. The `value` column gives the number after `S` in the original trigger. Boundaries and equipment comments have `n/a` in this column. The Dataverse release omits the external ERPLAB bin descriptor file used by the analysis script. The event dictionary retains the stimulus codes without assigning undocumented conditions.\n## Acquisition and conversion\nThe researchers used a Brain Products actiCHamp system with 32 electrodes in the 10\u201320 layout. Cz served as the online reference, leaving 31 recorded EEG channels. BrainVision Recorder sampled at 500 Hz with a 0.5\u201370 Hz acquisition passband. The 256 Hz resampling and 0.1\u201330 Hz filtering described in the paper were analysis steps. These files retain the acquisition sampling rate. Each recording has a header (`.vhdr`), marker file (`.vmrk`) and sample file (`.eeg`).\n## Recording files and quality report\nEach participant\u2019s `_scans.tsv` points to one de-identified `.vhdr` header. Open that header to load the matching `.eeg` samples and `.vmrk` markers. The 24 headers and 24 sample files use Git annex. The 24 marker files and the single [NeuralReport](derivatives/neuralreport/report.html) are stored directly in Git.\nEarlier revisions reference 24 superseded headers and two older copies of the report in annex storage. These are previous versions of files for the same 24 recordings. Use the headers listed in the current scan tables and the linked report together.\n## Ethics and consent\nRivera and Soylu (2021, section 2.1) report the following.\n> The research was approved by the Institutional Review Board of The University of Alabama (IRB # 15-OR-314-R2).\n> Written informed consent was obtained from the participants of the study.\n## Authorship\n`dataset_description.json` lists Brian Rivera and Firat Soylu (matching `.nemar/metadata.json`). The upstream Harvard Dataverse deposit lists Brian Rivera as the sole creator.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Brian Rivera",
+    "Firat Soylu"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001149",
+  "associated_paper_doi": null,
+  "tasks": [
+    "fractionverification"
+  ],
+  "sessions": [],
+  "total_files": 24,
+  "size_bytes": 3567437843,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 24,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Firat Soylu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:44:59.074959+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:06:34"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001149",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001149",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The research was approved by the Institutional Review Board of The University of Alabama (IRB # 15-OR-314-R2)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.neuropsychologia.2021.108015"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.7910/DVN/DPDVR9",
+      "URL": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/DPDVR9",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "7868a1a452d7a07656cea4eb792a000adcbbb6883705ca659eb21f85c91c9a95"
+}

@@ -1,0 +1,116 @@
+{
+  "dataset_id": "nm000828",
+  "name": "EEG and functional NIRS data during Tetris gameplay across varied difficulty levels (fNIRS subset)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000828-blue)](https://doi.org/10.82901/nemar.nm000828)\n# EEG and functional NIRS data during Tetris gameplay across varied difficulty levels (fNIRS subset)\nThis derivative BIDS-NIRS dataset holds processed fNIRS hemoglobin concentration changes from 13 healthy young adults who played Tetris at three difficulty levels (easy, optimal, hard) in a study of the flow state. It is a conversion of a public figshare release by Saki Watanabe, Tatsuya Suzuki and Yumie Ono.\n## Source\n- Dataset record: figshare 28571420, version 1, https://doi.org/10.51068/data.abe.28571420.v1\n- Licence of the record: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The `LICENSE` file holds the licence text.\n- Paper: Watanabe S, Suzuki T, Ono Y (2024). Predicting the Intensity of the Flow State Using EEG and fNIRS Biomarkers. Advanced Biomedical Engineering 13:335. https://doi.org/10.14326/abe.13.335\nPlease cite the dataset record and the paper.\n## Ethics\nThe paper states: \"This study was approved by the Ethical Review Committee of Science and Technology, Meiji University (approval number: 22\u2013558).\"\n## What was converted\n- Converted: the 13 fNIRS time-series tables of the release (Table6), one per participant. Participant sex and age come from Table1.\n- Not converted: trial order (Table2), flow scores (Table3), visual analog scale time series (Table4), EEG time series (Table5, 6 channels at 500 Hz) and MNI channel coordinates (Table7). They remain available from the figshare record. This copy therefore contains no EEG, although the title of the record names it.\n- The source files themselves are not part of this copy.\n## Recordings\n- 13 participants (`sub-01` to `sub-13`), one recording each, no sessions, task `tetris`, 5.30 hours in total.\n- Device: NIRx NIRSport2, 3 x 5 probe over the left prefrontal-parietal region.\n- Sampling rate: 10.17 Hz in the paper and the record; the time column of the tables gives 10.1725 Hz, the value used in the sidecars. No resampling was done.\n- 66 channels per recording: 22 oxy-Hb (`NIRSCWHBO`), 22 deoxy-Hb (`NIRSCWHBR`) and 22 total-Hb (`MISC`). In each SNIRF file the first data block (`data1`) holds the 44 oxy-Hb and deoxy-Hb channels and the second (`data2`) the 22 total-Hb channels, so a reader that opens only the first block shows 44.\n## Processing before release\nThe signals are not raw light intensities. The figshare record states: \"The systemic noise component of the raw fNIRS data was removed using the hemodynamic separation method.\"\nIn all 13 recordings deoxy-Hb equals -0.6 times oxy-Hb, so the two series are not independent measurements. The paper used only oxy-Hb for its analysis for this reason.\nThe conversion to SNIRF and BIDS did not filter, resample, crop or rescale the values.\n## Events\nEach recording has 12 events, triggers 1 to 12 once each, in three trials. The figshare record gives their meaning:\n| trial_type | Meaning |\n|---|---|\n| 1, 5, 9 | Start of the Tetris task (trials 1, 2, 3) |\n| 2, 6, 10 | Start of the rest period after the task |\n| 3, 7, 11 | Start of the questionnaire |\n| 4, 8, 12 | End of the questionnaire |\nThe task lasts about 5 minutes, the rest about 30 seconds and the questionnaire about 90 seconds. Durations are n/a because the source marks onsets only. The difficulty of each trial was randomized and is listed in Table2 of the record; it is not coded in `events.tsv`.\n## Values not stated by the source\n- Hemoglobin unit: the tables give no unit. `mM` was inferred from the size of the values.\n- Wavelengths: 760 and 850 nm come from the NIRSport2 specification, not from the record or the paper.\n- Optodes: the tables number channels and name no source-detector pairs. The indices `S1_D1` to `S22_D22` are channel numbers, not optode identities, and positions are n/a.\n## Files that exist only in earlier commits\nSome files were removed from the current tree but remain in earlier commits:\n- The article PDF, distributed by J-STAGE under CC BY.\n- Three quality-control plots (channel counts, signal-quality histograms, channel standard deviation). They show axes and aggregate values, with no names, dates or photographs.\n- The figshare release archive `csvdata.zip` and its unpacked tables (CC BY 4.0).\n- A 13-row table pairing each participant number of the release with the same number as BIDS label. It holds no names, initials or dates.\n## Other folders\n- `code/`: conversion, quality-control and review scripts and reports. The review reports describe the first conversion.\n- `derivatives/neuralreport/`: quality-control report.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Saki Watanabe",
+    "Tatsuya Suzuki",
+    "Yumie Ono"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000828",
+  "associated_paper_doi": null,
+  "tasks": [
+    "tetris"
+  ],
+  "sessions": [],
+  "total_files": 13,
+  "size_bytes": 110312292,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 13,
+    "ages": [
+      20,
+      30,
+      20,
+      21,
+      21,
+      23,
+      24,
+      23,
+      23,
+      22,
+      21,
+      22,
+      22
+    ],
+    "age_min": 20,
+    "age_max": 30,
+    "age_mean": 22.46153846153846,
+    "species": null,
+    "sex_distribution": {
+      "f": 7,
+      "m": 6
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Yumie Ono",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:41:51.289818+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 04:44:19"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000828",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-tetris_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000828",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.14326/abe.13.335).",
+  "ethics_approvals": [
+    "This study was approved by the Ethical Review Committee of Science and Technology, Meiji University (approval number: 22\u2013558)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.51068/data.abe.28571420.v1",
+    "https://doi.org/10.14326/abe.13.335"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The release holds oxy-Hb, deoxy-Hb and total-Hb concentration changes and no measured light intensities. The figshare record states: \"The systemic noise component of the raw fNIRS data was removed using the hemodynamic separation method.\" This copy converts the released values unchanged."
+    },
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "2d263f964f",
+      "CodeURL": "https://github.com/nemarDatasets/nm000828/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.51068/data.abe.28571420.v1",
+      "URL": "https://doi.org/10.51068/data.abe.28571420.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "4c86defb8185b04838d98720c7283586bfc335e6e41c229f4877d3d405cb967c"
+}

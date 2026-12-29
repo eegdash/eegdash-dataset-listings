@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm001593",
+  "name": "Spatiotemporal dynamics of odor representations in the human brain revealed by EEG decoding",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001593-blue)](https://doi.org/10.82901/nemar.nm001593)\n# Spatiotemporal dynamics of odor representations in the human brain revealed by EEG decoding\nThis raw EEG dataset contains all 220 BioSemi BDF recordings from the EEG session of Kato et al. (2022). Each of the 22 participants contributed 10 runs of an odor presentation task with pleasantness ratings.\n## Source\nKato et al., Zenodo, version 1, [10.5281/zenodo.6387085](https://doi.org/10.5281/zenodo.6387085). The data are distributed under CC-BY-4.0 (see LICENSE). The associated article is [Kato et al., PNAS (2022)](https://doi.org/10.1073/pnas.2114966119).\n## Participants and runs\nThe study enrolled 26 participants and retained 22 for analysis. All 22 are represented here. The authors' Figure 1 script lists the full subject codes. Each code groups ten BDF filenames in the archive's RawData folder. The conversion assigns one numeric BIDS label per distinct full code and preserves the two-digit run suffix as run-01 through run-10. The subject code includes a prefix, so the trailing subject number alone cannot distinguish participants. Earlier releases incorrectly counted each file as a different participant.\nThe label task-odor denotes the EEG experiment in which participants smelled ten odors and rated pleasantness. The paper describes five sessions over four days. Only the EEG session is included here. The four other sessions measured sensory judgments.\n## Scope and acquisition\nThe BDF files retain the acquired signals at 2048 Hz. The patient, recording, date and time fields carry standardized anonymous values. Scan times are n/a. The authors' offline mastoid referencing, filtering, artifact correction and resampling procedures are separate from these raw recordings.\nThe BioSemi ActiveTwo system uses common mode sense (CMS) and driven right leg (DRL) feedback. The 64 scalp electrodes follow the international 10\u201320 system. Each channels table groups the scalp electrodes and eight external inputs (EXG1\u2013EXG8) as 72 EEG channels. The paper describes two mastoid and two eye electrodes. The authors' PREP script uses channels 69 and 70 for offline mastoid referencing. We retain the external input labels without assigning undocumented locations.\nAll recordings have a Status trigger channel. There are 170 recordings with 73 channels and 50 with 81 channels. The latter include eight additional analog inputs (Ana1\u2013Ana8) marked MISC.\n## Events and other source files\nThe Status channel retains the triggers. The authors' main_processing script selects codes 2, 3, 6, 7, 9, 10, 16, 17, 21 and 22 with an offset of 65280. The events tables contain 6596 recorded pulses across 220 runs. Onset and duration describe the electrical pulse. Odor delivery latency and stimulus duration cannot be inferred from pulse width. Subtract 65280 from the recorded 16-bit value to recover the odor number, as in the authors\u2019 remove_trials script. Missing triggers have not been reconstructed. The 220 accompanying trial text files in the source archive contain trial numbers, odor numbers, pleasantness ratings and reaction times. They remain at Zenodo along with the perceptual data, processed data, analysis results, scripts and supporting documents.\nThe derivatives/neuralreport directory contains a light quality control report for this BIDS organization.\n## Ethics\nKato et al. (2022), Materials and Methods\n> Written informed consent was obtained from the subjects before conducting the experiments. The study was approved by the ethics committee of the University of Tokyo and in accordance with the Declaration of Helsinki.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Mugihiko Kato",
+    "Toshiki Okumura",
+    "Yasuhiro Tsubo",
+    "Junya Honda",
+    "Masashi Sugiyama",
+    "Kazushige Touhara",
+    "Masako Okamoto"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001593",
+  "associated_paper_doi": null,
+  "tasks": [
+    "odor"
+  ],
+  "sessions": [],
+  "total_files": 220,
+  "size_bytes": 53398341531,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 22,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Masako Okamoto",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:45:36.307774+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 22:11:27"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001593",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-odor_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001593",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Written informed consent was obtained from the subjects before conducting the experiments. The study was approved by the ethics committee of the University of Tokyo and in accordance with the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1073/pnas.2114966119",
+    "https://doi.org/10.5281/zenodo.6387085"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.21.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.6387085",
+      "URL": "https://doi.org/10.5281/zenodo.6387085",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "398329f8b535d60e820c727ae3266e8119517e5e370172f1ae8575b0c2c39a39"
+}

@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm000535",
+  "name": "Data and scripts pertaining to \"Human hippocampal responses to network intracranial stimulation vary with theta phase\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000535-blue)](https://doi.org/10.82901/nemar.nm000535)\n# Data and scripts pertaining to \"Human hippocampal responses to network intracranial stimulation vary with theta phase\"\nThis is a derivative dataset: continuous intracranial EEG from 8 participants, downsampled by the original authors to 1000 Hz from an acquisition rate of 20 or 32 kHz, released with the MATLAB analysis code for \u201cHuman hippocampal responses to network intracranial stimulation vary with theta phase\u201d by Sarah M Lurie, James E Kragel, Stephan U Schuele, and Joel L Voss. The source record is on Zenodo (zenodo:7294929), doi:10.5281/zenodo.7294929. This deposit is licensed CC-BY-1.0 (CC BY 1.0).\n## Content\n- `sub-NN/ieeg/sub-NN_task-stim_ieeg.*` contains each released `subjN.mat` continuous signal as BrainVision float32, with stimulation and rest-period events. Sampling rate is 1000 Hz; the release does not state the unit, so microvolts are assumed (consistent with the artefact threshold in the authors' code and the 5000 \u03bcV input range given in the article).\n- According to the article, recordings used a Neuralynx ATLAS system with a scalp electrode reference and ground, and stimulation was a constant-current symmetric biphasic square wave (5 mA, 0.6 ms). Participants had no task and were free to rest.\n- The signals are the release field `data.eeg_raw`, before the common-average or bipolar re-referencing that the authors apply in their analysis code.\n- The stimulated contact is included as an ordinary channel. The separate release trace `data.stim` is not written; it matches that channel for every participant except `sub-07`.\n- Channel labels and channel types are documented in each `channels.tsv`; electrode coordinates are unavailable and represented as `n/a` in `electrodes.tsv`.\n- The Zenodo files contain no age or sex values.\n## Verified inventory\nThere are 8 participants (`sub-01` through `sub-08`), 0 sessions, and 8 continuous BrainVision iEEG recordings (`task-stim`) totaling 5.87 h at 1000 Hz.\nEvery per-recording channel count was verified on disk:\n- `sub-01`: 131 channels (109 SEEG, 21 EEG, 1 TRIG).\n- `sub-02`: 67 SEEG channels.\n- `sub-03`: 164 SEEG channels.\n- `sub-04`: 121 SEEG channels.\n- `sub-05`: 122 SEEG channels.\n- `sub-06`: 119 SEEG channels.\n- `sub-07`: 49 channels in `channels.tsv` (39 SEEG, 9 MISC, 1 REF3); 48 typed channels in `*_ieeg.json`.\n- `sub-08`: 64 channels in `channels.tsv` (26 SEEG, 37 MISC, 1 REF1); 63 typed channels in `*_ieeg.json`.\n## Scope: what is and is not included\n- Converted: the continuous signals, stimulation pulses and rest periods of all 8 released participant files.\n- Not included here, but available in the Zenodo record: the original MATLAB files, the aggregated analysis sample (`alldata_analysissample.mat`) and the authors' MATLAB analysis code. The original source files were removed from this NEMAR copy on 2026-12-25; no recording, channel or event file changed.\n- `code/` holds the conversion scripts and report, which describe the original conversion and refer to release files that are not in this copy.\n## Directory layout\n```text\ndataset_description.json\nparticipants.tsv\nparticipants.json\nCHANGES\nREADME\ncode/\n  convert_zenodo7294929.py\n  cv3_common.py\n  o5c_A1_common.py\n  b3w3_common.py\n  b3w10_common.py\n  conversion_report.json\nderivatives/neuralreport/\n  report.html, summary.json, README.md, dataset_description.json\nsub-01/ ... sub-08/\n  sub-NN_scans.tsv\n  ieeg/*_task-stim_*.{eeg,vhdr,vmrk,json,tsv}\n  ieeg/*_space-Other_*.{json,tsv}\n```\n## Source\nZenodo record https://zenodo.org/records/7294929 (doi:10.5281/zenodo.7294929, version 2.0, 2022-03-02).\nPlease cite the Zenodo dataset and the associated article: preprint doi:10.1101/2022.02.28.482345, published in eLife (https://doi.org/10.7554/eLife.78395).\n## Ethics\nThe published article (Lurie et al. 2022, eLife, doi:10.7554/eLife.78395) states:\n> Study protocols were approved by the Northwestern University Institutional Review Board (STU00210599).\nIt also reports that all subjects provided written informed consent prior to participation.\n## License\nCC-BY-1.0 (Creative Commons Attribution 1.0 Generic), as in the Zenodo record.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-1.0",
+  "authors": [
+    "Sarah M Lurie",
+    "James E Kragel",
+    "Stephan U Schuele",
+    "Joel L Voss"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000535",
+  "associated_paper_doi": null,
+  "tasks": [
+    "stim"
+  ],
+  "sessions": [],
+  "total_files": 8,
+  "size_bytes": 8761839390,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 8,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Joel L Voss",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:25.230642+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 05:00:35"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000535",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000535",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the Zenodo dataset doi:10.5281/zenodo.7294929 (Sarah M Lurie, James E Kragel, Stephan U Schuele, Joel L Voss) and the associated article.",
+  "ethics_approvals": [
+    "Study protocols were approved by the Northwestern University Institutional Review Board (STU00210599)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.7294929",
+    "https://zenodo.org/records/7294929",
+    "10.1101/2022.02.28.482345",
+    "https://doi.org/10.7554/eLife.78395"
+  ],
+  "generated_by": [
+    {
+      "Name": "Authors' preprocessing",
+      "Description": "Downsampling to 1 kHz from the 20 or 32 kHz acquisition, by the original authors (doi:10.7554/eLife.78395)."
+    },
+    {
+      "Name": "convert_zenodo7294929.py",
+      "Description": "Per-channel continuous vectors (data.eeg_raw) written as BrainVision float32; stimulation pulses and rest periods as events. Code in code/."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.7294929",
+      "URL": "https://zenodo.org/records/7294929",
+      "Version": "Zenodo version 2.0 (2022-03-02)"
+    }
+  ],
+  "ingestion_fingerprint": "ab59b723d41d8288a15c1323173d500c8afb9b67ddbce36d3391cf25465362e9"
+}

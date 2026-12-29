@@ -1,0 +1,103 @@
+{
+  "dataset_id": "nm000605",
+  "name": "SEEG_linear_phase_property: Preprocessed intracranial SEEG recordings of speech envelope tracking in Heschl's gyrus and superior temporal gyrus",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000605-blue)](https://doi.org/10.82901/nemar.nm000605)\n# SEEG_linear_phase_property: Preprocessed intracranial SEEG recordings of speech envelope tracking in Heschl's gyrus and superior temporal gyrus\nThe original source files are not part of this NEMAR copy: `sourcedata/` was removed on 2026-12-25. They remain available from the OSF project (https://osf.io/jaq8e/).\nNEMAR BIDS release of OSF project osf.io/jaq8e (SEEG_linear_phase_property). The OSF project states the licence \"CC-By Attribution 4.0 International\" (CC-BY-4.0).\n## Citation and contact\nData: Yaoyao Wang, Dengchang Wu, Nai Ding, Jiajie Zou, Yuhan Lu, Yuehui Ma, Xing Zhang, Wenyuan Yu, Kang Wang. \"SEEG_linear_phase_property\". OSF, https://osf.io/jaq8e/, doi:10.17605/OSF.IO/JAQ8E. Note: The OSF registry entry lists the single OSF registry creator \"Wenyuan\" (https://osf.io/kgv7t; co-author Wenyuan Yu); `dataset_description.json` `Authors` credits all nine authors of the associated *Cortex* 186:1\u201310 (2025) paper (`doi:10.1016/j.cortex.2025.02.015`).\nPaper: \"Linear phase property of speech envelope tracking response in Heschl's gyrus and superior temporal gyrus\", Cortex 186:1-10 (2025), doi:10.1016/j.cortex.2025.02.015.\n## Source\n- OSF project \"SEEG_linear_phase_property\" (https://osf.io/jaq8e/): \"data and code associated with the paper titled 'Linear\n  phase property of speech envelope tracking response in Heschl's gyrus and superior temporal gyrus' (accepted in Cortex)\".\n  Licence on the OSF project: \"CC-By Attribution 4.0 International\". DOI: 10.17605/OSF.IO/JAQ8E. OSF projects carry no\n  version number; `SourceDatasets` gives the project's last-modified date, 2025-03-11.\n- Release README: \"TMP-subj[i]_pre.mat: SEEG signal of contacts without epileptic spikes for subject i\";\n  \"TMP-subj[i]_pre_cut.mat: SEEG signal of contacts with epileptic spikes for subject i. Note: Not all subjects have epileptic\n  spikes\"; \"ENV_low_fullwave.mat: Concatenated envelope of 8 trials\"; \"H-ec_brain-new.mat: Information about all contacts\".\n## Contents\n- 19 participants (`sub-NN` = release subject number; subjects 6, 12 and 15 are not in the release), one run each\n  (`task-speech`), 25.1750 h in total. PREPROCESSED by the authors, not raw.\n- Sampling rate: 128 Hz. The release does not state it for the SEEG arrays. Every array has exactly as many samples as the released\n  speech envelope (`fs` = 128 in ENV_low-fullwave.mat), and the 8 trial durations in ENV_duration.mat sum to that length at\n  128 Hz, so the runs are written at 128 Hz.\n- Channels per run (`channels.tsv`, including the `ENV` channel): 72 to 177; 2,553 channel rows across the 19 runs (exact counts: 72, 75, 105, 112, 116, 119, 121, 125, 127, 133, 140, 146, 154, 155, 157, 168, 175, 176, 177 \u2014 matching `derivatives/neuralreport/summary.json`).\n- Each run = the 8 speech trials concatenated by the authors (discontinuous at trial boundaries; `events.tsv` gives the trials).\n  Channels: contacts of `_pre` (status good) followed by contacts of `_pre_cut` (status bad, \"epileptic spikes\"), then `ENV`\n  (MISC) = the released speech envelope (same stimulus for every subject). Names and coordinates come from H-ec_brain-new.mat\n  for all 19 subjects (its rows match the data rows for every subject). Coordinates are as released (space not stated).\n- Values: float32 of the release float64 (relative error <= 6e-8, code/precision_report.json).\n- Flat (constant) spans: some spans are flat on all contacts, as released.\n- Missing values: 136 channels in 10 recordings contain missing values (NaN), in 0.3 % to 53 % of their samples: `sub-02` (40), `sub-08` (6), `sub-11` (5), `sub-16` (17), `sub-17` (13), `sub-18` (27), `sub-19` (2), `sub-20` (4), `sub-21` (3), `sub-22` (19). These are exactly the channels with status `bad`; no other channel has missing values. Replace or skip them before filtering.\n## Not included\nFrom the OSF project, the `PreprocessedSEEG` signals, speech envelope, trial durations and contact table were converted. The\nrelease MAT files, the authors' `Analysis` and `Materials` folders (analysis code, figure data, stimulus-playing script) and\nthe two release README files are not included here; obtain them from the OSF project.\n## Ethics\nFrom *Cortex* 186:1\u201310 (2025), doi:10.1016/j.cortex.2025.02.015:\n> \"The written informed consent was provided by all participants. The study was approved by the Ethics Committee of the First Affiliated Hospital, School of Medicine, Zhejiang University (Reference Number: 2017-326).\"\n## Directory layout\n```\nLICENSE                          CC-BY-4.0 legal code\nCHANGES                          version history\ndataset_description.json         BIDS metadata\nREADME                           this file\nparticipants.tsv, participants.json\ntask-speech_events.json          column descriptions for events.tsv\n.bidsignore, .gitignore, .gitattributes, .github/, .nemar/   repository and NEMAR platform files\ncode/                            conversion script, helpers and QC reports (see code/README.md)\nsub-01 ... sub-22                one folder per participant (19 folders; subjects 6, 12 and 15 absent)\n                                 sub-NN/ieeg/: _ieeg.eeg/.vhdr/.vmrk/.json, _channels.tsv, _events.tsv,\n                                 _space-Other_electrodes.tsv/.json, _space-Other_coordsystem.json\nderivatives/neuralreport/        NeuralReport QC summary (report.html, summary.json, README.md, dataset_description.json)\n```\n## Cohort and release history notes\n- Shared participants: 18 of the 19 participants are also in NEMAR dataset nm000448, which holds raw recordings and MRI. This dataset holds the authors' processed version at 128 Hz. The participant labels differ between the two, so count these 18 people only once when you use both. This release keeps the participant numbering (`sub-01`..`sub-22`, 19 subjects) and structure of the OSF `jaq8e` project and gives no mapping between the labels.\n- Release history: this repository has no Git tags or GitHub releases. Pre-curation commits remain only in git history (without rewriting repository history) and are excluded from the published dataset snapshot, which ships solely from the current `main` tree.\n## At a glance\n- 19 participant(s); task(s): speech (conversion preserves the release structure).",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Yaoyao Wang",
+    "Dengchang Wu",
+    "Nai Ding",
+    "Jiajie Zou",
+    "Yuhan Lu",
+    "Yuehui Ma",
+    "Xing Zhang",
+    "Wenyuan Yu",
+    "Kang Wang"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000605",
+  "associated_paper_doi": null,
+  "tasks": [
+    "speech"
+  ],
+  "sessions": [],
+  "total_files": 19,
+  "size_bytes": 6235727235,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 19,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Kang Wang",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:37.972385+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:01:08"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000605",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-speech_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000605",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the OSF project https://osf.io/jaq8e/ and the article 'Linear phase property of speech envelope tracking response in Heschl's gyrus and superior temporal gyrus', Cortex (2025), doi:10.1016/j.cortex.2025.02.015.",
+  "ethics_approvals": [
+    "The written informed consent was provided by all participants. The study was approved by the Ethics Committee of the First Affiliated Hospital, School of Medicine, Zhejiang University (Reference Number: 2017-326)."
+  ],
+  "references_and_links": [
+    "https://osf.io/jaq8e/",
+    "https://doi.org/10.1016/j.cortex.2025.02.015"
+  ],
+  "generated_by": [
+    {
+      "Name": "Authors' preprocessing (OSF jaq8e 'PreprocessedSEEG')",
+      "Description": "Preprocessed SEEG at 128 Hz, 8 speech trials concatenated; contacts with/without epileptic spikes in separate files."
+    },
+    {
+      "Name": "convert_bids.py",
+      "Description": "Per subject one BrainVision float32 run (pre + pre_cut contacts + speech envelope). Code in code/."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/osf.io/jaq8e",
+      "URL": "https://osf.io/jaq8e",
+      "Version": "2025-03-11"
+    }
+  ],
+  "ingestion_fingerprint": "a6fc8a62708d887db55296f8c3d4b9f4270af830424e31146869e5b412966359"
+}

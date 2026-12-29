@@ -1,0 +1,102 @@
+{
+  "dataset_id": "nm000593",
+  "name": "Intracranial EEG datasets 1 and 2: multi-source interference task (MSIT) with and without electrical brain stimulation",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000593-blue)](https://doi.org/10.82901/nemar.nm000593)\n# Intracranial EEG datasets 1 and 2: multi-source interference task (MSIT) with and without electrical brain stimulation\nIntracranial EEG (SEEG) during the multi-source interference task (MSIT) with and without electrical stimulation (Basu et al., 2021).\nThis is a BIDS derivative of two Zenodo records, both version 1. The original MAT files are not included in this copy; they are available from Zenodo.\n## Source\n- https://zenodo.org/records/5083120 (doi:10.5281/zenodo.5083120, version 1), \"Intracranial EEG dataset 1\"\n- https://zenodo.org/records/5085197 (doi:10.5281/zenodo.5085197, version 1), \"Intracranial EEG dataset 2\"\n## Citation and provenance\nIshita Basu. \u201cIntracranial EEG dataset 1\u201d (doi:10.5281/zenodo.5083120, version 1) and \u201cIntracranial EEG dataset 2\u201d (doi:10.5281/zenodo.5085197, version 1), 2021. Cite both source records and the accompanying publication: bioRxiv doi:10.1101/2020.04.24.059964; Nature Biomedical Engineering doi:10.1038/s41551-021-00804-y.\n`DatasetType` is `derivative`. `License` is `CC-BY-4.0`, as on both Zenodo records.\n## Source records and converted portions\n| Zenodo record | Files in the record | Converted here |\n|---|---|---|\n| 5083120 | 39 MAT files: 38 recordings and 1 behavior table | 38 runs: 33 without stimulation in the file name (P1-P12 and P14-P21) and 5 stimulation runs (P8-P12) |\n| 5085197 | 5 MAT files, all recordings | 5 stimulation runs: P13, P14 (two), P15 and P17 |\nEvery recording file in the two records was converted, one run per file. The separate behavior table of record 5083120 (`Behavior_Stim_Subjects.mat`) was not converted and is not included. The patient number in a release file name is the subject label here (P1 is `sub-P01`).\n## Why this is a derivative dataset\nThe recordings were acquired at 2 kHz (Basu et al., 2021). The released files are already processed: bipolar re-referenced, trial-aligned FieldTrip structures at 1000 Hz in float64, with 6-second trials from -1.999 to +4.0 seconds around image presentation. They do not contain continuous recordings. Trials were concatenated in release-file order into BrainVision float32 runs. Consecutive trials can overlap in recording time, so the concatenated runs repeat those samples. Ten trials are entirely NaN in the release and are retained.\n## Privacy\nThe paper describes the Zenodo files as \"Pre-processed and anonymized neural and behavioural data\". This copy holds no MAT files, participant names, ages, dates of birth or recording dates. Subjects carry only the patient numbers used in the public release.\n## Contents and events\n- 21 subjects (`sub-P01` through `sub-P21`), 0 sessions, 43 recordings, 8,912 trials, and 14.8533 h (14.85 h rounded) of concatenated signal.\n- Every recording is sampled at 1000 Hz. Channel type is `SEEG`; channels are bipolar pairs from `ChannelPairNamesBank1/2`, with units and coordinates recorded as `n/a` where the release provides none.\n- `events.tsv` contains 8,912 `epoch` rows, 8,890 `image_onset` rows, 8,378 `response` rows, and 1,258 `stimulation` rows. Image-onset rows carry the available release behavior/timing table columns; response rows use `Reaction time NEV`; stimulation rows use `Stim onset NEV` and `Stim offset NEV` when inside the trial.\n### Per-recording channel counts\nAll 43 per-recording channel counts range from 61 to 209.\n| Subject/run | Channels | Subject/run | Channels |\n|---|---:|---|---:|\n| P01 nostim-1 | 61 | P01 nostim-2 | 62 |\n| P01 nostim-3 | 61 | P02 nostim-1 | 162 |\n| P02 nostim-2 | 170 | P03 nostim-1 | 74 |\n| P04 nostim-1 | 78 | P05 nostim-1 | 75 |\n| P06 nostim-1 | 89 | P07 nostim-1 | 68 |\n| P08 nostim-1 | 164 | P08 nostim-2 | 164 |\n| P08 stim-1 | 166 | P09 nostim-1 | 156 |\n| P09 stim-1 | 156 | P10 nostim-1 | 173 |\n| P10 nostim-2 | 172 | P10 stim-1 | 143 |\n| P11 nostim-1 | 191 | P11 stim-1 | 173 |\n| P12 nostim-1 | 145 | P12 nostim-2 | 151 |\n| P12 stim-1 | 152 | P13 stim-1 | 182 |\n| P14 nostim-1 | 182 | P14 stim-1 | 154 |\n| P14 stim-2 | 162 | P15 nostim-1 | 205 |\n| P15 nostim-2 | 197 | P15 stim-1 | 190 |\n| P16 nostim-1 | 156 | P16 nostim-2 | 180 |\n| P17 nostim-1 | 209 | P17 stim-1 | 204 |\n| P18 nostim-1 | 172 | P18 nostim-2 | 135 |\n| P19 nostim-1 | 164 | P19 nostim-2 | 164 |\n| P19 nostim-3 | 164 | P20 nostimblock3-1 | 206 |\n| P20 nostimblocks12-1 | 206 | P21 nostim-1 | 133 |\n| P21 nostim-2 | 148 | | |\nThe run labels preserve the release file names: `NoStimN` becomes `acq-nostim_run-N`, `StimN` becomes `acq-stim_run-N`, and P20\u2019s block suffixes become `acq-nostimblock3` and `acq-nostimblocks12`.\n## Conversion\nThe conversion script is [`code/convert_msit.py`](code/convert_msit.py). It writes BrainVision files, event and channel sidecars, electrode sidecars with unspecified coordinates, and conversion reports. `code/conversion_report.json` records the 43 source-to-run mappings and per-run checks.\n## Review notes\n- P14 NoStim1 has a release behavior header naming 35 of 37 columns; its events contain only `epoch` and `image_onset` rows.\n- P3\u2013P7 retain the release condition coding of 0/1 rather than 1/2.\n- P18 NoStim1 contains 135 stimulation rows despite its file name; P19 NoStim1 has 67 trials with an empty behavior log.\n- Ten all-NaN trials occur in eight recordings; they have no image-onset log and remain in the converted signal.\n## Ethics and license\nBasu et al. (2021, Nature Biomedical Engineering, doi:10.1038/s41551-021-00804-y) state:\n> \"Informed consent and all other ethical aspects of the study were approved and monitored by the Partners Institutional Review Board.\"\nThe derivative is released under `CC-BY-4.0`.\n## Directory layout\n```text\ndataset_description.json                 BIDS derivative metadata, sources, ethics, and license\nREADME                                    this guide\nCHANGES                                   version history\nLICENSE                                   official CC-BY-4.0 license text\nparticipants.tsv/.json                   21-subject participant inventory\ntask-msit_events.json                    event-column definitions\ncode/                                    conversion script, helpers, reports, and path guidance\nsub-P01/ ... sub-P21/ieeg/               43 BrainVision runs and iEEG sidecars\nderivatives/neuralreport/                generated validation report artifacts\n```",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Ishita Basu"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000593",
+  "associated_paper_doi": null,
+  "tasks": [
+    "msit"
+  ],
+  "sessions": [],
+  "total_files": 43,
+  "size_bytes": 31218839100,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 21,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Ishita Basu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:34.850718+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 08:09:03"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000593",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-msit_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000593",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the Zenodo records doi:10.5281/zenodo.5083120 and doi:10.5281/zenodo.5085197 (Basu, 'Intracranial EEG dataset 1' and '2', 2021) and the publication they accompany: Nature Biomedical Engineering doi:10.1038/s41551-021-00804-y (preprint: bioRxiv doi:10.1101/2020.04.24.059964).",
+  "ethics_approvals": [
+    "Informed consent and all other ethical aspects of the study were approved and monitored by the Partners Institutional Review Board."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.5083120",
+    "https://doi.org/10.5281/zenodo.5085197",
+    "https://www.biorxiv.org/content/10.1101/2020.04.24.059964v1.full",
+    "https://doi.org/10.1038/s41551-021-00804-y"
+  ],
+  "generated_by": [
+    {
+      "Name": "Authors' FieldTrip export",
+      "Description": "Bipolar re-referenced, trial-aligned (to image presentation) FieldTrip structures (ft_data3), 1000 Hz, float64, as released."
+    },
+    {
+      "Name": "convert_msit.py",
+      "Description": "Trials concatenated per release file into BrainVision float32 runs. Code in code/. The float64 source MAT files are not included here; they are available from the two Zenodo records."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.5083120",
+      "URL": "https://zenodo.org/records/5083120",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.5281/zenodo.5085197",
+      "URL": "https://zenodo.org/records/5085197",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "4cc35f8dff4c5646ad1b040f02cc6056d3d57b575ad23baf8d94621b5aed8a42"
+}

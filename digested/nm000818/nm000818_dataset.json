@@ -1,0 +1,119 @@
+{
+  "dataset_id": "nm000818",
+  "name": "Exploring the potential of fNIRS in capturing subjective cycling experiences",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000818-blue)](https://doi.org/10.82901/nemar.nm000818)\n# Exploring the potential of fNIRS in capturing subjective cycling experiences\n## Overview\nThis is a BIDS-NIRS 1.10.0 derivative release in SNIRF 1.1 format from Mendeley Data version 1. It contains 17 participants and 17 sessionless cycling recordings. Each recording has 54 channels sampled at 50 Hz; total duration is about 9.57 hours.\n## Derivative processing & events\nThe source MNE-Python FIF files were converted to BIDS-NIRS/SNIRF. The released signal values were written unchanged. This is a derivative dataset because the signals are optical density (processed from measured light intensities), not raw measured intensities. The source FIF files label channels `hbo`/`hbr`; the release analysis treats `hbr` as 760 nm and `hbo` as 850 nm. In this copy, each root `*_channels.tsv` records 54 `NIRSCWOPTICALDENSITY` channels at nominal wavelengths 760 and 850 nm (units `n/a`), so the values are not molar hemoglobin concentrations.\nAll 17 participants have one `*_events.tsv` on disk. Event rows use `baseline starts` where present, `baseline ends/cycling starts`, and repeated `prompt` markers; durations are `n/a`. The depositor's conversion notebook computes these onsets from one recorded time per participant, the start of cycling: `baseline starts` is 90 s before it and the prompts follow it at fixed 180 s steps. The prompt rows are therefore scheduled times, not individually logged responses. `sub-02` has no `baseline starts` row because its cycling start (88.86 s) is less than 90 s after the recording began. The root `task-cycling_events.json` describes the event columns.\n## Acquisition\nAccording to the associated article, signals were recorded with an Artinis Brite MKII continuous-wave fNIRS system (760 and 850 nm, 50 Hz, 10 emitters and 8 detectors, 27 measurement channels) over the prefrontal cortex while participants cycled a pre-defined route. The 54 channels in this copy are those 27 source-detector pairs at two wavelengths.\n## Source\n- Dataset: Mendeley Data version 1, https://data.mendeley.com/datasets/sm52dzvj4n/1, DOI `10.17632/sm52dzvj4n.1`.\n- Associated article (a separate publication, not the data source): \"Cognitive load in cyclists while navigating in traffic: Effects of static and dynamic route events on neural activity of cyclists measured by fNIRS\", PLOS One, https://doi.org/10.1371/journal.pone.0339027. The article analyses previously collected fNIRS recordings of 17 cyclists (6 female, 11 male, aged 19 to 35), which matches `participants.tsv`.\n- Related deposit, not used here: the article's data statement names https://doi.org/10.17026/PT/PIYWW5 (DANS, CC BY-NC-ND 4.0), a separate set of replication tables. No file from it is included.\n## Licence\nThe source dataset is released under `CC-BY-4.0`, and this copy keeps that licence. The root `LICENSE` file contains the licence text.\n## Ethics\nThe associated article states: \"The experimental setup and study were reviewed and approved by the Natural Sciences & Engineering Sciences (NES) Ethics Committee of the Faculty of Engineering Technology of the University of Twente (Request number: 230212).\"\n## Contents\nThe root contains BIDS-NIRS recordings under `sub-01/` through `sub-17/`, conversion and processing code under `code/`, and the `fnirs-montage` and `neuralreport` derivatives. The original source files (17 FIF recordings, 17 fNIRS CSV exports, 17 self-report rating CSV files, 4 analysis notebooks, the participant workbook and a requirements file) are not included; they remain available from the Mendeley Data record. The recordings here were converted from the FIF files; the fNIRS CSV exports and the self-report ratings were not converted. Re-running the conversion code requires downloading the source files first.\n## Channel Quality Notes\nOf the 918 channels across the 17 recordings, 33 are marked `bad` in `*_channels.tsv`: six practically constant channels in `sub-07` (`status_description: \"constant signal\"`), one very weak channel in `sub-16` (0-indexed channel 17, `status_description: \"very weak signal\"`), 22 channels that sit at the highest recorded value (4.8165) for at least half of the recording (`status_description: \"at ceiling for at least half of the recording\"`; 8 in `sub-01`, 1 in `sub-05`, 2 in `sub-07` and 11 in `sub-09`), and four channels that are probably saturated by light (S2_D3 in `sub-04` and S5_D7 in `sub-09`, both wavelengths; see below). The other 885 channels are marked `good`; some of them reach the highest value (4.8165) for shorter periods. NEMAR marked the 22 and the four channels during its publication review.\nThe values are optical densities, so a high value means little light. Read as base-10 optical density, 4.8165 is an intensity of 1/65535, the smallest step of a 16-bit range, so channels at this value hold no usable light. At the other end, some channels stay flat at about 0.02, which is an intensity of about 0.955. NEMAR found a similar light ceiling in another dataset recorded with an Artinis Brite MKII. The source does not state either limit; this reading is an inference.\nTo find saturated channels, the values were converted to intensity (10 to the power of minus the value) and divided into windows of one second. A window counts as saturated if its mean is above 0.9 and its standard deviation is below 0.01% of that mean. The four channels above are saturated in 64% to 72% of the windows. The channel marked \"very weak signal\" in `sub-16` is saturated in 56% of them. Another 23 channels are saturated in 10% to 50% of the windows and are still marked `good`. Check them before computing HbO and HbR:\n| Participant | Channels |\n| --- | --- |\n| sub-03 | S4_D6 760, S4_D6 850 |\n| sub-13 | S2_D1 850, S5_D7 760, S5_D7 850, S6_D5 850, S7_D5 760, S7_D5 850, S7_D7 850, S8_D7 850 |\n| sub-14 | S1_D1 760, S1_D1 850 |\n| sub-16 | S1_D1 850, S4_D6 760, S4_D6 850, S5_D3 760, S5_D7 850, S7_D5 760, S7_D5 850 |\n| sub-17 | S10_D8 760, S10_D8 850, S3_D4 760, S3_D4 850 |\nAt the dark end, seven more channels get less than 1% of the typical light (the median over the channels of the recording, as intensity) in 50 to 86% of the windows: S2_D3 760 and S3_D2 760 in sub-05, S3_D4 760 in sub-16, and S7_D5 and S7_D7 at both wavelengths in sub-17. Whether they still carry a heartbeat cannot be tested, because too many normal channels of these recordings show no pulse either, probably due to movement. They are still marked `good`. Check them before computing HbO and HbR.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Chinpongsuwan, Siwakorn"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000818",
+  "associated_paper_doi": null,
+  "tasks": [
+    "cycling"
+  ],
+  "sessions": [],
+  "total_files": 17,
+  "size_bytes": 761938564,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 17,
+    "ages": [
+      22,
+      22,
+      19,
+      20,
+      20,
+      22,
+      20,
+      21,
+      20,
+      28,
+      25,
+      26,
+      24,
+      21,
+      35,
+      19,
+      26
+    ],
+    "age_min": 19,
+    "age_max": 35,
+    "age_mean": 22.941176470588236,
+    "species": null,
+    "sex_distribution": {
+      "f": 6,
+      "m": 11
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Chinpongsuwan, Siwakorn",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:41:29.242348+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 00:07:46"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000818",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-cycling_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000818",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite \"Exploring the potential of fNIRS in capturing subjective cycling experiences\" (https://data.mendeley.com/datasets/sm52dzvj4n/1) and the associated study (https://doi.org/10.1371/journal.pone.0339027).",
+  "ethics_approvals": [
+    "The experimental setup and study were reviewed and approved by the Natural Sciences & Engineering Sciences (NES) Ethics Committee of the Faculty of Engineering Technology of the University of Twente (Request number: 230212)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17632/sm52dzvj4n.1",
+    "https://data.mendeley.com/datasets/sm52dzvj4n/1",
+    "https://doi.org/10.1371/journal.pone.0339027"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "This copy converts the values of the released FIF files unchanged. The release analysis treats those values as optical density. The release notebook builds the FIF files from the device's CSV exports, which are also in the release and were not converted here. The repository record does not describe how these values were produced from the measured intensities. The source FIF files label the channels hbo/hbr; the release analysis treats them as optical density at 850 nm ('hbo') and 760 nm ('hbr'), and this copy labels them that way (see README). Source format as read by the converter: MNE-Python FIF raw files."
+    },
+    {
+      "Name": "fNIRS BIDS converter",
+      "Version": "ca02b73ce3",
+      "CodeURL": "https://github.com/nemarDatasets/nm000818/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/sm52dzvj4n.1",
+      "URL": "https://data.mendeley.com/datasets/sm52dzvj4n/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "d6a74c268b01f32891e9417f99d78734e431cec0f1dbdb412cded9c345d9d3e2"
+}

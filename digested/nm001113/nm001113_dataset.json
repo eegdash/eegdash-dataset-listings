@@ -1,0 +1,200 @@
+{
+  "dataset_id": "nm001113",
+  "name": "An EEG dataset for interictal epileptiform discharge with spatial distribution information",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001113-blue)](https://doi.org/10.82901/nemar.nm001113)\n# An EEG dataset for interictal epileptiform discharge with spatial distribution information\nThis BIDS derivative contains 84 continuous clinical scalp EEG recordings from 84 patients at Peking Union Medical College Hospital (PUMCH). The authors filtered the signals before release. EEG experts annotated interictal epileptiform discharges (IEDs) and periods of wakefulness and sleep.\n## Source\nLin et al., [Figshare version 2](https://doi.org/10.6084/m9.figshare.28069568.v2), DOI 10.6084/m9.figshare.28069568.v2. This release incorporates 37 annotation changes (31 deletions and six updates). The authors describe the study in [Scientific Data 12, 229 (2025)](https://doi.org/10.1038/s41597-025-04572-1) and document the channel names and markers in their [code repository](https://github.com/vepiset/vepiset_dataset).\nThe conversion covers all 84 MAT recordings and their annotations, plus age and sex from `base_info.csv`. The event tables preserve the timing and class of 25,449 NPY epochs. These excerpts overlap the continuous data. The source ZIP, MAT, CSV and NPY files and the authors\u2019 analysis code are omitted.\n## Recordings and participants\nEach participant contributed one excerpt selected by an epilepsy specialist from at least two hours of clinical monitoring. The label `task-interictal` denotes the clinical recording context. Activities could include resting with eyes open or closed, sleeping and daily activities. There are no separate sessions or runs.\nThe excerpts span 1,102 to 1,417 seconds and total 28.2417 hours (50,835,000 samples per channel across recordings). The paper rounds these durations to 20 minutes per recording and 28 hours overall.\n`participants.tsv` lists a local participant label, age in years, sex and whether the recording contains an IED annotation. Of the 84 recordings, 52 have IED annotations and 32 do not. One age is unavailable. The recorded ages follow the source table, whose IED group median (22 years among 51 available ages) and other group maximum (73 years) differ from the paper (24 and 77 years, respectively). See `participants.json` for the column definitions.\n## Signals and processing\nThe authors acquired the signals with a Nihon Kohden EEG-1200C at 500 Hz and 16-bit resolution. They report a 0.1\u201370 Hz filter and a 50 Hz notch filter for EEG. The acquisition reference is undocumented, so `EEGReference` is `n/a`. The deposited sampling frequency remains 500 Hz.\nEach recording contains 29 channels in source order.\n- 23 EEG channels comprise 19 standard 10\u201320 electrodes and PG1, PG2, A1 and A2. The paper names T1 and T2 where the files list PG1 and PG2. The files retain the original channel names. C3 and C4 are strongly anticorrelated across recordings.\n- Two ECG channels and four deltoid EMG channels remain separate. The authors\u2019 analysis code derives differences between pairs. Filter cutoffs for these six channels are undocumented.\nThe MAT arrays lack a unit field. The conversion interpreted values around 10\u207b\u2074 as volts based on their magnitude and the spike amplitudes reported in the paper. It scaled them to microvolts for BrainVision export. The binary samples are 32-bit floats with a header resolution of 0.1 \u00b5V per stored unit.\n## Events\nThe event tables contain 4,035 MAT annotations across the cohort. The BrainVision marker files carry these same annotations.\n- `!` marks a discharge (3,164 events). `!start` and `!end` mark boundaries of discharge runs (197 starts and 211 ends). These markers have zero duration.\n- `Waking` (167) and `Sleeping` (296) describe the period up to the next state annotation. The last state in each recording has unknown duration (`n/a`).\nThe tables also contain 25,449 epoch rows from the source filenames and folders. Of these, 22,933 are Non-IED and 2,516 are IED epochs spanning five spatial classes (573 generalized, 458 frontal, 702 temporal, 366 centro-parietal and 417 occipital). Most epochs last four seconds and 65 are shorter. Epochs can overlap MAT annotations. Onsets and durations use seconds, and sample indices start at zero.\n## Contents\nEach participant directory contains a scans table with acquisition time set to `n/a`. Its `eeg/` directory contains a BrainVision triplet (`.vhdr`, `.eeg`, `.vmrk`), an EEG JSON sidecar, a channel table and an event table with its JSON dictionary. The quality summary and self-contained HTML report are in `derivatives/neuralreport/`.\n## Ethics\nThe study authors report in the [Methods section](https://pmc.ncbi.nlm.nih.gov/articles/PMC11805897/):\n> The study was conducted in accordance with the 1964 Helsinki Declaration and its later amendments or comparable ethical standards. Patients or patients\u2019 parents (for patients under the age of 18) had provided written informed assent for the Collection and Application of Clinical Sample and Medical Data at the time of admission, including publish and public of clinical data without direct identifiable information, as certified and approved by the ethics committee of PUMCH upon their hospital admission (NO. I-22PJ169).\n## Licence and citation\nThe source and this conversion are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See `LICENSE` for the terms. Please cite the Figshare release and the paper linked above.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Nan Lin",
+    "Mengxuan zheng",
+    "Lian Li",
+    "Peng Hu",
+    "Weifang Gao",
+    "Heyang Sun",
+    "Chang Xu",
+    "Gonglin Yuan",
+    "Zi Liang",
+    "Yisu Dong",
+    "Haibo He",
+    "Liying Cui",
+    "Qiang Lu"
+  ],
+  "funding": [
+    "National Key Research and Development Project (grant number: 2022YFC2503800)",
+    "CAMS Innovation Fund for Medical Sciences (CIFMS) (grant number: 2023-I2M-C&T-B-023)",
+    "National High Level Hospital Clinical Research Funding (grant number: 2022-PUMCH-A-168)",
+    "Science and Technology Program of the Joint Fund of Scientific Research for the Public Hospitals of Inner Mongolia Academy of Medical Sciences (grant number: 2024GLLH0452)"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001113",
+  "associated_paper_doi": null,
+  "tasks": [
+    "interictal"
+  ],
+  "sessions": [],
+  "total_files": 84,
+  "size_bytes": 5898699192,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 84,
+    "ages": [
+      40,
+      52,
+      11,
+      38,
+      16,
+      7,
+      44,
+      39,
+      58,
+      73,
+      32,
+      30,
+      42,
+      15,
+      27,
+      23,
+      15,
+      10,
+      47,
+      8,
+      35,
+      26,
+      29,
+      20,
+      22,
+      23,
+      22,
+      16,
+      9,
+      13,
+      27,
+      25,
+      30,
+      38,
+      10,
+      12,
+      15,
+      53,
+      5,
+      34,
+      11,
+      46,
+      49,
+      16,
+      27,
+      33,
+      10,
+      25,
+      34,
+      18,
+      5,
+      11,
+      20,
+      38,
+      16,
+      20,
+      18,
+      17,
+      54,
+      32,
+      33,
+      72,
+      25,
+      14,
+      11,
+      36,
+      10,
+      22,
+      28,
+      12,
+      28,
+      18,
+      18,
+      22,
+      36,
+      32,
+      30,
+      30,
+      12,
+      15,
+      52,
+      13,
+      65
+    ],
+    "age_min": 5,
+    "age_max": 73,
+    "age_mean": 26.80722891566265,
+    "species": null,
+    "sex_distribution": {
+      "m": 57,
+      "f": 27
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Qiang Lu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:44:56.435459+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 08:34:05"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001113",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001113",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release, Lin N, et al. An EEG dataset for interictal epileptiform discharge with spatial distribution information, figshare, version 2, https://doi.org/10.6084/m9.figshare.28069568.v2, and its paper, Lin N, et al. Scientific Data 12, 229 (2025), https://doi.org/10.1038/s41597-025-04572-1.",
+  "ethics_approvals": [
+    "The study was conducted in accordance with the 1964 Helsinki Declaration and its later amendments or comparable ethical standards. Patients or patients\u2019 parents (for patients under the age of 18) had provided written informed assent for the Collection and Application of Clinical Sample and Medical Data at the time of admission, including publish and public of clinical data without direct identifiable information, as certified and approved by the ethics committee of PUMCH upon their hospital admission (NO. I-22PJ169)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-025-04572-1",
+    "https://github.com/vepiset/vepiset_dataset"
+  ],
+  "generated_by": [
+    {
+      "Name": "Upstream preprocessing by the data authors",
+      "Description": "As stated in the paper (Methods, EEG recording): a 0.1-70 Hz filter (SciPy toolbox, Python 3.9) and a 50 Hz notch filter were applied to the EEG data before release. The upstream MAT files hold the filtered signals; no unfiltered version is distributed."
+    },
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/",
+      "Description": "Conversion of the upstream MAT arrays to BrainVision files (pybv 0.8.1) with BIDS sidecars; markers, channel table and participants table were afterwards rewritten from the upstream MAT files and base_info.csv (see CHANGES)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.28069568.v2",
+      "URL": "https://doi.org/10.6084/m9.figshare.28069568.v2",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "cd70897ebb9eca7f0ed567384762a97a3fc18d2dce13b621f30931c9e15dd122"
+}

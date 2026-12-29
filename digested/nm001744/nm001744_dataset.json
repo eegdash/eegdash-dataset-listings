@@ -1,0 +1,85 @@
+{
+  "dataset_id": "nm001744",
+  "name": "Residual visual responsivity and network reactivity in Retinitis Pigmentosa - SSVEP",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001744-blue)](https://doi.org/10.82901/nemar.nm001744)\n# Residual visual responsivity and network reactivity in Retinitis Pigmentosa - SSVEP\n**Source:** https://zenodo.org/records/24104007\n**DOI:** 10.5281/zenodo.24104007\n**License:** CC BY 4.0\nThis dataset contains steady-state visual evoked potential (SSVEP) EEG recordings collected from 9 patients with Retinitis Pigmentosa (RP) and 19 healthy control participants (total N=28).\n## Conversion scope\nAll 28 raw EEGLAB .set files (files without `_FIR` suffix) from https://zenodo.org/records/24104007 were converted to BIDS. The 28 FIR-filtered preprocessed files (`*_FIR_SSVEP.set`) were not included in this deposit; they are available at the source record.\nApproximately 25.3 h of EEG recorded across 28 participants.\n## Paradigm\nA circular dartboard-like checkerboard divided into 16 sectors arranged in three concentric rings was presented. Each sector was stimulated in a separate block at a steady-state frequency. Event marker codes are two-digit numbers: the first digit indicates the ring (1=inner, 2=middle, 3=outer) and the second the sector position within that ring.\n## Task labels\n| task | description |\n|------|-------------|\n| ssvep | SSVEP recording across all ring/sector blocks |\n## Recording setup and layout\nEach recording has 64 channels (59 EEG, 4 EOG, and LM, for which the source gives no type) sampled at 1000 Hz and is stored in EEGLAB format. The source record states no amplifier or reference.\nFiles: `sub-<C01..C19 | P01..P13>/eeg/sub-<label>_task-ssvep_eeg.set` with a matching `_eeg.json`; `participants.tsv` gives the group (HC = healthy control, RP = patient with Retinitis Pigmentosa). Event markers are stored inside the `.set` files.\n## Ethics\n\"Data were collected in accordance with protocols approved by the local ethics committee (CARP - Comitato di Approvazione della Ricerca sulla Persona; 08.R1/2024). All subjects gave written informed consent in accordance with the Declaration of Helsinki.\" Quoted from the authors' preprint on the same cohort (Siviero et al., https://doi.org/10.64898/2026.08.18.745442). The Zenodo record itself holds no ethics statement.\n## Citation\nSiviero, I., Mazzi, C., Savazzi, S. (10.5281/zenodo.24104007). Residual visual responsivity and network reactivity in Retinitis Pigmentosa - SSVEP. Zenodo. https://doi.org/10.5281/zenodo.24104007\n## Source\nZenodo, version record 24104007: https://zenodo.org/records/24104007 (doi:10.5281/zenodo.24104007), CC BY 4.0.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Siviero, Ilaria",
+    "Mazzi, Chiara",
+    "Savazzi, Silvia"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001744",
+  "associated_paper_doi": null,
+  "tasks": [
+    "ssvep"
+  ],
+  "sessions": [],
+  "total_files": 28,
+  "size_bytes": 17490252283,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 28,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Savazzi, Silvia",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:45:59.933271+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 08:50:47"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001744",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001744",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Data were collected in accordance with protocols approved by the local ethics committee (CARP - Comitato di Approvazione della Ricerca sulla Persona; 08.R1/2024). All subjects gave written informed consent in accordance with the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://zenodo.org/records/24104007",
+    "https://doi.org/10.64898/2026.08.18.745442"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/24104007",
+      "DOI": "10.5281/zenodo.24104007",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "24641d8f96567e53be3d98ed40cdf1dbfaa3914e92a4f3a2ad5cd1df9b04e0ee"
+}

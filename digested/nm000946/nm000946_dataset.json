@@ -1,0 +1,106 @@
+{
+  "dataset_id": "nm000946",
+  "name": "Functional near-infrared spectroscopy Neurofeedback in ADHD",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000946-blue)](https://doi.org/10.82901/nemar.nm000946)\n# Functional near-infrared spectroscopy Neurofeedback in ADHD\n## Overview\nThis is a BIDS-NIRS derivative dataset (BIDS 1.10.0, SNIRF). It holds oxygenated haemoglobin (O2Hb) recordings of 19 adults with ADHD who completed fNIRS neurofeedback training of the prefrontal cortex.\n- 19 participants, 19 recordings (one per participant), 311.751 hours in total.\n- 44 O2Hb channels per recording, sampled at 10 Hz.\n- Device: Hitachi ETG-4000.\n- Task label `neurofeedback`. Events: 17,952 trial triggers.\nDatasetType is `derivative` because the released values are concentration changes multiplied by path length (mmol*mm), not measured light intensities. The source does not describe how they were computed.\n## Source\n- Dataset: Hudak, J.P. Functional near-infrared spectroscopy Neurofeedback in ADHD. DANS Data Station Life Sciences. Version 2.1.\n- DOI: https://doi.org/10.17026/dans-xrk-hnhb\n- URL: https://lifesciences.datastations.nl/citation?persistentId=doi:10.17026/DANS-XRK-HNHB\n- Paper: https://doi.org/10.1371/journal.pone.0200931\n## Probe layout: channels are not physical optodes\nThe paper describes two 3x5 probe sets, one per hemisphere. Each has 8 light emitters and 7 detectors, 3 cm apart, which gives 22 channels per probe set. In total there are 16 emitters, 14 detectors and 44 channels.\nThe release gives one signal column per channel, and MNI coordinates of the 44 channel midpoints (`PS1.txt` and `PS2.txt`). It does not say which emitter and which detector form each channel, and it gives no optode coordinates. This dataset therefore does the following:\n- `S1` to `S44` and `D1` to `D44` in `optodes.tsv` and `channels.tsv` are placeholders, one pair per channel, because the format needs a source and a detector for every channel. They are not 44 physical sources and 44 physical detectors.\n- Their coordinates are n/a. Channel midpoints are not entered as optode positions.\n- `*_nirs.json` gives no source or detector count, and explains the layout in `OptodeLayoutNote`. `optodes.json` and `channels.json` say the same.\n- No emitter-detector mapping was invented. The mapping is missing from the release.\nChannels 1 to 22 are the left probe set (PS1) and channels 23 to 44 are the right probe set (PS2), in the order of the release.\n## What is included and what is not\nIncluded: the signals and triggers of all 19 participant files of the release (`sub1.txt` to `sub19.txt`).\nNot included, and available from DANS: the original text files, the channel-midpoint and Brodmann-area tables (`PS1.txt`, `PS2.txt`, `PS1_anatomy.txt`, `PS2_anatomy.txt`), the release README, the draft paper, and the archive metadata file.\n## File layout\n- `sub-<label>/nirs/`: one folder per participant with the recording (`*_task-neurofeedback_nirs.snirf`), its description (`*_nirs.json`), the channel table (`*_channels.tsv`), the events (`*_events.tsv`), the optode table (`*_optodes.tsv`) and the coordinate system file (`*_coordsystem.json`).\n- `participants.tsv` and `participants.json`: participant table and column descriptions.\n- `channels.json`, `optodes.json` and `task-neurofeedback_events.json`: descriptions that apply to all participants.\n- `code/`: conversion code, facts and checks. `derivatives/neuralreport/`: signal quality report.\n## Participants\n`participants.tsv` lists the 19 participants without further columns, because the release gives only group values: mean age 30.37 years (SD 9.25), 6 female, 7 prescribed methylphenidate.\n## Conversion\n- The released values were written to SNIRF unchanged: no filtering, resampling, cropping or rescaling.\n- The file of sub-16 ends in the middle of its last row in the release. That incomplete sample is not converted.\n- Conversion code is in `code/`; see `code/README`.\n## Units\n- The release README states the unit: \"amplitude in mmol*mm relative to the pre-measurement baseline\". `channels.tsv` writes it as mM.mm. The SNIRF files have no `dataUnit` field, because the unit is a concentration multiplied by a path length.\n- The numbers in the SNIRF files are the numbers of the release. All samples of all 44 channels in all 19 recordings were compared with `sub1.txt` to `sub19.txt` of version 2.1, and they are identical.\n- The check in `code/qc/` flags the unit because it compares the values with typical concentrations in uM and does not account for the path length. The median channel standard deviation is 0.44 mmol*mm. This flag does not show an error of the stated unit, and it does not confirm the unit either. No value was rescaled.\n- The values cannot be converted to a concentration without the optical path length, which the release does not give.\n## Events\nThe triggers are column 45 of the released files: 1 activation, 2 deactivation, 3 activation transfer, 4 deactivation transfer. The code is given by name in `trial_type`; `value` holds the SNIRF stimulus amplitude (1.0), not the code. Durations are n/a because the release does not state them for each trigger code.\n## Known limitations\n- The depositors joined all sessions of a participant into one file, and the session boundaries are not marked. Each recording is therefore 15.24 to 18.26 hours long, and its time axis is not clock time.\n- The release says that each participant completed 30 sessions of 32 trials (960 trials). Twelve files hold 959 to 962 trials; the other seven hold 897 to 941.\n- Only O2Hb is released. MNE-Python 1.13.2 does not open SNIRF files that have HbO without HbR; h5py and SNIRF libraries do.\n- Some recordings contain large transients (up to about 67 mmol*mm in sub-19), kept as released.\n- The wavelengths in the SNIRF files (695 and 830 nm) are the nominal values of the device, not stated by the release or the paper.\n## Quality report\n`derivatives/neuralreport/` holds an automated signal quality report. MNE-Python was run for it with its HbO/HbR pairing check switched off, because the release has no HbR. `code/qc/` holds the unit and channel checks.\n## Licence\nCC0-1.0, the licence stated by the DANS record. See `LICENSE`.\n## Ethics\nThe paper states: \"The study (434/2010BO1) was approved by the local Ethics Committee of the Medical Faculty of the University and University Hospital of Tuebingen and conducted according to the ethical guidelines and principles of the international Declaration of Helsinki in its latest version.\"\n## Citation\nPlease cite the DANS dataset and the paper above.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Hudak, J.P."
+  ],
+  "funding": [
+    "LEAD Graduate School & Research Network, GSC1028",
+    "IZKF T\u00fcbingen, 2115-0-0",
+    "Deutsche Forschungsgemeinschaft, FA361/21-1",
+    "Deutsche Forschungsgemeinschaft (DE), STR 597/7-1",
+    "Storz Medical AG"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000946",
+  "associated_paper_doi": null,
+  "tasks": [
+    "neurofeedback"
+  ],
+  "sessions": [],
+  "total_files": 19,
+  "size_bytes": 4045972167,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 19,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Hudak, J.P.",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:44:19.764552+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:45:01"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000946",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "channels.json",
+      "optodes.json",
+      "participants.json",
+      "participants.tsv",
+      "task-neurofeedback_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000946",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release (https://doi.org/10.17026/dans-xrk-hnhb) and the associated paper (https://doi.org/10.1371/journal.pone.0200931).",
+  "ethics_approvals": [
+    "The study (434/2010BO1) was approved by the local Ethics Committee of the Medical Faculty of the University and University Hospital of Tuebingen"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17026/dans-xrk-hnhb",
+    "https://lifesciences.datastations.nl/citation?persistentId=doi:10.17026/DANS-XRK-HNHB",
+    "https://doi.org/10.1371/journal.pone.0200931"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The release holds oxygenated haemoglobin (HbO) concentration changes and no measured light intensities; this copy converts the released values unchanged. Processing not described by the source: neither the repository record nor the files of the release say how these values were produced from the measured intensities. Source format as read by the converter: signal tables."
+    },
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "1859ec7664",
+      "CodeURL": "https://github.com/nemarDatasets/nm000946/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17026/dans-xrk-hnhb",
+      "URL": "https://lifesciences.datastations.nl/citation?persistentId=doi:10.17026/DANS-XRK-HNHB",
+      "Version": "2.1"
+    }
+  ],
+  "ingestion_fingerprint": "7205e8c31944c2c7086cf8c7761f8fe9c4b83647768f4d3d5966212700678f49"
+}

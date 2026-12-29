@@ -1,0 +1,129 @@
+{
+  "dataset_id": "nm000660",
+  "name": "Multimethod data on mental workload in pilots",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000660-blue)](https://doi.org/10.82901/nemar.nm000660)\n# Multimethod data on mental workload in pilots\nThe original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25.\nThis BIDS dataset contains the raw simultaneous EEG and fNIRS recordings from the OSF release \u201cMultimethod data on mental workload in pilots\u201d (Rankova, Carstengerdes and Hamann; https://doi.org/10.17605/OSF.IO/YXRKE). The associated paper is Hamann et al. (2026), https://doi.org/10.3389/fphys.2026.1893570.\n## Participants and recordings\nThere are 14 subjects and 0 sessions: `sub-Vpn01`, `02`, `03`, `04`, `05`, `06`, `08`, `11`, `14`, `16`, `17`, `18`, `19`, and `20`. The dataset contains 28 recordings total: 14 EEG BrainVision recordings (`.vhdr`, `.vmrk`, `.eeg`) and 14 fNIRS SNIRF recordings (`.snirf`), one EEG and one fNIRS recording per subject.\nEvery EEG recording has 35 channels (32 `EEG` + 3 `MISC`) and a sampling rate of 500 Hz. Every fNIRS recording has 50 `NIRSCWAMPLITUDE` channels in `channels.tsv` and `*_nirs.json` (the SNIRF files hold the same 50 and no auxiliary streams) at a sampling rate of 10.1725 Hz (10.17 Hz). Channel counts are stated by the per-recording `channels.tsv` files and sidecars.\nThe task label is `nback`. EEG and fNIRS were recorded simultaneously during an adapted n-back task and an altitude-monitoring task in a flight simulator. The recordings are raw: no filtering, resampling, cropping, or signal scaling was applied. The source notes exclude block 1 of Vpn01 and block 6 of Vpn20 from analysis; the deposited recordings remain complete.\n## Source and licence\nThe source is the OSF project yxrke (https://doi.org/10.17605/OSF.IO/YXRKE), licensed CC-BY-4.0; see LICENSE. This copy contains its raw EEG and fNIRS recordings. The original archives and the eye-tracking, performance and subjective data of the project are not included; see the OSF record.\n## Data notes\nThe EEG BrainVision marker files retain marker positions and descriptions. Recording-date timestamps were removed from `New Segment` markers to avoid date leakage while preserving valid marker structure. The SNIRF recordings retain their recorded signals, time vectors, probe information, and stimulus groups. `participants.tsv` contains the participant information included in this release.\n## fNIRS channel quality\nIn the fNIRS `channels.tsv` files, 17 of the 700 channel entries are marked `bad`, with the reason in `status_description`: 15 have a mean intensity below 0.001 V (2 in `sub-Vpn03`, 11 in `sub-Vpn14`, 2 in `sub-Vpn16`), and S2_D5 in `sub-Vpn16` gets practically no light at both wavelengths. S2_D5 stays below 0.1% of the typical light (the median over the channels of the recording) in 98.4% of the one-second windows, and no heartbeat is visible in its spectrum.\nS2_D7 in `sub-Vpn01` and S6_D3 in `sub-Vpn16` get less than 1% of the typical light in more than half of the windows, but a heartbeat is visible at both wavelengths. They are still marked `good`. Check them before computing HbO and HbR.\n## Directory layout\nThe on-disk layout is:\n```\n.\n\u251c\u2500\u2500 .bidsignore\n\u251c\u2500\u2500 .gitattributes\n\u251c\u2500\u2500 .gitignore\n\u251c\u2500\u2500 .github/workflows/{bids-validation.yml,pr-merge.yml,version-check.yml}\n\u251c\u2500\u2500 .nemar/metadata.json\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 README\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 code/\n\u2502   \u251c\u2500\u2500 README\n\u2502   \u251c\u2500\u2500 conversion/\n\u2502   \u2502   \u251c\u2500\u2500 inputs/plan_row.json\n\u2502   \u2502   \u251c\u2500\u2500 reproduce.py\n\u2502   \u2502   \u251c\u2500\u2500 requirements.txt\n\u2502   \u2502   \u251c\u2500\u2500 run.sh\n\u2502   \u2502   \u2514\u2500\u2500 scripts/\n\u2502   \u2502       \u251c\u2500\u2500 fnirs500/{census.py,census_build.py,census_curation.py,census_fields.py,census_meta.py,census_positions.py,classify.py,common.py,containers_report.py,download.py,figshare_details.py,harvest_sources.py,literature500.py,manifest.py,merge_extra.py,next_wave.py,open_containers.py,osf_children.py,papers_collect.py,papers_exa.py,papers_extract.py,papers_lib.py,papers_link.py,report.py,resolve_urls.py,verify.py,zenodo_harvest.py,zenodo_probe.py,zenodo_report.py}\n\u2502   \u2502       \u2514\u2500\u2500 fnirs_bids/{__init__.py,bids_writer.py,configs/osf_yxrke.json,convert.py,dataset_text.py,gate.py,model.py,packet.py,privacy.py,readers.py,readers_table.py,readers_vendor.py,snirf_io.py,stage.py}\n\u2502   \u251c\u2500\u2500 curation/{curate2_nm000660.py,curate_nm000660.py}\n\u2502   \u251c\u2500\u2500 modalities/\n\u2502   \u2502   \u251c\u2500\u2500 README.md\n\u2502   \u2502   \u251c\u2500\u2500 eeg_report.json\n\u2502   \u2502   \u2514\u2500\u2500 scripts/fnirs_modal/{__init__.py,anon.py,basetree.py,build.py,sync.py,text.py,verify.py,datasets/{__init__.py,common.py,osf_yxrke.py},writers.py}\n\u2502   \u2514\u2500\u2500 processing/{README,config.py,fnirs_pipeline.py}\n\u251c\u2500\u2500 derivatives/\n\u2502   \u251c\u2500\u2500 fnirs-montage/\n\u2502   \u2502   \u251c\u2500\u2500 README.md\n\u2502   \u2502   \u251c\u2500\u2500 dataset_description.json\n\u2502   \u2502   \u251c\u2500\u2500 montage_recordings.tsv\n\u2502   \u2502   \u251c\u2500\u2500 montages.tsv\n\u2502   \u2502   \u251c\u2500\u2500 montages/{channels.json,mb6ffe49b83802bf1_channels.tsv,mb6ffe49b83802bf1_optodes.tsv}\n\u2502   \u2502   \u2514\u2500\u2500 sub-Vpn{01,02,03,04,05,06,08,11,14,16,17,18,19,20}/nirs/{sub-Vpn*_space-fsaverage_coordsystem.json,sub-Vpn*_space-fsaverage_optodes.tsv}\n\u2502   \u2514\u2500\u2500 neuralreport/{README.md,dataset_description.json,report.html,summary.json}\n\u2514\u2500\u2500 sub-Vpn{01,02,03,04,05,06,08,11,14,16,17,18,19,20}/\n    \u251c\u2500\u2500 eeg/{sub-Vpn*_task-nback_eeg.vhdr,sub-Vpn*_task-nback_eeg.vmrk,sub-Vpn*_task-nback_eeg.eeg,sub-Vpn*_task-nback_eeg.json,sub-Vpn*_task-nback_channels.tsv,sub-Vpn*_task-nback_events.tsv,sub-Vpn*_task-nback_events.json}\n    \u2514\u2500\u2500 nirs/{sub-Vpn*_task-nback_nirs.snirf,sub-Vpn*_task-nback_nirs.json,sub-Vpn*_task-nback_channels.tsv,sub-Vpn*_task-nback_events.tsv,sub-Vpn*_task-nback_events.json,sub-Vpn*_coordsystem.json,sub-Vpn*_optodes.tsv}\n```\nHere `sub-Vpn*` expands to the 14 included participants `01`\u2013`06`, `08`, `11`, `14`, and `16`\u2013`20`; excluded IDs `07`, `09`, `10`, `12`, `13`, and `15` are not present. The `*` portions in the tree above are the corresponding participant ID and the literal `task-nback` stem shown by the files on disk.",
+  "recording_modality": [
+    "eeg",
+    "fnirs"
+  ],
+  "datatypes": [
+    "eeg",
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Rankova, Elena",
+    "Carstengerdes, Nils",
+    "Hamann, Anneke"
+  ],
+  "funding": [
+    "German Federal Ministry of Defense (basic funding)"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000660",
+  "associated_paper_doi": null,
+  "tasks": [
+    "nback"
+  ],
+  "sessions": [],
+  "total_files": 28,
+  "size_bytes": 4321512670,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 14,
+    "ages": [
+      34,
+      33,
+      37,
+      49,
+      34,
+      27,
+      28,
+      33,
+      38,
+      35,
+      43,
+      33,
+      43,
+      31
+    ],
+    "age_min": 27,
+    "age_max": 49,
+    "age_mean": 35.57142857142857,
+    "species": null,
+    "sex_distribution": {
+      "m": 14
+    },
+    "handedness_distribution": {
+      "r": 14
+    }
+  },
+  "senior_author": "Hamann, Anneke",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:51.384935+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 05:04:00"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000660",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000660",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the OSF data release (Rankova, E., Carstengerdes, N., Hamann, A., Multimethod data on mental workload in pilots, doi:10.17605/OSF.IO/YXRKE) and the associated paper (Hamann et al., 2026, Frontiers in Physiology 17:1893570, doi:10.3389/fphys.2026.1893570).",
+  "ethics_approvals": [
+    "The study was approved by the medical ethics commission of the North Rhine State Chamber of Physicians, Germany (No. 2023190)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17605/osf.io/yxrke",
+    "https://doi.org/10.3389/fphys.2026.1893570"
+  ],
+  "generated_by": [
+    {
+      "Name": "BIDS fNIRS converter",
+      "Version": "e51079b965",
+      "CodeURL": "https://github.com/nemarDatasets/nm000660/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS using the repository converter"
+    },
+    {
+      "Name": "EEG modality complement",
+      "Version": "fcf7fc8e53",
+      "CodeURL": "https://github.com/nemarDatasets/nm000660/tree/main/code/modalities/scripts/fnirs_modal",
+      "Description": "Adds the EEG recordings of the same public release to the BIDS dataset; fNIRS files are unchanged."
+    },
+    {
+      "Name": "manual curation pass",
+      "Version": "1.0.18",
+      "CodeURL": "https://github.com/nemarDatasets/nm000660/tree/main/code/curation",
+      "Description": "Sidecars, channel tables, and events.tsv were rewritten from the recordings' headers and markers."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/osf.io/yxrke",
+      "URL": "https://doi.org/10.17605/OSF.IO/YXRKE",
+      "Version": "OSF project state retrieved 2026-11-04 (project last modified 2026-03-06; latest file upload 2025-07-25)"
+    }
+  ],
+  "ingestion_fingerprint": "9dfdcfb9f301429ab0ca98effb4fea6d68a45f2a66e4d907a98b3272b336f53a"
+}

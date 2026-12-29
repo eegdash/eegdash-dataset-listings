@@ -1,0 +1,112 @@
+{
+  "dataset_id": "nm000407",
+  "name": "Normative iEEG sleep and wake atlases",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000407-blue)](https://doi.org/10.82901/nemar.nm000407)\n# Normative iEEG sleep and wake atlases\n## Overview\nNEMAR redistribution of Pennsieve Discover dataset 414, version 1 (doi:10.26275/xhte-d11l; Penn CNT; licence on the record:\n\"Creative Commons Attribution - NonCommercial-ShareAlike\", written here as CC-BY-NC-SA-4.0). It accompanies\nOng, Pattnaik et al., \"Normative intracranial EEG highlights epileptic abnormalities across wakefulness and sleep\"\n(medRxiv 2025, doi:10.1101/2025.09.10.25335533).\n**This is a processed-data (derivative) dataset.** The EDF clips are the authors' preprocessed signals (bipolar montage,\npowerline notch, downsampled, demeaned); the raw recordings are not part of the release.\nRelease description (verbatim): Data for the manuscript titled \"Normative intracranial EEG highlights epileptic abnormalities across wakefulness and sleep\"\nCode is available on Github and upon request.\nData consists of processed EEG clips, z-scores computed from sleep and awake normative atlases, and associated deidentified metadata.\nSome data is derived from the Open MNI iEEG Atlas, if using this data, please also cite the MNI group accordingly:\nFrauscher, B. et al., 2018. Atlas of the normal intracranial electroencephalogram: Neurophysiological awake activity in different cortical areas. Brain. https://doi.org/10.1093/brain/awy035\nFrauscher B, et al., 2018. High frequency oscillations in the normal human brain. Annals of Neurology. https://doi.org/10.1002/ana.25304\nvon Ellenrieder N, et al., 2019. How the human brain sleeps: Direct cortical recordings from normal human sleep. Annals of Neurology. https://doi.org/10.1002/ana.25651\n## Clip selection (HUP cohort only)\nAll 3,151 clips and all 108 participants come from the Hospital of the University of Pennsylvania (HUP) cohort: every\nprocessed EDF clip in the Pennsieve release is included, and none was left out. The release's atlas also uses channels\nfrom the MNI Open iEEG Atlas (1,772 channels from 106 patients in `combined_atlas_metadata.csv`). The release has no EDF\nclips for those patients, so they are not participants here and no MNI recordings are included. The z-scores, atlas\ntables and other release files are not included either. The authors chose the clips; the criteria are under Processing.\n## Contents\n- 108 participants (sub-RID####, the Penn research IDs used by the authors), 3151 clips, 22.32 h in total.\n  Clips per state: {'sleepN2': 925, 'sleepN3': 803, 'wake': 945, 'sleepREM': 478}. File name: `sub-<id>/ieeg/sub-<id>_task-<state>_run-<k>_ieeg.edf`, where `state` is\n  `wake`, `sleepN2`, `sleepN3` or `sleepREM` (release codes W, N2, N3, R) and `k` = release clip index + 1.\n  The original release files are on the Pennsieve record (see Source).\n- `_channels.tsv`: bipolar channel names from the EDF, units and sampling rate from the EDF header, plus per-channel\n  region, seizure-onset-zone flag, mean spike rate and resection flag from the release metadata (see channels.json).\n- `participants.tsv`: Engel outcome at 12 and 24 months (release metadata) and the authors' 'bad sleep staging' flag.\n- The release's source files (features, atlas metadata tables, original EDF clips) are not part of this NEMAR copy; get them from the Pennsieve record (see Source).\n## Processing (from the paper's Methods)\nNight-time (8 PM-8 AM) 12-h recordings at least 24 h after implantation without clinical seizures were staged in 30-s\nepochs with SleepSEEG; for each stage the 30-s interval at the midpoint of the longest continuous run was selected. Awake\nclips were selected outside the night period: artifact free, 2 h before seizure onset, 2/6/12 h before\nsubclinical/focal/generalized seizures, minimal interictal spikes, at least 24 h after implantation. Scalp and EKG\nchannels and artifact-dominated channels were removed; bipolar re-referencing between adjacent contacts; second-order IIR\nnotch (Q=100) at 60, 120 and 180 Hz, zero phase; downsampling to the lowest factor above 200 Hz; channel mean removed.\nRecording sampling rates were 256-1024 Hz before processing.\n## Changes made for NEMAR\nClips renamed to BIDS and sidecars written. In each EDF only the header start date was changed: day and month set to 01 January,\nyear and time kept (the date is the authors' processing date, June 2024); all other bytes are unchanged.\n## Privacy\nEDF patient field is `X X X X` in the release. No names, hospital record numbers or acquisition dates are present; the only\ndate (EDF processing date) keeps its year only (day and month set to 01 January). Subject codes are the authors' research IDs.\n## Overlap with other datasets\nSome participants probably also appear, under other codes, in other public datasets from the same hospital (OpenNeuro ds004100, NEMAR nm001508 and nm000438). Do not treat these datasets as independent samples.\n## Source\nPennsieve Discover dataset 414, version 1: https://discover.pennsieve.io/datasets/414/version/1 (doi:10.26275/xhte-d11l).\n## Ethics\nmedRxiv author declarations of the paper: \"The Institutional Review Board of the University of Pennsylvania gave ethical\napproval for this work.\"\n## Funding\nVerbatim from the paper's Funding statement (see dataset_description.json).\n## Licence\nCC-BY-NC-SA-4.0 (Pennsieve licence field: \"Creative Commons Attribution - NonCommercial-ShareAlike\"). Non-commercial use only.\n## Consent and sharing scope\nThis is a redistribution of a public Pennsieve Discover release (dataset 414, version 1, CC-BY-NC-SA-4.0) that the\ndepositors published for open download; no additional consent was collected for this copy. Its sharing scope is the\nsame as the source's: public, non-commercial, with attribution and share-alike. Recording dates are reduced to the year\n(EDF start dates are the authors' processing date, set to 01 January 2024). The Pennsieve cover image (banner.jpg) is not included.\n## Low-amplitude channels in sub-RID0068 (checked 17 Oct 2026)\nIn sub-RID0068 most channels are very small: robust SD after a 1 Hz high-pass has a median of 0.35-0.39 \u00b5V (10th percentile 0.18 \u00b5V) in both wake runs, against 17-63 \u00b5V in the other subjects checked; a minority of its channels are normal (90th percentile 26-93 \u00b5V), and three hippocampal bipolar channels are constant. The EDF headers of RID0068 have the same calibration as the other subjects (physical dimension uV, \u00b1410-924 \u00b5V for \u00b132767 counts, 0.056-0.062 \u00b5V per count), so this is not a header scale error that can be corrected here; it is how the normative-atlas source delivered these channels. Treat RID0068 amplitudes with caution (exclude or normalise per channel).\n## Constant channels\nSix channels hold one constant value for the whole clip and are marked `bad`, with the reason in `channels.tsv`, all in `task-wake` run 01: `PP05-PP06` in sub-RID0014, `LL07-LL08` in sub-RID0058, `ROF05-ROF06` in sub-RID0063, and `HIPP01-HIPP02`, `HIPP02-HIPP03` and `HIPP03-HIPP04` in sub-RID0068. In sub-RID0018 wake run 07, six more channels vary by less than 1% of the clip's median channel and stay `good`; check them before use: `LA01-LA02`, `LA02-LA03`, `LA03-LA04`, `LPF01-LPF02`, `LPF02-LPF03` and `LPF03-LPF04`.\n## Channel types (Oct 2026)\nEvery channel in `channels.tsv` is typed `MISC`. Each channel is a bipolar derivation of two adjacent contacts on one\nelectrode, and the release (Pennsieve 414 v1: EDF headers, `combined_atlas_metadata.csv`, `normative_parameters.json`) does\nnot state, per channel or per subject, whether the electrode is a subdural grid/strip (ECOG) or a depth electrode (SEEG);\nthe paper gives cohort totals only (29 subjects primarily ECoG, 76 primarily SEEG; see `channels.json`). No type is\nguessed from channel names. Use `MISC` channels as intracranial bipolar derivations; take ECOG vs SEEG from another source\nif needed. (Point raised in an external review, Oct 2026; checked against the release metadata, which has no electrode-type\ncolumn.)\n## Recording specifications\n- **Modality / datatype:** intracranial EEG (`ieeg`, BIDS derivative dataset).\n- **Subjects & recordings:** 108 participants (`sub-RID####`), 3,151 processed EDF clips (22.32 h total across 4 tasks: `wake` 945, `sleepN2` 925, `sleepN3` 803, `sleepREM` 478).\n- **Clip length:** 2,363 clips last 24 s (all 250 and 256 Hz files) and 788 last 30 s (all 204 Hz files). The paper describes 30-s intervals; the lengths here are those of the released EDF files.\n- **Sampling rates:** 204 Hz (788 clips), 250 Hz (541) and 256 Hz (1,822), as written in the EDF headers. In the 204 Hz files, residual 60 Hz mains interference appears at 59.8 Hz (one clip checked per subject), which suggests a true rate near 204.8 Hz (1024/5). The header value is kept.\n- **Channel counts:** 2 to 207 bipolar channels per recording (median 104; the most common count is 84 channels, in 139 recordings), typed `MISC` in `*_channels.tsv` because the source release does not give per-channel ECoG or SEEG labels.\n- **Events:** No `*_events.tsv` files are included; each recording is an authors-selected interictal wake or sleep-stage clip identified by the `task-` entity.\n## Directory layout\n- `dataset_description.json`, `README.md`, `CHANGES`, `LICENSE`, `participants.tsv`, `participants.json`, `channels.json`: BIDS root metadata and official CC-BY-NC-SA-4.0 license text.\n- `sub-RID####/ieeg/`: 108 subject folders containing 3,151 `*_ieeg.edf` recordings with per-file `*_ieeg.json` and `*_channels.tsv` sidecars.\n- `code/`: BIDS conversion script (`code/build_normative_bids.py`, `code/README.md`, `code/PATHS.md`).\n- `derivatives/neuralreport/`: automated signal-quality summary (`report.html`, `summary.json`, `dataset_description.json`, `README.md`).\n## Citation\nCite the Pennsieve Discover dataset (Akash Pattnaik & Brian Litt, 2024, https://doi.org/10.26275/xhte-d11l, version 1) and Ong, Pattnaik et al. (medRxiv 2025, https://doi.org/10.1101/2025.09.10.25335533), along with the MNI Open iEEG Atlas references listed in Overview above when using MNI-derived components.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-NC-SA-4.0",
+  "authors": [
+    "Akash Pattnaik",
+    "Brian Litt"
+  ],
+  "funding": [
+    "B.L. received funding from NINDS grants R01-NS-125137 and DP1-NS-122038, Jonathan and Bonnie Rothberg, the Mirowski Family Foundation and Neil and Barbara Smit.",
+    "W.K.S.O received funding from NSF-GRFP DGE-1845298.",
+    "N.S. was supported by the National Institute Of Neurological Disorders And Stroke of the National Institutes of Health under award number K99NS138680.",
+    "K.A.D. received funding from NINDS R01-NS-116504.",
+    "E.C.C. received support from the National Institute of Neurological Disorders and Stroke (NINDS; NINDS K23 NS121401-01A1) and the Burroughs Wellcome Fund."
+  ],
+  "dataset_doi": "10.82901/nemar.nm000407",
+  "associated_paper_doi": null,
+  "tasks": [
+    "sleepN2",
+    "sleepN3",
+    "sleepREM",
+    "wake"
+  ],
+  "sessions": [],
+  "total_files": 3151,
+  "size_bytes": 4367722913,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 108,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Brian Litt",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:10.399467+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 08:25:54"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000407",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "channels.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000407",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Pennsieve record (doi:10.26275/xhte-d11l) published 2024-10-07 by Penn CNT, The University of Pennsylvania.",
+  "how_to_acknowledge": "Cite the dataset (https://doi.org/10.26275/xhte-d11l) and Ong, Pattnaik et al., 'Normative intracranial EEG highlights epileptic abnormalities across wakefulness and sleep', medRxiv 2025, https://doi.org/10.1101/2025.09.10.25335533. The release asks users of the MNI-derived parts to also cite Frauscher et al. 2018 (Brain, doi:10.1093/brain/awy035), Frauscher et al. 2018 (Ann Neurol, doi:10.1002/ana.25304) and von Ellenrieder et al. 2019 (Ann Neurol, doi:10.1002/ana.25651).",
+  "ethics_approvals": [
+    "The Institutional Review Board of the University of Pennsylvania gave ethical approval for this work."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.26275/xhte-d11l",
+    "https://discover.pennsieve.io/datasets/414/version/1",
+    "https://doi.org/10.1101/2025.09.10.25335533",
+    "https://github.com/penn-cnt/Pattnaik-sleep-atlas",
+    "https://doi.org/10.1093/brain/awy035",
+    "https://doi.org/10.1002/ana.25304",
+    "https://doi.org/10.1002/ana.25651"
+  ],
+  "generated_by": [
+    {
+      "Name": "Pattnaik-sleep-atlas preprocessing (data authors)",
+      "CodeURL": "https://github.com/penn-cnt/Pattnaik-sleep-atlas",
+      "Description": "Per the paper (Methods): 12-h night-time recordings staged with SleepSEEG; the 30-s interval at the midpoint of the longest continuous run of each stage selected; awake clips selected outside the night period (artifact-free, away from seizures, >=24 h after implantation); scalp/EKG channels removed; artifact channels removed; bipolar re-referencing; 60/120/180 Hz IIR notch (Q=100, zero-phase); downsampling to the lowest factor above 200 Hz; channel mean removed."
+    },
+    {
+      "Name": "NEMAR repackaging (build_normative_bids.py)",
+      "Description": "Renamed clips to BIDS, wrote sidecars from the EDF headers and the release metadata, set the day and month of the EDF header processing date to 01 January (year and time kept); no signal change."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.26275/xhte-d11l",
+      "URL": "https://discover.pennsieve.io/datasets/414/version/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "db5bcb81d5c0db462186aaf2f89a8e436d220d52b8d156243a7c11445d5e90f1"
+}

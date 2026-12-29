@@ -1,0 +1,88 @@
+{
+  "dataset_id": "nm001053",
+  "name": "Is infant neural sensitivity to vocal emotion associated with mother-infant relational experience?",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001053-blue)](https://doi.org/10.82901/nemar.nm001053)\n# Is infant neural sensitivity to vocal emotion associated with mother-infant relational experience?\nThis raw fNIRS dataset contains one continuous SNIRF recording per infant in the final sample of 29 six-month-olds. All 29 intensity exports from the anonymized PLOS supplement were converted. The ZIP and original text files are omitted to avoid duplicating the signals. The maternal interaction ratings workbook (MACI.xlsx) is outside this recording subset. The separately restricted mother\u2013infant videos are excluded.\n## Source\nChen Zhao, Georgia Chronaki, Ingo Schiessl, Ming Wai Wan and Kathryn M. Abel (2019). S1 File, \u201cDataset.\u201d, [Figshare version 1](https://plos.figshare.com/articles/dataset/Is_infant_neural_sensitivity_to_vocal_emotion_associated_with_mother-infant_relational_experience_/7778555/1), [DOI 10.1371/journal.pone.0212205.s001](https://doi.org/10.1371/journal.pone.0212205.s001). The supplement is licensed under Creative Commons Attribution 4.0 International (CC-BY-4.0). See LICENSE for the terms.\nThe [study](https://doi.org/10.1371/journal.pone.0212205) reports that 40 infants participated and 11 did not meet the minimum usable trial count because of motion. The supplement provides recordings for the final sample only.\n## Task and timing\nThe task label `vocalemotion` denotes listening to angry, happy and neutral vocalizations. The exports lack trial-level emotion labels. Each of 28 events tables contains a single synchronization marker (`sync_marker_1` or `sync_marker_2`). The remaining recording has no events table. These codes cannot be used to assign emotion conditions.\nThe SNIRF model label \u201cNTS\u201d comes from the converter. The paper identifies the laboratory that built the instrument without giving a model name. The Biomedical Optics Research Laboratory at University College London built the continuous-wave system. Acquisition and nominal recording rates are both 10 Hz. The median sample interval is 0.1 s in each file, but individual intervals range from 0.001 to 1.067 s. Use the SNIRF time vectors for timing. Their first-to-last spans total 3.2014 hours. Each sidecar includes one additional nominal sample interval in RecordingDuration. The automated report in `derivatives/neuralreport/` estimates durations from sample counts and reader-derived rates, giving a slightly different total (3.1928 hours).\n## Conversion and limitations\nThe converter treated four rows per sample as four detectors and the 24 intensity columns as alternating wavelengths for 12 sources. It retained the 12 source\u2013detector pairs per hemisphere at 780 and 850 nm, yielding 48 amplitude channels. Counting intensity column pairs from zero, the converter used pairs 0, 1, 4, 5, 8 and 9 for the first two detector rows and pairs 2, 3, 6, 7, 10 and 11 for the last two. It assigned the first column of each pair to 780 nm and the second to 850 nm. The supplement lacks a column key. The detector order, source assignments and wavelength order are inferred and should be verified before estimating haemoglobin changes. Physical units and optode coordinates are unavailable.\nTwo leading rows in one export formed an incomplete cycle and were omitted. The conversion retained continuous intensities without filtering or averaging. Acquisition date and clock time are replaced by placeholders.\n### Weak channels\nWe compared the median intensity and the variation (standard deviation) of each channel with the median channel of the same recording. In `sub-08` and `sub-36`, all 12 channels of detector D1 have less than 2% of the typical intensity and less than 1% of the typical variation. The same holds for S11_D3 780 in `sub-10`. These 25 channels are marked `bad`, with the reason in the channel tables.\nDetector D1 also received little light in ten more infants: `sub-03`, `sub-05`, `sub-07`, `sub-10`, `sub-15`, `sub-16`, `sub-23`, `sub-26`, `sub-29` and `sub-49`. There, between 3 and 12 of its 12 channels have less than 2% of the typical intensity. Four more D3 channels in `sub-10`, and six D4 channels and one D1 channel in `sub-37`, are as weak. In S7_D3 780 and S12_D3 850 of `sub-10` and in all D1 channels of `sub-23`, the variation is below 1% as well. These channels are not marked, so check them before use.\n## Recording revisions\nThe current tree contains 29 SNIRF files. The initial commit referenced 29 earlier objects for the same recordings. The optode correction replaced zero coordinates with NaN, changing all 29 file hashes. The older objects remain referenced by Git history and do not represent additional participants or sessions.\n## Ethics\nThe Methods section of the study states \u201cThe UK National Health Service ethics committee approved the study (ref: 15/NW/0684), and mothers provided consent for their infant\u2019s involvement.\u201d\n## Directory Layout\nThis repository follows standard BIDS organization:\n- `dataset_description.json`, `participants.tsv`, `participants.json`, `README`, `CHANGES`, `LICENSE`\n- `sub-*/nirs/` containing the 29 live `.snirf` recordings and sidecar JSON/TSV files\n- `derivatives/neuralreport/` containing the regular-Git QC report",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Chen Zhao",
+    "Georgia Chronaki",
+    "Ingo Schiessl",
+    "Ming Wai Wan",
+    "Kathryn M. Abel"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001053",
+  "associated_paper_doi": null,
+  "tasks": [
+    "vocalemotion"
+  ],
+  "sessions": [],
+  "total_files": 29,
+  "size_bytes": 49595158,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 29,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Kathryn M. Abel",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:44:41.874923+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:58:19"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001053",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001053",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the paper and its supporting dataset (doi:10.1371/journal.pone.0212205; doi:10.1371/journal.pone.0212205.s001).",
+  "ethics_approvals": [
+    "The UK National Health Service ethics committee approved the study (ref: 15/NW/0684), and mothers provided consent for their infant\u2019s involvement."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0212205.s001",
+    "https://doi.org/10.1371/journal.pone.0212205"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.1371/journal.pone.0212205.s001",
+      "URL": "https://plos.figshare.com/articles/dataset/Is_infant_neural_sensitivity_to_vocal_emotion_associated_with_mother-infant_relational_experience_/7778555/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "76fd004b5399e170924a080c56e92bd4204b9fb23941776d1cfeb83cc2d7f194"
+}

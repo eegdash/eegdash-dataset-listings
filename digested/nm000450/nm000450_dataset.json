@@ -1,0 +1,111 @@
+{
+  "dataset_id": "nm000450",
+  "name": "Seizure severity score: interictal, preictal and ictal intracranial EEG clips from 53 patients with epilepsy (Pattnaik et al., 2023)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000450-blue)](https://doi.org/10.82901/nemar.nm000450)\n# Seizure severity score: interictal, preictal and ictal intracranial EEG clips from 53 patients with epilepsy (Pattnaik et al., 2023)\nThis derivative iEEG dataset contains 1494 processed BrainVision clips from 53 patients at the Hospital of the University of Pennsylvania (HUP). It includes interictal, preictal and ictal signals and seizure severity measures.\n## Source\nAkash Pattnaik and Brian Litt, *Seizure severity score*, Pennsieve Discover dataset 326, version 1 (2023). https://discover.pennsieve.io/datasets/326/version/1 \u00b7 https://doi.org/10.26275/gc2e-qd0w\nThe study reports 256 seizures in 54 patients. The Pennsieve signal folders cover 53 patients and 253 seizures. One patient with three seizures has no signal folder. Of 1,566 source signal CSVs, 1,494 are represented here. We excluded 72 interictal clips from 13 patients during quality control. The scans tables give the source CSV checksums and seizure measures. The original CSVs, seizure workbook and cover image remain upstream.\n## File layout\nEach `sub-*/ieeg/` directory contains BrainVision header, marker and signal files, recording metadata and channel tables. The number of channels per clip ranges from 41 to 169. For example, 68 clips have 79 channels. The processed windows use 200 Hz. Examples of ictal sampling rates are 499.99 Hz, 511.99 Hz and 1023.99 Hz. Use the individual JSON sidecar for the exact rate.\n## Clips and processing\nEach file is one continuous excerpt. Run numbers equal the source index plus one. Gaps reflect excluded interictal clips. Paired clips share the seizure run number within each participant.\n- `task-interictal_acq-proc` covers 988 between-seizure clips, 6 to 20 per participant after exclusions.\n- `task-preictal_acq-proc` covers 253 clips preceding seizures.\n- `task-ictal_acq-raw` covers 253 seizure clips. The source filename uses \u201craw\u201d for the recording-rate export. These clips were filtered and re-referenced.\nThe acquisition rates were 500, 512 and 1,024 Hz. The authors applied a 60 Hz notch, a 1\u2013120 Hz Butterworth filter and common average referencing. Ictal files retain rates near 500, 512 or 1,024 Hz. Both processed 60-second window sets were resampled to 200 Hz and filtered at 0.5\u201380 Hz. The released interictal windows are twice the 30-second epoch length described in the paper. The acquisition hardware manufacturer is undocumented and recorded as `n/a`. See [processing evidence](code/receipts/2026-10-22_acq-raw-processing.md).\nIctal events use zero-based sample indices. BrainVision marker positions are one-based. The tables include 202 earliest electrographic changes, 214 unequivocal electrographic onsets and 253 seizure ends. For 328 landmarks at the first sample, the source times precede the clip by a fraction of a sample and the markers round to sample zero. Source times in scans tables are relative to the original recording.\n## Signal quality\nOf the 72 excluded interictal clips, 63 contained only NaNs and nine had no variation in any channel. The 1,494 retained signal files have distinct SHA-256 checksums and total 26.4815 hours. Six recordings contain 24 channels marked bad among 149,302 channel rows overall. These channels have no finite samples or no variation among finite samples. A good status only indicates that the channel passed this check.\nThe [NeuralReport summary](derivatives/neuralreport/summary.json) records a passing light-tier metadata and timeline check covering all 1,494 retained recordings. View the [dashboard](derivatives/neuralreport/report.html) for the report. This check does not assess clinical suitability.\n## Units\nThe source does not specify physical units. Channel tables use `n/a`. The files contain the CSV values converted to float32 at resolution 1. MNE assumes microvolts for these unitless BrainVision channels and scales the values by 1e-6. That default does not establish the physical units.\n## Related data and limitations\nThe raw HUP iEEG Epilepsy Dataset on OpenNeuro ([ds004100 v1.1.3](https://doi.org/10.18112/openneuro.ds004100.v1.1.3), CC0) shares 48 research labels with this derivative. This conversion uses Pennsieve signal CSVs. It includes no OpenNeuro EDF files. Some ictal segments overlap, so the datasets should not be treated as independent. The [unit comparison](code/receipts/2026-10-22_units-na-ds004100.md) found 40 same-label matches among 253 clips, with amplitude ratios of 0.62\u20130.85 relative to the differently referenced EDF signals. Some contact labels disagree between exports.\nThe `ds004100_*` participant columns come from that public dataset. Electrode tables include 74 signal-matched fsaverage positions in millimetres from that dataset across three participants. Other positions are unavailable. Channel types are MISC because the release does not distinguish depth and surface contacts per channel. Some processed labels contain numeric suffixes from duplicate column names and cannot support reliable localization.\n## Ethics and privacy\nPattnaik et al. (2023), [section 2.1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11250994/):\n> Data collection for research received prior approval by the HUP institutional review board and informed consent was obtained from each subject.\nThe HUP research codes are pseudonyms. This conversion includes no linkage key.\n## Licence and citation\nPennsieve distributes version 1 under the [Open Data Commons Attribution License v1.0](https://opendatacommons.org/licenses/by/1.0/) (ODC-By-1.0). See the [licence notice](LICENSE) and [full SPDX licence text](code/receipts/ODC-By-1.0.md). Cite the dataset above and Pattnaik et al., *The seizure severity score: a quantitative tool for comparing seizures and their response to therapy*, https://doi.org/10.1088/1741-2552/aceca1.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "ODC-By-1.0",
+  "authors": [
+    "Akash Pattnaik",
+    "Brian Litt"
+  ],
+  "funding": [
+    "N G: NSF graduate research fellowship.",
+    "A R: NIH Grant T32NS09100607.",
+    "E.C.: NINDS Grants R25NS065745, K23NS12140101A1, and the Burroughs Wellcome Fund.",
+    "K A D: NINDS Grants R01NS116504, R01NS125137, the Pennsylvania Tobacco Fund, and the Thornton Foundation.",
+    "N S: American Epilepsy Society Grant 953257 and NINDS Grants R01NS116504 and R01NS125137.",
+    "B L: NINDS Grants DP1NS122038, R01NS125137, the Pennsylvania Tobacco Fund, Johnathan Rothberg, Neil and Barbara Smit, and the Mirowski Family Foundation."
+  ],
+  "dataset_doi": "10.82901/nemar.nm000450",
+  "associated_paper_doi": null,
+  "tasks": [
+    "ictal",
+    "interictal",
+    "preictal"
+  ],
+  "sessions": [],
+  "total_files": 1494,
+  "size_bytes": 11160658529,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 53,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Brian Litt",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:13.222446+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 08:45:50"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000450",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "channels.json",
+      "events.json",
+      "participants.json",
+      "participants.tsv",
+      "scans.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000450",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the dataset (Pattnaik A, Litt B. Seizure severity score. Pennsieve Discover, doi:10.26275/gc2e-qd0w) and Pattnaik AR, Ghosn NJ, Ong IZ, et al. The seizure severity score: a quantitative tool for comparing seizures and their response to therapy. J Neural Eng 2023;20(4):046026, doi:10.1088/1741-2552/aceca1.",
+  "ethics_approvals": [
+    "Data collection for research received prior approval by the HUP institutional review board and informed consent was obtained from each subject."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.26275/gc2e-qd0w",
+    "https://discover.pennsieve.io/datasets/326/version/1",
+    "https://doi.org/10.1088/1741-2552/aceca1",
+    "https://github.com/penn-cnt/Pattnaik-seizure-severity",
+    "https://openneuro.org/datasets/ds004100"
+  ],
+  "generated_by": [
+    {
+      "Name": "Pattnaik et al. 2023 preprocessing (data authors)",
+      "CodeURL": "https://github.com/penn-cnt/Pattnaik-seizure-severity",
+      "Description": "Paper 2.2: interictal (awake, >72 h after implant, away from seizures) and 60-s preictal clips: 60 Hz IIR notch (Q=30), 1-120 Hz 3rd-order Butterworth (forward-backward), common average reference, polyphase resampling to 200 Hz, 0.5-80 Hz 3rd-order Butterworth; white-matter/outside-brain/noisy SEEG contacts excluded. Ictal clips (01-get_ictal_clips.py): the same notch, 1-120 Hz band-pass and common average reference, at the recording rate."
+    },
+    {
+      "Name": "BIDS iEEG conversion",
+      "Description": "Converted the Pennsieve CSV signals to multiplexed BrainVision float32 and extracted clip and event metadata from the seizure table."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.26275/gc2e-qd0w",
+      "URL": "https://discover.pennsieve.io/datasets/326/version/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "1040dcf874ccd5b1370b5c26d7cdd5cf2cf35a55777fe60aacfa56ec32deb3d4"
+}

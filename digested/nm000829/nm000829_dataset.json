@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm000829",
+  "name": "fNIRS Dataset for Stroop Decoding",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000829-blue)](https://doi.org/10.82901/nemar.nm000829)\n# fNIRS Dataset for Stroop Decoding\nBIDS-NIRS derivative copy of the public Figshare release by Lingwei Zeng (\"fNIRS Dataset for Stroop Decoding\",\n`doi:10.6084/m9.figshare.31839673.v2`, CC-BY-4.0; companion paper `doi:10.1038/s41597-026-07800-4`). Version 2\n(2026-05-29) is the release converted here.\n## Source\n- Dataset record: Zeng, Lingwei. \"fNIRS Dataset for Stroop Decoding\", Figshare, version 2.\n- DOI: https://doi.org/10.6084/m9.figshare.31839673.v2\n- URL: https://figshare.com/articles/dataset/fNIRS_Dataset_for_Stroop_Decoding/31839673\n## Overview\n- **Subjects**: 55 (`sub-304` through `sub-425`, matching the numeric participant IDs in the release).\n- **Sessions**: 0 BIDS session directories (`3` runs per participant, 165 SNIRF recordings total).\n- **Duration and sampling rate**: `47.905` hours total across `165` continuous `task-stroop` SNIRF recordings, sampled at `25.641 Hz` (`25.64 Hz`).\n- **Channels per recording**: Every recording contains **`70`** channels (**`35`** `NIRSCWHBO` + **`35`** `NIRSCWHBR` channels, `11,550` channels across all `165` runs).\n- **Units**: `_channels.tsv` declares `mM.cm` (matching Shimadzu LABNIRS/FOIRE output documentation for Hb concentration change times optical path length). Note that `code/qc/units.json` flagged an automated magnitude check because the original source exports did not include an explicit unit header.\n## Dataset type: derivative\n`dataset_description.json` sets `DatasetType` to `derivative` because the source release distributes processed oxygenated haemoglobin (`HbO`) and deoxygenated haemoglobin (`HbR`) concentration changes rather than raw optical intensities. Converted signal values are copied unchanged from the Shimadzu text exports (`165` of `165` table files; `HbT` summary columns were omitted).\n## Included and excluded files\n- **Included BIDS recordings**: All `165` converted SNIRF recordings (with matching `_nirs.json`, `_channels.tsv`, `_events.tsv`, `_optodes.tsv`, and `_coordsystem.json` files) are included in `sub-304/`..`sub-425/`.\n- **Excluded original files**: this copy has no `sourcedata/` directory. The original Figshare v2 archive (`StroopDecData.zip`, containing raw text exports, `.mat`, `.csv`, `.m`, `.sd`, behavioural data and analysis scripts) is available at the Figshare record above.\n- **Conversion code**: `code/conversion/` expects the original files; download them from the Figshare record to rerun it.\n## Optode positions\n- Each `*_optodes.tsv` table and SNIRF file (`/nirs/probe/sourcePos2D`, `detectorPos2D`) stores **2D probe-plane layout coordinates in millimetres (`mm`)**, derived from `SD.SrcPos` and `SD.DetPos` in `ExpBehavData/SD2329-2.SD` of the Figshare release (`12` sources, `12` detectors, `35` source-detector pairs at `30.0 mm` separation; `z` is `n/a`).\n- These are 2D probe-holder coordinates, **not** 3D head-surface positions; `*_coordsystem.json` therefore specifies `NIRSCoordinateSystem: \"Other\"` and `NIRSCoordinateUnits: \"mm\"`.\n## Events\nAcross all `165` runs, `*_events.tsv` contains `6,156` block-level events extracted from the Shimadzu `Task` column (see `task-stroop_events.json` for `Levels`: `4` = meaning not stated in the source, `11` = neutral stimulus, `12` = congruent stimulus, `13` = incongruent stimulus, `101` = onset marker, `102` = end marker).\n## Ethics and license\n- **Ethics approval**: Medical Ethics Committee of the First Affiliated Hospital of the Fourth Military Medical University (Approval No. `KY20243578-1`).\n- **License**: `CC-BY-4.0` (`LICENSE` contains the official Creative Commons Attribution 4.0 International legal text). Cite Lingwei Zeng, *\"fNIRS Dataset for Stroop Decoding\"*, `doi:10.6084/m9.figshare.31839673.v2` (and companion paper `doi:10.1038/s41597-026-07800-4`).\n## Directory layout\n```text\n.\n\u251c\u2500\u2500 .bidsignore\n\u251c\u2500\u2500 .gitattributes\n\u251c\u2500\u2500 .github/workflows/{bids-validation.yml,pr-merge.yml,version-check.yml}\n\u251c\u2500\u2500 .nemar/metadata.json\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 README.md\n\u251c\u2500\u2500 code/{README,conversion/,facts.json,paper_match/,pipeline/,processing/,qc/,review/,summary.json,track2/}\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 derivatives/neuralreport/{README.md,dataset_description.json,report.html,summary.json}\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 task-stroop_events.json\n\u2514\u2500\u2500 sub-304/ .. sub-425/ (55 subjects)\n    \u2514\u2500\u2500 nirs/\n        \u251c\u2500\u2500 sub-XXX_coordsystem.json\n        \u251c\u2500\u2500 sub-XXX_optodes.tsv\n        \u2514\u2500\u2500 (3 runs each: *_task-stroop_run-{1,2,3}_{nirs.snirf,nirs.json,channels.tsv,events.tsv})\n```",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Zeng, Lingwei"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000829",
+  "associated_paper_doi": null,
+  "tasks": [
+    "stroop"
+  ],
+  "sessions": [],
+  "total_files": 165,
+  "size_bytes": 2541166127,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 55,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Zeng, Lingwei",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:41:55.311469+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 02:54:29"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000829",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-stroop_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000829",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Zeng, Lingwei. \"fNIRS Dataset for Stroop Decoding\". https://figshare.com/articles/dataset/fNIRS_Dataset_for_Stroop_Decoding/31839673, and this NEMAR deposit.",
+  "ethics_approvals": [
+    "Medical Ethics Committee of the First Affiliated Hospital of the Fourth Military Medical University (Approval No. KY20243578-1)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.31839673",
+    "https://figshare.com/articles/dataset/fNIRS_Dataset_for_Stroop_Decoding/31839673",
+    "https://doi.org/10.1038/s41597-026-07800-4"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. Processing not described by the source: neither the repository record nor the files of the release say how these values were produced from the measured intensities. Source format as read by the converter: Shimadzu LABNIRS/FOIRE text exports."
+    },
+    {
+      "Name": "fnirs_bids converter (scripts/fnirs_bids)",
+      "Version": "db69ab7eac",
+      "CodeURL": "https://github.com/nemarDatasets/nm000829/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.31839673.v2",
+      "URL": "https://figshare.com/articles/dataset/fNIRS_Dataset_for_Stroop_Decoding/31839673",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "dc9559c51065841946ff067ab8d28d3d6a26d817ae70be3877807bd5d334e36d"
+}

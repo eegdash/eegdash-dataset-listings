@@ -1,0 +1,99 @@
+{
+  "dataset_id": "nm000922",
+  "name": "Dataset for: Illuminating the prefrontal neural correlates of action sequence disassembling in response-response binding",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000922-blue)](https://doi.org/10.82901/nemar.nm000922)\n# Dataset for: Illuminating the prefrontal neural correlates of action sequence disassembling in response-response binding\n[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1038%2Fs41598--021--02247--6-blue)](https://doi.org/10.1038/s41598-021-02247-6)\nBIDS-NIRS (BIDS 1.10, SNIRF) conversion of the public PsychArchives release, DOI [10.23668/psycharchives.5215](https://doi.org/10.23668/psycharchives.5215). The conversion preserves signal values and timing. Dataset license: CC-BY-4.0.\n## Dataset facts\n- 25 subjects and 25 SNIRF recordings.\n- 36 channels per recording: 18 source-detector pairs at two wavelengths.\n- Sampling rate: 7.81 Hz (7.8125 Hz from the stored 0.128 s interval).\n- Total recording duration: 23.31 hours.\n- Device: NIRx NIRSport. Task: responsebinding.\n- The original release files are not included here. The recording file `Neuro_Binding_Data.mat`, the behavioural table and the codebook are available from PsychArchives (see Source).\n- Participants: 18 female; mean age 21.92 years (SD 2.66), as reported in the associated paper. Individual ages and sex are not included in this dataset.\n## Source\n- Dataset record: https://www.psycharchives.org/handle/20.500.12034/4628\n- DOI: [10.23668/psycharchives.5215](https://doi.org/10.23668/psycharchives.5215), published 2021, CC-BY-4.0\n- Converted: the 25 fNIRS recordings of `Neuro_Binding_Data.mat`. Not converted: the behavioural table and the codebook.\n## Citation\nGei\u00dfler, Christoph, Frings, Christian, and Moeller, Birte. \u201cDataset for: Illuminating the prefrontal neural correlates of action sequence disassembling in response-response binding.\u201d PsychArchives, DOI [10.23668/psycharchives.5215](https://doi.org/10.23668/psycharchives.5215). Associated article: Geissler et al. (2021), *Scientific Reports*, [10.1038/s41598-021-02247-6](https://doi.org/10.1038/s41598-021-02247-6).\n## Conversion and derivatives\nRaw light-intensity values were written to SNIRF without filtering, resampling, cropping, or rescaling. Events are stimulus groups from the source objects. Optode coordinates in the recordings come from the source toolbox probe table; the source does not identify their coordinate frame. `derivatives/fnirs-montage/` instead lists the 10-10 positions named in the paper, at template coordinates. See `code/processing/README` for the optional processing pipeline and `code/qc/README` for quality checks.\n## Directory layout\n```text\n.\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 code/                 Conversion, processing, quality checks, and inputs\n\u251c\u2500\u2500 derivatives/          fNIRS montage and neural report\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 sub-*/                BIDS-NIRS recordings and sidecars\n\u2514\u2500\u2500 dataset_description.json\n```\n## License and ethics\nThis dataset is licensed under CC-BY-4.0. Ethics statements, quoted from the associated article (https://doi.org/10.1038/s41598-021-02247-6): \"Participants gave written informed consent to participation as well as publication of anonymized data before examination. The study was conducted in accordance with the Declaration of Helsinki. Furthermore, the local ethical review committee at the University of Trier evaluated and approved the study (Decision regarding motion 72/2018, 11.12.2018).\"",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Gei\u00dfler, Christoph",
+    "Frings, Christian",
+    "Moeller, Birte"
+  ],
+  "funding": [
+    "Deutsche Forschungsgemeinschaft, FOR 2790",
+    "Deutsche Forschungsgemeinschaft, MO 2839/2-2"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000922",
+  "associated_paper_doi": "10.1038/s41598-021-02247-6",
+  "tasks": [
+    "responsebinding"
+  ],
+  "sessions": [],
+  "total_files": 25,
+  "size_bytes": 200589134,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 25,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Moeller, Birte",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:44:02.671487+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:32:42"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000922",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-responsebinding_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000922",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1038/s41598-021-02247-6).",
+  "ethics_approvals": [
+    "Furthermore, the local ethical review committee at the University of Trier evaluated and approved the study (Decision regarding motion 72/2018, 11.12.2018)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.23668/psycharchives.5215",
+    "https://www.psycharchives.org/handle/20.500.12034/4628",
+    "https://doi.org/10.1038/s41598-021-02247-6"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "9008f420c3",
+      "CodeURL": "https://github.com/nemarDatasets/nm000922/tree/main/code",
+      "Description": "Conversion of the source release to BIDS-NIRS."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.23668/psycharchives.5215",
+      "URL": "https://www.psycharchives.org/handle/20.500.12034/4628",
+      "Version": "2021"
+    }
+  ],
+  "ingestion_fingerprint": "96cb40a3c6a7258b9002045635fa0eb760884b91a663beb32965c18614eff7f5"
+}

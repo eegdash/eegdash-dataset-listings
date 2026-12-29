@@ -1,0 +1,128 @@
+{
+  "dataset_id": "nm000768",
+  "name": "fNIRS dataset recorded during real use of a cosmetic product",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000768-blue)](https://doi.org/10.82901/nemar.nm000768)\n# fNIRS dataset recorded during real use of a cosmetic product\nThis raw BIDS-NIRS dataset contains prefrontal light intensities from 30 participants who applied cosmetic foundations and evaluated their willingness to pay. Each participant has one continuous SNIRF recording. The task label `cosmetic` covers all four phases of each trial.\n## Source\nPlease cite Keith Kawabata Duncan, Ippeita Dan, Keiko Tagai, Chiho Sato, Tatsuya Tokuda (2018), *fNIRS dataset recorded during real use of a cosmetic product*, Figshare version 4, https://doi.org/10.6084/m9.figshare.7409834.v4.\nThe [versioned dataset](https://figshare.com/articles/dataset/fNIRS_dataset_recorded_during_real_use_of_a_cosmetic_product/7409834/4) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See LICENSE for the terms. The conversion and additions are described below.\nThe [study paper](https://doi.org/10.3389/fnhum.2019.00016) links to this release in its supplementary data statement. Its participant section states the following.\n> The experiment was conducted in the Applied Cognitive Neuroscience Laboratory in Chuo University, Bunkyo-ku, Tokyo during the first half of 2017 under the approval of the local ethics committees of both Chuo University and Shiseido Global Innovation Center. All subjects gave written informed consent in accordance with the Declaration of Helsinki.\n## Scope and inventory\nAll 30 Hitachi CSV recordings were converted. The 30 position files supplied optode coordinates, and Trigger info.txt supplied the event key. The participant table contains participant_id and age. Age comes from the questionnaire. Behavioral responses and the remaining questionnaire measures are omitted.\nThe current tree contains none of the 63 original Figshare files. In particular, the dated CSV exports, Behavioral data.xlsx and Questionnaire data.xlsx are absent. The original files remain available at the versioned source. Acquisition clock times are excluded from the signal time axis.\nEach participant directory contains a SNIRF file, recording metadata, channel and event tables, an optode table and coordinate metadata. The two derivatives describe the fNIRS montage and NeuralReport quality checks. The code directory contains conversion and processing scripts and historical review reports. Repeating the conversion requires separately obtaining the Figshare inputs.\n## Conversion and interpretation\nThe Hitachi Medical Corporation ETG-4000 sampled at 10 Hz. The 30 recordings total 5.9717 hours (214,982 samples per channel across recordings). The conversion retains that rate and the raw intensity values without filtering, resampling or rescaling. Sample times are relative to the start of each recording. Each of 52 measurement pairs contributes two continuous-wave amplitude channels at nominal wavelengths of 695 and 830 nm, giving 104 channels per recording. The export does not specify an intensity unit. Of the 22,358,128 intensity values, 19,627 are nonpositive, so check them before taking logarithms for optical density.\nThe 3 \u00d7 11 holder has 17 physical sources and 16 detectors. The SNIRF and BIDS tables use 52 source and 52 detector labels because each pair has its own labels. Labels for a shared physical probe repeat its coordinates. The channel order follows the Hitachi 3 \u00d7 11 layout. Digitized positions are in millimetres, with the original x and y signs reversed so positive x points right and positive y points forward. The coordinates are specific to each participant and have no template registration.\n## Events\nEach recording contains six trials and 48 event rows, for 1,440 rows overall. The Mark codes are 2 for baseline, 1 for applying foundation, 4 for evaluation and 9 for typing a value. Each phase has two successive marks with the same code. Subtract the first onset from the second to obtain its duration. The duration column is `n/a`. BodyMovement, RemovalMark and PreScan columns are excluded.\n## Channel Quality Notes\nThe recorded values have an upper limit of 5.0. In all 30 recordings, 80 of the 3,120 channels are marked `status=\"bad\"` in the `*_channels.tsv` tables, with a reason in `status_description`:\n- 17 channels in 7 participants are at the limit throughout and hold no signal.\n- 40 channels are at the limit for at least half of the recording. Together with the 17 above, this makes 57 channels in 11 participants.\n- 22 channels are at the limit for 13 to 46% of the recording. Their `status_description` calls them flat or partial-flat, but the cause is the limit.\n- 1 channel (S34_D34 at 695 nm in sub-13) has zero or negative values in 63.9% of the samples, so no optical density can be computed for them.\nThe group of 22 does not follow a fixed threshold: 12 channels that are at the limit for 13 to 36% of the recording are still marked `good`. For a uniform rule, count the samples at 5.0 in each channel and apply your own threshold.\nFour more channels at 695 nm are zero or negative in 30 to 36% of the samples: S52_D52 in sub-06, S1_D1 in sub-20 (marked `bad` for the limit), and S33_D33 and S43_D43 in sub-21. The same holds for S34_D34 at 830 nm in sub-13 (36%). Check them before computing HbO and HbR.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Keith Kawabata Duncan",
+    "Ippeita Dan",
+    "Keiko Tagai",
+    "Chiho Sato",
+    "Tatsuya Tokuda"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000768",
+  "associated_paper_doi": null,
+  "tasks": [
+    "cosmetic"
+  ],
+  "sessions": [],
+  "total_files": 30,
+  "size_bytes": 191299689,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [
+      21,
+      20,
+      21,
+      20,
+      21,
+      20,
+      22,
+      22,
+      21,
+      21,
+      22,
+      20,
+      22,
+      21,
+      20,
+      21,
+      21,
+      21,
+      22,
+      23,
+      23,
+      22,
+      22,
+      20,
+      22,
+      21,
+      21,
+      22,
+      21,
+      21
+    ],
+    "age_min": 20,
+    "age_max": 23,
+    "age_mean": 21.233333333333334,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Tatsuya Tokuda",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:37:58.818655+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:56:36"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000768",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-cosmetic_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000768",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.3389/fnhum.2019.00016).",
+  "ethics_approvals": [
+    "The experiment was conducted in the Applied Cognitive Neuroscience Laboratory in Chuo University, Bunkyo-ku, Tokyo during the first half of 2017 under the approval of the local ethics committees of both Chuo University and Shiseido Global Innovation Center. All subjects gave written informed consent in accordance with the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.7409834.v4",
+    "https://doi.org/10.3389/fnhum.2019.00016"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (bids-converter, scripts/fnirs_bids)",
+      "Version": "ca02b73ce3",
+      "CodeURL": "https://github.com/nemarDatasets/nm000768/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.7409834.v4",
+      "URL": "https://figshare.com/articles/dataset/fNIRS_dataset_recorded_during_real_use_of_a_cosmetic_product/7409834/4",
+      "Version": "4"
+    }
+  ],
+  "ingestion_fingerprint": "aa6115d2882e0b9d53881f0aa6db2e42e5f5b7624c71d4917253b6c0dcadfa43"
+}

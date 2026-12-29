@@ -1,0 +1,95 @@
+{
+  "dataset_id": "nm000644",
+  "name": "fNIRS Recording of Prefrontal Cortex during Turkish Relative Clause Processing",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000644-blue)](https://doi.org/10.82901/nemar.nm000644)\n# fNIRS Recording of Prefrontal Cortex during Turkish Relative Clause Processing\n## Overview\nBIDS-NIRS (`BIDS 1.10.0`, `DatasetType: raw`, SNIRF 1.1) conversion of `13` continuous-wave fNIRS recording(s) across `13` participant(s) (`1.5302` hours) from `10.6084/m9.figshare.21923175.v1` (Version `1`, `CC-BY-4.0`), accompanying `10.1111/ejn.15930`.\n- **Cohort and recordings (`13` participant(s), `13` SNIRF recording(s), `1.5302` hours):** Converts all `13` participant continuous-wave prefrontal fNIRS recordings (`13` of `13` files in Figshare `10.6084/m9.figshare.21923175.v1`; Mutlu et al., 2023, Sections 2.1 and 3 report `14` healthy volunteers recruited and `1` excluded upstream due to a damaged fNIRS data file). Acquired on a `22`-channel NIRx NIRSport system at `7.8125 Hz (7.81 Hz)` across `8` sources and `7` detectors (`22` source-detector pairs measured at `760.0` nm and `850.0` nm = `44` `NIRSCWAMPLITUDE` channels per SNIRF file, `units: n/a`). The BIDS task entity `task-unknown` (preserved for S3 annex path stability) corresponds to the `24`-trial Turkish subject- and object-relative-clause (`12` SRC + `12` ORC) sentence comprehension task. SNIRF `MeasurementDate` tags are coarsened to `January 1` of the recording year (`YYYY-01-01`). Includes a 4-file regular-Git `derivatives/neuralreport/` quality-control summary. NeuralReport QC (`derivatives/neuralreport/`): `qc_passed=True` (`13/13` SNIRF recordings loaded).\n- **Omitted upstream files:** The upstream `.rar` container archive, behavioural/analysis scripts, and internal `sourcedata/` crosswalk tables are omitted from this BIDS repository and remain available at `https://doi.org/10.6084/m9.figshare.21923175.v1`.\n## Upstream data citation and published study\n- **Upstream dataset (`SourceDatasets`):** Mutlu, Murat Can; Canbeyli, Re\u015fit; Sayba\u015f\u0131l\u0131, Hale (2023). \"fNIRS Recording of Prefrontal Cortex during Turkish Relative Clause Processing\". Figshare, Version 1, https://doi.org/10.6084/m9.figshare.21923175.v1 (`CC-BY-4.0`).\n- **Published study (`ReferencesAndLinks`):** Mutlu, M. C., Canbeyli, R., & Sayba\u015f\u0131l\u0131, H. (2023). *Functional near-infrared spectroscopy shows that object relative clauses are more demanding than subject relative clauses in Turkish*. *European Journal of Neuroscience*, 57(6), 982\u2013994, https://doi.org/10.1111/ejn.15930.\n## Licence and ethics status\n- **Licence recorded for this deposit:** `CC-BY-4.0` (matching the upstream release `10.6084/m9.figshare.21923175.v1` Version `1` and covering the converted BIDS-NIRS files and `derivatives/neuralreport/`; see `LICENSE`).\n- **Ethics approvals recorded in `dataset_description.json`:** `\"The Human Research Ethical Committee of Bogazi\u00e7i University approved the study.\"` (see `10.1111/ejn.15930`).\n## Directory layout\n- `dataset_description.json`, `README.md`, `CHANGES`, `LICENSE`, `participants.tsv`, `participants.json`: BIDS root metadata and official CC-BY-4.0 license text.\n- `sub-*/nirs/`: 13 subject directories (`sub-01` through `sub-14`, excluding `sub-06` whose upstream file was damaged) containing 13 continuous-wave SNIRF recordings (`*_task-unknown_nirs.snirf`, 44 channels at 7.8125 Hz (7.81 Hz)) with per-file `*_nirs.json`, `*_channels.tsv`, `*_events.tsv`, `*_optodes.tsv`, and `*_coordsystem.json`.\n- `code/`: BIDS-NIRS conversion and QC scripts.\n- `derivatives/neuralreport/`: 4-file automated signal-quality report (`report.html`, `summary.json`, `dataset_description.json`, `README.md`).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Mutlu, Murat Can",
+    "Canbeyli, Re\u015fit",
+    "Sayba\u015f\u0131l\u0131, Hale"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000644",
+  "associated_paper_doi": null,
+  "tasks": [
+    "unknown"
+  ],
+  "sessions": [],
+  "total_files": 13,
+  "size_bytes": 24108967,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 13,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Sayba\u015f\u0131l\u0131, Hale",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:42.288600+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:38:03"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000644",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-unknown_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000644",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original upstream dataset (\"fNIRS Recording of Prefrontal Cortex during Turkish Relative Clause Processing\", https://doi.org/10.6084/m9.figshare.21923175.v1, Version 1) and the associated publication (https://doi.org/10.1111/ejn.15930).",
+  "ethics_approvals": [
+    "The Human Research Ethical Committee of Bogazi\u00e7i University approved the study."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.21923175.v1",
+    "https://doi.org/10.1111/ejn.15930"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (bids-converter, scripts/fnirs_bids)",
+      "Version": "ef0f536838",
+      "CodeURL": "https://github.com/nemarDatasets/nm000644/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.21923175.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.21923175.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "ea552762b612b8edaea32ab1af037ee59f6f2ce7bc917208eb4f33dfe0a7a677"
+}

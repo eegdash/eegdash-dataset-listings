@@ -1,0 +1,110 @@
+{
+  "dataset_id": "nm000875",
+  "name": "Multi-level Dynamics of Brain, Hormone, Mind, and Behavior in Social Human-Robot Interaction",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000875-blue)](https://doi.org/10.82901/nemar.nm000875)\n# Multi-level Dynamics of Brain, Hormone, Mind, and Behavior in Social Human-Robot Interaction\nThis BIDS-NIRS conversion contains the raw fNIRS light intensities and task markers from the main human-robot interaction study. The 105 SNIRF recordings cover 49 participants in 105 recording sessions and total 48.2188 hours. The behavioural data, hormone measurements, questionnaires and separate validation study remain at Zenodo.\n## Source\nTopoglu et al. (2026), Zenodo, version 1. The full list of creators appears in dataset_description.json.\n- Dataset DOI https://doi.org/10.5281/zenodo.20942415\n- Source record https://zenodo.org/records/20942415\n- Associated article https://doi.org/10.1126/scirobotics.aec1762\nPlease cite the dataset and the associated article. Zenodo licenses the dataset under Creative Commons Attribution 4.0 International (CC-BY-4.0). DataCite lists both the licence and a copyright notice. The authors granted permission to redistribute this copy under CC-BY-4.0. Evidence of that permission was forwarded to NEMAR support. The LICENSE file contains the SPDX text for CC-BY-4.0.\n## Participants and sessions\nThe study enrolled 50 people. A technical problem prevented recording for one person, leaving 49 participant folders with data. Each row of participants.tsv represents one person. The only column, `participant_id`, uses the study code from the Zenodo release with the BIDS prefix `sub-`. The task label `hri` means human-robot interaction.\n| Session | Robot condition | Recordings |\n| --- | --- | ---: |\n| ses-part12 | Congruent, parts 1 and 2 together | 42 |\n| ses-part1 | Congruent, part 1 recorded separately | 7 |\n| ses-part2 | Congruent, part 2 recorded separately | 7 |\n| ses-part3 | Erroneous, part 3 | 49 |\n## File layout\nEach `sub-*/ses-*/nirs/` directory contains a SNIRF recording, its JSON sidecar, a coordinate system JSON file and tables for channels, optodes and events. The shared task-hri_events.json defines the marker codes. See code/review/source/MATCH.md for the comparison with the source record.\n### Earlier files in Git history\nThe current tree contains 105 SNIRF files. Earlier commits retain 105 previous SNIRF objects, the original ZIP archive and three channel plots. An earlier two-column subject table repeated the same study code in both columns for all 49 rows. It did not link different identifiers. The current tree omits that table, the ZIP and the plots.\n## Conversion and scope\nThe conversion uses all 105 main-study .nir files and their Mark1 and Mark2 marker files. The original archive, session logs, derived .oxy haemoglobin data, channel mask, analysis scripts, behavioural data, hormone measurements and questionnaires remain at Zenodo. The separate 24-person validation study is excluded because its fNIRS spreadsheet contains block averages.\nEach recording has 36 continuous-wave amplitude channels from an fNIR Devices 2000S Imager. COBI Studio Modern v1.2 recorded 18 optodes at 730 and 850 nm. The 16 optodes in the analysis spreadsheets describe a subset of those in the raw files. The converter assigns each optode a source and detector with the same index. These indices do not specify physical geometry. Missing positions appear as NaN in SNIRF and n/a in the optode tables. Source\u2013detector distances and short-channel status cannot be determined from these files. The channel tables use n/a for the unspecified intensity units.\nThe median sample interval in the source tables was 0.1 seconds. The converter rebuilt the 10 Hz time axis from the sample counter without filtering or resampling the intensities. Missing samples appear as NaN. Auxiliary series retain relative source times and ambient light for each optode. The SNIRF measurement date and time fields contain `unknown`.\n## Channel quality\nOf 3,780 channel traces across the 105 recordings, 73 in 46 recordings are marked `bad` in the channel tables. Each affected row gives the measured reason in `status_description`. The raw samples are unchanged.\n- Ten traces were constant in more than 20% of complete, non-overlapping one-second windows.\n- Those ten and another 62 traces had identical values in more than half of adjacent sample pairs.\n- In one other trace, the same extreme value occurred in more than 5% of samples. This can indicate clipping.\nThe checks apply to each channel within a recording. A `good` label means that none of these thresholds was exceeded. To reproduce the flags after conversion, run `python code/qc/mark_channels.py` from the dataset root with NumPy and h5py installed.\n## Events\nThe SNIRF stimulus groups contain 15,979 rows. The 105 events tables contain 15,976 events after collapsing three repeated rows. The baseline spans the device baseline period. Mark1 records keyboard input and Mark2 records network messages from the robot control panel. Marker durations are unspecified.\n| Task | Animate robot start / end | Stationary robot start / end |\n| --- | --- | --- |\n| Island Survival | 77 / 80 | 109 / 112 |\n| Save the Art | 86 / 48 | 118 / 50 |\nThese numbers are the suffixes of the Mark2 labels in task-hri_events.json. Other marker values retain their source codes.\n## Ethics\nRothstein et al. (2022), Methods, Participants (https://doi.org/10.54941/ahfe1001829), describe the main experiment as follows.\n> Participants were 50 right-handed, males between the ages of 18 and 40 (M= 22.54, SD= 5.56). No participants reported a history of psychiatric disorder or a history of seizures, addictions, head injury, neurological dysfunction, or social phobia. Prior to experiment, each participant gave written consent that was approved by the Drexel University Institutional Review Board.\n## Code and quality checks\nSee code/README for conversion instructions, code/processing/README for the analysis pipeline and code/qc/README for channel checks. The summary in derivatives/neuralreport/ covers all 105 recordings. The light-tier HTML report shows metadata and timelines for the first three participants.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Topoglu, Yigit",
+    "Krueger, Frank",
+    "Joshi, Shawn",
+    "Rothstein, Nina",
+    "Franke, Adrian A.",
+    "Li, Xingnan",
+    "Gratch, Jonathan",
+    "de Visser, Ewart J.",
+    "Ayaz, Hasan"
+  ],
+  "funding": [
+    "United States Air Force Office of Scientific Research, FA9550-18-1-0455"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000875",
+  "associated_paper_doi": null,
+  "tasks": [
+    "hri"
+  ],
+  "sessions": [
+    "part1",
+    "part12",
+    "part2",
+    "part3"
+  ],
+  "total_files": 105,
+  "size_bytes": 1065119177,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 49,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Ayaz, Hasan",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:42:58.477226+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 00:10:13"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000875",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-hri_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000875",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1126/scirobotics.aec1762).",
+  "ethics_approvals": [
+    "Participants were 50 right-handed, males between the ages of 18 and 40 (M= 22.54, SD= 5.56). No participants reported a history of psychiatric disorder or a history of seizures, addictions, head injury, neurological dysfunction, or social phobia. Prior to experiment, each participant gave written consent that was approved by the Drexel University Institutional Review Board."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.20942415",
+    "https://zenodo.org/records/20942415",
+    "https://doi.org/10.1126/scirobotics.aec1762",
+    "https://doi.org/10.54941/ahfe1001829"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (code/conversion/scripts/fnirs_bids)",
+      "Version": "4da815b976",
+      "CodeURL": "https://github.com/nemarDatasets/nm000875/tree/main/code/conversion/scripts/fnirs_bids",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.20942415",
+      "URL": "https://zenodo.org/records/20942415",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "cd6fab7e2e769f2fc30a9a517f353ffb47c8f4c75a6dfb9dbcc2af2bbbf7a760"
+}

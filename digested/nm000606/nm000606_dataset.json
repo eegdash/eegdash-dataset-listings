@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nm000606",
+  "name": "MMR task high-frequency-band (HFB) power envelopes (derivative, not raw iEEG voltage)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000606-blue)](https://doi.org/10.82901/nemar.nm000606)\n# MMR task high-frequency-band (HFB) power envelopes (derivative, not raw iEEG voltage)\nThe original source files are not part of this NEMAR copy: `sourcedata/` was removed on 2026-12-25. The release MAT remains available from figshare (https://doi.org/10.6084/m9.figshare.14675415.v2).\nNEMAR BIDS release of the figshare record \"iEEG_data\" (doi:10.6084/m9.figshare.14675415.v2). The record is licensed\nCC BY 4.0 (Claire Perry, Josef Parvizi, Pedro Pinheiro-Chagas, 2021).\n## Source\n- figshare record \"iEEG_data\", version 2: https://doi.org/10.6084/m9.figshare.14675415.v2 (DOI 10.6084/m9.figshare.14675415.v2),\n  one file, `iEEG_data.mat`.\n- Associated paper: Lyu et al. 2021, PNAS 118:e2100522118, https://doi.org/10.1073/pnas.2100522118.\n## What this is: a band-power ENVELOPE, not voltage\n- The signal is the high-frequency broadband (HFB) POWER ENVELOPE, 70-170 Hz, computed by the authors: notch filter\n  (57-63, 117-123, 177-183 Hz), common-average re-reference, Morlet wavelet power at 70-170 Hz in 10 Hz steps, each sample\n  rescaled by the log ratio to the whole recording, averaged over 70-170 Hz, then band-passed 0.1-1 Hz (record text).\n- It is NOT a voltage time series and has no physical unit (values are normalised, roughly z-scored, bounded below and\n  right-skewed). The raw voltage recording is not part of the release.\n## Contents\n- Subjects: 1 participant (`sub-01`, Stanford); sessions: none (no session labels); task `mmr`\n  (math, autobiographical-memory and fact statements, true/false response).\n- Recordings: 1 (`sub-01_task-mmr_acq-hfb_ieeg`), with 170 channels at 500 Hz; 226 trial epochs x 2601 samples (epoch -0.2 to 5.0 s around the\n  statement onset), written back to back (0.327 h of epochs; discontinuous at every trial boundary). `events.tsv` gives\n  each epoch, its stimulus onset and the non-identifying trial columns of the release `trialinfo` table.\n- Values: float32 of the release float64 (max relative error 5.96e-08, code/precision_report.json).\n- Channels: release `label`; status bad = release `badChan`. Electrode positions: release `elinfo` MNI coordinates\n  (space-Other, template not stated) with its anatomical labels.\n## Withheld from the release\n- `volumes` (256x256x256 MRI volume, may show the face) and `cortex` (surface meshes).\n- Recording block file names, the absolute `StimulusOnsetTime` clock, the texts of autobiographical statements (they can be\n  personal), per-sample bad-index lists and the per-channel copies of `trialinfo` (`trialinfo_all`).\n- The release MAT itself (it contains the MRI volume), and the remaining columns of its `elinfo` electrode table.\n## Ethics\nThe associated paper (doi:10.1073/pnas.2100522118, PMC8307613) states: \"The Stanford institutional review board committee has approved the experiments described in this report. Informed consent for experiments was obtained prior to surgery and by the research team.\"\n## Citation and contact\nClaire Perry, Josef Parvizi, Pedro Pinheiro-Chagas (2021). \"iEEG_data\". figshare, version 2. https://doi.org/10.6084/m9.figshare.14675415.v2.\n## Licence\n- CC-BY-4.0, the licence (CC BY 4.0) recorded in the source's DataCite record.\n## At a glance\n- 1 participant(s); task(s): mmr (BIDS conversion; values stored as float32).\n## Directory/File Layout\n- Top level: `.bidsignore`, `.gitattributes`, `.gitignore`, `dataset_description.json`, `README`, `CHANGES`, `LICENSE`, `participants.json`, and `participants.tsv`.\n- `sub-01/ieeg/`: `sub-01_space-Other_coordsystem.json`, `sub-01_space-Other_electrodes.json`, `sub-01_space-Other_electrodes.tsv`, `sub-01_task-mmr_acq-hfb_channels.tsv`, `sub-01_task-mmr_acq-hfb_events.json`, `sub-01_task-mmr_acq-hfb_events.tsv`, `sub-01_task-mmr_acq-hfb_ieeg.eeg`, `sub-01_task-mmr_acq-hfb_ieeg.json`, `sub-01_task-mmr_acq-hfb_ieeg.vhdr`, and `sub-01_task-mmr_acq-hfb_ieeg.vmrk`.\n- `code/`: `PATHS.md`, `README.md`, `bids_common.py`, `convert_mmr_hfb.py`, `convert_yqf_helper.py`, `conversion_report.json`, `precision_report.json`, and `summary.json`.\n- `derivatives/neuralreport/`: `README.md`, `dataset_description.json`, `report.html`, and `summary.json`.\n- `.nemar/`: `metadata.json`; `.github/workflows/`: `bids-validation.yml`, `pr-merge.yml`, and `version-check.yml`.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Claire Perry",
+    "Josef Parvizi",
+    "Pedro Pinheiro-Chagas"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000606",
+  "associated_paper_doi": null,
+  "tasks": [
+    "mmr"
+  ],
+  "sessions": [],
+  "total_files": 1,
+  "size_bytes": 400024555,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Pedro Pinheiro-Chagas",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:37.990966+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 08:10:33"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000606",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000606",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite figshare doi:10.6084/m9.figshare.14675415.v2 (Perry, Parvizi, Pinheiro-Chagas 2021, CC BY 4.0) and Lyu et al. 2021 PNAS 118:e2100522118.",
+  "ethics_approvals": [
+    "The Stanford institutional review board committee has approved the experiments described in this report. Informed consent for experiments was obtained prior to surgery and by the research team."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.14675415.v2",
+    "https://doi.org/10.1073/pnas.2100522118"
+  ],
+  "generated_by": [
+    {
+      "Name": "Authors' HFB pipeline (figshare 14675415 record text)",
+      "Description": "notch, common average, Morlet 70-170 Hz power, log-ratio rescaling, average, 0.1-1 Hz band-pass; 500 Hz epochs"
+    },
+    {
+      "Name": "convert_mmr_hfb.py",
+      "Description": "wave -> BrainVision float32, trials back to back; tables as TSV. Code in code/."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.14675415.v2",
+      "URL": "https://doi.org/10.6084/m9.figshare.14675415.v2",
+      "Version": "v2"
+    }
+  ],
+  "ingestion_fingerprint": "62e45ce7887224c19f99a9df5d1e7f3b6d55d4a8c81cbd386e6ac28f8d79cc47"
+}

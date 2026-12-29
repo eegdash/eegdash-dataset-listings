@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm000633",
+  "name": "Single-pulse electrical stimulation stereo-EEG epochs from one epilepsy patient",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000633-blue)](https://doi.org/10.82901/nemar.nm000633)\n# Single-pulse electrical stimulation stereo-EEG epochs from one epilepsy patient\nSource: figshare 25305238 (doi:10.6084/m9.figshare.25305238.v1, CC BY 4.0), file Code_Lepeu_and_al_2024.zip, folder\nCode_Notebook/In_Vivo_human/Human_data: EL003_EEG_Ph.npy (time series), EL003_labels.xlsx (channel table),\nEL003_con_trial.csv (trial table). Paper: Lepeu G. et al. (2024) The critical dynamics of hippocampal seizures,\nNature Communications, doi:10.1038/s41467-024-50504-9. The rest of the release (Epileptor simulations, mouse data, other\npatients' summary metrics and code) is not included.\nOne patient (EL003), 60 bipolar SEEG channels, 288 trials of single electrical pulses on two bipolar pairs at varied\nintensities. Each trial is a 4-s epoch from 1 s before to 3 s after the pulse, 500 Hz (values from the authors' notebook\nHuman_single_stim_LL_exc.ipynb). The epochs are concatenated in trial order into one run with a New Segment marker per\nepoch. Values are signed and centred on zero (voltage, not an envelope); units are not stated in the release\n(channels.tsv units n/a). Total epoch time 0.320 h.\nevents.tsv holds per trial the stimulated pair, intensity (mA), condition code, block, sleep flag and clock hour from\nEL003_con_trial.csv; 7 trials have no row there (marked unlabelled). Condition codes 1/2/3 are mapped to BL/Fuma/Benzo\nfrom the notebook's label list (inferred). The trial table's recording-date column and the line-length features are not\ncopied. Electrode coordinates and atlas labels come from EL003_labels.xlsx (space not stated).\n## Citation and contact\nGregory Lepeu. \"Single-pulse electrical stimulation stereo-EEG epochs from one epilepsy patient\". https://doi.org/10.6084/m9.figshare.25305238.v1. This deposit is a BIDS conversion of that release.\n## Source and provenance\nNEMAR BIDS release of figshare item 25305238 (doi:10.6084/m9.figshare.25305238.v1, Code_Lepeu_and_al_2024.zip, folder In_Vivo_human/Human_data), data of Lepeu G. et al. (2024) 'The critical dynamics of hippocampal seizures', Nature Communications, doi:10.1038/s41467-024-50504-9: https://doi.org/10.6084/m9.figshare.25305238.v1.\nLicence / terms: CC BY 4.0 (figshare item licence).\nDates in `code/` and `sourcedata/` text (archive/converter stamps, not recording dates) have the day set to 01.\n## Scope of this public release\n- This deposit is prepared for public sharing on NEMAR under CC-BY-4.0, matching the licence of the cited Figshare V1 archive (doi:10.6084/m9.figshare.25305238.v1).\n- It holds one patient (EL003) of the human data of the cited figshare V1 archive (doi:10.6084/m9.figshare.25305238.v1, Code_Lepeu_and_al_2024.zip, folder Code_Notebook/In_Vivo_human/Human_data): the files EL003_EEG_Ph.npy (time series), EL003_labels.xlsx (channel table) and EL003_con_trial.csv (trial table), converted to BIDS.\n- Included paths: sub-EL003/ (the BIDS recording, channels, electrodes and events of that patient), participants.tsv/json, task-singlepulse_events.json, dataset_description.json, README.md, CHANGES, LICENSE, and code/ (convert_lepeu_bids.py, probe3.py, summary.json). No other patient's data, no summary metrics of other patients, no mouse data, simulations or code of the release, and no material obtained outside the figshare release are included; the original .npy/.xlsx/.csv files are not mirrored.\n- Attribution: cite Lepeu et al. (2024), doi:10.1038/s41467-024-50504-9, and the figshare item (HowToAcknowledge).\n## Ethics\nEthics Committee of the Canton Bern (ID 2018-01387); informed consent (Lepeu et al. 2024, Nature Communications, doi:10.1038/s41467-024-50504-9).\n## Conversion\n- Converted via `code/convert_lepeu_bids.py` from `EL003_EEG_Ph.npy`, `EL003_labels.xlsx`, and `EL003_con_trial.csv` in `Code_Lepeu_and_al_2024.zip` (`Code_Notebook/In_Vivo_human/Human_data`, Figshare V1 `doi:10.6084/m9.figshare.25305238.v1`) into one BrainVision float32 iEEG run (`sub-EL003/ieeg/`, 60 bipolar SEEG channels, 500 Hz, 288 4-s single-pulse epochs).\n- In version 1.0.10, the BrainVision `.vhdr` `[Comment]` section was removed completely so the HEAD recording header carries zero free-text name findings (the earlier-commit `brainvision-comment-name` findings were strictly non-participant source citations in prior commits, not participant names).\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-4.0, matching Figshare V1 archive 10.6084/m9.figshare.25305238.v1 (CC-BY-4.0).\n- Ethics approvals recorded in dataset_description.json: Ethics Committee of the Canton Bern (ID 2018-01387); informed consent (Lepeu et al. 2024, Nature Communications, doi:10.1038/s41467-024-50504-9).\n## At a glance\n- 1 participant(s) (human sample subset EL003 from Figshare V1); 1 BrainVision iEEG recording (60 SEEG channels, 500 Hz, 288 epochs); task(s): singlepulse (conversion is BIDS-converted; details in Conversion above).\n## Directory layout\n- Root files: `dataset_description.json`, `README.md`, `CHANGES`, `LICENSE`, `participants.tsv`, `participants.json`, `task-singlepulse_events.json`.\n- `sub-EL003/ieeg/`: 1 epoched BrainVision iEEG recording (`sub-EL003_task-singlepulse_ieeg.eeg/.vhdr/.vmrk`, 60 bipolar SEEG channels at 500 Hz, 288 4-s epochs) with `*_ieeg.json`, `*_channels.tsv`, `*_events.tsv`, `sub-EL003_electrodes.tsv`, `sub-EL003_electrodes.json`, and `sub-EL003_coordsystem.json`.\n- `code/`: Conversion and inspection scripts (`convert_lepeu_bids.py`, `probe3.py`) and `summary.json`.\n- `derivatives/neuralreport/`: 4-file NeuralReport quality-control summary (`report.html`, `summary.json`, `dataset_description.json`, `README.md`).",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Gregory Lepeu"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000633",
+  "associated_paper_doi": null,
+  "tasks": [
+    "singlepulse"
+  ],
+  "sessions": [],
+  "total_files": 1,
+  "size_bytes": 138458808,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Gregory Lepeu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:41.229097+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 22:05:39"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000633",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-singlepulse_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000633",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Public NEMAR BIDS release of the human sample subset (patient EL003) from Lepeu G. et al. (2024) The critical dynamics of hippocampal seizures, Nature Communications, doi:10.1038/s41467-024-50504-9, sourced exclusively from Figshare V1 archive 10.6084/m9.figshare.25305238.v1 (Code_Lepeu_and_al_2024.zip, folder Code_Notebook/In_Vivo_human/Human_data), licensed CC-BY-4.0. No material obtained separately outside this Figshare V1 archive is included.",
+  "how_to_acknowledge": "Cite Lepeu G. et al. (2024) The critical dynamics of hippocampal seizures, Nature Communications, doi:10.1038/s41467-024-50504-9, and figshare doi:10.6084/m9.figshare.25305238.v1.",
+  "ethics_approvals": [
+    "Ethics Committee of the Canton Bern (ID 2018-01387); informed consent (Lepeu et al. 2024, Nature Communications, doi:10.1038/s41467-024-50504-9)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.25305238.v1",
+    "https://doi.org/10.1038/s41467-024-50504-9"
+  ],
+  "generated_by": [
+    {
+      "Name": "convert_lepeu_bids.py",
+      "Description": "Conversion of EL003_EEG_Ph.npy (with EL003_labels.xlsx and EL003_con_trial.csv) to one epoched BrainVision run (code/convert_lepeu_bids.py)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.25305238.v1",
+      "Version": "1",
+      "URL": "https://doi.org/10.6084/m9.figshare.25305238.v1"
+    }
+  ],
+  "ingestion_fingerprint": "f98f31292c912613067d50858f4fb2fc32c8783768f1771d767af198981879a8"
+}

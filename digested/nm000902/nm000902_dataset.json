@@ -1,0 +1,103 @@
+{
+  "dataset_id": "nm000902",
+  "name": "Eyes-closed hybrid brain-computer interface employing frontal brain activation",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000902-blue)](https://doi.org/10.82901/nemar.nm000902)\n# Eyes-closed hybrid brain-computer interface employing frontal brain activation\n## Overview\nThis is a BIDS-NIRS derivative dataset (BIDS 1.10.0, SNIRF). It holds the near-infrared spectroscopy (NIRS) part of the figshare release by Shin, M\u00fcller and Hwang: oxygenated (HbO) and deoxygenated (HbR) haemoglobin concentration changes over the frontal cortex during eyes-closed mental arithmetic and rest.\n- 12 participants, 12 recordings (one per participant), 6.507 hours in total.\n- 18 channels per recording (9 HbO and 9 HbR), from 5 sources and 3 detectors, 30 mm apart.\n- Device: NIRx NIRScout. The paper gives an acquisition rate of 12.5 Hz; the released signals are sampled at 10 Hz, and so are these files.\n- Task label `mentalarithmetic`. Events: 720 trials, 30 `mental_arithmetic` and 30 `baseline` per participant.\nDatasetType is `derivative` because the released values are concentration changes, not measured light intensities. The paper says that the modified Beer-Lambert law was applied.\n## Source\n- Dataset: Shin, J., M\u00fcller, K.-R., & Hwang, H.-J. (2018). Eyes-closed hybrid brain-computer interface employing frontal brain activation. figshare. Version 1.\n- DOI: https://doi.org/10.6084/m9.figshare.5900842.v1\n- URL: https://figshare.com/articles/Eyes-closed_hybrid_brain-computer_interface_employing_frontal_brain_activation/5900842/1\n- Paper: https://doi.org/10.1371/journal.pone.0196359\n## What is included and what is not\nIncluded: the NIRS recordings, channel tables and trial markers of all 12 participants, and `derivatives/fnirs-montage/`, which lists the optode positions named in the paper. `optodes.tsv` coordinates are n/a because the release has no optode coordinates.\nNot included, and available from figshare: the EEG recordings of the same 12 participants. The original files and the table that linked source folder numbers to subject labels are not part of this version. Both were removed in version 1.0.15.\n## Files that exist only in earlier commits\nEarlier commits of this repository contain original files that are no longer in the current version. They are listed here so that they can be checked.\n- `matdata.zip`: the data archive of figshare version 1, unchanged (504,806,510 bytes, MD5 2388bbb94a36285d52231f0bef1df9ff, equal to the MD5 published by figshare). It holds 72 MATLAB files: `cnt.mat` (signals), `mrk.mat` (trial markers) and `mnt.mat` (channel positions) for EEG and for NIRS, for each of 12 folders named VP001 to VP012. All 72 files were opened and every text field was read. The text fields hold channel names, units, signal names, the class names MA and BL, and the MATLAB file-creation stamp of 19 February 2018. No name, birth date, contact detail or recording date was found.\n- `data_description.pdf`: the description file of figshare version 1, unchanged (206,941 bytes, MD5 d4f3f60957cf2605728ca122b73ddfe4). Its document properties name the first author of the dataset.\n- `10.1371_journal.pone.0196359.pdf` and `.txt`: the open-access paper (CC BY) and its text.\n- `channels_distribution.png`, `channels_quality.png`, `channels_sd_heatmap.png`: signal quality plots made during conversion.\n- The converter's label table: 12 rows with two columns of numeric codes. It holds no name, date or contact detail.\n- Conversion scripts, conversion logs and review reports that are not needed to read or reproduce this version.\nThe two figshare files are publicly available from figshare under the same licence.\n## Conversion\n- The released values were written to SNIRF unchanged: no filtering, resampling, cropping or rescaling.\n- Conversion code is in `code/`.\n## Quality report\n`derivatives/neuralreport/` holds an automated signal quality report. `code/qc/` holds the unit and channel checks.\n## Licence\nCC-BY-4.0, the licence registered for this DOI at DataCite. See `LICENSE`.\n## Ethics\nThe paper states: \"Our experiment was performed in compliance with the Declaration of Helsinki and was approved by the Ethics Committee of the Institute of Psychology and Ergonomics, Berlin Institute of Technology (approval number: SH_01_20150330).\" It also states that written consent was obtained from each participant.\n## Citation\nPlease cite the figshare dataset and the paper above.\n## File Organization\n- `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, `LICENSE`, `README`, `task-mentalarithmetic_events.json` \u2014 root BIDS dataset metadata and task event definitions.\n- `sub-01/` .. `sub-12/` \u2014 one directory per participant, each with one NIRS recording (SNIRF), its JSON sidecar, and the channel, event, optode and coordinate system files.\n- `code/` \u2014 conversion and processing scripts, their inputs, and the unit and channel checks.\n- `derivatives/` \u2014 the montage tables (`fnirs-montage/`) and the signal quality report (`neuralreport/`).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Shin, Jaeyoung",
+    "M\u00fcller, Klaus-Robert",
+    "Hwang, Han-Jeong"
+  ],
+  "funding": [
+    "Institute for Information & Communications Technology Promotion, 2017-0-00451",
+    "National Research Foundation of Korea, 2017R1C1B5017909"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000902",
+  "associated_paper_doi": null,
+  "tasks": [
+    "mentalarithmetic"
+  ],
+  "sessions": [],
+  "total_files": 12,
+  "size_bytes": 37081801,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 12,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Hwang, Han-Jeong",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:43:30.580258+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:31:25"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000902",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-mentalarithmetic_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000902",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite \"Eyes-closed hybrid brain-computer interface employing frontal brain activation\" (https://figshare.com/articles/Eyes-closed_hybrid_brain-computer_interface_employing_frontal_brain_activation/5900842) and the associated study (https://doi.org/10.1371/journal.pone.0196359).",
+  "ethics_approvals": [
+    "Our experiment was performed in compliance with the Declaration of Helsinki and was approved by the Ethics Committee of the Institute of Psychology and Ergonomics, Berlin Institute of Technology (approval number: SH_01_20150330)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.5900842.v1",
+    "https://figshare.com/articles/Eyes-closed_hybrid_brain-computer_interface_employing_frontal_brain_activation/5900842",
+    "https://doi.org/10.1371/journal.pone.0196359"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. The associated paper (https://doi.org/10.1371/journal.pone.0196359) says: \"For NIRS, the modified Beer-Lambert law was applied to convert light intensity changes to the concentration changes of deoxy- and oxyhemoglobin (\u0394HbR and \u0394HbO) [42].\" Whether further processing steps described in the paper (for example filtering, detrending or motion correction) were applied to the released files is not stated by the source, unless noted elsewhere in this README. Source format as read by the converter: signal tables."
+    },
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "03c7e1e9d1",
+      "CodeURL": "https://github.com/nemarDatasets/nm000902/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.5900842.v1",
+      "URL": "https://figshare.com/articles/Eyes-closed_hybrid_brain-computer_interface_employing_frontal_brain_activation/5900842/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "7708e9e2ea7a84a219202a3e232feb7a048b92d1bf6cefe718e8bbf73803c9bd"
+}

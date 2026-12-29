@@ -1,0 +1,99 @@
+{
+  "dataset_id": "nm000785",
+  "name": "Data: Right Upper-Limb Motor Imagery fNIRS Dataset (141 SNIRF runs, Figshare v3)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000785-blue)](https://doi.org/10.82901/nemar.nm000785)\n# Data: Right Upper-Limb Motor Imagery fNIRS Dataset (141 SNIRF runs, Figshare v3)\nThis BIDS-NIRS release contains all 141 raw continuous-wave fNIRS recordings from 18 adults performing motor imagery tasks with the right upper limb. The simultaneous EEG recordings and processed MATLAB files remain on Figshare. Only the fNIRS recordings were converted to BIDS.\n## Source\nWeibo Yi, Jiaming Chen and Dan Wang (2025). *Data*. [Figshare, version 3](https://figshare.com/articles/dataset/Data/24123303/3). Dataset DOI [10.6084/m9.figshare.24123303.v3](https://doi.org/10.6084/m9.figshare.24123303.v3).\nPlease cite the dataset and the [Scientific Data descriptor](https://doi.org/10.1038/s41597-025-05286-0). The [DataCite record for this version](https://api.datacite.org/dois/10.6084/m9.figshare.24123303.v3) specifies Creative Commons Attribution 4.0 International (CC-BY-4.0). See LICENSE for the terms.\n## Coverage and privacy\nThe conversion used all 141 NIRx recording folders in FineMI.zip. Each contains a pair of wavelength files, a header and event information. The BIDS files contain the raw light intensities in SNIRF 1.1 format, trigger events and template optode positions. The current release excludes FineMI.zip and its 141 native NIRx headers because the headers contain acquisition dates. In every SNIRF file, both `MeasurementDate` and `MeasurementTime` contain `unknown`.\nEarlier Git revisions include the archive, 18 MATLAB files and earlier copies of the 141 SNIRF recordings. Those copies represent the same runs and should not be counted as additional recordings.\nThe 141 EEG recordings in Neuroscan CNT format, the EEG electrode location file and the 18 separate processed MATLAB files are available in the source release. This tree contains no EEG signals or original source archive. The EEG recordings of the same experiment are available in BIDS format as NEMAR dataset [nm000160](https://nemar.org/dataset/nm000160). The two datasets share no recordings.\n## Recordings\nThe NIRx NIRScout 16x24 sampled at 7.8125 Hz (7.81 Hz rounded). The 8 sources and 8 detectors formed 24 source\u2013detector pairs over the left sensorimotor cortex. Each pair was measured at 760 and 850 nm, giving 48 amplitude channels per run. The optode coordinates in millimetres describe the ICBM152 template cap layout. They are shared template positions.\nThe recordings total 34.536 hours. The label `task-motorimagery` covers all eight imagery conditions. Run numbers follow the source blocks. For one participant, run 1 contains blocks 1\u20134 in a single recording with 200 markers, followed by runs 5\u20138. The other 17 participants each have eight runs. The source note for sub-05 recommends excluding the first trial of run 6 from analysis. This release preserves it.\n## Channel quality\nAll 6,768 channels are marked `good`. In no channel is the signal, for at least half of the recording, zero or negative, constant, flat at a ceiling (standard deviation below 0.01% of the mean in windows of one second), or below 1% of the typical light of the recording.\n**Check sub-10, run 3, before computing HbO and HbR.** This run is much brighter than the other seven runs of the participant: the median of the 850 nm channels is 2.76, against 0.37 to 0.46. In 20 of the 24 channels at 850 nm the values stay above 2.6 all the time, and the pulse is only 6 to 59% as strong as in the other runs. They are probably near the upper limit of the detector, although they are not flat. These 20 channels are all 850 nm channels except S1_D2, S3_D4, S8_D4 and S8_D8.\n## Events\nThe 141 events tables contain 5,816 markers. Of these tables, 131 have 40 markers, seven have 41, and one each has 42, 47 or 200. Marker counts need not equal the number of usable trials. The paper defines the following trigger codes, also documented in task-motorimagery_events.json.\n| trial_type | Imagined movement |\n| --- | --- |\n| 1 | Hand opening and closing |\n| 2 | Wrist flexion and extension |\n| 3 | Wrist abduction and adduction |\n| 4 | Elbow pronation and supination |\n| 5 | Elbow flexion and extension |\n| 6 | Shoulder pronation and supination |\n| 7 | Shoulder abduction and adduction |\n| 8 | Shoulder flexion and extension |\n## Ethics and consent\nYi et al. report in the Subjects section of the [data descriptor](https://doi.org/10.1038/s41597-025-05286-0)\n> All the experiments conducted in this study were approved by the ethical committee of Tianjin University (approved number: TJUE-210).\n> Before the experiment, all participants signed the informed consent.\n## Conversion and quality control\nSee [the conversion instructions](code/README) and [the NeuralReport summary](derivatives/neuralreport/README.md). The [interactive report](derivatives/neuralreport/report.html) uses a subset for figures. The loading checks cover all 141 recordings.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Yi, Weibo",
+    "Chen, Jiaming",
+    "Wang, Dan"
+  ],
+  "funding": [
+    "National Natural Science Foundation of China, 12275295",
+    "National Natural Science Foundation of China, 62006014"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000785",
+  "associated_paper_doi": null,
+  "tasks": [
+    "motorimagery"
+  ],
+  "sessions": [],
+  "total_files": 141,
+  "size_bytes": 404046504,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 18,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Wang, Dan",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:40:06.985524+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:53:15"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000785",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-motorimagery_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000785",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original Figshare v3 release: Weibo Yi, Jiaming Chen, Dan Wang (2025). \"Data\" (Figshare version 3). https://doi.org/10.6084/m9.figshare.24123303.v3 \u2014 and the accompanying Scientific Data descriptor: Yi et al. (2025), https://doi.org/10.1038/s41597-025-05286-0.",
+  "ethics_approvals": [
+    "All the experiments conducted in this study were approved by the ethical committee of Tianjin University (approved number: TJUE-210)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.24123303.v3",
+    "https://figshare.com/articles/dataset/Data/24123303/3",
+    "https://doi.org/10.1038/s41597-025-05286-0"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids",
+      "Version": "fc1fc6c232",
+      "CodeURL": "https://github.com/nemarDatasets/nm000785/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.24123303.v3",
+      "URL": "https://figshare.com/articles/dataset/Data/24123303/3",
+      "Version": "3"
+    }
+  ],
+  "ingestion_fingerprint": "d4eef557862c66009c22143e00b5fe3016fba9fdaaf1fab75caf17f03eadf6ac"
+}

@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm000804",
+  "name": "A Guide to Parent-Child fNIRS Hyperscanning Data Analysis",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000804-blue)](https://doi.org/10.82901/nemar.nm000804)\n# A Guide to Parent-Child fNIRS Hyperscanning Data Analysis\nThis raw BIDS-NIRS dataset contains simultaneous fNIRS recordings from 20 mother\u2013child dyads solving problems together and individually. Each of the 40 participants has one continuous SNIRF recording.\n## Source\nTrinh Nguyen, Pascal Vrticka and Stefanie Hoehl released the data on OSF at https://osf.io/wspz4 (DOI [10.17605/osf.io/wspz4](https://doi.org/10.17605/osf.io/wspz4)). The source version is file version 1 of `Data/rawData/rawData.zip` (SHA-256 `46edb4a676c37c119469d71e7558990f85b283493880877514c298caed7c71f4`). The license is CC-BY-4.0, reproduced in `LICENSE`. Please cite the OSF release and the [methods article](https://doi.org/10.3390/s21124075).\n## Conversion scope\nThe conversion covers both NIRx streams for all 20 dyads in the example archive. The larger study, processed data, toolbox examples, plots and upstream analysis packages are outside this release. The original archive and native NIRx headers are omitted, so their acquisition dates and workstation paths are absent from the recording tree. The intensity samples remain at the acquisition rate of 7.8125 Hz (7.81 Hz rounded).\n## Participants and events\nThe `group` column in `participants.tsv` pairs the two participants in each dyad. The S1 and S2 suffixes distinguish recording streams without assigning mother or child roles. There are no separate sessions.\n`task-problemsolving` covers both conditions. The OSF script `CARE_getTrl.m` uses code 1 for collaboration and code 2 for individual problem solving, with 120-second analysis windows. The 640 event rows preserve marker onsets. Codes 3, 5 and 7 retain their numeric values without a condition assignment.\n## Acquisition\nThe sidecars retain the NIRx device label NIRScout 16x24. The paper describes a NIRScout 16-16 with 16 sources and 16 detectors shared across a dyad. Each participant has eight sources and eight detectors over bilateral dorsolateral prefrontal and temporoparietal areas. Each of the 16 source\u2013detector pairs contributes two continuous-wave intensity measurements (760 and 850 nm), giving 32 rows in each channels table. Optode coordinates describe a template cap layout. Individual head positions were not digitized.\n## Ethics\nNguyen et al. (2021), Institutional Review Board Statement\n> The study was conducted according to the guidelines of the Declaration of Helsinki and approved by the Ethics Committee of the University of Leipzig (protocol code: amendment to protocol 138/18-ek; date of approval: 9 October 2018).\n## Supporting files\nThe conversion scripts and historical checks are in `code/`. The template montage is in `derivatives/fnirs-montage/`. The quality report is in `derivatives/neuralreport/report.html`.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Trinh Nguyen",
+    "Pascal Vrticka",
+    "Stefanie Hoehl"
+  ],
+  "funding": [
+    "Max Planck Society"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000804",
+  "associated_paper_doi": null,
+  "tasks": [
+    "problemsolving"
+  ],
+  "sessions": [],
+  "total_files": 40,
+  "size_bytes": 136507520,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 40,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Stefanie Hoehl",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:40:56.163268+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 05:02:34"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000804",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-problemsolving_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000804",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.3390/s21124075).",
+  "ethics_approvals": [
+    "The study was conducted according to the guidelines of the Declaration of Helsinki and approved by the Ethics Committee of the University of Leipzig (protocol code: amendment to protocol 138/18-ek; date of approval: 9 October 2018)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17605/osf.io/wspz4",
+    "https://osf.io/wspz4",
+    "https://doi.org/10.3390/s21124075"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids",
+      "Version": "c23d9f42a1",
+      "Description": "NIRx intensity to BIDS-NIRS conversion. The converter snapshot is in code/conversion/scripts/fnirs_bids/."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/osf.io/wspz4",
+      "URL": "https://osf.io/wspz4",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "2a9c839a0179c767cb4723db299ecf61319b4f4ac0efe28acbb46a673e5f2c74"
+}

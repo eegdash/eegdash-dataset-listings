@@ -1,0 +1,102 @@
+{
+  "dataset_id": "nm000891",
+  "name": "Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000891-blue)](https://doi.org/10.82901/nemar.nm000891)\n# Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping\nThis BIDS-NIRS derivative contains continuous oxygenated and deoxygenated haemoglobin changes for all 30 volunteers in the unilateral tapping experiment. Each participant has one SNIRF recording. Together the recordings span 18.7525 hours, calculated from 900,120 samples per signal at 75 ms per sample across the 30 files.\n## Source\nSujin Bak, Jinwoo Park, Jaeyoung Shin and Jichai Jeong (2019). Figshare version 2, https://doi.org/10.6084/m9.figshare.9783755.v2. The Figshare API leaves the license field blank for this version. The [DataCite rights record](https://api.datacite.org/dois/10.6084/m9.figshare.9783755.v2) specifies Creative Commons Attribution 4.0 International (CC-BY-4.0). See LICENSE.\nThe [study paper](https://doi.org/10.3390/electronics8121486) describes the protocol and cites the first release in reference 59. This conversion uses version 2. It includes signals and markers from all 30 MATLAB files in the single Figshare archive. The ZIP, MATLAB originals, plotting layout and per-channel signal-to-noise estimates are omitted. The paper describes three sessions. The continuous files have no session boundary labels, so the conversion preserves each series intact.\n## Channels and apparatus\nBak et al. describe a Shimadzu LIGHTNIRS system with 8 sources and 8 detectors around C3 and C4. The source tables give the same counts. Each file contains 20 measurement channels with two signals each, for 40 columns of data. Labels run from Ch01 to Ch20 with oxy and deoxy suffixes. The source rate and SNIRF rate are both 13\u2153 Hz (13.33 Hz rounded). Values retain the source unit mM*cm (mM.cm in channels.tsv). Conversion interleaves HbO and HbR without filtering, resampling or scaling. The paper's subsequent filtering and epoching are analysis steps.\nThe MATLAB files lack physical pair assignments and measured coordinates. Each optodes.tsv lists the physical inventory with unavailable coordinates. The source and detector columns of channels.tsv are n/a. In SNIRF, matching sourceIndex and detectorIndex values from 1 to 20 identify logical channels only. Position arrays contain NaN. Figure 1 of Bak et al. places channels 1\u201310 around C3 (channel 9) and channels 11\u201320 around C4 (channel 18). These landmarks describe channel groups. They do not identify which source and detector form each pair. The montage derivative gives template coordinates for C3 and C4 only.\nThe SNIRF probe wavelengths of 780, 805 and 830 nm are borrowed from [Shin et al. (2018)](https://doi.org/10.3389/fninf.2018.00005) for the same device model. Bak et al. describe a three-wavelength system without specifying the values. The released concentration signals contain no wavelength measurements, so wavelength_nominal is n/a.\n## Events\nThe task-tapping label covers all three conditions. Each recording contains 75 trials with 25 per condition, giving 2,250 trials overall. Each marker starts a 10-second task interval after the two-second introduction (Bak et al., section 2.3). The trial_type labels follow the MATLAB marker classes.\n| Class | trial_type | Movement |\n|---|---|---|\n| RIGHT | right_finger_tapping | Right-hand finger tapping at 2 Hz |\n| LEFT | left_finger_tapping | Left-hand finger tapping at 2 Hz |\n| FOOT | foot_tapping | Foot on the dominant-hand side at 1 Hz |\n## Ethics and privacy\nBak et al., section 2.1, report the following.\n> Written consent from the participants approved by the Korea University Institutional Review Board (KUIRB-2019-0254-01) were submitted prior to data recording.\nThe participant table contains only numeric BIDS labels with the sub- prefix. SNIRF measurement dates and times are unknown. The current tree contains 30 SNIRF files and no ZIP or subject map. Earlier commits contain 30 additional SNIRF objects from before the coordinate correction, the original archive and a table repeating the numeric labels.\n## Quality checks\nThe recording inventory in derivatives/neuralreport/summary.json covers all 30 recordings. The light report in derivatives/neuralreport/report.html uses a subset of three participants for metadata, timeline and channel checks. It does not assess signal quality. The earlier magnitude check in code/qc/ flagged the units. The MATLAB field dat.yUnit specifies mM*cm, so the conversion retains the original scale. The conversion scripts require the separately downloaded source archive.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Sujin Bak",
+    "Jinwoo Park",
+    "Jaeyoung Shin",
+    "Jichai Jeong"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000891",
+  "associated_paper_doi": null,
+  "tasks": [
+    "tapping"
+  ],
+  "sessions": [],
+  "total_files": 30,
+  "size_bytes": 301542122,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Jichai Jeong",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:43:15.536061+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:22:56"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000891",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "channels.json",
+      "optodes.json",
+      "participants.json",
+      "participants.tsv",
+      "task-tapping_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000891",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.3390/electronics8121486).",
+  "ethics_approvals": [
+    "Written consent from the participants approved by the Korea University Institutional Review Board (KUIRB-2019-0254-01) were submitted prior to data recording."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.9783755.v2",
+    "https://doi.org/10.3390/electronics8121486",
+    "https://doi.org/10.3389/fninf.2018.00005"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The MATLAB release contains continuous HbO and HbR changes in mM*cm. The conversion from light intensity to these values preceded this BIDS conversion."
+    },
+    {
+      "Name": "BIDS-NIRS converter",
+      "Version": "a4118ef952",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.9783755.v2",
+      "URL": "https://doi.org/10.6084/m9.figshare.9783755.v2",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "954d8b02f5dd97a43af539a2e01b767dbeda39ca8479e64a509da162bfbd34e5"
+}

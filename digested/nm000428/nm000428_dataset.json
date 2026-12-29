@@ -1,0 +1,123 @@
+{
+  "dataset_id": "nm000428",
+  "name": "Spontaneous Low-Voltage Fast Onset Seizures In Human Mesial Temporal Lobe Epilepsy Are Caused By Specific Inhibitory/Excitatory Imbalance",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000428-blue)](https://doi.org/10.82901/nemar.nm000428)\n# Spontaneous Low-Voltage Fast Onset Seizures In Human Mesial Temporal Lobe Epilepsy Are Caused By Specific Inhibitory/Excitatory Imbalance\nThis raw BIDS iEEG dataset contains microelectrode local field potentials from 8 participants with medically refractory temporal lobe epilepsy. The 184 BrainVision recordings cover spontaneous seizures with low-voltage fast (LVF) onset. They total 34.68 recording hours when summed across runs. Some clips cover simultaneous activity on different channels, so this sum exceeds the time under observation.\n## File layout\nEach participant directory contains a scan table and an `ieeg` directory. Each run has BrainVision signal, header and marker files, an iEEG JSON sidecar and a channel table. Electrode and coordinate system files apply across runs.\n## Source\n[Zenodo record 1245217](https://zenodo.org/records/1245217), DOI [10.5281/zenodo.1245217](https://doi.org/10.5281/zenodo.1245217), published 2017-07-29 under CC-BY-4.0. Cite the dataset by Bahareh Elahian and colleagues and the accompanying [Elahian et al. article](https://doi.org/10.1002/ana.25325), *Low-voltage fast seizures in humans begin with increased interneuron firing*, Annals of Neurology 84, 588\u2013600 (2018).\nThe article describes 9 patients and 13 seizures. The available signal vectors used here represent 7 participants from UCLA and 1 from Thomas Jefferson University. The participant table reports clinical characteristics from Table 1. The deposit covers microelectrode signals only. Macroelectrode recordings and sorted spike trains are outside this conversion.\n## Scope and conversion\nThe source lists 642 files, including 567 MATLAB data files. The current tree contains **zero native MATLAB files** and no source archives, workbooks, images or documents. The original files remain available through Zenodo. Earlier commits include native files and superseded headers. The historical inventory under `code/` describes the earlier copy.\nThe converter used 281 channel vectors. It omitted 18 clips that duplicated samples in long recordings, one unreadable channel vector and nine clips with no recoverable sampling rate. The remaining MATLAB files include analysis outputs and unit databases. The conversion report in `code/conversion_report.json` records the exclusions. The scripts in `code/` document the conversion, with subsequent calibration changes detailed in CHANGES.\n- `task-seizure` denotes spontaneous LVF seizures during intracranial monitoring.\n- `acq-periictal` covers 5 long recordings (4.39 hours). Each run groups the available microwires from one source recording.\n- `acq-clip` covers 179 Wave_clus input recordings (30.29 hours). The converter grouped clips of equal length within a source group when cross-correlation with the first clip peaked at zero lag. Run numbers distinguish files within each acquisition and participant. They do not count seizures.\n## Acquisition and units\nThe article describes Behnke-Fried depth electrodes and Neuralynx Atlas (40000 Hz), Neuralynx Cheetah and Blackrock NeuroPort systems. It reports 28\u201330 kHz for the latter experiments. The system and reference for each run are unspecified, so those fields are marked `n/a`. The conversion retained the rates from source scripts, clip metadata or corresponding Wave_clus outputs. There are 68 recordings at 30000 Hz, 23 at 32556 Hz and 93 at 40000 Hz. The 32556 Hz rate comes from the deposited data. No resampling or spike-sorting filter was applied during conversion.\nEach recording has 1 to 23 SEEG channels. There are 281 channel rows across runs, including repeated contacts. Electrode names follow the release labels or use CSC plus a channel number. Anatomical labels follow the article's abbreviations where available. Coordinates are unavailable.\n- The 5 long recordings and 23 floating-point clips use a resolution of 1000/32768 \u00b5V per count inferred from the source grid.\n- For 67 integer clips the resolution is 3000/32768 \u00b5V per count. Matching samples in long recordings support this scale for 48 runs. For the other 19 runs the estimate comes from comparing high-frequency noise power on shared contacts.\n- The remaining 89 clips contain uncalibrated counts. For channels marked `n/a`, MNE can display the stored numbers as volts. Use those values as counts and avoid converting them to microvolts.\n## Events and overlap\nFour peri-ictal runs have 80 LVF windows in total. Each event describes one sorted unit's window in seconds from recording start, derived from `db.T_LVF` in the upstream unit database by `code/s1_lvf_events.py`. Multiple units can share a window. The fifth long run and the clips have no event tables. BrainVision markers indicate segment starts.\nThe article reports that some ictal recordings are also available through the IEEG Portal. A previous sample comparison found overlap in 19 clips across two participants, starting 200 seconds into the clips with opposite polarity. Avoid counting these intervals twice when combining sources.\n## Ethics\n[The article's Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC6814155/) state the following.\n> The study was independently approved by the institutional review boards of UCLA and TJU, and all patients provided informed consent before participating in this research.\n## Quality control\nThe [NeuralReport summary](derivatives/neuralreport/summary.json) covers all 184 recordings. The [HTML report](derivatives/neuralreport/report.html) uses the light tier with up to three participants. Interpret amplitudes in light of the calibration limits above.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Elahian, Bahareh",
+    "Lado, Nathan",
+    "Misra, Amrit",
+    "Moxon, Karen",
+    "Fried, Itzhak",
+    "Sharan, Ashwini",
+    "Yeasin, Mohammed",
+    "Staba, Richard",
+    "Bragin, Anatol",
+    "Avoli, Massimo",
+    "Sperling, Michael",
+    "Weiss, Shennan"
+  ],
+  "funding": [
+    "NIH R01 NS033310 (J. Engel)",
+    "Commonwealth Universal Research Enhancement program grant 4100077067",
+    "NIH K23 NS094633 (5K23NS094633-02, S.A. Weiss)",
+    "NIH R01 NS084017 (5R01NS084017-05, I. Fried)",
+    "NIH NS033221 (I. Fried)"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000428",
+  "associated_paper_doi": null,
+  "tasks": [
+    "seizure"
+  ],
+  "sessions": [],
+  "total_files": 184,
+  "size_bytes": 40581327182,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 8,
+    "ages": [
+      44,
+      48,
+      21,
+      27,
+      33,
+      38,
+      46,
+      39
+    ],
+    "age_min": 21,
+    "age_max": 48,
+    "age_mean": 37.0,
+    "species": null,
+    "sex_distribution": {
+      "m": 4,
+      "f": 4
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Weiss, Shennan",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:10.694755+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 08:42:26"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000428",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "scans.json",
+      "space-Other_electrodes.json",
+      "task-seizure_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000428",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite Elahian B, Lado NE, Mankin E, et al. Low-voltage fast seizures in humans begin with increased interneuron firing. Ann Neurol 2018;84:588-600, doi:10.1002/ana.25325; and the Zenodo dataset doi:10.5281/zenodo.1245217.",
+  "ethics_approvals": [
+    "The study was independently approved by the institutional review boards of UCLA and TJU, and all patients provided informed consent before participating in this research."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1002/ana.25325",
+    "https://doi.org/10.5281/zenodo.1245217",
+    "https://github.com/shennanw/lvf_code"
+  ],
+  "generated_by": [
+    {
+      "Name": "b3w10_convert_lvf.py",
+      "Description": "Repackaged per-channel MATLAB vectors as multiplexed BrainVision samples. The README documents calibration and channel grouping."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.1245217",
+      "URL": "https://zenodo.org/records/1245217",
+      "Version": "1245217"
+    }
+  ],
+  "ingestion_fingerprint": "4dbf11e4c170e9393bed701ecd19f03a25101bbe29e3e4ece31fef12b407d4ca"
+}

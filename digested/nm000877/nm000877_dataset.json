@@ -1,0 +1,113 @@
+{
+  "dataset_id": "nm000877",
+  "name": "Spatiotemporal processing of real faces is supported by dissociable visual-sensing-modulated neural circuitry",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000877-blue)](https://doi.org/10.82901/nemar.nm000877)\n# Spatiotemporal processing of real faces is supported by dissociable visual-sensing-modulated neural circuitry\nThis is a derivative dataset: a BIDS-NIRS conversion of the fNIRS part of a public Dryad release. The signals are changes in oxygenated (HbO) and deoxygenated (HbR) haemoglobin concentration as computed and released by the source authors. The release does not contain raw light intensities.\nTwenty-one adults viewed the face of a real human partner or of a robot partner through a switchable glass divider, on two separate visits.\n## At a glance\n- Subjects: 21.\n- Sessions: 41 (20 `ses-H`, 21 `ses-R`).\n- Recordings: 318 SNIRF files, 15.33 hours in total.\n- Task: `faceviewing`.\n- Sampling frequency: 8.13 Hz (`SamplingFrequency` 8.13008 in every `*_nirs.json`).\n- Channels per recording: 268, made of 134 HbO (`NIRSCWHBO`) and 134 HbR (`NIRSCWHBR`) channels.\n- Device: Shimadzu LABNIRS.\n## Labels\n| Label | Meaning |\n| --- | --- |\n| `ses-H` | visit with the human partner |\n| `ses-R` | visit with the robot partner |\n| `acq-c1` | NF, no flicker: one 3200 ms face epoch per event |\n| `acq-c2` | LF, long epochs with flicker: two 1600 ms epochs per event |\n| `acq-c3` | SF, short epochs with flicker: four 800 ms epochs per event |\n| `acq-c4` | XF, extra short epochs with flicker: eight 400 ms epochs per event |\n| `run-1`, `run-2` | first and second run of the condition |\nEpochs within an event are separated by 200 ms with the glass opaque. The labels come from the Dryad file names, which have the form `VISIT_ID_cCONDITION_rRUNID_fnirs.csv`. `H` and `R` name the visit type and not the visit order, which was counterbalanced. Subject numbers are the public numbers used in the release (01 to 21).\n`trial_type` in `*_events.tsv` holds the trigger codes of the release: 2, 1088 and 4160. The Dryad README says that triggers \"with a trigger value >0 and < 3000\" indicate \"the onset of the stimulus\". It does not define the individual codes. Code 2 occurs once in every recording.\n## Source\n- Dataset: Hirsch, Joy; Kelley, Megan; Tiede, Mark; Zhang, Xian; Noah, J. Adam. \"Spatiotemporal processing of real faces is supported by dissociable visual-sensing-modulated neural circuitry\". Dryad, version 2, published 2025-07-09. DOI [10.5061/dryad.rv15dv4j4](https://doi.org/10.5061/dryad.rv15dv4j4), https://datadryad.org/dataset/doi:10.5061/dryad.rv15dv4j4\n- Paper: \"Spatiotemporal processing of real faces is modified by visual sensing\". NeuroImage, 2025. DOI [10.1016/j.neuroimage.2025.121219](https://doi.org/10.1016/j.neuroimage.2025.121219)\n- Licence: CC0-1.0, as stated on the Dryad record. The full text is in `LICENSE`.\n## What was converted\nConverted: the fNIRS signal tables of all 21 subjects, HbO and HbR columns, with their triggers. Values were not filtered, resampled, cropped or rescaled.\nNot converted, and available from Dryad: the total-haemoglobin columns, the EEG and EEG event files, the eye-tracking files, and the fNIRS and EEG channel location files (MNI coordinates). The original source files are not included in this copy.\n## Known issues\n- Identical recordings: 35 pairs of SNIRF files (70 files) hold identical signal arrays. In 34 pairs, `run-1` and `run-2` of the same subject, session and condition are identical. The remaining pair crosses subjects: `sub-01_ses-R_task-faceviewing_acq-c1_run-1` and `sub-02_ses-R_task-faceviewing_acq-c4_run-1`. The pairs are listed in `code/identical_recordings.tsv`. Do not treat the members of a pair as independent data.\n- Incomplete sessions: a full session has 8 recordings. `sub-02` `ses-R` has 1 recording (the one in the cross-subject pair above) and `sub-19` `ses-R` has 5. `sub-09` has no `ses-H`.\n- The paper reports 20 participants per partner, while this copy has 21 `ses-R` folders because of the single `sub-02` `ses-R` recording.\n- Units: `*_channels.tsv` lists `mM.cm`. The Dryad README gives no unit for the signal values, and the unit check in `code/qc/README` flags the magnitudes, so confirm the unit before any quantitative use.\n- Optode positions are `n/a` in `*_optodes.tsv` and NaN in the SNIRF files. Source and detector numbers follow the 134 channels of the release and are not physical optode numbers; the paper describes 40 emitter-detector pairs.\n## Participants and ethics\n`participants.tsv` contains only `participant_id`. The paper reports 21 participants (11 female, mean age 35.6 years, range 20 to 68). It states: \"All participants provided written consent according to the Yale Institutional Review Board as specified by Protocol # 1501,015,178.\"\n## Other files\n- `code/`: conversion scripts, quality checks and review notes, described in `code/README`.\n- `derivatives/fnirs-montage/`: probe placement statements quoted from the source documentation.\n- `derivatives/neuralreport/`: automated signal quality report.\n## Quality-control and dataset notes\n- **Duplicate recording groups:** the 35 pairs are listed in `code/identical_recordings.tsv`.\n- **Experimental protocol and conditions:** See the companion publication cited in `ReferencesAndLinks` for full stimulus and condition definitions.\n- **Hemoglobin scaling:** Converted SNIRF hemoglobin/amplitude signals retain upstream units; see `derivatives/neuralreport/` for automated signal-quality checks.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Hirsch, Joy",
+    "Kelley, Megan",
+    "Tiede, Mark",
+    "Zhang, Xian",
+    "Noah, J. Adam"
+  ],
+  "funding": [
+    "National Institute of Neurological Disorders and Stroke, 1F99NS129174-01A1",
+    "National Institute of Mental Health, R01 MH107513-01",
+    "National Institute of Mental Health, 1R01MH119430-01",
+    "National Institute of Mental Health, 1R01MH119430",
+    "National Institute of Mental Health, R01MH111629",
+    "National Institute of Mental Health, R01MH107513",
+    "National Institutes of Health"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000877",
+  "associated_paper_doi": null,
+  "tasks": [
+    "faceviewing"
+  ],
+  "sessions": [
+    "H",
+    "R"
+  ],
+  "total_files": 318,
+  "size_bytes": 1235646460,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 21,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Noah, J. Adam",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:42:58.494783+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 07:58:19"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000877",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-faceviewing_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000877",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1016/j.neuroimage.2025.121219).",
+  "ethics_approvals": [
+    "All participants provided written consent according to the Yale Institutional Review Board as specified by Protocol # 1501,015,178."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5061/dryad.rv15dv4j4",
+    "https://datadryad.org/dataset/doi:10.5061/dryad.rv15dv4j4",
+    "https://doi.org/10.1016/j.neuroimage.2025.121219"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. The repository record (doi:10.5061/dryad.rv15dv4j4) says: \"Raw fNIRS optical density data were converted to changes in relative chromophore concentrations using a Beer-Lambert equation 77,78 .\" Source format as read by the converter: signal tables."
+    },
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "8b032ad8cb",
+      "CodeURL": "https://github.com/nemarDatasets/nm000877/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5061/dryad.rv15dv4j4",
+      "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.rv15dv4j4",
+      "Version": "2"
+    }
+  ],
+  "ingestion_fingerprint": "8bb4b85dae9427afa2430eb6356580ae6a9d6fd08ed5aff3170a8aa5e368649d"
+}

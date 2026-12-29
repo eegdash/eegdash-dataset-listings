@@ -1,0 +1,122 @@
+{
+  "dataset_id": "nm000777",
+  "name": "Multisession fNIRS-EEG data of Post-Stroke Motor Recovery: Recordings During Intact and Paretic Hand Movements",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000777-blue)](https://doi.org/10.82901/nemar.nm000777)\n# Multisession fNIRS-EEG data of Post-Stroke Motor Recovery: Recordings During Intact and Paretic Hand Movements\nThe original source files (`sourcedata/`) are not part of this NEMAR copy. They remain available from Figshare at https://doi.org/10.6084/m9.figshare.28904942.v1.\n[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1038%2Fs41597--026--06803--5-blue)](https://doi.org/10.1038/s41597-026-06803-5)\nBIDS (`BIDSVersion` `1.10.0`, SNIRF 1.1 + BrainVision `IEEE_FLOAT_32`) conversion of the multimodal post-stroke motor-recovery fNIRS and EEG dataset **\"Multisession fNIRS-EEG data of Post-Stroke Motor Recovery: Recordings During Intact and Paretic Hand Movements\"** from Figshare Version 1 (`10.6084/m9.figshare.28904942.v1`, https://doi.org/10.6084/m9.figshare.28904942.v1) and its *Scientific Data* descriptor (Medvedeva et al., 2026, https://doi.org/10.1038/s41597-026-06803-5).\n## Dataset type: derivative (optical density + raw EEG)\n- `dataset_description.json` declares `DatasetType: \"derivative\"` because the upstream fNIRS SNIRF recordings store optical density (`dOD` at `760` and `850` nm, BIDS channel type `NIRSCWOPTICALDENSITY`) rather than raw light intensities, converted unchanged alongside the simultaneous raw EEG/ECG/EMG recordings stored as lossless BrainVision `IEEE_FLOAT_32` (`.vhdr`/`.vmrk`/`.eeg`, converted from upstream `EEG_FIF.zip`).\n## Source and citation\n- **Upstream title**: `\"Multisession fNIRS-EEG data of Post-Stroke Motor Recovery: Recordings During Intact and Paretic Hand Movements\"`\n- **Pinned upstream DOI & version**: https://doi.org/10.6084/m9.figshare.28904942.v1 (`Version 1`, Figshare `28904942`)\n- **Creators**: Medvedeva, Aleksandra; Syrov, Nikolay; Yakovlev, Lev; Alieva, Yana; Berkmush-Antipova, Artemiy; Ivanova, Galina; Kaplan, Alexander\n- **Companion *Scientific Data* article**: Medvedeva, A. et al. (2026). *Multisession fNIRS-EEG data of Post-Stroke Motor Recovery: Recordings During Intact and Paretic Hand Movements*. *Scientific Data*, https://doi.org/10.1038/s41597-026-06803-5.\n## Licence and ethics\n- **Licence**: `CC-BY-4.0` (matching the Creative Commons Attribution 4.0 International licence in the Figshare record's DataCite metadata; full official text in `LICENSE`).\n- **Ethics approval** (verbatim from Medvedeva et al., *Scientific Data*, 2026, Methods > Study subjects):\n  > \"The research protocol was approved by the Local Ethics Committee of the Skolkovo Institute of Science and Technology (protocol \u2116 10 dated May 18, 2023).\"\n  All participants provided written informed consent prior to participation.\n## Dataset summary (At a glance)\n- **Participants**: `16` patients with post-stroke upper-limb hemiparesis (`sub-01` through `sub-16`; `participants.tsv` records `participant_id` and `group` = `L` or `R` side of the paretic limb)\n- **Sessions**: `84` BIDS session directories (`ses-1` through `ses-6` across the 16 participants)\n- **Total BIDS recordings**: `941` recordings (`475` fNIRS `.snirf` recordings totaling `23.20` hours + `466` simultaneous EEG/ECG/EMG BrainVision `.vhdr`/`.vmrk`/`.eeg` recordings totaling `21.28` hours)\n- **Tasks**: `left` (`task-left`, 237 fNIRS runs) and `right` (`task-right`, 238 fNIRS runs), indicating the target hand cued for movement\n- **Per-recording channel counts**:\n  - **fNIRS (`sub-*/ses-*/nirs/*_nirs.snirf`)**: `140` `NIRSCWOPTICALDENSITY` channels per recording (`70` source-detector pairs across `24` sources and `22` active detectors x `2` wavelengths `760`/`850` nm; `66,500` channels summed across 475 runs) on NIRx NIRSport 16x16 + NIRSport 8x8\n  - **EEG/ECG/EMG (`sub-*/ses-*/eeg/*_eeg.vhdr`)**: `11` channels per recording (`8` EEG + `1` ECG + `2` hand-muscle EMG channels; `5,126` channels summed across 466 runs) on MCS NVX-52\n- **Sampling rates**: `13.56 Hz` (`13.5634 Hz` exact) for fNIRS SNIRF recordings and `500 Hz` (`500.0 Hz`) for EEG/ECG/EMG BrainVision recordings\n## Clinical acquisition-date anonymization and omitted source files\n1. **BrainVision headers & markers (`466` sets under `sub-*/ses-*/eeg/*.vhdr`, `*.vmrk`, `*.eeg`)**: Reconverted from the full-precision upstream Figshare `EEG_FIF.zip` floating-point `.fif` recordings to lossless BrainVision `IEEE_FLOAT_32` (`pybv.write_brainvision`), replacing the superseded quantized 16-bit `.edf` files. The `New Segment` date timestamp was stripped from all 466 `.vmrk` marker files so no acquisition date is retained. Five flat `A1`/`A2` channels (`sub-04_ses-1_task-left_run-3`, `sub-04_ses-1_task-right_run-2`, `sub-11_ses-5_task-left_run-3`, `sub-12_ses-5_task-left_run-1`, `sub-12_ses-5_task-right_run-2`) are marked `status=\"bad\"` (`status_description=\"flat\"`) in their `*_channels.tsv` files.\n2. **SNIRF headers (`475` files under `sub-*/ses-*/nirs/*.snirf`)**: Rebuilt value-by-value as fresh HDF5 `w`-mode files (`gzip=1`) with anonymized placeholder `/nirs/metaDataTags/MeasurementDate` (`1985-01-01`) and `MeasurementTime` (`00:00:00`); `SubjectID` holds the participant number without the `sub-` prefix (`01`..`16`), and non-essential free-text tags were removed. Optical density time series, time vectors, probe geometry, and stimulus tables are preserved unchanged.\n3. **Omitted upstream files**: None of the seven Figshare files is shipped in its original form.\n   - `EEG_EDF.zip`, `EEG_FIF.zip`, `FNIRS_FIF.zip` and `FNIRS_SNIRF.zip` are represented here by the converted BIDS recordings. The 12 EDF runs without a paired fNIRS run were not converted.\n   - `Patients scales.xlsx` (clinical scales, with date strings), `Preprocessing.ipynb` and `README.txt` are not included.\n   - `sub-01` to `sub-16` use the anonymous subject numbers of the Figshare release.\n## Conversion, events, optodes, and known issues\n- **fNIRS conversion & events**: `dataTimeSeries` stored channel-by-time in the upstream SNIRF files was transposed to standard SNIRF 1.1 time-by-channel layout without altering values (`dataType` `99999`/`dOD`), verified across all 475 runs with `mne.io.read_raw_snirf`. `5,698` fNIRS event rows in `*_events.tsv` come from the upstream `events/*_evt.txt` tables (`1` = `flash_l`, `2` = `flash_r`, verified against upstream FIF annotations; original 24-row code-32 placeholder `stim` groups remain inside the SNIRF files as released).\n- **EEG conversion & synchronization**: `466` BrainVision `IEEE_FLOAT_32` recordings matching an fNIRS run (reconverted from upstream `EEG_FIF.zip`) are stored under `sub-*/ses-*/eeg/` with `*_events.tsv` and BrainVision `.vmrk` stimulus markers, synchronized across all 466 shared runs (per-run report in `code/modalities/eeg_report.json`).\n- **EEG channel names**: names are kept as stored in the source EDF files, and they differ between runs. 453 runs use `FCC3`, `FCC4`, `CCP3`, `CCP4`, `FCC5`, `A1`, `FCC6`, `A2`, `RH`, `LH`, `EKG`; the other 13 use `F7`, `F3`, `F4`, `F8`, `C3`, `C4`, `A1`, `A2`, `right EDC`, `left EDC`, `EKG`. The paper lists the EEG sites as FCC3, FCC4, FCC5, FCC6, CCP3 and CCP4, \"with 'T9' and 'T10' as reference\". The release does not explain the second set of names, so do not treat those 13 runs as recorded from other scalp sites without checking.\n- **Known probe coordinate issues**: Template 3-D optode positions (`10-5` landmarks, `NIRSCoordinateSystem: \"Other\"`) are preserved as released. Two upstream discrepancies are documented: (1) detectors `D19`, `D20`, and `D21` carry implausible template coordinates yielding 64\u2013137 mm distances on 9 of the 70 pairs (versus 29.9\u201341.1 mm on the other 61 pairs; signals are kept, do not use `D19`\u2013`D21` coordinates for distance scaling); (2) the *Scientific Data* article states 24 detectors whereas the deposited data contain 22 active detectors after one malfunctioning detector and its symmetric channels were excluded upstream.\nNote: Any timestamps appearing in `derivatives/neuralreport/` or `code/` provenance records reflect automated QC processing or upstream download/retrieval times, not participant recording/acquisition dates.\n- **Dark channels**: `S20_D21` at 760 and 850 nm in `sub-04` `ses-6` `task-right` `run-3` receives almost no light and shows no heartbeat; both rows are marked `bad` in `channels.tsv`. The same pair is dark in most of `run-2` but shows a heartbeat there, so it stays `good`. The signals are unchanged.\n## Directory layout\n```text\nnm000777/\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 README\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 task-left_events.json\n\u251c\u2500\u2500 task-right_events.json\n\u251c\u2500\u2500 sub-01/ .. sub-16/            # 16 participant directories (84 ses-* session folders total)\n\u2502   \u2514\u2500\u2500 ses-1/ .. ses-6/\n\u2502       \u251c\u2500\u2500 nirs/                 # 475 runs: *_nirs.snirf, *_nirs.json, *_channels.tsv, *_events.tsv, *_coordsystem.json, *_optodes.tsv\n\u2502       \u2514\u2500\u2500 eeg/                  # 466 runs: *_eeg.vhdr, *_eeg.vmrk, *_eeg.eeg, *_eeg.json, *_channels.tsv, *_events.tsv, *_events.json\n\u251c\u2500\u2500 derivatives/\n\u2502   \u251c\u2500\u2500 fnirs-montage/            # 3-D optode and channel montage tables\n\u2502   \u2514\u2500\u2500 neuralreport/             # dataset_description.json, README.md, summary.json, report.html\n\u2514\u2500\u2500 code/                         # Conversion, modalities, pipeline, processing, and QC scripts\n```\n## Ethics\n> \"The research protocol was approved by the Local Ethics Committee of the Skolkovo Institute of Science and Technology (protocol \u2116 10 dated May 18, 2023).\"",
+  "recording_modality": [
+    "eeg",
+    "fnirs"
+  ],
+  "datatypes": [
+    "eeg",
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Medvedeva, Aleksandra",
+    "Syrov, Nikolay",
+    "Yakovlev, Lev",
+    "Alieva, Yana",
+    "Berkmush-Antipova, Artemiy",
+    "Ivanova, Galina",
+    "Kaplan, Alexander"
+  ],
+  "funding": [
+    "Ministry of Education and Science of the Russian Federation, FZWM-2024-0013"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000777",
+  "associated_paper_doi": "10.1038/s41597-026-06803-5",
+  "tasks": [
+    "left",
+    "right"
+  ],
+  "sessions": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "total_files": 941,
+  "size_bytes": 4914345599,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 16,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Kaplan, Alexander",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:39:28.933652+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 08:32:00"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000777",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-left_events.json",
+      "task-right_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000777",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1038/s41597-026-06803-5).",
+  "ethics_approvals": [
+    "The research protocol was approved by the Local Ethics Committee of the Skolkovo Institute of Science and Technology (protocol \u2116 10 dated May 18, 2023)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.28904942.v1",
+    "https://doi.org/10.1038/s41597-026-06803-5"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The release holds optical density and no measured light intensities; this copy converts the released values unchanged. The repository record (doi:10.6084/m9.figshare.28904942) says: \"The fNIRS signal comprises optical density data recorded at wavelengths of 760 nm and 850 nm.\""
+    },
+    {
+      "Name": "fnirs_bids converter (scripts/fnirs_bids)",
+      "Version": "18807f8159",
+      "CodeURL": "https://github.com/nemarDatasets/nm000777/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    },
+    {
+      "Name": "fnirs_modal modality complement (scripts/fnirs_modal)",
+      "Version": "b7ea54b310",
+      "CodeURL": "https://github.com/nemarDatasets/nm000777/tree/main/code",
+      "Description": "Adds the EEG recordings of the same public release to this NEMAR deposit (BIDS 1.10 datatypes; fNIRS files unchanged)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.28904942.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.28904942.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "19a7f38510e138fe877f7b8408807c1e7def828424b4ad4b417b296522153234"
+}

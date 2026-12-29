@@ -1,0 +1,168 @@
+{
+  "dataset_id": "nm000763",
+  "name": "Multimodal Dataset of a 30-Day Yoga Intervention: fNIRS, Biochemical, Postural, and Subjective Outcomes",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000763-blue)](https://doi.org/10.82901/nemar.nm000763)\n# Multimodal Dataset of a 30-Day Yoga Intervention: fNIRS, Biochemical, Postural, and Subjective Outcomes\nThis raw BIDS-NIRS dataset contains 253 fNIRS recordings from the 30-day yoga study. It covers prefrontal fNIRS from a yoga intervention group and a control group, recorded before (`ses-Pre`) and after (`ses-Post`) a 30-day period, during rest, affective image viewing and breath holding. The biochemical, postural and questionnaire outcomes named in the title are not in this copy.\n## Source\n- Record: Goodrick, Michelle; Lim\u00f3n Cano, Daniel Eduardo; Guevara, Edgar (2026). Multimodal Dataset of a 30-Day Yoga Intervention: fNIRS, Biochemical, Postural, and Subjective Outcomes. Zenodo, version 1.0.0.\n- DOI: https://doi.org/10.5281/zenodo.20560768\n- Licence: CC-BY-4.0, as stated on the Zenodo record (https://creativecommons.org/licenses/by/4.0/legalcode). See `LICENSE`.\n- Study report: Goodrick, M. (2026), \"Exploring the Neurobiological and Psychological Impacts of Yoga: Perspectives from fNIRS\", doctoral thesis, Universidad Aut\u00f3noma de San Luis Potos\u00ed, https://repositorioinstitucional.uaslp.mx/xmlui/handle/i/10077. Its Article 3 reports the 30-day program, and its data availability statement names the Zenodo record above.\nPlease cite the Zenodo record when using these data.\n## Ethics\nThe thesis states: \"Article 3 was approved by the Research Ethics Committee of the Universidad Aut\u00f3noma de San Luis Potos\u00ed (CEI-UASLP/04\u20132023). All participants provided written informed consent.\"\n## Contents\n- 57 participants (`sub-02` to `sub-73`, not consecutive): 26 in the intervention group and 31 in the control group.\n- 93 sessions: 49 `ses-Pre` and 44 `ses-Post`. Of the 57 participants, 36 have both sessions, 13 have only the pre-intervention session and 8 have only the post-intervention session.\n- 253 SNIRF recordings, 27.35 hours in total.\n- 48 channels per recording (24 source-detector pairs at 757 and 843 nm; 10 sources, 8 detectors).\n- Sampling rate: 75 Hz (75.0002 Hz) in 134 recordings and 25 Hz in 119.\nRecordings by session, group and task:\n| Session | Group | Breath | Images | RestingState |\n| --- | --- | --- | --- | --- |\n| ses-Pre | Control | 31 | 18 | 18 |\n| ses-Pre | Intervention | 18 | 18 | 18 |\n| ses-Post | Control | 18 | 18 | 18 |\n| ses-Post | Intervention | 26 | 26 | 26 |\nThe 12 archives of the Zenodo record hold 258 SNIRF files. Five of them are stored under `sub-unknown`, so their participant cannot be identified, and they were not converted. The Zenodo description lists 31 control and 26 intervention recordings per pre-session task. The table above counts only recordings assigned to participants in this release.\n## Tasks\n- `RestingState`: 360 s of rest.\n- `Images`: affective image viewing with 90 images from the International Affective Picture System (IAPS), positive, neutral and negative. Two presentation orders were used; `IAPS_Presentation_Group` in `participants.tsv` gives the order for each participant.\n- `Breath`: five cycles of 20 s breath holding, each followed by 25-30 s of normal breathing.\n## Events\n- 7663 events in 173 `events.tsv` files: 93 `Breath` and 80 `Images` recordings. Resting-state recordings have none.\n- `trial_type` is the stimulus name in the source file. In `Images`, P is positive, N is negative and K is neutral, as defined in the protocol document of the release. In `Breath` the only name is L, which the release does not define.\n- The source files repeat 5994 stimulus rows exactly. Each event is listed once in `events.tsv`; the SNIRF files keep the source stimulus groups.\n## Recording and conversion\n- Device: Brite MKII (Artinis Medical Systems BV), as reported in the thesis. The thesis gives a sampling rate of 25 Hz; the rates above are those stored in the files.\n- Data are raw continuous-wave light intensities (`NIRSCWAMPLITUDE`). No signal was filtered, resampled, cropped or rescaled. The source files state no intensity unit, so `units` is `n/a` in `channels.tsv`.\n- Signal, time, probe and stimulus groups were copied unchanged from the source SNIRF files. Only the metadata tags were edited: the subject tag holds the numeric part of the BIDS label, the measurement date and time are set to `unknown`, and non-technical tags are dropped.\n- Participant labels are the study numbers of the source release, zero-padded to two digits.\n## Participants\n`participants.tsv` lists the 57 participants (ages 18 to 35) with the demographic and health columns of the source tables, described in `participants.json`. `interview` and `total_days_assist` apply to the intervention group only.\n## Known issues\n- Optode positions: the SNIRF files store a flat 2-D probe layout, not anatomical positions, and `optodes.tsv` gives the same layout. With the stored length unit (mm) the source-detector distance is 3 mm. The thesis reports 3.0 cm for 22 channels and 1.0 cm for two short-separation channels. Check the channel geometry before applying the modified Beer\u2013Lambert law. Using 3 mm in place of 30 mm would inflate concentration estimates tenfold. Positions are kept as released. The Zenodo record also provides MNI channel coordinates (`optodes_MNI_coordinates.csv`), which are not included here.\n- Channel status: 38 channels in 14 recordings are marked `bad` in `channels.tsv`, with the reason: 37 stay at the detector ceiling for more than half of the recording, and `S8_D8 757` in `sub-14` ses-Pre task-Breath is too dark and shows no heartbeat. Eight more are as dark but show a heartbeat and stay `good`: `S8_D8 757` in the other two recordings of `sub-14` ses-Pre (faint), and `S8_D7 757` in all three of `sub-09` ses-Pre and of `sub-21` ses-Post.\n## Files\n- `sub-*/ses-*/nirs/`: SNIRF recordings with `nirs.json`, `channels.tsv`, `optodes.tsv`, `coordsystem.json` and, for the two stimulus tasks, `events.tsv`.\n- `participants.tsv`, `participants.json`, `task-Breath_events.json`, `task-Images_events.json`.\n- `code/`: conversion, processing and check scripts with their reports. The reports in `code/review/` document the original conversion. To rerun it, follow `code/conversion/run.sh` and supply the two control archive numbering corrections from the source participant tables locally.\n- `derivatives/neuralreport/`: automated quality-control summary.\nThe original archives, image order table and protocol document are not part of this copy; they are available from the Zenodo record.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Goodrick, Michelle",
+    "Lim\u00f3n Cano, Daniel Eduardo",
+    "Guevara, Edgar"
+  ],
+  "funding": [
+    "Consejo Nacional de Humanidades, Ciencias y Tecnolog\u00edas, 20884",
+    "Consejo Nacional de Humanidades, Ciencias y Tecnolog\u00edas, 1241565"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000763",
+  "associated_paper_doi": null,
+  "tasks": [
+    "Breath",
+    "Images",
+    "RestingState"
+  ],
+  "sessions": [
+    "Post",
+    "Pre"
+  ],
+  "total_files": 253,
+  "size_bytes": 3236073843,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 57,
+    "ages": [
+      28,
+      25,
+      35,
+      28,
+      31,
+      27,
+      21,
+      26,
+      32,
+      33,
+      24,
+      21,
+      18,
+      28,
+      30,
+      27,
+      26,
+      28,
+      31,
+      27,
+      28,
+      24,
+      27,
+      21,
+      32,
+      26,
+      21,
+      25,
+      21,
+      33,
+      33,
+      29,
+      29,
+      27,
+      21,
+      21,
+      20,
+      21,
+      20,
+      21,
+      23,
+      22,
+      23,
+      33,
+      20,
+      26,
+      20,
+      22,
+      21,
+      22,
+      21,
+      19,
+      21,
+      25,
+      20,
+      20,
+      24
+    ],
+    "age_min": 18,
+    "age_max": 35,
+    "age_mean": 25.05263157894737,
+    "species": null,
+    "sex_distribution": {
+      "m": 19,
+      "f": 38
+    },
+    "handedness_distribution": {
+      "r": 49,
+      "l": 5
+    }
+  },
+  "senior_author": "Guevara, Edgar",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:37:55.734554+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 08:37:31"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000763",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-Breath_events.json",
+      "task-Images_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000763",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Goodrick, Michelle, Lim\u00f3n Cano, Daniel Eduardo, Guevara, Edgar. \"Multimodal Dataset of a 30-Day Yoga Intervention: fNIRS, Biochemical, Postural, and Subjective Outcomes\". https://doi.org/10.5281/zenodo.20560768, and this NEMAR deposit.",
+  "ethics_approvals": [
+    "Article 3 was approved by the Research Ethics Committee of the Universidad Aut\u00f3noma de San Luis Potos\u00ed (CEI-UASLP/04\u20132023). All participants provided written informed consent."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.20560768",
+    "https://repositorioinstitucional.uaslp.mx/xmlui/handle/i/10077"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "69461bf88c",
+      "CodeURL": "https://github.com/nemarDatasets/nm000763/tree/main/code",
+      "Description": "BIDS-NIRS conversion followed by removal of measurement dates and times. The bundled converter includes this privacy update."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.20560768",
+      "URL": "https://doi.org/10.5281/zenodo.20560768",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "5a675940b6fde5f12f5eb7469bfe327eb69e3972ac7fe64e602f8e42ed0ad3ec"
+}

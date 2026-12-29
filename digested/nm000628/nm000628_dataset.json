@@ -1,0 +1,103 @@
+{
+  "dataset_id": "nm000628",
+  "name": "SpeechTargets: Dataset of Speech Production in intracranial Electroencephalography",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000628-blue)](https://doi.org/10.82901/nemar.nm000628)\n# SpeechTargets: Dataset of Speech Production in intracranial Electroencephalography\n## Overview\nDerivative BIDS-iEEG (`BIDS 1.10.0`, `DatasetType: derivative`, BrainVision IEEE `float32`) conversion of the **SpeechTargets** stereotactic electroencephalography (sEEG) dataset (`https://osf.io/ak3dp/`, `doi:10.17605/osf.io/ak3dp`, licensed under `CC-BY-4.0`), in which clinical `2048 Hz` Micromed SD LTM recordings were downsampled to `1024 Hz` by the upstream authors prior to release, accompanying Verwoert, Ottenhoff, Tousseyn, van Dijk, Kubben, and Herff (2025, *Cell Reports*, 44(9), 116241, `https://doi.org/10.1016/j.celrep.2025.116241`).\n## Citation\n- **Dataset (`SourceDatasets`):** Maxime Verwoert and Christian Herff (2025). *SpeechTargets*. Open Science Framework, `https://doi.org/10.17605/osf.io/ak3dp` (https://osf.io/ak3dp/).\n- **Primary publication:** Maxime Verwoert, Maarten C. Ottenhoff, Simon Tousseyn, Johannes P. van Dijk, Pieter L. Kubben, and Christian Herff (2025). Moving beyond the motor cortex: A brain-wide evaluation of target locations for intracranial speech neuroprostheses. *Cell Reports*, 44(9), 116241. `https://doi.org/10.1016/j.celrep.2025.116241`.\n## Source\n- URL: https://osf.io/ak3dp/\n- DOI: https://doi.org/10.17605/osf.io/ak3dp\n- Version: OSF assigns this project no version number, so `SourceDatasets` records the project's last-modified date, `2026-09-03`.\n## Cohort, reading-aloud tasks, and included files\n- **Participants, channels, and electrode contacts (`30` of `30` participants in `osf.io/ak3dp/`):** `sub-P01` through `sub-P30` (`participants.tsv`), one continuous BrainVision run per participant (`sub-P##/ieeg/sub-P##_task-wordproduction_ieeg.vhdr/.vmrk/.eeg`), totalling **`3.4725` hours** across **`3,343` `SEEG` channels** (`3,439` total channels in `*_channels.tsv` = `3,343 SEEG + 60 TRIG + 30 ECG + 6 MISC`, `60`\u2013`133` total channels per participant) and **`3,807` implanted contact coordinate rows** in `*_electrodes.tsv` (note that `3,249` is the grey- and white-matter contact subset analyzed in Verwoert et al., 2025).\n- **Overt Dutch word and sentence reading-aloud tasks (`task-wordproduction`):** Native Dutch-speaking patients undergoing clinical sEEG monitoring for medication-resistant epilepsy read `100` Dutch stimuli aloud from a computer screen, with each trial followed by a `1-s` rest interval (STAR Methods, Verwoert et al., 2025):\n  - **`sub-P01`\u2013`sub-P10` (`10` participants, unique words `UW`):** `100` unique Dutch words presented for `2 s` each. As stated in STAR Methods of Verwoert et al. (2025), these first `10` participants were previously published in *SingleWordProductionDutch-iBIDS* (Verwoert et al., 2022, *Scientific Data*, 9, 434, `https://doi.org/10.1038/s41597-022-01542-9`; `https://doi.org/10.17605/osf.io/nrgx6`) and were combined with `20` newly recorded participants (`sub-P11`\u2013`sub-P30`) in the upstream `SpeechTargets` OSF release (`osf.io/ak3dp/`). The earlier 10-participant release is also published on NEMAR (`https://doi.org/10.82901/nemar.nm000371.v1.0.2`), so the recordings of `sub-P01`\u2013`sub-P10` appear in both datasets; do not count these participants twice when combining them.\n  - **`sub-P11`\u2013`sub-P20` (`10` participants, repeated words `RW`):** `20` Dutch words relevant to locked-in communication presented in random order across `5` blocks (`100` trials).\n  - **`sub-P21`\u2013`sub-P30` (`10` participants, unique sentences `US`):** `100` unique Dutch sentences read aloud (`sub-P21`\u2013`sub-P26` with participant-selected presentation duration; `sub-P27`\u2013`sub-P30` with keypress trial termination).\n- **Voice audio omitted (`P##_audio.npy`):** The upstream OSF `ak3dp` project also distributes `48 kHz` microphone speech recordings (`P##_audio.npy`). Those audio files are **not included** in this BIDS repository because voice recordings of participants are personally identifying.\n- **Included repository files:** Root BIDS metadata (`dataset_description.json`, `participants.tsv`, `participants.json`, `README`, `CHANGES`, `LICENSE`), per-subject `sub-P##/ieeg/` BrainVision recordings, channel tables (`*_channels.tsv`), run-length-encoded stimulus events (`*_events.tsv`, `*_events.json`), native-space contact coordinates and Destrieux/Fischl anatomical labels (`*_electrodes.tsv`, `*_electrodes.json`, `*_coordsystem.json`), and conversion scripts under `code/` (`code/convert_herff.py`, `code/bv.py`). No `sourcedata/` directory is included in this repository.\n## Acquisition, upstream preprocessing, and BIDS conversion\n- **Acquisition and upstream downsampling (`2048 Hz -> 1024.0 Hz`):** Neural signals were recorded using one or two `64`-channel **Micromed SD LTM** amplifiers (`Micromed S.p.A., Treviso, Italy`, `50 Hz` line frequency) from **Dixi Medical Microdeep** intracerebral depth shafts (`0.8 mm` diameter, `2 mm` contact length, `1.5 mm` inter-contact distance, `5`\u2013`19` shafts per patient) referenced online to a neurologist-selected white-matter contact (`WMR`), synchronized via LabStreamingLayer and `T-Rex`. Recordings originally sampled at `2048 Hz` were downsampled to `1024 Hz` by the original authors prior to deposit in `osf.io/ak3dp/` (`DatasetType: derivative`, `SamplingFrequency: 1024.0` across all `30` runs; physical amplitude units are not specified in the upstream `.npy` arrays and are recorded as `n/a`, preserving the upstream `float32` numerical scale unchanged).\n- **Events and electrode coordinates:** Per-sample stimulus string arrays (`P##_stimuli.npy`) were run-length encoded into onset/duration/trial-label rows in `*_events.tsv`, and native-space contact coordinates and anatomical atlas labels (`P##_electrode_locations.csv`) were mapped to `*_electrodes.tsv` (`iEEGCoordinateSystem: Other`).\n- **Channel status:** Five of the `3,439` channels are marked `bad` in `*_channels.tsv`, because they are constant for the whole recording: `PULS+`, `BEAT+` and `SpO2+` in `sub-P03`, and `BEAT+` and `SpO2+` in `sub-P06`. All five are auxiliary channels (`MISC`), not brain signals. `PULS+` in `sub-P06` is not constant, but its values vary by only 0.12 and its rhythm does not match the pulse in the `EKG+` channel, so check it before use.\n## Data-use terms (`CC-BY-4.0`)\nThis BIDS dataset is distributed under the **Creative Commons Attribution 4.0 International (`CC-BY-4.0`)** license declared on the upstream OSF `SpeechTargets` repository (`https://osf.io/ak3dp/`, `doi:10.17605/osf.io/ak3dp`; see `LICENSE`). Users may share and adapt the material with attribution to the original authors, OSF dataset, and *Cell Reports* publication.\n## Ethics approval and informed consent\nReported verbatim in the *Experimental Model and Study Participant Details* section of Verwoert et al. (2025, *Cell Reports*, `https://doi.org/10.1016/j.celrep.2025.116241`) and recorded in `dataset_description.json` (`EthicsApprovals`):\n> \"All participants joined the study voluntarily and signed written informed consent. The study has been approved by the Institutional Review Boards of both Maastricht Unviversity (METC 2018-0451) and Epilepsy Center Kempenhaeghe.\"",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Maxime Verwoert",
+    "Maarten C. Ottenhoff",
+    "Simon Tousseyn",
+    "Johannes P. van Dijk",
+    "Pieter L. Kubben",
+    "Christian Herff"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000628",
+  "associated_paper_doi": null,
+  "tasks": [
+    "wordproduction"
+  ],
+  "sessions": [],
+  "total_files": 30,
+  "size_bytes": 5897694821,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 30,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Christian Herff",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:40.180002+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 08:28:55"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000628",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000628",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "BIDS-iEEG conversion of the SpeechTargets dataset (OSF project ak3dp, https://doi.org/10.17605/osf.io/ak3dp) collected at Maastricht University Medical Center and Epilepsy Center Kempenhaeghe.",
+  "how_to_acknowledge": "Please cite the SpeechTargets OSF dataset (Verwoert & Herff, https://doi.org/10.17605/osf.io/ak3dp) and the associated Cell Reports article: Verwoert, M., Ottenhoff, M. C., Tousseyn, S., van Dijk, J. P., Kubben, P. L., & Herff, C. (2025). Moving beyond the motor cortex: A brain-wide evaluation of target locations for intracranial speech neuroprostheses. Cell Reports, 44(9), 116241 (https://doi.org/10.1016/j.celrep.2025.116241).",
+  "ethics_approvals": [
+    "All participants joined the study voluntarily and signed written informed consent. The study has been approved by the Institutional Review Boards of both Maastricht Unviversity (METC 2018-0451) and Epilepsy Center Kempenhaeghe."
+  ],
+  "references_and_links": [
+    "https://osf.io/ak3dp/",
+    "https://doi.org/10.17605/osf.io/ak3dp",
+    "https://doi.org/10.1016/j.celrep.2025.116241",
+    "https://doi.org/10.1038/s41597-022-01542-9"
+  ],
+  "generated_by": [
+    {
+      "Name": "Upstream SpeechTargets preprocessing (Verwoert & Herff, 2025)",
+      "Description": "Clinical Micromed SD LTM stereotactic EEG recordings originally acquired at 2048 Hz were downsampled to 1024 Hz and exported as 32-bit floating-point NumPy arrays (P##_sEEG.npy) by the original authors prior to deposit on OSF (https://osf.io/ak3dp/)."
+    },
+    {
+      "Name": "convert_herff.py",
+      "CodeURL": "https://github.com/nemarDatasets/nm000628/tree/main/code",
+      "Description": "Conversion of the OSF ak3dp 1024 Hz sEEG NumPy arrays, per-sample word/sentence stimulus labels, and native electrode coordinates into continuous BrainVision IEEE float32 BIDS-iEEG format (48 kHz voice audio files omitted)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/osf.io/ak3dp",
+      "URL": "https://osf.io/ak3dp",
+      "Version": "2026-09-03"
+    }
+  ],
+  "ingestion_fingerprint": "9ce88405e8ea63ee300df9d13396a559b60909be420040041593e7663299d542"
+}

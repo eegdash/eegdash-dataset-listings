@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nm000801",
+  "name": "Temporal dynamics of fNIRS-based neural activity across prefrontal subregions during working memory",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000801-blue)](https://doi.org/10.82901/nemar.nm000801)\n# Temporal dynamics of fNIRS-based neural activity across prefrontal subregions during working memory\nThis BIDS-NIRS conversion contains raw prefrontal fNIRS intensities during a delayed match-to-sample working memory task. The 78 SNIRF recordings cover all 27 raw participants. The published neural analysis included 24. The headset had 24 physical sources and 32 detectors. The 204 numbered pairs in each export preserve column order and cannot locate those optodes.\n## Source\nJunghan Shin, [Mendeley Data, version 1](https://data.mendeley.com/datasets/4p7952v4vc/1), DOI [10.17632/4p7952v4vc.1](https://doi.org/10.17632/4p7952v4vc.1). The release is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please cite the data release and [Shin et al., Human Brain Mapping (2024)](https://doi.org/10.1002/hbm.26619).\n## Raw recordings and analysis cohorts\nThe Mendeley record describes 27 participants and three exclusions for signal quality, leaving 24. The article reports 26 participants and two exclusions from neural analysis, also leaving 24. The sources differ on the starting count and do not explain the discrepancy. The participant table covers all 27 raw participant codes. It does not assign individuals to the article\u2019s analysis cohort.\nAll 78 raw CSV files were converted. The first number in a filename identifies the participant and the second supplies the run label. Twenty-four participants have three files each and three have two each. Runs follow the source numbering, including gaps. The task label `workingmemory` denotes delayed match-to-sample.\n## Instrument and channel encoding\nThe article describes an OBELAB NIRSIT headset with **24 light sources and 32 detectors** over the forehead. These are the physical counts in each NIRS JSON sidecar. The authors describe 48 main channels and another 68 for supplementary analyses.\nEach CSV contains **204 numbered export channels**. Each has one 780 nm and one 850 nm measurement, giving 408 continuous-wave amplitude time series per recording. The conversion retains the full optical export. The CSV headers give channel numbers without a physical source\u2013detector pairing table.\nFor export channel k, the converter uses k for both SNIRF indices and labels them `S<k>` and `D<k>` in the channel and optode tables. For example, S1_D1 780 identifies the first channel at 780 nm. The 204 entries of each type in the probe and optode tables are placeholders for column order. They do not identify physical optodes. Positions are NaN in SNIRF and n/a in the tables. **Do not use these indices to infer distances, anatomical locations or the paper\u2019s channel subsets.** Distance-dependent processing requires an independently verified layout.\nTo check this encoding, run `python code/qc/check_export.py` from the dataset root with NumPy, h5py and all SNIRF files available. The script checks the physical counts in the sidecars and compares each row of the channel tables with the corresponding SNIRF measurement and wavelength. It also checks the placeholder labels and missing coordinates in the optode tables, the NaN probe coordinates in SNIRF and the channel quality flags described below.\n## Conversion and limitations\nThe paper reports approximately 8 Hz. The exported interval of 0.12288 seconds corresponds to 8.13802 Hz (8.14 Hz rounded to two decimals). The conversion retained the intensity samples without resampling, filtering or scaling. Intensity units are unspecified. All runs include zero or negative values, for which log-based optical density is undefined. See Channel QC below for how to interpret the status column.\nThe original CSV files, header SNR values, battery and motion columns, and both preprocessed MATLAB files remain upstream. The conversion scripts and historical QC notes are under `code/`. The current QC report is in `derivatives/neuralreport/report.html`.\n## Events\nThe 76 runs with nonzero markers have 17,232 events in total. Two runs have no nonzero markers. To obtain the event onset in seconds, the converter subtracts the first SNIRF sample time from the stimulus timestamp. Duration is unknown. The `trial_type` column preserves the raw marker code and `value` is the converter\u2019s unit amplitude.\nMendeley lists 1 for middle fixation, 2 for sample onset, 3 for delay start, 4 for test onset, 5 for decision onset and 6 for decision offset. Codes 7 and 8 occur in the raw files without a definition in the record. The record lists 9 for initial fixation start, but that code does not occur in the raw markers.\n## Ethics\nThe article\u2019s Methods section states \u201cParticipants gave written informed consent and received monetary compensation for participation in the study.\u201d It also states \u201cAll experimental procedures were approved by the Institutional Review Board (IRB) at KAIST, Daejeon, Republic of Korea (IRB# KH\u20102018\u201025).\u201d\n## Channel QC\nThe original converter flagged only channels containing entirely NaN samples. A subsequent check divided each amplitude time series into consecutive eight-sample windows (about one second at 8.13802 Hz), ignoring any incomplete final window. A window was flat if its maximum and minimum were equal.\nIn the current `*_channels.tsv` tables, 70 amplitude time series across 22 runs have `status` set to `bad` because more than 20% of their windows were flat. Three additional series in two other runs spend at least half their samples at their observed minimum or maximum, suggesting possible saturation. These two checks flag 73 series across 24 runs. Three more checks, described below, flag 123, 162 and 17 more, for a total of 375 bad series across 73 runs. Each flagged row gives the reason in `status_description`. The samples remain in the SNIRF files. A `good` label does not guarantee positive intensities or indicate that the authors used the channel in their analysis.\n### Same signal at both wavelengths\nIn some export channels, the 780 nm and 850 nm series hold the same values. The third check compares the two series of each export channel sample by sample. If at least 99% of the samples are identical, both series are marked `bad`. This applies to 87 of the 15,912 channel pairs (204 in each of 78 runs). In 17 of them, all samples are identical. Of the 174 series in these pairs, 51 were already marked `bad` by the first two checks and keep that reason. The other 123 are in 37 runs, and their `status_description` gives the share of identical samples.\nIn another 109 pairs in 61 runs, at least 50% but less than 99% of the samples are identical. This alone is no reason to mark them, and they are listed below. In 5 of these pairs, one or both series are marked `bad` because they hold no usable light (see the next section); the others are `good`. **Check these pairs before computing HbO and HbR**, because the calculation needs independent measurements at two wavelengths. In about 90% of all pairs, fewer than 1% of the samples are identical.\nThe cause is not known. The original CSV files were not compared again for this check. No samples were changed.\n| Participant | Export channels by run |\n| --- | --- |\n| sub-01 | run 1: 1; run 2: 138; run 3: 45, 74, 201 |\n| sub-02 | run 1: 35, 45; run 2: 35, 79; run 3: 52 |\n| sub-03 | run 2: 10 |\n| sub-04 | run 2: 201; run 3: 4, 13 |\n| sub-05 | run 1: 201; run 2: 45; run 3: 45 |\n| sub-06 | run 2: 4, 45; run 3: 193 |\n| sub-08 | run 1: 149, 201; run 3: 45, 201 |\n| sub-09 | run 1: 107; run 2: 103, 107; run 3: 4, 25 |\n| sub-10 | run 1: 4, 45; run 3: 197 |\n| sub-11 | run 2: 74, 163; run 3: 7, 200 |\n| sub-12 | run 2: 13, 87, 104; run 3: 65 |\n| sub-13 | run 1: 90; run 3: 15, 37, 174, 204 |\n| sub-14 | run 1: 35 |\n| sub-15 | run 1: 45; run 2: 37; run 3: 4, 45 |\n| sub-16 | run 2: 35, 45; run 3: 197 |\n| sub-17 | run 1: 4, 24, 63, 200; run 2: 4 |\n| sub-18 | run 1: 45, 194; run 2: 1, 4, 44, 45; run 3: 63 |\n| sub-19 | run 1: 197; run 3: 45, 197 |\n| sub-20 | run 2: 4, 45, 48; run 3: 23, 45, 49, 197 |\n| sub-21 | run 1: 197, 201; run 2: 197; run 3: 45 |\n| sub-22 | run 1: 10, 63, 114, 197; run 3: 197 |\n| sub-23 | run 1: 159, 184, 197; run 3: 52, 197 |\n| sub-24 | run 1: 44, 48; run 2: 48, 63; run 3: 112 |\n| sub-25 | run 1: 1; run 2: 45, 197; run 3: 79, 199 |\n| sub-26 | run 1: 52, 53; run 2: 45; run 3: 80, 201 |\n| sub-27 | run 1: 4, 45; run 2: 13, 45; run 3: 13 |\n### No usable light\nThe fourth check counts samples that are zero or negative, for which no logarithm can be taken. In 231 series across 62 runs, this holds for at least half of the samples. They are marked `bad`; 69 of them were marked by the earlier checks and keep that reason, and 162 are new.\nThe fifth check looks for dark channels. The typical light of a run is the median over its 408 series of each series' median. A series is dark if its mean is below 1% of the typical light in at least half of the windows of one second. It is marked `bad` if, in addition, no heartbeat is visible in its spectrum, that is, no peak at least twice as high as its surroundings at the pulse frequency common to the run (0.8 to 2 Hz, segments of 25 seconds). This test is used only in runs where at least 80% of the series with normal light show a heartbeat, which is the case in 11 of the 78 runs. It marks 6 series: S38_D38 780, S121_D121 850, S144_D144 780 and S157_D157 850 in sub-06, run 2, and S200_D200 at both wavelengths in sub-14, run 3.\nA series below 0.1% of the typical light in at least half of the windows holds practically no light. It is marked `bad` even where the test does not work, unless a peak at the pulse frequency is seen. This adds 11 series: S198_D198 780 (sub-02, run 3), S39_D39 780 (sub-03, run 1), S117_D117 780 (sub-03, run 2), S146_D146 850 (sub-03, run 2), S9_D9 850 (sub-03, run 2), S200_D200 780 (sub-11, run 2), S202_D202 780 (sub-12, run 1), S157_D157 850 (sub-19, run 2), S198_D198 780 (sub-21, run 1), S40_D40 780 (sub-21, run 1), S121_D121 850 (sub-25, run 2).\nAnother 68 series are dark but still marked `good`, because the test does not work in their run or a heartbeat is visible. **Check them before computing HbO and HbR.**\n| Participant | Dark series by run |\n| --- | --- |\n| sub-02 | run 1: S121_D121 850, S145_D145 780, S145_D145 850, S146_D146 780; run 3: S9_D9 780, S9_D9 850, S40_D40 850 |\n| sub-03 | run 1: S10_D10 780, S39_D39 850, S71_D71 780, S117_D117 780, S117_D117 850, S122_D122 780, S144_D144 850, S180_D180 780; run 2: S9_D9 780, S117_D117 850; run 3: S9_D9 780, S9_D9 850, S143_D143 780, S143_D143 850, S145_D145 780 |\n| sub-04 | run 1: S204_D204 780; run 2: S9_D9 780; run 3: S40_D40 850, S155_D155 780 |\n| sub-06 | run 1: S34_D34 780, S102_D102 780, S106_D106 780, S106_D106 850, S155_D155 780, S201_D201 780; run 2: S179_D179 780 |\n| sub-08 | run 3: S121_D121 850 |\n| sub-11 | run 2: S200_D200 850 |\n| sub-12 | run 1: S40_D40 780, S40_D40 850; run 2: S40_D40 850, S202_D202 780; run 3: S146_D146 780 |\n| sub-14 | run 1: S157_D157 850; run 3: S121_D121 850 |\n| sub-21 | run 1: S198_D198 850; run 3: S40_D40 780 |\n| sub-22 | run 1: S179_D179 850; run 2: S35_D35 780, S144_D144 780, S155_D155 780, S180_D180 780, S180_D180 850; run 3: S35_D35 780, S144_D144 780, S178_D178 780 |\n| sub-25 | run 1: S6_D6 850, S10_D10 780, S10_D10 850, S71_D71 780, S146_D146 780, S146_D146 850, S158_D158 780, S158_D158 850; run 2: S117_D117 780, S145_D145 780, S145_D145 850, S146_D146 780, S146_D146 850, S158_D158 850 |\n| sub-27 | run 2: S204_D204 780 |",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Junghan Shin"
+  ],
+  "funding": [
+    "National Research Foundation of Korea, 2021M3A9E4080780",
+    "National Research Foundation of Korea, 2023R1A2C2005587"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000801",
+  "associated_paper_doi": null,
+  "tasks": [
+    "workingmemory"
+  ],
+  "sessions": [],
+  "total_files": 78,
+  "size_bytes": 1362811632,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 27,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Junghan Shin",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:40:39.137615+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 00:04:34"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000801",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-workingmemory_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000801",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Junghan Shin, Mendeley Data, V1 (doi:10.17632/4p7952v4vc.1) and the study (doi:10.1002/hbm.26619).",
+  "ethics_approvals": [
+    "All experimental procedures were approved by the Institutional Review Board (IRB) at KAIST, Daejeon, Republic of Korea (IRB# KH\u20102018\u201025)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17632/4p7952v4vc.1",
+    "https://data.mendeley.com/datasets/4p7952v4vc/1",
+    "https://doi.org/10.1002/hbm.26619"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids",
+      "Version": "ca02b73ce3",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/4p7952v4vc.1",
+      "Version": "1",
+      "URL": "https://data.mendeley.com/datasets/4p7952v4vc/1"
+    }
+  ],
+  "ingestion_fingerprint": "613384a20a506d221ea001e1652ad516bc229fbbcf7ffde71a54bb5dc3269792"
+}

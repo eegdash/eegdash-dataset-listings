@@ -1,0 +1,206 @@
+{
+  "dataset_id": "nm000772",
+  "name": "A BIDS-Formatted fNIRS Dataset of Hand Clenching and Finger Tapping",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000772-blue)](https://doi.org/10.82901/nemar.nm000772)\n# A BIDS-Formatted fNIRS Dataset of Hand Clenching and Finger Tapping\nThis BIDS-NIRS subset contains 196 raw continuous-wave fNIRS recordings from 98 participants performing right-hand clenching and finger tapping.\n## Scope\nThe Zenodo v1.0.0 archive contains 200 raw SNIRF files for 100 participants. The paper reports that 110 people were recruited and 100 were included in the shared sample. Two participant labels in the archive have identical optical signal arrays and time vectors for each corresponding run. The conversion excluded both labels and all four associated recordings. This comparison establishes duplication of the signals only. It does not establish participant identity.\nEach included participant has two runs. The source ZIP is excluded. The 200 Satori-preprocessed recordings of the archive are left out because this is a raw dataset and they are processed versions of the raw recordings; they remain available on Zenodo. The local derivatives contain optode montage information and a NeuralReport quality summary. The conversion scripts and QC records are under `code/`.\nFor privacy, the SNIRF headers hold placeholders: `MeasurementDate` is 1985-01-01 and `MeasurementTime` is 00:00:00 in every file. They are not acquisition dates or times.\n## File layout\n- `sub-<label>/nirs/`: per run `*_task-motor_run-<1|2>_nirs.snirf`, `*_nirs.json`, `*_channels.tsv` and `*_events.tsv`; per participant `*_optodes.tsv` and `*_coordsystem.json`.\n- `participants.tsv` and `participants.json`: age, sex and handedness.\n- `task-motor_events.json`: event column descriptions.\n- `derivatives/fnirs-montage/`: optode positions in fsaverage space.\n- `derivatives/neuralreport/`: signal quality summary.\n- `code/`: conversion, processing and quality-control scripts.\n## Source\n- **Source title**: A BIDS-Formatted fNIRS Dataset of Hand Clenching and Finger Tapping\n- **Source dataset DOI**: https://doi.org/10.5281/zenodo.22911602\n- **Source URL**: https://zenodo.org/records/22911602\n- **Pinned source version**: `v1.0.0`\n- **Creators (repository metadata)**: Klinkhammer, Simona; N\u00e4her, Tim; Raible, Sophie; L\u00fchrs, Michael; Klein, Franziska; Sorger, Bettina\nZenodo lists [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) for this release. The archive\u2019s own `dataset_description.json` states \u201cCC BY\u201d. This subset uses the same licence (`CC-BY-4.0`). Please credit the six creators above, cite the pinned release and indicate any changes.\n- **How to cite**: Please cite Klinkhammer, S. et al. (2026), Neurophotonics 13(S3):S32607 (https://doi.org/10.1117/1.NPh.13.S3.S32607) and Klinkhammer, S. et al. (2026), \"A BIDS-Formatted fNIRS Dataset of Hand Clenching and Finger Tapping\" (Zenodo Version v1.0.0, https://doi.org/10.5281/zenodo.22911602).\n## Acquisition and task\nThe NIRx NIRSport2 acquired data at approximately 10.173 Hz (10.17 Hz rounded; 10.1725 Hz in the deposited sidecars). The released montage uses five sources and five detectors. Twelve standard-distance pairs and one short-separation pair measured at 760 and 850 nm give 26 optical channels per run. Each SNIRF file also stores six auxiliary motion signals, three accelerometer and three gyroscope axes, so a file holds 32 signals. The motion signals are not listed in `channels.tsv`. Summing all four channel counts gives 34 (26 optical + 3 accelerometer + 3 gyroscope + 2 short). This sum double-counts the two short channels because `NIRSChannelCount` already includes them. Durations in the 196 recording sidecars sum to 17.83 hours.\nThe `motor` task comprises two conditions in each run. The event label `hand_clenching` (value 1) denotes rhythmic fist closure and release. The label `finger_tapping` (value 2) denotes sequential thumb-to-finger tapping. Each run contains five 10-second blocks per condition, giving 1,960 blocks across the 196 runs.\n## Channel quality\nIn `sub-41` run 1, channel `S4_D3 760` stays below 1% of the recording's typical channel intensity for most of the run and shows no heartbeat. It is marked `bad`, with the reason in `channels.tsv`. By the same test no other channel of the 196 recordings is too dark, constant or at the detector ceiling.\n## Ethics\nKlinkhammer et al. (2026), [section 2.2](https://pmc.ncbi.nlm.nih.gov/articles/PMC13811245/), report the following approval.\n> The experimental procedure conformed to the Declaration of Helsinki and was approved by the Ethics Review Committee Psychology and Neuroscience of Maastricht University.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Klinkhammer, Simona",
+    "N\u00e4her, Tim",
+    "Raible, Sophie",
+    "L\u00fchrs, Michael",
+    "Klein, Franziska",
+    "Sorger, Bettina"
+  ],
+  "funding": [
+    "The Netherlands Organization for Scientific Research (NWO), VI.Vidi.191.210"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000772",
+  "associated_paper_doi": null,
+  "tasks": [
+    "motor"
+  ],
+  "sessions": [],
+  "total_files": 196,
+  "size_bytes": 461219207,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 98,
+    "ages": [
+      25,
+      52,
+      21,
+      20,
+      27,
+      25,
+      23,
+      20,
+      20,
+      26,
+      38,
+      22,
+      36,
+      32,
+      23,
+      27,
+      24,
+      21,
+      21,
+      20,
+      21,
+      20,
+      21,
+      23,
+      20,
+      21,
+      21,
+      20,
+      21,
+      19,
+      21,
+      22,
+      21,
+      20,
+      20,
+      20,
+      22,
+      23,
+      20,
+      22,
+      20,
+      21,
+      20,
+      20,
+      21,
+      21,
+      20,
+      22,
+      20,
+      21,
+      19,
+      20,
+      24,
+      21,
+      22,
+      22,
+      23,
+      19,
+      20,
+      20,
+      21,
+      23,
+      19,
+      20,
+      21,
+      21,
+      22,
+      21,
+      25,
+      23,
+      23,
+      23,
+      23,
+      20,
+      20,
+      20,
+      41,
+      21,
+      19,
+      20,
+      20,
+      19,
+      19,
+      21,
+      20,
+      20,
+      41,
+      22,
+      31,
+      33,
+      20,
+      34,
+      23,
+      20,
+      36,
+      21,
+      59,
+      34
+    ],
+    "age_min": 19,
+    "age_max": 59,
+    "age_mean": 23.428571428571427,
+    "species": null,
+    "sex_distribution": {
+      "f": 76,
+      "m": 22
+    },
+    "handedness_distribution": {
+      "r": 89,
+      "l": 9
+    }
+  },
+  "senior_author": "Sorger, Bettina",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:38:10.846712+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 04:47:15"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000772",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-motor_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000772",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Klinkhammer, S. et al. (2026), Neurophotonics 13(S3):S32607 (https://doi.org/10.1117/1.NPh.13.S3.S32607) and Klinkhammer, S. et al. (2026), \"A BIDS-Formatted fNIRS Dataset of Hand Clenching and Finger Tapping\" (Zenodo Version v1.0.0, https://doi.org/10.5281/zenodo.22911602).",
+  "ethics_approvals": [
+    "The experimental procedure conformed to the Declaration of Helsinki and was approved by the Ethics Review Committee Psychology and Neuroscience of Maastricht University."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.22911602",
+    "https://zenodo.org/records/22911602",
+    "https://doi.org/10.1117/1.NPh.13.S3.S32607"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "3f86195444",
+      "CodeURL": "https://github.com/nemarDatasets/nm000772/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.22911602",
+      "URL": "https://zenodo.org/records/22911602",
+      "Version": "v1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "86dddf4493c2017b48e90ec6342f79e37e6b2753304e7bcfb02e0b27830a972d"
+}

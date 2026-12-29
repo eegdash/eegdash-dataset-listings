@@ -1,0 +1,106 @@
+{
+  "dataset_id": "nm000831",
+  "name": "B\u00f8nnelycke, E-M. S., Giacon, T. A., Bosco, G., Kainerstorfer, J. M., Paganini, M., Ruesch, A., Wu, J., McKnight, J. C. \"Cerebral haemodynamic and systemic physiological changes in trained freedivers completing sled-assisted dives to two different depths\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000831-blue)](https://doi.org/10.82901/nemar.nm000831)\nB\u00f8nnelycke, E-M. S., Giacon, T. A., Bosco, G., Kainerstorfer, J. M., Paganini, M., Ruesch, A., Wu, J., McKnight, J. C. \"Cerebral haemodynamic and systemic physiological changes in trained freedivers completing sled-assisted dives to two different depths\"\nNEMAR BIDS-NIRS copy of the public Figshare release. The retained recordings are SNIRF files from sled-assisted breath-hold dives at 15 m and 42 m.\n## Citation\nB\u00f8nnelycke, Eva-Maria; Giacon, Tommaso Antonio; Bosco, Gerardo; Kainerstorfer, Jana M.; Paganini, Matteo; Ruesch, Alexander; Wu, Jingyi; McKnight, J. Chris. *Cerebral haemodynamic and systemic physiological changes in trained freedivers completing sled-assisted dives to two different depths*. Source dataset DOI: [10.6084/m9.figshare.23816817.v1](https://doi.org/10.6084/m9.figshare.23816817.v1). Associated paper DOI: [10.1152/ajpregu.00085.2024](https://doi.org/10.1152/ajpregu.00085.2024).\n## Dataset summary\n- 6 subjects (`sub-01` through `sub-06`).\n- 0 sessions.\n- 12 SNIRF recordings: two recordings per subject, at 15 m and 42 m.\n- 6 channels per recording; 72 channel rows across all 12 `*_channels.tsv` files.\n- 10.0 Hz sampling rate in all 12 `*_nirs.json` sidecars.\n- Task: `dive`. The recordings retain raw CW-NIRS amplitude data and event markers.\n- Device: PortaDiver, a waterproofed CW-NIRS system developed from the Artinis PortaLite mini, according to the paper. Three transmitters and one receiver.\n- Wavelengths: the release gives 761/842, 759/841 and 758/841 nm for the three transmitters; these are in `wavelength_actual` of `*_channels.tsv`. The SNIRF probe lists the nominal pair 760/850 nm so that MNE-Python can open the files.\n- 31 events across the 12 `*_events.tsv` files, marking dive start, bottom and end.\n- Total duration: 0.63 h.\n## Source\n- Figshare version 1, DOI https://doi.org/10.6084/m9.figshare.23816817.v1\n- URL: https://figshare.com/articles/dataset/B_nnelycke_E-M_S_Giacon_T_A_Bosco_G_Kainerstorfer_J_M_Paganini_M_Ruesch_A_Wu_J_McKnight_J_C_Cerebral_haemodynamic_and_systemic_physiological_changes_in_trained_freedivers_completing_sled-assisted_dives_to_two_different_depths_/23816817\n- Converted: the 12 NIRS workbooks (6 participants, two depths each). Not converted: the 6 arterial blood-gas workbooks, which remain available from Figshare.\n## Ethics\nThe associated paper states: \"The experimental protocol adhered to the principles of the Declaration of Helsinki and was approved by the Human Ethical Committee of the Department of Biomedical Science at the University of Padova (No. HEC-DSB/03-18). Informed written consent was provided by all experimental participants before the start of the study.\"\n## Privacy\n`participants.tsv` holds participant labels only, and the SNIRF files and sidecars carry no names or acquisition dates. The current version contains no spreadsheets, figures or documents. Earlier commits held the 18 public Figshare workbooks, three quality-control plots and the open-access paper PDF; these were removed.\n## Directory layout\n```text\nLICENSE\nREADME\nCHANGES\ndataset_description.json\nparticipants.tsv\nparticipants.json\ntask-dive_events.json\ncode/\n  conversion/ inputs/ pipeline/ processing/ qc/ review/ track2/\nderivatives/\n  neuralreport/{README.md,dataset_description.json,report.html,summary.json}\nsub-*/nirs/\n  *_nirs.snirf, *_nirs.json, *_channels.tsv, *_events.tsv, *_optodes.tsv, *_coordsystem.json\n```\nThe `code/` tree is retained in place and contains the conversion, processing, quality-control, review, and provenance inputs used for this copy.\n## Licence and provenance\nThe dataset and this repository are released under `CC0-1.0`. The source release is Figshare DOI 10.6084/m9.figshare.23816817.v1, version 1. The official licence text is in `LICENSE`.\n## Known limitations\nOptode positions are unavailable in the retained recordings and are represented as unavailable in the corresponding metadata. The arterial blood-gas values are not included; use the Figshare source for them.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Bonnelycke, Eva-Maria",
+    "Giacon, Tommaso Antonio",
+    "Bosco, Gerardo",
+    "Kainerstorfer, Jana M.",
+    "Paganini, Matteo",
+    "Ruesch, Alexander",
+    "Wu, Jingyi",
+    "McKnight, J. Chris"
+  ],
+  "funding": [
+    "DOD | USN | Office of Naval Research, N00014-21-1-2303",
+    "HHS | National Institutes of Health, NIH/NIBIB SBIR R43-EB030625",
+    "National Science Foundation, NSF SBIR 2025901",
+    "DOD | USN | Office of Naval Research, N00014-20-1-2579"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000831",
+  "associated_paper_doi": null,
+  "tasks": [
+    "dive"
+  ],
+  "sessions": [],
+  "total_files": 12,
+  "size_bytes": 3162949,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 6,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "McKnight, J. Chris",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:42:03.354027+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:41:00"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000831",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-dive_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000831",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original CC0 dataset: B\u00f8nnelycke, E-M. S., Giacon, T. A., Bosco, G., Kainerstorfer, J. M., Paganini, M., Ruesch, A., Wu, J., McKnight, J. C. \"Cerebral haemodynamic and systemic physiological changes in trained freedivers completing sled-assisted dives to two different depths\" (https://doi.org/10.6084/m9.figshare.23816817.v1).",
+  "ethics_approvals": [
+    "The experimental protocol adhered to the principles of the Declaration of Helsinki and was approved by the Human Ethical Committee of the Department of Biomedical Science at the University of Padova (No. HEC-DSB/03-18)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.23816817.v1",
+    "https://figshare.com/articles/dataset/B_nnelycke_E-M_S_Giacon_T_A_Bosco_G_Kainerstorfer_J_M_Paganini_M_Ruesch_A_Wu_J_McKnight_J_C_Cerebral_haemodynamic_and_systemic_physiological_changes_in_trained_freedivers_completing_sled-assisted_dives_to_two_different_depths_/23816817",
+    "https://doi.org/10.1152/ajpregu.00085.2024"
+  ],
+  "generated_by": [
+    {
+      "Name": "BIDS-NIRS conversion workflow",
+      "Version": "b4f70f8127",
+      "CodeURL": "https://github.com/nemarDatasets/nm000831/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.23816817.v1",
+      "URL": "https://figshare.com/articles/dataset/B_nnelycke_E-M_S_Giacon_T_A_Bosco_G_Kainerstorfer_J_M_Paganini_M_Ruesch_A_Wu_J_McKnight_J_C_Cerebral_haemodynamic_and_systemic_physiological_changes_in_trained_freedivers_completing_sled-assisted_dives_to_two_different_depths_/23816817",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "b4882956a17cecb583b5a66f81df1a55458641fe2a7c2f5e97b9c96b1bb44a3e"
+}

@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm000819",
+  "name": "The positive brain. Behavioral and fNIRS data (resting state cortical FC)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000819-blue)](https://doi.org/10.82901/nemar.nm000819)\n# The positive brain. Behavioral and fNIRS data (resting state cortical FC)\nThis is a BIDS-NIRS derivative: the files hold hemoglobin values (HbO, HbR) as released by the authors, not raw light intensity. The original release files are not included here; they are available from DANS (https://doi.org/10.17026/dans-zym-vewk, version 2.0).\n[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.3389%2Ffnhum.2018.00540-blue)](https://doi.org/10.3389/fnhum.2018.00540)\nNEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.\n## Original description (DANS record, verbatim)\nResting state functional connectivy (FC) of posterior cortical brain areas was assessed using functional near-infrared spectroscopy (fNIRS) in 43 participants. The participants were grouped according to their level of flourishing (high vs. normal) and subjective vitality (high vs. normal)\n## Citation and contact\nF. Goldbeck. \"The positive brain. Behavioral and fNIRS data (resting state cortical FC)\". https://doi.org/10.17026/DANS-ZYM-VEWK. This dataset is a BIDS conversion of that release.\n## Source\n- Repository: DANS Data Station Life Sciences, version 2.0\n- Dataset DOI: https://doi.org/10.17026/dans-zym-vewk\n- URL: https://doi.org/10.17026/DANS-ZYM-VEWK\n- Creators (repository metadata): F. Goldbeck\n- Publication year: 2018\n- Licence stated by the source: CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/)\n- Associated paper: doi:10.3389/fnhum.2018.00540 (The Positive Brain \u2013 Resting State Functional Connectivity in Highly Vital and Flourishing Individuals)\n## Licence and ethics status (2026-12-01)\n- Licence recorded for this deposit: CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/), matching the upstream DANS record.\n- Ethics approvals recorded in dataset_description.json: The protocol was approved by the \u2018Ethics Committee at the University Hospital and University of T\u00fcbingen.\u2019\n## At a glance\n- 43 participant(s); 43 SNIRF recording(s); task(s): rest; device (sidecar): Hitachi ETG-4000; sampling 10.0 Hz.\n## Contents of this copy\n- Recordings converted: 43 of 43 selected (table files in the release); subjects: 43; total duration: 5.256 h.\n- fNIRS recording files found by the census, by format: {'table': 86}. Only the table files were converted.\n- Other files in the release, not converted: 17 of the 103 files in DANS version 2.0, namely 9 MATLAB data files (.mat), 2 MATLAB scripts (.m), 1 MATLAB autosave (.asv), 2 text files (.txt), 1 PDF, 1 ZIP archive and 1 participant table (VPdata, deposited as .sav and served by DANS as .tab). They stay available from the source repository.\n- Tasks (BIDS task labels): rest.\n- Signal type (census): Hb concentration (table names/headers).\n- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWHBO': 2236, 'NIRSCWHBR': 2236}. channels.tsv units are n/a unless the SNIRF file states a dataUnit or the Data provenance section below gives the unit.\n## Participants\n- participants.tsv lists the 43 converted subjects with participant_id only. The behavioral scores (flourishing, subjective vitality, rumination, mindfulness, mind wandering), the high/normal group membership, and age, sex and education were **not converted**. The release provides them per participant in its VPdata table, so the group comparison of the paper cannot be reproduced from this copy alone.\n- Paper text on participants (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"Using an online questionnaire, 62 individuals were prescreened with regard to the exclusion criteria and their level of Fl and SV.\"\n## Conversion\n- signal tables were written to SNIRF 1.1. Hemoglobin columns became processed channels (SNIRF dataType 99999 with dataTypeLabel HbO/HbR; BIDS types NIRSCWHBO/NIRSCWHBR); values are unchanged. The tables carry no probe pair list, so source/detector indices are the channel numbers of the export (S<k>_D<k>), not optode identities; no positions are stored (optodes n/a). Event codes from the marker (or Task) column became stim groups.\n- Hitachi ETG-4000 HBA export without the header block: tab-separated, header 'Probe1(Oxy)|Probe1(Deoxy)' (sample counter), CH1..CH52, Mark; HbO and HbR of one 7-min resting-state run in two files RS_VP<nn>_Probe_<Oxy|Deoxy>.csv (README: \"fNIRS_rawdata: oxy & deoxy timecourses of 7-min resting state for all 43 partcipants\"; \"The system consisted of 52 channels\").\n- Subject labels: sub-01 to sub-43 keep the participant number used in the release file names.\n- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.\n- Each recording was released as two files (oxy, deoxy); the channels were merged and time is sample index / 10 Hz. The release has 4,400 rows per recording, i.e. 440 s.\n## Data provenance\nAcquisition facts that the recording files do not state, with where each value comes from. Confidence: stated (the release), paper (associated paper), device-spec (manufacturer specification of the named model), software-convention (documented export convention of the software that wrote the files), derived-from-data (a test on the data).\n| Fact | Value | Source | Quote | Confidence |\n|---|---|---|---|---|\n| Wavelengths (nm) | 695, 830 | Scholkmann et al. 2014 NeuroImage 85:6-27 \"A review on continuous wave fNIRS ... instrumentation\" Table 1 (compiled from company websites), https://www.zora.... | D5 / ETG-4000 / (Hitachi), Japan / 10 / 18 / 8 / f / 20/30 / Laser / 695, 830 / APD / Raw / ... D6 / ETG-7100 / (Hitachi), Japan / 10 / 40 / 40 / f / 20/30 / Laser / 695, 830 // Light source: Laser diodes of two wavelengths (695nm and 830 nm) measure oxy- and deoxy-hemoglobin s | device-spec |\n| Hemoglobin unit | mM*mm | https://github.com/hkwgc/open-potato (commit 06f4c58b9df9b30f58093c920136c62c880b572d) op/viewer/plot_view1.m:37; op/BlockFilter/FilterDef_MotionCheck.m:6 ; ... | plttyp{2}='dCHb [mM mm]'; / \"...they set a flag when a difference of amplitude between two consecutive samples was higher than 0.1 mmol mm.\" // the detected optical density data were converted into the product of hemoglobin concentration change and optical path length, which we define as \u0394CO2H | software-convention |\n| Sampling frequency (Hz) | 10 | PMC6339902 (Goldbeck et al. 2019, Front Hum Neurosci, doi:10.3389/fnhum.2018.00540) | We used a continuous wave, multichannel NIRS system (ETG-4000 Optical Topography System; Hitachi Medical Co., Japan) with a temporal resolution of 10 Hz. | paper |\n| Device | Hitachi ETG-4000 | PMC6339902 | ETG-4000 Optical Topography System; Hitachi Medical Co., Japan | paper |\n| Path length | sd_distance_mm=30; dpf=None | PMC6339902 | The distance between channels was 3 cm. | paper |\n- Flag: Wavelengths (nm), Hemoglobin unit not stated by the release or its paper; the value comes from the device specification, a software convention or a test on the data (see Confidence), not from the dataset.\n- Wavelengths (nm): device named in paper PMC6339902: \"ETG-4000 Optical Topography System; Hitachi Medical Co.\" - nominal ETG-4000 wavelengths; release CSVs have no header\n## Hemoglobin unit (not confirmed)\nNeither the release nor the paper states the unit of the HbO and HbR values. channels.tsv gives mM.mm (concentration change times path length) because that is the documented export convention for Hitachi ETG data, not because the authors state it. The unit check in code/qc/ flags this: read as mM.mm, the values imply a median channel SD of about 90 to 116 uM, larger than expected. The values are exactly as released. Treat amplitudes as relative unless the authors confirm the unit; the SNIRF files carry no dataUnit.\n## Optode positions\n- The converted recording files carry no optode positions. Probe layouts or positions kept in other files of the release (for example probeInfo.mat or layout files) are not converted; optodes.tsv lists the optodes with n/a coordinates.\n- Census position class: (e) none.\n## Events\n- 86 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.\n## Known gaps\n- 52-channel list CH1..CH52 (Hitachi 3x11 probe): source/detector indices are the channel numbers; channel coordinates (script_matlab/KoordsRecoded.txt) and the channel mapping (Nodlabels.txt) not converted.\n- probe wavelengths not stated in the release.\n- Mark column codes (non-zero samples) kept as trial_type codes; meaning not stated in the release (taken from the Oxy file).\n- The channel check in code/qc/ counts 0.537 % of the 4,472 channels (24: four each in sub-08, sub-14, sub-15, sub-17, sub-20 and sub-21) as missing (NaN) for more than half of their samples (53 to 77 %). They are marked `bad` in `*_channels.tsv`, with the share in `status_description`. In 18 further channels up to 49 % of the samples are missing; they keep the status `good`.\n- Behavioral scores, group membership and demographics (VPdata table of the release) not converted; see Participants.\n## Code and quality checks\n- code/: the conversion code and inputs used for this copy, with review and gate reports. To rerun code/conversion/run.sh, first download the release from DANS.\n- code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.\n- code/qc/: unit check FLAG (see Hemoglobin unit); channel layout CONSISTENT, 0 outlier recordings.\n## Paper and verification\n- Paper: Florens Goldbeck (first author) (2019). The Positive Brain \u2013 Resting State Functional Connectivity in Highly Vital and Flourishing Individuals. Frontiers in Human Neuroscience. https://doi.org/10.3389/fnhum.2018.00540\n- Association with this dataset: confirmed (data statement: DANS record 'The positive brain. Behavioral and fNIRS data (resting state cortical FC)' with an Introduction.pdf repeating the paper's methods / [...]; N: 43 participants / deposit 43 sub-* folders; task: 7-min eyes-closed resting state / deposit TaskName rest; device: Hitachi ETG-4000, 10 Hz, 52 channels / deposit Hitachi ETG-4000, 10 Hz, 52 pairs; authors: Goldbeck F. et al. (Front Hum Neurosci 2019) / deposit Authors: F. Goldbeck).\n- Agrees (5): device.make (Hitachi); device.model (ETG-4000); device.sampling_rate_hz (10); placement.n_channels (52); participants.n (43).\n- Filled in from the paper (2): NIRSPlacementScheme = montage relative to the 10-20 system, with reference to Pz, T3, T4, over parietal cortex, precuneus, posterior cortical [...] in *_nirs.json (43 files) (doi:10.3389/fnhum.2018.00540, page 3, paragraph 9; rule: descriptive); EthicsApprovals = The protocol was approved by the \u2018Ethics Committee at the University Hospital and University of T\u00fcbingen.\u2019 in dataset_description.json (doi:10.3389/fnhum.2018.00540, page 3, paragraph 8).\n- Stated by the paper, not in the BIDS metadata of this deposit (9): device.short_separation (no); placement.sd_distance_mm (30); placement.holder (rectangular probe set); placement.regions (parietal cortex, precuneus, posterior cortical areas (default mode network)); placement.digitizer (neuro-navigation system (channel-to-Brodmann mapping on one exemplary volunteer)); participants.age_mean (normal_vital: 27.5; high_vital: 30.72; normal_flourishing: 31; high_flourishing: [...]); participants.age_sd (normal_vital: 6.55; high_vital: 12.46; normal_flourishing: 11.36; high_flourishi [...]); participants.age_unit (years); participants.population (adults).\n- Disagrees (0): nothing.\n- Ethics (paper): \"The protocol was approved by the \u2018Ethics Committee at the University Hospital and University of T\u00fcbingen.\u2019\" (doi:10.3389/fnhum.2018.00540, page 3, paragraph 8); consent: \"All subjects gave written informed consent in accordance with the Declaration of Helsinki.\".\n## SNIRF container notes\n- Optode positions are stored as NaN in the SNIRF probe: the conversion kept only positions stored inside the original recording files, and these carried none (earlier versions of these files held zeros, which are not positions). Positions kept elsewhere in the original release (for example probe or layout files) may still be recovered.\n- All 43 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.\n## Data type\n- DatasetType set to derivative: the files hold processed data as released by the authors, not raw light intensity.\n## Recording channels\nEach fNIRS recording contains **104** channels per recording (per `*_channels.tsv` and `*_nirs.json`).\n## Scope of converted data and known limitations\n- **Behavioral scores and group membership:** Behavioral scores and participant group labels (flourishing/vitality groups) from the upstream release were **not converted** into this BIDS repository; `participants.tsv` contains only anonymized `participant_id` entries.\n- **Hemoglobin units:** not stated by the release or the paper. The `mM.mm` unit listed in `*_channels.tsv` is an assumed Hitachi export convention rather than a unit read from the source files (implied signal amplitudes are larger than expected for standard mM.mm values); see \"Hemoglobin unit (not confirmed)\" above.\n- **Source files:** the original release files (`sourcedata/`) were removed from this repository on 2026-12-25. They remain available at the upstream DOI listed in `SourceDatasets`.\n- **Recording length and markers:** each recording lasts 440 s and has two events with code `1`, at 10 s and 430 s. They are 420 s apart, which equals the 7-min resting phase described in the paper. The release does not document the marker code, so reading the two markers as the start and end of the resting phase is an inference, and the role of the first and last 10 s is not stated.\n## Derivatives\n- `derivatives/fnirs-montage/`: montage tables and literature-derived optode placement metadata (`montages.tsv`, `montage_recordings.tsv`, `paper_channels.tsv`, `paper_placements.{tsv,json}`, `paper_evidence.tsv`).\n- `derivatives/neuralreport/`: automated QC summary report (`summary.json`, `report.html`) regenerated on the restored SNIRF symlinks (`43/43` recordings).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "F. Goldbeck"
+  ],
+  "funding": [
+    "Milton Erickson Gesellschaft f\u00fcr klinische Hypnose e.V.",
+    "IZKF T\u00fcbingen (Junior Research Group 2115-0-0)",
+    "Stiftung der deutschen Wirtschaft (sdw) GmbH"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000819",
+  "associated_paper_doi": "10.3389/fnhum.2018.00540",
+  "tasks": [
+    "rest"
+  ],
+  "sessions": [],
+  "total_files": 43,
+  "size_bytes": 175278886,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 43,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "F. Goldbeck",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:41:36.267502+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:34:46"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000819",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-rest_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000819",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.3389/fnhum.2018.00540).",
+  "ethics_approvals": [
+    "The protocol was approved by the \u2018Ethics Committee at the University Hospital and University of T\u00fcbingen.\u2019"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17026/dans-zym-vewk",
+    "https://doi.org/10.3389/fnhum.2018.00540"
+  ],
+  "generated_by": [
+    {
+      "Name": "Original authors' processing",
+      "Description": "The upstream release provides processed fNIRS data (HbO, HbR), not raw light intensity. See the README for what the source states about how the values were derived."
+    },
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "518b640682",
+      "CodeURL": "https://github.com/nemarDatasets/nm000819/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17026/dans-zym-vewk",
+      "URL": "https://doi.org/10.17026/DANS-ZYM-VEWK",
+      "Version": "2.0"
+    }
+  ],
+  "ingestion_fingerprint": "60857433bfa88b1562b8ae9eeb01887af4005bda7df1451e04e7957bd3005657"
+}

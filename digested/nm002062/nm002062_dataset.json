@@ -1,0 +1,105 @@
+{
+  "dataset_id": "nm002062",
+  "name": "Simultaneous EEG data with passive motor stimulus from preterm infants",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm002062-blue)](https://doi.org/10.82901/nemar.nm002062)\n# Simultaneous EEG data with passive motor stimulus from preterm infants\nThis is a BIDS derivative dataset: the EEG signals were already preprocessed by the authors before release. It holds 15 EEG recordings from 15 preterm infants, recorded during fMRI while a robotic device passively moved the right wrist.\n## Source\nConverted from version 1 of the Figshare record https://doi.org/10.6084/m9.figshare.21280452.v1 (DOI 10.6084/m9.figshare.21280452.v1).\n- Converted: the 15 EEGLAB recordings and, from the demographics table, sex, gestational age, postmenstrual age and postnatal age.\n- Not converted: the MRI data archive, and the weight and head circumference columns of the demographics table.\nThe study is described in Poppe et al., \"Neurophysiological basis of hemodynamic responses in the developing human brain before the time of normal birth\", bioRxiv, https://doi.org/10.1101/2022.09.23.509234. The preprint reports 17 infants recruited and 13 analysed; the Figshare record contains EEG for 15, and all 15 are included here.\n## Participants\n`participants.tsv` lists 15 infants (`sub-01` to `sub-15`). Ages are given in the form used for preterm infants: weeks+days for gestational and postmenstrual age, days for postnatal age. `participants.json` defines each column.\n## Task and acquisition\nThe task label is `wrist`, the name used in the upstream file names. Infants were scanned during natural sleep after feeding. An MR-compatible robotic device fitted to the right wrist delivered blocks of passive flexion-extension at 1 Hz. Each block lasted 7.5 to 10.5 s (5 to 7 fMRI volumes), with 21 to 24 s between blocks and up to 24 blocks.\nEEG was recorded with neonatal 25-electrode caps connected to an MR-compatible system (EASYCAP and Brain Products GmbH), referenced to FCz. fMRI ran at the same time on a 3 Tesla Philips Achieva scanner (TR 1500 ms).\n## Recordings\n- One recording per infant, in BrainVision format, 5120.97 s (about 1.42 h) in total.\n- Sampling rate: 512 Hz, as released. The upstream record does not give the original acquisition rate.\n- An ECG channel is present in 14 recordings; `sub-13` has none.\n- The number of EEG channels varies because electrodes with poor signal or bridged to the reference were removed upstream:\n  - 16 EEG channels: sub-15\n  - 17 EEG channels: sub-12\n  - 18 EEG channels: sub-03, sub-06, sub-08, sub-11\n  - 19 EEG channels: sub-01, sub-09, sub-13, sub-14\n  - 20 EEG channels: sub-02, sub-04, sub-05, sub-07, sub-10\n- Electrode positions are idealized template positions from the upstream files, not measured on the infants.\n## Preprocessing done by the authors\nDone in Analyzer 2 (Brain Products GmbH), as described in the Figshare record:\n1. 0.2 Hz high-pass filter.\n2. Exclusion of fMRI volumes with visible motion, then removal of the MR gradient artifact by subtracting a 25-TR sliding-window template.\n3. 40 Hz low-pass and 50 Hz notch filters.\n4. Removal of electrodes with poor signal or bridged to the reference (FCz).\nThe BIDS conversion changed the file format and names. The converted signals match the released EEGLAB files to within 0.001 microvolt.\n## Events\nThe `*_events.tsv` files carry every marker of the upstream files. Labels are in `trial_type`; the `value` column is `n/a` throughout.\n- `R128` (3244 markers) marks fMRI volumes, 1.5 s apart. Variants with a suffix (`R128_f`, `R128_M`, `R127_M` and similar) are kept as released; the suffixes are not explained upstream.\n- `Sync On` (4225) and `Sync Off` (204) are `SyncStatus` markers in the upstream files. In most recordings they repeat every 1 or 2 s from start to end, including between stimulation blocks, so they should not be read as wrist movement onsets.\n- `Bad Min-Max` (503), `Bad Gradient` (385), `Multiple` (60) and `Userdefined` (55) are intervals marked bad upstream.\n- `boundary` (15) marks the start of each recording.\n- The remaining labels are single free-text comments, mostly heart rate and oxygen saturation notes.\nNo marker is labelled as the start of a stimulation block.\n## Ethics\nFrom the preprint (https://doi.org/10.1101/2022.09.23.509234): \"Informed parental consent was given prior to all data collection. The research methods conformed to the standards set by the Declaration of Helsinki and were approved by the National Research Ethics Committee (12/LO/1247).\"\n## Licence\nCC-BY-4.0. The full text is in `LICENSE`.\n## Directory layout\n```\nREADME, LICENSE, CHANGES, dataset_description.json\nparticipants.tsv, participants.json\nsub-XX/\n  sub-XX_scans.tsv\n  eeg/\n    sub-XX_task-wrist_eeg.vhdr, .vmrk, .eeg, .json\n    sub-XX_task-wrist_channels.tsv\n    sub-XX_task-wrist_events.tsv, .json\n    sub-XX_space-CapTrak_electrodes.tsv, .json\n    sub-XX_space-CapTrak_coordsystem.json\nderivatives/neuralreport/   (automated quality report)\n```",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Poppe, Tanya",
+    "Willers Moore, Jucha",
+    "Rupawala, Mohammed",
+    "N. Price, Anthony",
+    "godinez, felipe",
+    "Whitehead, Kimberley",
+    "Dall'orso, Sofia",
+    "Edwards, A David",
+    "Fabrizi, Lorenzo",
+    "Arichi, Tomoki"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm002062",
+  "associated_paper_doi": null,
+  "tasks": [
+    "wrist"
+  ],
+  "sessions": [],
+  "total_files": 15,
+  "size_bytes": 204549266,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 15,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "f": 5,
+      "m": 10
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Arichi, Tomoki",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:46:05.788534+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 20:16:07"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm002062",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm002062",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Informed parental consent was given prior to all data collection. The research methods conformed to the standards set by the Declaration of Helsinki and were approved by the National Research Ethics Committee (12/LO/1247)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.21280452.v1",
+    "https://doi.org/10.1101/2022.09.23.509234"
+  ],
+  "generated_by": [
+    {
+      "Name": "BrainVision Analyzer 2 (upstream preprocessing by authors)",
+      "Description": "0.2 Hz high-pass filter, 25-TR sliding window MR gradient artifact template subtraction after excluding TRs with visible motion, 40 Hz low-pass filter, 50 Hz notch filter, and removal of noisy or reference-bridged electrodes."
+    },
+    {
+      "Name": "NEMAR BIDS conversion",
+      "Description": "Conversion of the preprocessed Figshare release (10.6084/m9.figshare.21280452.v1) to BIDS BrainVision format."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.6084/m9.figshare.21280452.v1",
+      "DOI": "10.6084/m9.figshare.21280452.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "e5ad5905de358b7a39d36d09ce2a80fbb85989fad85e52883873894e8cabd6ee"
+}

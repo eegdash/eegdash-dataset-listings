@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nm000906",
+  "name": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000906-blue)](https://doi.org/10.82901/nemar.nm000906)\n# Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls\nThis BIDS derivative contains 94 continuous fNIRS recordings from 94 participants performing a seated head-down-to-knees task. The source tables contain changes in oxygenated and deoxygenated haemoglobin concentration. Raw light intensities and optical densities are unavailable in the deposit.\n## Source\nEmre Yorganc\u0131gil released the data on Zenodo under CC BY 4.0 (CC-BY-4.0). The version-specific DOI is https://doi.org/10.5281/zenodo.23689767 and the record is https://zenodo.org/records/23689767. The record has no numbered release, so the source version is its publication date, 2026-10-27. CHANGES lists the BIDS release and the private revisions that preceded it. LICENSE contains the CC-BY-4.0 text from the [SPDX License List](https://github.com/spdx/license-list-data/blob/v3.27.0/text/CC-BY-4.0.txt).\nZenodo classifies this record as a journal article. The four files are two MATLAB data tables, a MATLAB analysis script and an Excel results workbook. The DOI above identifies the record that distributes the recordings. The Brain Sciences article cited below describes a related protocol.\n## Scope and participants\nThe two source tables account for all 94 recordings. Rawdata_HC.mat contains 52 healthy controls (HC) and Rawdata_MP.mat contains 42 migraine patients (MP). Each participant has one SNIRF file. The converter uses the numeric part of DATA.name and drops a trailing underscore where present. The group column in participants.tsv indicates the source group.\nThe converter used HBO_raw, HB_raw, t and STIM. It did not filter, resample or rescale these arrays. The other processed series, decimated event indices and BAD flags were excluded. The four original files remain on Zenodo, including FullHemodynamicAnalysesScript.m and All results.xlsx, which contain analysis code and results outside the scope of this conversion.\n### Participant labels and recording times\nThe numeric labels can be linked to the public MATLAB tables. They are pseudonyms. The SNIRF SubjectID field stores the numeric part of the BIDS label, including any leading zero. MeasurementDate and MeasurementTime are both set to `unknown`.\n### Reproducing the analyses\nThe conversion uses the two tables as distributed. Running the original Zenodo analysis script requires additional inputs. Lines 320\u2013336 load KontrolTilt.mat, MigrenTilt.mat and EkMigrenTilt.mat, and lines 562\u2013564 read Deney_formu_standardised.xlsx. None of these filenames appears in the four-file inventory. The two distributed tables suffice for the BIDS conversion. They do not establish how the authors assembled the full analysis cohort.\n## Signals and acquisition\nEach run has 60 channels, comprising 30 HbO and 30 HbR series (NIRSCWHBO and NIRSCWHBR). Of these 60 channels, 16 are short-separation series and 44 are long-separation series. Summing all fields ending in `ChannelCount` gives 76 because it counts the 16 short series twice. Use `NIRSChannelCount` alone for the number of columns in the SNIRF signal matrix.\nThe nominal source rate is 7.8125 Hz. The stored time vectors give 7.80949 to 7.80976 Hz (about 7.81 Hz), totalling 9.289 hours when each sample, including the last, contributes one sampling interval.\n### Reading the channel status\nThe converter interleaves HbO and HbR for each of the 30 columns. It marks a channel bad only if every sample is NaN. All 5,640 series contain finite values, so every status is `good`. This check does not assess signal quality.\nThe source tables also contain a 30 \u00d7 2 array named BAD for each participant. At least one entry is nonzero for 30 controls and 28 migraine patients. The release does not define the two columns or how the flags apply to the concentration series. The channel tables omit these flags. Consult the original arrays before choosing channel exclusion criteria.\n### Repeated channels\nIn 20 of the 94 recordings, two to eight channels hold the same series, equal in every sample. This applies to HbO and HbR alike, and 82 series are copies of another one. The reason is not known. These channels keep the status `good`; do not treat them as independent measurements.\n| Recording | Channels with the same series (HbO and HbR) |\n|---|---|\n| sub-06 | S27_D27 = S30_D30 |\n| sub-17 | S14_D14 = S19_D19 = S22_D22 = S25_D25 = S26_D26 = S29_D29 |\n| sub-19 | S14_D14 = S22_D22 = S25_D25 |\n| sub-20 | S1_D1 = S2_D2; S3_D3 = S10_D10 = S30_D30 |\n| sub-21 | S7_D7 = S30_D30 |\n| sub-22 | S12_D12 = S18_D18 |\n| sub-24 | S14_D14 = S25_D25 |\n| sub-25 | S7_D7 = S23_D23 |\n| sub-27 | S7_D7 = S30_D30 |\n| sub-33 | S3_D3 = S7_D7 |\n| sub-35 | S7_D7 = S10_D10 |\n| sub-52 | S20_D20 = S30_D30 |\n| sub-60 | S1_D1 = S22_D22; S3_D3 = S15_D15 = S23_D23 = S27_D27 |\n| sub-71 | S7_D7 = S10_D10 |\n| sub-75 | S23_D23 = S27_D27 |\n| sub-87 | S1_D1 = S4_D4 = S5_D5 = S6_D6 = S22_D22 = S25_D25 = S26_D26 = S29_D29; S3_D3 = S7_D7 |\n| sub-90 | S10_D10 = S20_D20 |\n| sub-94 | S19_D19 = S22_D22 = S26_D26 = S29_D29 |\n| sub-103 | S9_D9 = S14_D14 = S21_D21 |\n| sub-104 | S3_D3 = S15_D15 = S27_D27 |\n### Quiet channels in sub-24\nFive HbR channels of `sub-24` are very quiet. Their sample-to-sample changes, compared with the median HbR channel of the recording, are 1.1 % (`S24_D24`), 1.4 % (`S23_D23`), 1.4 % (`S28_D28`), 1.5 % (`S21_D21`) and 1.6 % (`S30_D30`). They still vary slowly, so they are not empty and keep the status `good`.\n### Concentration scale\nThe release does not specify the physical unit of HBO_raw or HB_raw. Lines 833\u2013834 of FullHemodynamicAnalysesScript.m set hemoScale to 1000 for display and leave hemoUnit empty. The comment gives a possible unit conversion as an example. The related paper reports results in \u00b5mol/L, but neither source establishes the storage scale of these arrays. The channel tables therefore use `n/a` for units and the SNIRF measurement lists omit the optional `dataUnit` field. Values retain their original scale. Do not use them for absolute concentration comparisons without confirmation from the source author.\n### Instrument and channel layout\nThe analysis script cites [Machine Learning Classification of Migraine Using fNIRS During a Postural Task](https://doi.org/10.3390/brainsci16090927) for its methods. Device information in the sidecars comes from that protocol. It describes a NIRx NIRSport at 760 and 850 nm with eight sources and eight detectors, forming 22 long and eight short channels. The released tables lack physical optode pairings. The 30 source and 30 detector indices in the conversion identify columns. Positions are NaN in SNIRF and n/a in the optode tables.\nLines 355\u2013356 of FullHemodynamicAnalysesScript.m define columns 3, 7, 10, 15, 20, 23, 27 and 30 as short separation and the other 22 as long separation. This numbering applies to each chromophore separately. For example, both HbO and HbR for S3_D3 belong to the third column. In each channels.tsv, `short_channel` is `true` for both rows of each short pair and `false` for both rows of each long pair. The corresponding `ShortChannelCount` in the NIRS sidecar is 16 (eight pairs \u00d7 two chromophores). These flags come from the script. The distance check in code/qc/ cannot identify short pairs because the coordinates are missing.\n## Events\nThe task label headdown denotes the seated head-down-to-knees manoeuvre. STIM column 1 marks fast_headdown and column 2 marks slow_headdown. Each recording contains three fast and three slow holds, giving 564 events. Onsets are relative to the first sample. Each marked interval spans 157 samples, about 20.1 seconds.\n## Files and reproducibility\nThe nirs directory for each participant contains the SNIRF recording, acquisition and coordinate metadata, and channel, optode and event tables. The event dictionary is in task-headdown_events.json. See code/README for the conversion instructions and historical quality checks. The comparison in code/review/protocol/comparison.md explains how the original conversion relates to the published methods.\nThe optional processing example starts from concentration changes and skips the optical density and Beer\u2013Lambert steps. See code/processing/README for scale limitations.\nThe light NeuralReport check loaded all 94 recordings to verify readability, duration and channel counts. The validation report uses the subset selected by `subject_index < 3`. See derivatives/neuralreport/summary.json and derivatives/neuralreport/report.html.\n## Ethics\nFrom the associated publication (doi:10.3390/brainsci16090927, PMC13604787): \"The study was conducted in accordance with the Declaration of Helsinki and approved by the Clinical Research Ethics Committee of Ac\u0131badem University, \u0130stanbul, T\u00fcrkiye (decision code: 2023-11/71, date: 19 September 2023). Informed consent was obtained from all subjects involved in the study.\"",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Yorganc\u0131gil, Emre"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000906",
+  "associated_paper_doi": null,
+  "tasks": [
+    "headdown"
+  ],
+  "sessions": [],
+  "total_files": 94,
+  "size_bytes": 148779945,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 94,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Yorganc\u0131gil, Emre",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:43:35.602734+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 04:42:53"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000906",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-headdown_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000906",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite Emre Yorganc\u0131gil, Zenodo, https://doi.org/10.5281/zenodo.23689767. For the related protocol cite https://doi.org/10.3390/brainsci16090927.",
+  "ethics_approvals": [
+    "The study was conducted in accordance with the Declaration of Helsinki and approved by the Clinical Research Ethics Committee of Ac\u0131badem University, \u0130stanbul, T\u00fcrkiye (decision code: 2023-11/71, date: 19 September 2023). Informed consent was obtained from all subjects involved in the study."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.23689767",
+    "https://zenodo.org/records/23689767",
+    "https://doi.org/10.3390/brainsci16090927"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "Zenodo classifies the record as a journal article. Its four files provide the study data, MATLAB analysis script and results workbook. The two MATLAB data tables are the source of this conversion. The tables contain changes in oxygenated and deoxygenated haemoglobin concentration."
+    },
+    {
+      "Name": "fnirs_bids converter",
+      "Description": "The bundled converter is based on revision 6cfe19c71b. It reads the numeric part of DATA.name and interleaves HBO_raw and HB_raw by channel. It preserves the source time vectors, derives events from STIM and leaves concentration units unspecified."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.23689767",
+      "URL": "https://zenodo.org/records/23689767",
+      "Version": "2026-10-27"
+    }
+  ],
+  "ingestion_fingerprint": "63cc0125e3cccb5e301d1eee8019fabd544b5fc2837b7097a67264cd99b3080f"
+}

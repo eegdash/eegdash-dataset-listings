@@ -1,0 +1,106 @@
+{
+  "dataset_id": "nm001735",
+  "name": "Post-intervention high-beta synchronization tracks stable-manifold alignment  during stick-balancing learning",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001735-blue)](https://doi.org/10.82901/nemar.nm001735)\n# Post-intervention high-beta synchronization tracks stable-manifold alignment  during stick-balancing learning\n**Source:** https://zenodo.org/records/23858574\n**DOI:** 10.5281/zenodo.23858574\n**License:** CC BY 4.0\n## Overview\nThis is a **derivative** BIDS dataset containing preprocessed EEG data from 7 healthy participants who performed a virtual stick-balancing task. The original data was deposited by the Nomura Lab, Graduate School of Informatics, Kyoto University.\nThe data corresponds to the publication:\nShimokado et al., \"Post-intervention high-beta synchronization tracks stable-manifold alignment during stick-balancing learning\" (Neuroscience Letters).\n## Conversion scope\nPreprocessed EEG EEGLAB .set files for the **Control** and **Skilled** task conditions were converted to BIDS. Behavioral dynamics data (.csv files) and the Delayed/Noisy task conditions (which had no corresponding EEG files in the source) were not included.\n263 EEG trial files across 7 subjects and 2 conditions converted; approximately 10.1 h of EEG recorded.\n## Task labels\n| task | description |\n|------|-------------|\n| control | Baseline parameters (Delta_a=0 s, sigma_a=0 Nm) |\n| skilled | Post-learning performance (same parameters as Control) |\nRuns correspond to individual trial files (trial01, trial02, ...).\n## Preprocessing (applied by depositing authors)\n1. Line noise attenuation at 60 Hz via PREP pipeline and channel interpolation\n2. Band-pass filtering 1\u201370 Hz\n3. Downsampling to 200 Hz\n4. Extended Infomax ICA; retaining ICLabel Brain-classified components\n5. Re-reference to robust average\nSource acquisition parameters and raw recordings are not included in this deposit.\n## Events\nNo `*_events.tsv` files are included in this release because each EEGLAB `.set` file in the upstream Zenodo deposit represents an individual stick-balancing trial without separate event-marker tables.\n## File Layout\n- `sub-01/` through `sub-07/`: per-participant `eeg/` directories containing 263 preprocessed EEGLAB `.set`/`.fdt` recordings (`sub-*_task-{control,skilled}_run-*_eeg.set`) and companion `*_eeg.json` sidecars (200 Hz, 60 Hz power line frequency, robust average reference).\n- Root metadata: `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, `LICENSE`, and `README`.\n## Ethics\nAs documented in the associated study by Shimokado et al. (`https://doi.org/10.64898/2026.10.27.762123`), the experimental protocol was approved by the Ethics Committee of the Graduate School of Informatics, Kyoto University (approval no. `KUIS-ERA-2025-009`), and all participating healthy young adults provided written informed consent prior to participation.\n## Citation\nNomura, T. (10.5281/zenodo.23858574). Post-intervention high-beta synchronization tracks stable-manifold alignment  during stick-balancing learning. Zenodo. https://doi.org/10.5281/zenodo.23858574",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Nomura, Taishin"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001735",
+  "associated_paper_doi": null,
+  "tasks": [
+    "control",
+    "skilled"
+  ],
+  "sessions": [],
+  "total_files": 263,
+  "size_bytes": 7803151137,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 7,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Nomura, Taishin",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:45:56.771140+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:16:51"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001735",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001735",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The experimental protocol was approved by the Ethics Committee of the Graduate School of Informatics, Kyoto University (approval no. KUIS-ERA-2025-009), and all participants provided written informed consent (Shimokado et al., doi:10.64898/2026.10.27.762123)."
+  ],
+  "references_and_links": [
+    "https://zenodo.org/records/23858574",
+    "https://doi.org/10.64898/2026.10.27.762123"
+  ],
+  "generated_by": [
+    {
+      "Name": "PREP pipeline",
+      "Description": "Line noise attenuation (60 Hz) and channel interpolation"
+    },
+    {
+      "Name": "Bandpass filter",
+      "Description": "1\u201370 Hz bandpass filter applied"
+    },
+    {
+      "Name": "ICA (ICLabel)",
+      "Description": "Extended Infomax ICA; retaining Brain-classified components"
+    },
+    {
+      "Name": "Downsample",
+      "Description": "Downsampled to 200 Hz"
+    },
+    {
+      "Name": "Re-reference",
+      "Description": "Re-referenced to robust average"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/23858574",
+      "DOI": "10.5281/zenodo.23858574",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "94828b01a025adb1ea5b42486dfa725148961db41fa627b0c567376daf933cac"
+}

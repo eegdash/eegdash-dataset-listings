@@ -1,0 +1,127 @@
+{
+  "dataset_id": "nm000466",
+  "name": "EEG dataset for multi-class Chinese character stroke and pinyin vowel handwriting imagery (21 subjects, CCS-HI & SV-HI)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000466-blue)](https://doi.org/10.82901/nemar.nm000466)\n# EEG dataset for multi-class Chinese character stroke and pinyin vowel handwriting imagery (21 subjects, CCS-HI & SV-HI)\n## What this dataset is\nThis dataset holds raw 32-channel EEG recorded at 1000 Hz from 21 healthy adults who imagined writing Chinese character strokes and Hanyu Pinyin single vowels (handwriting imagery, HI) for brain-computer interface research. It is a copy of the BIDS release published by the authors on Figshare as \"EEG dataset for multi-class Chinese character stroke and pinyin vowel handwriting imagery (21 subjects, CCS-HI & SV-HI)\", version 4 (published 2025-12-21, record modified 2026-03-07), DOI 10.6084/m9.figshare.29987758.v4 (https://doi.org/10.6084/m9.figshare.29987758.v4). The dataset is described in the Data Descriptor Wang, F., Chen, Y., Wang, P., Gong, A., Xu, J. & Fu, Y., \"An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin single vowels\", Scientific Data 13, 332 (2026), https://doi.org/10.1038/s41597-026-06708-3. `Authors` in dataset_description.json lists Fan Wang, the creator of the Figshare version 4 record. The Figshare record lists only Fan Wang as creator, and the upstream dataset_description.json names five authors (without Jiaping Xu); the Figshare record itself asks users to cite both the dataset and the article.\n## Contents\n- 21 participants (13 male, 8 female; age 22 to 32 years, median 25; all self-reported right-handed). Participant labels are the upstream ones, `sub-01` to `sub-25`. The Data Descriptor says 25 people were recruited and that sub-02, sub-04, sub-09 and sub-16 were excluded by the authors for data quality, so those four labels do not exist and 21 folders remain, as in the Figshare release.\n- 84 recordings: 21 participants x 2 sessions (`ses-01`, `ses-02`) x 2 tasks. Each recording is one continuous BDF file (`*_eeg.bdf`, 33 signals: 32 EEG channels plus a `Status` trigger channel, 1000 Hz) with its `_eeg.json`, `_channels.tsv` and `_events.tsv`. The 84 files add up to 78.135 hours (281,286 s, summed from the BDF headers: 34.21 h of CCS-HI in 42 files, 43.92 h of SV-HI in 42 files; single recordings last 2,501 to 4,815 s), about 28 GB.\n- `participants.tsv` and `participants.json` (age, sex, handedness, group, education level), `electrodes.tsv` and `coordsystem.json` (32 electrode positions, millimetres, copied from upstream), `task-CCSHI_events.json` and `task-SVHI_events.json`.\n- `derivatives/neuralreport/`: 4-file sanitized NeuralReport quality-control summary (`dataset_description.json`, `README.md`, `summary.json`, `report.html`) verifying all 21 participants and 84 BioSemi 24-bit BDF recordings (78.135 h).\n- `group` in `participants.tsv` is the upstream column with the values `novice` (14 participants) and `expert` (7 participants). The Data Descriptor reports 7 participants with prior BCI experience and 14 BCI-naive participants, which is how this column is read here.\n## Task labels\n- `task-CCSHI`: Chinese character stroke handwriting imagery (CCS-HI). After a cue showing the writing trajectory of one of five basic strokes (horizontal, vertical, left-falling, right-falling, turning), the participant imagined writing that stroke once for 4 s. Trial timeline from the Data Descriptor: 2 s fixation cross with an auditory cue, 2.8 s task cue, 4 s imagery, 3 s rest (11.8 s). A session has 4 runs of 50 trials (200 trials, 40 per stroke) with a mandatory 120 s rest between runs.\n- `task-SVHI`: Pinyin single vowel handwriting imagery (SV-HI). Same design with six vowels (a, o, e, i, u, u-umlaut), a 3.2 s task cue (12.2 s per trial), 5 runs of 48 trials per session (240 trials, 40 per vowel).\n- The runs of a session are stored in one file, so there is no `run` entity. `ses-01` and `ses-02` are the upstream session folders.\n## Raw or preprocessed, and what was changed\n- The recordings are raw. The Data Descriptor states that the release is \"in its raw form\" with no filtering, interpolation or normalisation, and that its own pipeline (1 to 40 Hz band-pass, 50 Hz notch, bad-channel interpolation, downsampling from 1000 to 250 Hz, z-scoring) was applied only inside the authors' model-training code. Acquisition and deposited sampling rate are both 1000 Hz. The BDF headers contain no filter settings (the prefiltering field reads \"LP: NaN Hz; HP: NaN Hz; Notch: NaN\"), so `HardwareFilters` and `SoftwareFilters` are `n/a`: no filter is documented anywhere in the record, paper or files.\n- Format: the 84 deposited recordings are BDF (BioSemi 24-bit format, written by the Neuracle acquisition software), the same format as upstream. Earlier releases of this NEMAR dataset (up to 1.0.3) held EDF conversions with different session and task labels; release 1.0.4 replaces them with the upstream BDF files, and no EDF file remains.\n- The BDF files are byte-identical to the upstream files except for the identification fields of the 256-byte header: the patient field (which upstream held a synthetic placeholder date string) was replaced by \"X X X X\", the recording field (which held the acquisition date) by \"Startdate 01-JAN-2025 X X X\", and the start date by 01.01.25. The start time of day, the signal headers and all sample data were not changed. The upstream recordings were made in 2025.\n- `*_eeg.json`, `*_channels.tsv` and `*_events.tsv` were rewritten for this dataset from the recordings and the Data Descriptor (see below); the root `dataset_description.json`, README and CHANGES are new.\n- Channels: 32 EEG channels (Fp1, Fp2, Fz, F3, F4, F7, F8, FC1, FC2, FC3, FC4, FC5, FC6, Cz, C3, C4, T7, T8, CP1, CP2, CP5, CP6, Pz, P3, P4, P7, P8, PO3, PO4, Oz, O1, O2) in microvolts, referenced to CPz, ground Fpz, plus `Status` typed as a trigger channel. The `status` and `status_description` columns of `channels.tsv` are the upstream annotations: in 7 of the 84 recordings (sub-05 ses-01 both tasks and ses-02 SV-HI, sub-07 ses-01 both tasks, sub-14 ses-02 CCS-HI, sub-19 ses-02 SV-HI) one channel, CP1 or CP2, is marked bad with the reason \"Low correlation with other channels\". Bad channels were not interpolated or removed.\n- Hardware, from the Data Descriptor: Neuracle NeuSenW amplifier with a 32-channel Ag/AgCl cap, 10-10 positions, impedance below 10 kOhm. The 50 Hz power-line frequency is taken from the upstream sidecars.\n- Header scale: the physical range stated in the BDF header differs between recordings (about 0.3 to 1.0 microvolt per count in most). Three SV-HI recordings (sub-01 ses-01, sub-01 ses-02, sub-11 ses-02) state a range of -375000 to 375000 microvolts, about 11.4 microvolts per count; in these three files consecutive samples are identical for 74 to 82 % of sample pairs, against at most 27 % in every other recording. The values were left as written and the three sidecars carry a `HeaderScaleNote`.\n## Events\n- `events.tsv` was rebuilt from the `Status` channel of each recording: every trial is marked by one trigger pulse whose value is the class code (1 to 5 in CCS-HI, 1 to 6 in SV-HI), and `onset` is the first sample of the pulse divided by 1000. Consecutive samples with the same code count as one pulse. `duration` is 4.0 s, the imagery period stated in the Data Descriptor (the recording itself holds only the pulse). `trial_type` uses the class names of the upstream events files (horizontal, vertical, left-falling, right-falling, turning; a, o, e, i, u, and v for u-umlaut, which upstream writes as \"v(/\u00fc/)\"); `value` is the trigger code as recorded.\n- The event tables hold 18,427 trials: 8,362 CCS-HI and 10,065 SV-HI. This is 18,480 (the 21 x 2 x (200 + 240) of the design) minus the two shortfalls reported in the Data Descriptor: sub-06 ses-02 SV-HI has 225 trials (trigger synchronisation error) and sub-13 ses-02 CCS-HI has 162 trials (participant fatigue). Every recording has the same number of events and the same trigger codes as the upstream `events.tsv`; onsets agree with the upstream onsets to within 1 ms.\n- The event dictionaries describe only the documented codes, taken from the upstream `task-*_events.json`.\n## Sessions\nThe Data Descriptor says each participant completed two sessions on separate days, at least 24 hours apart. The labels `ses-01` and `ses-02` are the upstream folder names and were kept. The acquisition dates were reset in the deposited headers (see above), so the interval cannot be checked in this dataset. In the upstream headers, the two recordings of the same participant and task started less than 24 hours apart in 41 of the 42 participant-task pairs, and in 22 of those pairs the second recording started before the first had ended. The trial sequences of the two recordings of a pair differ, so they are separate recordings, but the header clocks do not support the statement that every pair was recorded on separate days. This is reported as found and was not corrected.\n## What was left out\nThe Figshare v4 record holds 33 files: the root metadata files, 21 per-participant ZIP archives (the BIDS data used here), `stimuli.zip` and `code.zip`. Not deposited here: `stimuli.zip` (11 cue animations as .mp4 and two beep .wav files) and `code.zip` (the authors' EEGNet notebooks and a conversion script, plus placeholder files of zero bytes), because archives, videos and notebooks are not part of the recording data; both remain at the Figshare DOI above. The upstream README, LICENSE, CHANGES and dataset_description.json were replaced by this dataset's own files; the upstream per-recording sidecars were rewritten as described. All 84 recordings of the 21 per-participant archives are deposited. No participant, recording or trial was excluded by this conversion.\n## Licence\nCC-BY-4.0. The DataCite record of 10.6084/m9.figshare.29987758.v4 gives \"Creative Commons Attribution 4.0 International\", and the Data Descriptor is published under CC BY 4.0. The upstream deposit's own README and LICENSE files say CC0; this dataset applies the licence of the record, CC BY 4.0, which requires attribution to the authors.\n## Ethics\nFrom the Data Descriptor (Methods, Participants), quoted in `EthicsApprovals` without changes: \"This study was approved by the Ethics Committee of Kunming University of Science and Technology (Approval No.: KMUST-MEC-2023-026). All procedures were conducted in strict accordance with the Declaration of Helsinki (2013 revision) and China\u2019s Measures for the Ethical Review of Biomedical Research Involving Humans.\" The paper adds that all participants gave written informed consent authorising the use of their anonymised data for research.\n## Source and version\nDeposited from Figshare version 4, https://doi.org/10.6084/m9.figshare.29987758.v4 (creator: Fan Wang; title: \"EEG dataset for multi-class Chinese character stroke and pinyin vowel handwriting imagery (21 subjects, CCS-HI & SV-HI)\"; raw DataCite title field: `<b>EEG dataset for multi-class Chinese character stroke and pinyin vowel handwriting imagery (21 subjects, CCS-HI &amp; SV-HI)</b>`; version 4 updated the title from \"16 subjects\" to \"21 subjects\" to match the 21-participant release). All 84 deposited recordings are verified BioSemi 24-bit `.bdf` files (`0` `.edf` files remain after version 1.0.4 replaced the earlier 1.0.3 EDF conversions with the header-anonymised upstream Figshare v4 BDF recordings).\n## Earlier use of this number\nUntil 2026-10-19, the number nm000466 belonged to another dataset, an example recording with ECoG and STN signals. References to nm000466 from before that date mean the earlier dataset. That recording is part of [nm000405](https://nemar.org/dataset/nm000405).\n## File Layout\n- `dataset_description.json`: BIDS dataset metadata, authorship, `CC-BY-4.0` license, ethics approval, and pinned Figshare v4 `SourceDatasets` provenance.\n- `LICENSE`: Official Creative Commons Attribution 4.0 International (`CC-BY-4.0`) legal code.\n- `participants.tsv` and `participants.json`: Demographics and group assignments for all 21 included subjects (`sub-01` through `sub-25`, excluding `sub-02`, `sub-04`, `sub-09`, `sub-16`).\n- `electrodes.tsv`, `coordsystem.json`, `task-CCSHI_events.json`, `task-SVHI_events.json`: Shared 32-channel electrode montage and task event dictionaries.\n- `sub-<label>/ses-<01|02>/eeg/`: 84 raw continuous 24-bit BioSemi BDF recordings (`*_eeg.bdf`, 33 channels = 32 EEG + 1 Status trigger at 1000 Hz) with accompanying `*_eeg.json`, `*_channels.tsv`, and `*_events.tsv` sidecars.\n- `derivatives/neuralreport/`: Sanitized 4-file NeuralReport quality-control summary.\n- `CHANGES`: Revision history.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Fan Wang"
+  ],
+  "funding": [
+    "National Natural Science Foundation of China (Grant No. 62376112)"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000466",
+  "associated_paper_doi": null,
+  "tasks": [
+    "CCSHI",
+    "SVHI"
+  ],
+  "sessions": [
+    "01",
+    "02"
+  ],
+  "total_files": 84,
+  "size_bytes": 27848931463,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 21,
+    "ages": [
+      28,
+      24,
+      23,
+      27,
+      23,
+      25,
+      24,
+      23,
+      32,
+      28,
+      30,
+      24,
+      27,
+      22,
+      28,
+      27,
+      22,
+      28,
+      25,
+      27,
+      24
+    ],
+    "age_min": 22,
+    "age_max": 32,
+    "age_mean": 25.761904761904763,
+    "species": null,
+    "sex_distribution": {
+      "m": 13,
+      "f": 8
+    },
+    "handedness_distribution": {
+      "r": 21
+    }
+  },
+  "senior_author": "Fan Wang",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:16.600374+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 08:01:23"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000466",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "coordsystem.json",
+      "electrodes.tsv",
+      "participants.json",
+      "participants.tsv",
+      "task-CCSHI_events.json",
+      "task-SVHI_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000466",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the dataset (Wang, Fan (2025). EEG dataset for multi-class Chinese character stroke and pinyin vowel handwriting imagery (21 subjects, CCS-HI & SV-HI). figshare. Dataset. https://doi.org/10.6084/m9.figshare.29987758.v4) and the Data Descriptor (Wang, F., Chen, Y., Wang, P., Gong, A., Xu, J. & Fu, Y. An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin single vowels. Sci. Data 13, 332 (2026). https://doi.org/10.1038/s41597-026-06708-3).",
+  "ethics_approvals": [
+    "This study was approved by the Ethics Committee of Kunming University of Science and Technology (Approval No.: KMUST-MEC-2023-026). All procedures were conducted in strict accordance with the Declaration of Helsinki (2013 revision) and China\u2019s Measures for the Ethical Review of Biomedical Research Involving Humans."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-026-06708-3",
+    "https://doi.org/10.6084/m9.figshare.29987758.v4"
+  ],
+  "generated_by": [
+    {
+      "Name": "Neuracle Acquisition Software",
+      "Description": "Recording software named in the upstream dataset_description.json; the .bdf files in this deposit are the upstream files with only the identification fields of the header rewritten (see README)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.6084/m9.figshare.29987758.v4",
+      "DOI": "10.6084/m9.figshare.29987758.v4",
+      "Version": "v4"
+    }
+  ],
+  "ingestion_fingerprint": "7096010d4b09a4825a5edef1ebd326ae198884a13a7323bab0f078cf0ba23e58"
+}

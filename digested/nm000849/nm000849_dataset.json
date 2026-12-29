@@ -1,0 +1,106 @@
+{
+  "dataset_id": "nm000849",
+  "name": "FlexElectronicsLab/fNIRS_rigid-arithmetic-3bank",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000849-blue)](https://doi.org/10.82901/nemar.nm000849)\n# FlexElectronicsLab/fNIRS_rigid-arithmetic-3bank\nBIDS-NIRS derivative (SNIRF) of preprocessed, epoched haemoglobin concentrations from a mental-arithmetic experiment with a wearable rigid three-bank forehead fNIRS device.\n## Source\n- https://github.com/FlexElectronicsLab/fNIRS_rigid-arithmetic-3bank (commit 2e4af51ec4dbb76185755b5dfc3084ebced51756)\n- The author list credits the source repository owner, FlexElectronicsLab, followed by the six researchers in the citation requested by the laboratory.\n- Paper: M. Victorio, J. Dieffenderfer, T. Songkakul, J. Willeke, A. Bozkurt, V. A. Pozdin, Biosensors 15(2), 92 (2025), https://doi.org/10.3390/bios15020092\n- Licence: \u00a9 2026 Flexible Electronic Lab. CC-BY-NC-4.0, as stated in the [source licence](https://github.com/FlexElectronicsLab/fNIRS_rigid-arithmetic-3bank/blob/2e4af51ec4dbb76185755b5dfc3084ebced51756/LICENSE.md) and the [laboratory\u2019s attribution notice](https://github.com/FlexElectronicsLab/fNIRS_rigid-arithmetic-3bank/blob/2e4af51ec4dbb76185755b5dfc3084ebced51756/README.md). LICENSE contains the standard licence text. Use is restricted to non-commercial purposes.\n## Dataset type: derivative\nThe [CSV documentation](https://github.com/FlexElectronicsLab/fNIRS_rigid-arithmetic-3bank/blob/2e4af51ec4dbb76185755b5dfc3084ebced51756/CSV/README.md) gives a sampling rate of 10 Hz and defines the activity labels. The laboratory used HOMER to convert its measurements. The source CSV files contain oxygenated and deoxygenated haemoglobin concentrations, not raw continuous recordings. The paper states that the ADC data were low-pass filtered at 2 Hz before conversion with the modified Beer-Lambert law. Signal values were not filtered, resampled, cropped or rescaled during this conversion. The raw ADC values are not in the release.\n## Scope\nAll ten participant CSV files in the [pinned GitHub release](https://github.com/FlexElectronicsLab/fNIRS_rigid-arithmetic-3bank/tree/2e4af51ec4dbb76185755b5dfc3084ebced51756) contributed data. The other five source files are documentation, licence text and a web page. Five participants contributed ten blocks each and five contributed six each. The release contains no raw ADC files in its RAW directory, only a README. The wrist occlusion and breath-holding tests described in the paper are outside this arithmetic dataset.\n## Contents\n- 10 subjects (sub-01 to sub-10), 80 SNIRF recordings, 5.558 hours of blocks in total; task label `mentalarithmetic`.\n- Each released trial block is one run of 250.1 s: a baseline starting 10 s before the task, a 2-minute arithmetic segment and a 2-minute rest segment. The time column restarts in each block, so the intervals between blocks are unknown. Run numbers follow the order of the blocks in the source CSV files, where all `mod` blocks come before all `hard` blocks; the study protocol instead alternated three-digit addition, rest, two-digit addition and rest in each cycle.\n- Each block contains 2,501 samples per channel at the acquisition rate of 10 Hz. Each of the three banks contributes one NIRSCWHBO and one NIRSCWHBR channel, for six channels per block. Wavelengths reported by the paper: 660 nm and 840 nm. The release states no channel units; SNIRF stores unknown 3D optode coordinates as NaN. The source README reports nominal separations of 20, 17.5 and 15 mm for banks 1, 2 and 3.\n- In runs 1 to 5 of `sub-03`, the HbO series of banks 2 and 3 (`S2_D2 hbo` and `S3_D3 hbo`) are identical in every sample. The same columns are identical in the source file (`Participant_03.csv`), and the release does not explain it. Both channels keep the status `good`; do not treat them as independent measurements.\n- Event labels `baseline`, `mod`, `hard` and `resting` are copied from the `label` column of the CSV files. The repository overview calls the two arithmetic conditions math2 and math3. The CSV documentation uses the labels in the files: `mod` is a 2-minute segment of moderate math (2-digit), `hard` is a 2-minute segment of hard math (3-digit), and `resting` is the 2-minute segment after each math segment.\n- There are 40 moderate and 40 hard blocks. In the event tables, baseline includes the sample at source time zero, so arithmetic starts 10.1 s after the first sample and rest starts at 130.1 s.\n- The paper and source README describe two protocols: participants 1-5 (5 cycles) and participants 6-10 (3 cycles, longer rest before and after). The released blocks do not contain the full pre-session or post-session rest periods.\n- participants.tsv lists participant_id only. Subject numbers follow the participant numbers of the release.\n- derivatives/neuralreport/: the QC summary covers all 80 recordings. The light-tier HTML report uses a subset of three participants.\n- code/: conversion, processing and quality-control scripts and reports, kept for reference (see code/README). The channel summaries are in code/qc/.\n## What is not included\nThis copy omits three generated plots, internal paper comparison notes and the conversion inventory. The source snapshot, participant label table and paper were removed on 2026-12-25. The links above lead to the original data and article.\n## Ethics\nThe [Institutional Review Board Statement](https://pmc.ncbi.nlm.nih.gov/articles/PMC11853267/) reads, \"The study was conducted in accordance with the Declaration of Helsinki and approved by the Institutional Review Board of Florida International University (FIU 22-0506).\" The Informed Consent Statement reads, \"Informed consent was obtained from all the subjects involved in the study.\"",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-NC-4.0",
+  "authors": [
+    "FlexElectronicsLab",
+    "Mauro Victorio",
+    "James Dieffenderfer",
+    "Tanner Songkakul",
+    "Josh Willeke",
+    "Alper Bozkurt",
+    "Vladimir A. Pozdin"
+  ],
+  "funding": [
+    "National Science Foundation, IIS 2037328",
+    "NERC for ASSIST, EEC 1160483",
+    "National Institutes of Health, National Cancer Institute, 1R01CA297854-01"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000849",
+  "associated_paper_doi": null,
+  "tasks": [
+    "mentalarithmetic"
+  ],
+  "sessions": [],
+  "total_files": 80,
+  "size_bytes": 15807209,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 10,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Vladimir A. Pozdin",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:42:49.435358+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:42:03"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000849",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-mentalarithmetic_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000849",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.3390/bios15020092).",
+  "ethics_approvals": [
+    "The study was conducted in accordance with the Declaration of Helsinki and approved by the Institutional Review Board of Florida International University (FIU 22-0506)."
+  ],
+  "references_and_links": [
+    "https://github.com/FlexElectronicsLab/fNIRS_rigid-arithmetic-3bank",
+    "https://doi.org/10.3390/bios15020092"
+  ],
+  "generated_by": [
+    {
+      "Name": "HOMER",
+      "Description": "The source laboratory released blocks of oxygenated and deoxygenated haemoglobin concentrations. Its CSV documentation identifies HOMER as the conversion software. Each block starts 10 seconds before arithmetic and includes the subsequent rest period."
+    },
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "ca02b73ce3",
+      "CodeURL": "https://github.com/nemarDatasets/nm000849/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://github.com/FlexElectronicsLab/fNIRS_rigid-arithmetic-3bank",
+      "Version": "2e4af51ec4dbb76185755b5dfc3084ebced51756"
+    }
+  ],
+  "ingestion_fingerprint": "0cdc86692995879d5b27d241585a48ecbdd5ce24b18010162e4347981547d262"
+}

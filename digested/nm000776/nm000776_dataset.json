@@ -1,0 +1,129 @@
+{
+  "dataset_id": "nm000776",
+  "name": "fNIRS Dataset of Gait-Related Ankle Activity across Healthy and Drop Foot Patients",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000776-blue)](https://doi.org/10.82901/nemar.nm000776)\n# fNIRS Dataset of Gait-Related Ankle Activity across Healthy and Drop Foot Patients\n[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.3389%2Ffnrgo.2026.1726286-blue)](https://doi.org/10.3389/fnrgo.2026.1726286)\nBIDS-NIRS conversion of a public fNIRS data release (BIDS 1.10, SNIRF). Please cite the original release.\n## Original description (repository metadata)\nA functional near-infrared spectroscopy (fNIRS) dataset of ankle-related motor activity recorded from the primary motor cortex (M1) during three gait-cycle states: rest, dorsiflexion, and plantar flexion. The dataset includes 27 participants across two cohorts: healthy controls (n=20; 10 male/10 female; 23\u00b13 years) and individuals with ankle mobility impairments (n=7; 4 male/3 female; 61\u00b112 years) with conditions including left hemiplegia, diabetic neuropathy, and ankle instability. Signals were acquired using a NIRSport2 system with a 20-channel motor-cortex montage at 10.1725 Hz and dual wavelengths (760\u2013850 nm). Task presentation was implemented in PsychoPy\u00ae, with a 180 s protocol for healthy participants and a 240 s protocol for patients to accommodate clinical constraints. Ethical approval was granted under AU/EA/2023/04/004 in accordance with the Declaration of Helsinki. The dataset supports standardized evaluation of ankle-state decoding pipelines, analysis of M1 hemodynamic responses across task blocks, and investigation of distribution shifts between healthy and impaired cohorts for rehabilitation-oriented brain\u2013computer interface development.\n## Source\n- Repository: figshare (figshare:31406649)\n- Dataset DOI: https://doi.org/10.6084/m9.figshare.31406649.v1\n- URL: https://figshare.com/articles/dataset/_b_fNIRS_Dataset_of_Gait-Related_Ankle_Activity_across_Healthy_and_Drop_Foot_Patients_b_/31406649\n- Creators (repository metadata): Naqash Ahmad; Hammad Nazeer; Noman Naseer; Jamila Akhter\n- Publication year: 2026\n- Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)\n- Associated paper: doi:10.3389/fnrgo.2026.1726286 (Offline and simulated-online fNIRS decoding of ankle movements for prospective exo-ankle control: a pilot study in healthy adults and ankle-impaired patients)\n## Key counts\n- Subjects: 27 (sub-H1 to sub-H20: 20 healthy; sub-P1 to sub-P7: 7 patients with ankle mobility impairment).\n- Recordings: 27 SNIRF files, one per subject (task Motor, under sub-*/nirs/).\n- Channels: 40 per recording (sub-*/nirs/*_channels.tsv). All 40 are typed MISC with units AU: 20 NIRx source\u2013detector pairs, each at 760 nm and 850 nm. The sidecar *_nirs.json therefore has MiscChannelCount 40 and NIRSChannelCount 0 (see Channels).\n- Sampling rate: 10.1725 Hz (10.17 Hz rounded), SamplingFrequency in each *_nirs.json.\n- Wavelengths: 760 and 850 nm.\n- Sessions: none (no session label in this copy).\n- Events: 238 events; 19 of the 27 runs have an events.tsv (see Events).\n## Authors\n- The Authors field in dataset_description.json and the Creators field in .nemar/metadata.json hold the four verified dataset creators of figshare record 10.6084/m9.figshare.31406649.v1: Naqash Ahmad, Hammad Nazeer, Noman Naseer, Jamila Akhter.\n- The placeholder \"Enter author names here\" is not present in either file.\n- The paper's author list is a different list. It is cited separately in \"Paper and verification\" and is not the dataset creator list.\n## Licence\n- Dataset licence: CC-BY-4.0 (License field in dataset_description.json).\n- Full licence text: LICENSE (official NEMAR CC-BY-4.0 text).\n## Contents of this copy\n- Recordings converted: 27 of 27 selected (snirf files in the release); subjects: 27; total duration: 1.61 h.\n- fNIRS recording files found by the census, by format: {'snirf': 27}. Only the snirf files were converted.\n- Other files in the release, not converted (file type: count, from the census inventory): {'m': 3, 'csv': 2}. They stay available from the source repository.\n- The two cohorts reuse the labels sub-1..; this copy prefixes them H (healthy) and P (patients).\n- Tasks (BIDS task labels): Motor.\n- Device (census): NIRx.\n- Wavelengths (census, nm): 760; 850.\n- Signal type: channels.tsv type/units/status of 27 runs are those stated by the source BIDS channels.tsv (the SNIRF dataType is kept as exported by the authors).\n## Ethics\ndataset_description.json (EthicsApprovals) holds two statements, quoted exactly:\n1. \"The studies involving humans were approved by AU/EA/2023/04/004, Institutional Review Board of Air University, Islamabad. The studies were conducted in accordance with the local legislation and institutional requirements. The participants provided their written informed consent to participate in this study.\" (Ahmad et al., Frontiers in Neuroergonomics 2026, doi:10.3389/fnrgo.2026.1726286)\n2. \"Ethical approval was granted under AU/EA/2023/04/004 in accordance with the Declaration of Helsinki.\" (figshare record 10.6084/m9.figshare.31406649.v1, abstract)\n## Participants\n- participants.tsv lists the 27 converted subjects. Columns sex, age come from the source participants.tsv or the recording file headers (27 subjects).\n- Paper text on participants (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"This group included four male and three female subjects with an average age of 61 \u00b1 12 years (see Table 1 for detailed demographics).\"\n- Paper text on mean age (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"The average age of the participants was 23 \u00b1 3 years.\"\n- Paper text on sex split (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): \"The healthy control group (n = 20) consisted of individuals including 10 male and 10 female individuals.\"\n- Census value, age range: 20.0-76.0 years (source: BIDS participants.tsv).\n- Census value, population: clinical: ankle mobility impairments (source: metadata text).\n## Conversion\n- SNIRF files were copied object by object (signals, time, probe, stimuli and auxiliary groups unchanged). Only /nirs/metaDataTags was rewritten: SubjectID set to the BIDS label, in v1.0.22\u2013v1.0.23 all 27 SNIRF files were rebuilt value-by-value in w-mode HDF5 with MeasurementDate set to 1985-01-01 and MeasurementTime set to 00:00:00 (0 residual raw-byte dates), and tags outside a technical allow-list (units, manufacturer, model, software version) dropped.\n- Subject labels: the source codes are kept unchanged as BIDS labels (sub-H1 to sub-H20, sub-P1 to sub-P7). No renaming was needed, so no source-to-label mapping file is part of this copy.\n- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.\n- 27 of 27 converted files open with mne.io.read_raw_snirf (MNE-Python).\n## Channels\n- Each of the 27 recordings has 40 channels in its *_channels.tsv, all with type MISC and units AU. One of the 1,080 channels is marked bad (see Known issues), the others good. They are the 20 NIRx source\u2013detector pairs (names such as S1_D1 760 and S1_D1 850), each measured at 760 nm and 850 nm.\n- Why MISC: the source's own BIDS channels.tsv labels these channels MISC, and the conversion kept that type (see Conversion). The channel type is not re-labelled.\n- Why the sidecar says NIRSChannelCount 0 and MiscChannelCount 40: BIDS counts a channel under NIRSChannelCount only when its channels.tsv type is NIRS. Because the type is MISC, the count of 40 is in MiscChannelCount. Both files describe the same 40 channels.\n## Optode positions\n- Positions stored in the source files were kept as they are (dimensions seen: [3]); coordsystem.json carries the coordinate system stated by the source BIDS coordsystem.json.\n- Census position class: (a) MNI / template 3D.\n## Events\n- 238 events in total, in 19 events.tsv files (one per run that has events). The other 8 runs (sub-H2, sub-H3, sub-H4, sub-H5, sub-H6, sub-H7, sub-H8, sub-P4) have no events.tsv in this copy.\n- Columns are onset, duration and trial_type. trial_type is the SNIRF stimulus name (/nirs/stim*/name) as stored in the source file: 0 or 1. The source does not state what 0 and 1 mean; task-Motor_events.json says so.\n- The SNIRF pulse-amplitude column (value = 1.0 in every row of every file; a constant, not an event code) was dropped from the 19 events.tsv files in version 1.0.16. It remains in the SNIRF files of the source release.\n- Condition labels found by the census (in the release files; not necessarily in events.tsv): 1; 0.\n## Code and quality checks\n- code/: the conversion code and inputs used for this copy, run.sh and reproduce.py (both expect the source release, downloaded separately from figshare), review and gate reports.\n- code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.\n- code/qc/: unit check OK; channel layout CONSISTENT, 3 outlier recordings.\n## Paper and verification\n- Paper: Naqash Ahmad (first author) (2026). Offline and simulated-online fNIRS decoding of ankle movements for prospective exo-ankle control: a pilot study in healthy adults and ankle-impaired patients. Frontiers in Neuroergonomics. https://doi.org/10.3389/fnrgo.2026.1726286\n- Correspondence with the paper (data statement: figshare record 10.6084/m9.figshare.31406649 describes the same 27 participants, montage and approval number as the paper / deposit ReferencesAndLinks https://doi.org/10.6084/m9.figshare.31406649.v1 and https://doi.org/10.3389/fnrgo.2026.1726286; N: 20 healthy + 7 ankle-impaired patients / deposit 27 sub-* folders, 27 snirf; task: rest, dorsiflexion and plantar flexion of the ankle (PsychoPy paradigm) / deposit TaskName Motor; device: NIRSport2, 10.1725 Hz, 760/850 nm, 8 x 8 montage, 20 channels, 3 cm, motor cortex / deposit NIRx NIRSport 2; 10.1725 Hz; 8 sources, 8 detectors; 20 pairs; 760/850; paper authors: Ahmad N., Nazeer H., Naseer N., Obaid Baig M., Shakil S., Tong K. (Air University); the dataset creators are listed under \"Authors\" above, not taken from the paper).\n- No copy of the paper is included; it is cited by DOI.\n- Agrees (7): device.sampling_rate_hz (10.1725); device.wavelengths_nm (760, 850); placement.n_sources (8); placement.n_detectors (8); placement.n_channels (20); participants.n (27); participants.age_unit (years).\n- Filled in from the paper (3): ManufacturersModelName = NIRSport2 in *_nirs.json (27 files) (doi:10.3389/fnrgo.2026.1726286, page 3, paragraph 16); NIRSPlacementScheme = montage according to the 10-20 system, over primary motor cortex (see README) in *_nirs.json (27 files) (doi:10.3389/fnrgo.2026.1726286, page 3, paragraph 19; rule: descriptive); EthicsApprovals (two statements, see Ethics) in dataset_description.json (doi:10.3389/fnrgo.2026.1726286, page 13, paragraph 104).\n- Stated by the paper, not in the BIDS metadata of this deposit (not written into data or participant files) (3): placement.sd_distance_mm (30); placement.regions (primary motor cortex); participants.population (adults, patients: ankle mobility impairment (left hemiplegia, diabetic neuropathy, ankle instability).\n- Disagrees (2): participants.age_mean: deposit 32.963, paper healthy: 23; patients: 61; participants.age_sd: deposit 18.363, paper healthy: 3; patients: 12. The data were kept; see Known issues.\n- Ethics (paper): \"The studies involving humans were approved by AU/EA/2023/04/004, Institutional Review Board of Air University, Islamabad.\" \"Ethical approval was granted under AU/EA/2023/04/004 in accordance with the Declaration of Helsinki.\" (doi:10.3389/fnrgo.2026.1726286, page 13, paragraph 104); consent: \"Written informed consent was obtained from all participants prior to enrolment.\".\n## Known issues\n- Channel quality: S5_D7 760 in sub-H7 is marked bad. It gets less than 1% of the typical light (the median over the channels of the recording) in 67% of the one-second windows, and no heartbeat is visible in its spectrum. No other channel is, for at least half of the recording, zero or negative, constant, flat at a ceiling, or this dark. In nine other channels no heartbeat is visible either, but they get more light and are not marked: S5_D5 760 in sub-H11 and sub-H12, S1_D2 760 in sub-H7, sub-H17, sub-H18 and sub-H20, S2_D1 760 in sub-H5, S5_D7 850 in sub-H7 and S5_D7 760 in sub-P1. Check them before computing HbO and HbR. A heartbeat here is a peak at least twice as high as its surroundings at the pulse frequency common to the channels (0.8 to 2 Hz).\n- Paper/report check, participants.age_mean: the paper states healthy: 23; patients: 61 (doi:10.3389/fnrgo.2026.1726286, page 3, paragraph 14); the deposited data show 32.963. The data were kept as released (raw data are the reference).\n- Paper/report check, participants.age_sd: the paper states healthy: 3; patients: 12 (doi:10.3389/fnrgo.2026.1726286, page 3, paragraph 14); the deposited data show 18.363. The data were kept as released (raw data are the reference).\n## Directory layout\nEvery entry below exists in this copy (checked against the tree at version 1.0.23).\n```\n.bidsignore                      ignore rule for .nemar/\n.gitattributes                   git-annex rule for derivatives/neuralreport/\n.gitignore                       ignores .nemar/\n.github/workflows/               bids-validation.yml, pr-merge.yml, version-check.yml\n.nemar/metadata.json             NEMAR platform metadata (title, creators, keywords, licence)\nCHANGES                          version history\nLICENSE                          CC-BY-4.0 licence text (official NEMAR text)\nREADME                           this file\ndataset_description.json         BIDS dataset metadata (Version 1.0.23)\nparticipants.tsv                 27 rows: participant_id, sex, age\nparticipants.json                data dictionary for participants.tsv\ntask-Motor_events.json           data dictionary for events.tsv (task Motor)\nsub-H1 ... sub-H20, sub-P1 ... sub-P7\n  nirs/                          per subject: *_nirs.snirf, *_nirs.json, *_channels.tsv,\n                                 *_optodes.tsv, *_coordsystem.json, and *_events.tsv where present\nderivatives/neuralreport/        NeuralReport QC report (README.md, dataset_description.json,\n                                 report.html, summary.json)\ncode/                            conversion, QC, processing and review code and reports\n  README\n  summary.json\n  conversion/\n    reproduce.py, run.sh, requirements.txt\n    inputs/                      census_measure.json, census_row.json, plan_row.json\n    scripts/fnirs500/            census.py, census_build.py, census_curation.py,\n                                 census_fields.py, census_meta.py, census_positions.py,\n                                 classify.py, common.py, containers_report.py,\n                                 download.py, figshare_details.py, harvest_sources.py,\n                                 literature500.py, manifest.py, merge_extra.py,\n                                 next_wave.py, open_containers.py, osf_children.py,\n                                 papers_collect.py, papers_exa.py, papers_extract.py,\n                                 papers_lib.py, papers_link.py, report.py,\n                                 resolve_urls.py, verify.py, zenodo_harvest.py,\n                                 zenodo_probe.py, zenodo_report.py\n    scripts/fnirs_bids/          __init__.py, bids_writer.py, convert.py, dataset_text.py,\n                                 gate.py, model.py, packet.py, privacy.py, readers.py,\n                                 readers_table.py, readers_vendor.py, snirf_io.py, stage.py\n    scripts/fnirs_bids/configs/  figshare_31406649.json\n  pipeline/\n    convert_gate.sh, enrich.py, enrich_paper.py, fnirs_datescan.py,\n    fnirs_deposit.sh, loadcheck.py, qc.py, runner.sh\n  processing/\n    README, config.py, fnirs_pipeline.py\n  qc/\n    README, channels.json, recordings.tsv, units.json\n  review/\n    GATE.txt, REVIEW_PASS.txt, VERIFY_OK.txt, conv_conversion_report.json,\n    conv_gate_report.json, conv_validator.json, loadcheck.json,\n    packets__figshare_31406649.md, verify__figshare_31406649.md\n  track2/\n    wave_dce.json\n```\nThe source-to-label mapping file listed in earlier versions was removed in 1.0.14 (it was an identity mapping; see Conversion).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Naqash Ahmad",
+    "Hammad Nazeer",
+    "Noman Naseer",
+    "Jamila Akhter"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000776",
+  "associated_paper_doi": "10.3389/fnrgo.2026.1726286",
+  "tasks": [
+    "Motor"
+  ],
+  "sessions": [],
+  "total_files": 27,
+  "size_bytes": 67415105,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 27,
+    "ages": [
+      22,
+      27,
+      21,
+      22,
+      20,
+      22,
+      21,
+      22,
+      23,
+      22,
+      25,
+      24,
+      26,
+      21,
+      22,
+      22,
+      23,
+      25,
+      26,
+      26,
+      76,
+      46,
+      72,
+      60,
+      74,
+      40,
+      60
+    ],
+    "age_min": 20,
+    "age_max": 76,
+    "age_mean": 32.96296296296296,
+    "species": null,
+    "sex_distribution": {
+      "m": 14,
+      "f": 13
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Jamila Akhter",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:39:17.905283+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 00:02:59"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000776",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-Motor_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000776",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.3389/fnrgo.2026.1726286).",
+  "ethics_approvals": [
+    "The studies involving humans were approved by AU/EA/2023/04/004, Institutional Review Board of Air University, Islamabad. The studies were conducted in accordance with the local legislation and institutional requirements. The participants provided their written informed consent to participate in this study.",
+    "Ethical approval was granted under AU/EA/2023/04/004 in accordance with the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.31406649.v1",
+    "https://figshare.com/articles/dataset/_b_fNIRS_Dataset_of_Gait-Related_Ankle_Activity_across_Healthy_and_Drop_Foot_Patients_b_/31406649",
+    "https://doi.org/10.3389/fnrgo.2026.1726286"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "fc1fc6c232",
+      "CodeURL": "https://github.com/nemarDatasets/nm000776/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.31406649.v1",
+      "URL": "https://figshare.com/articles/dataset/_b_fNIRS_Dataset_of_Gait-Related_Ankle_Activity_across_Healthy_and_Drop_Foot_Patients_b_/31406649",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "aad19ec6658dbfd21d45957780773ba8522a8e9b36bbb9e4ad05a8811cf64298"
+}

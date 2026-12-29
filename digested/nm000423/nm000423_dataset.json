@@ -1,0 +1,102 @@
+{
+  "dataset_id": "nm000423",
+  "name": "Oscillatory vs. non-oscillatory subthalamic beta activity in Parkinson's disease [Dataset]",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000423-blue)](https://doi.org/10.82901/nemar.nm000423)\n# Oscillatory vs. non-oscillatory subthalamic beta activity in Parkinson's disease [Dataset]\nSubthalamic nucleus (STN) local field potentials recorded at rest from 21 patients with Parkinson's disease. The\nsignals are the float32 values from Zenodo record 10078352, converted to BrainVision without changing the values.\nThe dataset is licensed CC-BY-4.0.\n## Source\n- Dataset record: https://zenodo.org/records/10078352 (DOI 10.5281/zenodo.10078352), version 1.0.0, published\n  2023-11-07, CC-BY-4.0.\n- Article: Jes\u00fas Pardo-Valencia, Carla Fern\u00e1ndez-Garc\u00eda, Fernando Alonso-Frech, Guglielmo Foffani. \u201cOscillatory vs.\n  non-oscillatory subthalamic beta activity in Parkinson's disease.\u201d J Physiol (2024), doi:10.1113/JP284768.\nThe Zenodo record holds `dataset_1.zip` (33 OFF `.mat` files), `dataset_2.zip` (42 `.mat` files, 21 OFF and 21 ON)\nand `README.txt`. Those original files are not part of this NEMAR copy: `sourcedata/` was removed on 2026-12-25.\nDownload them from the Zenodo record if you need them.\n## Ethics\nAll patients gave written informed consent. All procedures were conducted in accordance with the Declaration of\nHelsinki and approved by the Ethics Committee at Hospital Cl\u00ednico San Carlos (internal code 13/316).\n## Recording and medication details\n- `ses-dataset1` contains the release dataset 1: all patients recorded OFF medication.\n- `ses-dataset2` contains the release dataset 2: the OFF-ON medication protocol. `acq-medoff` and `acq-medon`\n  identify the medication state, and all recordings use `task-rest`.\n- `MASTN` and `LASTN` denote the more- and less-affected subthalamic nuclei, respectively. When both STN vectors\n  have equal length, they are stored as one two-channel recording; otherwise they remain separate runs.\n- Dataset-2 OFF recordings are omitted from BIDS `ses-dataset2` when all dataset-2 OFF `.mat` vectors for that\n  patient are bit-identical to dataset-1 OFF: those **7** skipped groups are `P1`, `P2`, `P4`, `P13`, `P15`, `P20`,\n  and `P21` (`skipped_duplicate_ds2_off` in `code/conversion_report.json`). For patients where only one STN matched dataset-1 OFF (`P9` `LASTN`, `P11`\n  `MASTN`, `P12` `LASTN`, `P17` `MASTN`, listed in `identical_ds1_ds2_off`), `ses-dataset2` retains the dataset-2 OFF\n  recordings; consequently, `47` of the `49` BrainVision `.eeg` files have distinct SHA-256 checksums, while\n  `sub-09_ses-dataset2_task-rest_acq-medoff_run-1_ieeg.eeg` (`P9_2_OFF_LASTN.mat`) and\n  `sub-17_ses-dataset2_task-rest_acq-medoff_run-2_ieeg.eeg` (`P17_2_OFF_MASTN.mat`) remain bit-identical to their\n  `ses-dataset1` counterparts.\n## Verified inventory and measurements\nThere are exactly 21 participants (`sub-01` through `sub-21`), 34 subject-sessions, and 49 BrainVision iEEG\nrecordings totaling 1.9605139 hours (1.96 h). Every recording has DBS channels: 32 recordings have 1 channel and\n17 recordings have 2 channels.\nThe sampling-rate mapping is complete across all 21 participants and 49 recordings:\n| Sampling rate | Participants | Recordings |\n|---|---|---:|\n| 5000.0 Hz | sub-01, sub-02, sub-03, sub-04, sub-20 | 9 |\n| 8333.0 Hz | sub-18 | 1 |\n| 10204.0 Hz | sub-07 | 2 |\n| 10417.0 Hz | sub-05, sub-06, sub-08, sub-09, sub-10, sub-11, sub-12, sub-13, sub-14, sub-15, sub-16, sub-17, sub-19, sub-21 | 37 |\nThe release does not state physical units, reference montage, or hardware filters; the BIDS channel units and\nreference are therefore `n/a`. The BrainVision values are preserved source values, not an inferred electrode-unit\nconversion.\n## Directory layout\n```text\n.bidsignore\n.gitattributes\nLICENSE\ndataset_description.json\nparticipants.tsv\nparticipants.json\nspace-Other_electrodes.json\nCHANGES\nREADME\nderivatives/\n  neuralreport/\n    README.md\n    dataset_description.json\n    report.html\n    summary.json\ncode/\n  bids_common.py\n  bv_common.py\n  convert_stnbeta.py\n  conversion_report.json\nsub-01/ ... sub-21/\n  ses-dataset1/ and, where present, ses-dataset2/\n    ieeg/                      *_ieeg.{vhdr,eeg,vmrk,json}, *_channels.tsv,\n                               *_space-Other_electrodes.tsv, *_space-Other_coordsystem.json\n    *_scans.tsv\n```\nThe `ses-dataset2` directory is present only for subjects with BIDS recordings in that session.\n## Units and scaling\nStored iEEG values represent volts at the A/D input after amplifier gain, with the known grid/clipping range preserved and unknown per-patient amplifier gain.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Jes\u00fas Pardo-Valencia",
+    "Carla Fern\u00e1ndez-Garc\u00eda",
+    "Fernando Alonso-Frech",
+    "Guglielmo Foffani"
+  ],
+  "funding": [
+    "la Caixa Foundation LCF/PR/HR20/52400012",
+    "Comunidad de Madrid PEJ-2018-AI/BMD-11787",
+    "Ministerio de Ciencia e Innovaci\u00f3n (MCIN) PID2021-128623OB-I00",
+    "The Michael J. Fox Foundation 9205"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000423",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rest"
+  ],
+  "sessions": [
+    "dataset1",
+    "dataset2"
+  ],
+  "total_files": 49,
+  "size_bytes": 348038902,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 21,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Guglielmo Foffani",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:10.607177+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 21:53:45"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000423",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "space-Other_electrodes.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000423",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite Pardo-Valencia J, Fern\u00e1ndez-Garc\u00eda C, Alonso-Frech F, Foffani G (2024) Oscillatory vs. non-oscillatory subthalamic beta activity in Parkinson's disease. J Physiol, doi:10.1113/JP284768; and the Zenodo dataset doi:10.5281/zenodo.10078352.",
+  "ethics_approvals": [
+    "All patients gave written informed consent, and all procedures were conducted in accordance with the Declaration of Helsinki and approved by the Ethics Committee at Hospital Cl\u00ednico San Carlos (internal code 13/316)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1113/JP284768",
+    "https://doi.org/10.5281/zenodo.10078352"
+  ],
+  "generated_by": [
+    {
+      "Name": "convert_stnbeta.py",
+      "Description": "Repackaging of the per-STN MATLAB vectors into BrainVision float32 (values unchanged). Code in code/. The original MATLAB files are available from the Zenodo record and are not included here."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.10078352",
+      "URL": "https://zenodo.org/records/10078352",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "12f0964fb80e8f3d8c5f3a7b555555ee78f96039b1db94c2bca2f6323a769f7d"
+}

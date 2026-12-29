@@ -1,0 +1,99 @@
+{
+  "dataset_id": "nm001003",
+  "name": "Sampling representational plasticity of simple imagined movements across days enables long-term neuroprosthetic control",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001003-blue)](https://doi.org/10.82901/nemar.nm001003)\n# Sampling representational plasticity of simple imagined movements across days enables long-term neuroprosthetic control\n## What this dataset is\nThis is a derivative dataset containing neural features computed by the original authors and shared on DANDI (dandiset 001535, CC-BY-4.0). It does not contain raw ECoG voltage. The neural features combine high-gamma amplitude activity (70-150 Hz) and low-frequency motor cortical potentials (<25 Hz), downsampled from the original 1 kHz sampling rate to 100 Hz.\n## Contents\n- Subjects: `1` (`sub-BRAVO1`)\n- Sessions: `0`\n- NWB recordings: `1` (`sub-BRAVO1/ieeg/sub-BRAVO1_task-bci_ieeg.nwb`)\n- Recording contents: `256` feature channels at `100` Hz across `9,737` trials\nEach trial is its own NWB TimeSeries (`acquisition/trial_<n>`, \u201cNeural features (features X time) for single trial\u201d), 180\u20131109 samples long (median 520) at 100 Hz, with 256 feature columns in source unit `arbitrary`. Trials are not concatenated; there is no continuous recording in this dataset.\nThe NWB trial table (`intervals/trials`) gives, per trial, `target_id` (9 targets), `is_robot` (1886 trials), and `is_virtual` (7851 trials). Its start/stop times are marked \u201c(DUMMY)\u201d in the source, so no BIDS event timing tables with onsets is provided.\nThe source record states a 128-channel ECoG grid and two feature types but does not document the order of the 256 columns; `channels.tsv` therefore lists them as `feature001`\u2013`feature256`. Electrode names, positions, amplifier, and reference are not in the source record (n/a). `electrodes.tsv` has 128 placeholder rows (`contact001`\u2013`contact128`, coordinates n/a) because BIDS requires the file.\n## Privacy and NWB screen evidence\nAn exhaustive `h5py` privacy and integrity verification of `sub-BRAVO1/ieeg/sub-BRAVO1_task-bci_ieeg.nwb` (4,773,567,412 bytes; SHA-256 `3f358ccb4b04d791d350a6e292d33803090639dda3cf608fc1c4130cd88b0cd0`) found that `file_create_date`, `session_start_time`, and `timestamps_reference_time` are all `1900-01-01T00:00:00.000000+00:00`. The full HDF5 scan across root metadata, `general/*`, `general/subject/*`, `intervals/trials`, and all `9,737` `acquisition/trial_*` groups found 0 calendar dates finer than `1900-01-01`, 0 local file paths, and 0 participant names or other direct identifiers.\nAll `9,737` trial neural feature arrays (`256` `float32` channels per trial, `180`\u2013`1109` samples at `100` Hz, median `520`, `5,024,120` samples total = `13.955889` h, 0 NaN/Inf trials) and relative within-trial timestamps (`t0 = 0.0` s, `dt = 0.01` s) are preserved intact. The current release contains 1 `.nwb` file and 0 BrainVision files. Four BrainVision runs present in earlier versions `b0cc74b`\u2013`4da78e8` were replaced in `3445629`; the automated identifier screen verified 8/8 historical BrainVision headers clean with 0 identifier findings.\n## Source-preserving curation\nThe NWB file preserves all `9,737` trial neural feature arrays and the relative `[0, 0.01, ...]` within-trial timestamps from DANDI `001535` (`0.260608.0617`). To remove calendar dates, `session_start_time`, `timestamps_reference_time`, and `file_create_date` were replaced with the synthetic epoch `1900-01-01T00:00:00.000000+00:00`; `h5py` verification confirmed these edits. The absolute calendar dates should therefore not be interpreted as source acquisition dates.\n## Directory layout\n```text\nLICENSE\nREADME.md\nCHANGES\ndataset_description.json\nparticipants.tsv\nparticipants.json\n.bidsignore\n.gitattributes\n.gitignore\n.github/workflows/\n\u251c\u2500\u2500 bids-validation.yml\n\u251c\u2500\u2500 pr-merge.yml\n\u2514\u2500\u2500 version-check.yml\n.nemar/metadata.json\nsub-BRAVO1/ieeg/\n\u251c\u2500\u2500 sub-BRAVO1_coordsystem.json\n\u251c\u2500\u2500 sub-BRAVO1_electrodes.json\n\u251c\u2500\u2500 sub-BRAVO1_electrodes.tsv\n\u251c\u2500\u2500 sub-BRAVO1_task-bci_channels.tsv\n\u251c\u2500\u2500 sub-BRAVO1_task-bci_ieeg.json\n\u2514\u2500\u2500 sub-BRAVO1_task-bci_ieeg.nwb\n```\n## Citation and contact\nNatraj, Nikhilesh, Ganguly, Karunesh. \u201cSampling representational plasticity of simple imagined movements across days enables long-term neuroprosthetic control\u201d. https://dandiarchive.org/dandiset/001535/0.260608.0617\n## Source and licence\n- DANDI dandiset 001535, version 0.260608.0617, doi:10.48324/dandi.001535/0.260608.0617, CC-BY-4.0. Contributors: Natraj, Nikhilesh; Ganguly, Karunesh (NIH is listed on DANDI as funder).\n- Paper: Natraj N, et al. *Sampling representational plasticity of simple imagined movements across days enables long-term neuroprosthetic control*. Cell 2025. doi:10.1016/j.cell.2025.02.001.\n## Ethics\nQuoted from the paper (doi:10.1016/j.cell.2025.02.001, PMC11932800), STAR Methods, \"Participants\":\n> Approval of the research paradigm and study protocol was obtained by the Committee on Human Research and Institutional Review Boards at the University of California, San Francisco.\nQuoted from the same paper, \"Additional resources\":\n> This study was approved by the US Food and Drug Administration (FDA) under an investigational device exemption (IDE) as part of the BCI for Restoration of Arm and Voice (BRAVO) clinical trial (NCT03698149).\n## Licence\nCC-BY-4.0, matching the licence stated by the DANDI source record.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Natraj, Nikhilesh",
+    "Ganguly, Karunesh"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001003",
+  "associated_paper_doi": null,
+  "tasks": [
+    "bci"
+  ],
+  "sessions": [],
+  "total_files": 1,
+  "size_bytes": 4773659689,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [
+      38
+    ],
+    "age_min": 38,
+    "age_max": 38,
+    "age_mean": 38.0,
+    "species": null,
+    "sex_distribution": {
+      "m": 1
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Ganguly, Karunesh",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:44:30.143086+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 20:25:35"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001003",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001003",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite DANDI dandiset 001535 (doi:10.48324/dandi.001535/0.260608.0617) and Natraj N, et al. Sampling representational plasticity of simple imagined movements across days enables long-term neuroprosthetic control. Cell 2025. doi:10.1016/j.cell.2025.02.001.",
+  "ethics_approvals": [
+    "Approval of the research paradigm and study protocol was obtained by the Committee on Human Research and Institutional Review Boards at the University of California, San Francisco."
+  ],
+  "references_and_links": [
+    "https://dandiarchive.org/dandiset/001535/0.260608.0617",
+    "https://doi.org/10.1016/j.cell.2025.02.001"
+  ],
+  "generated_by": [
+    {
+      "Name": "Original authors' feature extraction",
+      "Description": "The neural features are a combination of high gamma amplitude activity (70-150Hz) and low-frequency motor cortical potentials (<25Hz), down sampled from the original 1KhZ sampling rate to 100Hz. (DANDI 001535). Variable-length training trials were collated by the authors into one NWB file."
+    },
+    {
+      "Name": "NEMAR BIDS curation",
+      "Description": "No signal processing or re-encoding was applied to the trial neural feature arrays. All 9,737 trial arrays and their relative [0, 0.01, ...] within-trial timestamps from DANDI 001535 (0.260608.0617) are preserved. session_start_time, timestamps_reference_time, and file_create_date were replaced with the synthetic epoch 1900-01-01T00:00:00.000000+00:00 to remove calendar dates; h5py verification confirmed these edits."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://dandiarchive.org/dandiset/001535/0.260608.0617",
+      "DOI": "10.48324/dandi.001535/0.260608.0617",
+      "Version": "0.260608.0617"
+    }
+  ],
+  "ingestion_fingerprint": "002210f36433563baee336348c39086b9aebe5bae1905f670c2f25e06689ec08"
+}

@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm000830",
+  "name": "Frequency-resolved analysis of coherent oscillations of local cerebral blood volume, measured with near-infrared spectroscopy, and systemic arterial pressure in healthy human subjects",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000830-blue)](https://doi.org/10.82901/nemar.nm000830)\n# Frequency-resolved analysis of coherent oscillations of local cerebral blood volume, measured with near-infrared spectroscopy, and systemic arterial pressure in healthy human subjects\nDerivative BIDS-NIRS copy of a public fNIRS release: 22 participants, 22 SNIRF recordings, one per participant, 10.175 h in total. The release holds total-haemoglobin concentration changes (delta [HbT]), not measured light intensities, so `DatasetType` is `derivative`. The released values are stored unchanged.\n## Source\n- Data record: Figshare article 7708514, version 1, \"Frequency-resolved analysis of coherent oscillations of local cerebral blood volume, measured with near-infrared spectroscopy, and systemic arterial pressure in healthy human subjects\". https://plos.figshare.com/articles/dataset/Frequency-resolved_analysis_of_coherent_oscillations_of_local_cerebral_blood_volume_measured_with_near-infrared_spectroscopy_and_systemic_arterial_pressure_in_healthy_human_subjects/7708514\n- DOI of the data record: Figshare lists https://doi.org/10.1371/journal.pone.0211710 for this article. It is the same DOI as the paper, because PLOS deposits supporting information under the paper DOI; the article number 7708514 and version 1 identify the data record.\n- Authors: Kristen T. Tgavalekos, Thao Pham, Nishanth Krishnamurthy, Angelo Sassaroli, Sergio Fantini.\n- Associated paper: Tgavalekos et al. (2019), PLOS ONE, https://doi.org/10.1371/journal.pone.0211710\n## License\nCC BY 4.0, as stated by the Figshare record. The full text is in `LICENSE`. Reuse must credit the authors above.\n## Ethics\nThe paper states: \"The Tufts University Institutional Review Board approved the experimental protocol, and the subjects provided written informed consent prior to the experiment.\"\n## Privacy\n`participants.tsv` holds participant labels only. The SNIRF files and sidecars carry no names or acquisition dates. The current version contains no spreadsheets, images or documents. Earlier commits held the public Figshare files (22 workbooks, 10 figure TIFFs and 2 tables), three quality-control plots and the open-access paper PDF; these were removed and remain available from Figshare and PLOS.\n## Contents\n- Task `cuff`: cyclic inflation and deflation of pneumatic thigh cuffs at frequencies of 0.04-0.20 Hz.\n- Channels: 78 in total, HbT in micromolar, BIDS type MISC. 8 recordings have 8 channels (`sub-01` to `sub-08`) and 14 have 1 channel (`sub-09` to `sub-22`).\n- Sampling frequency of the released signals: 9.93 Hz in 11 recordings (9.9306 in the sidecars), 12.5 Hz in 10 and 6.25 Hz in 1. The paper text does not state an acquisition rate.\n- Device: ISS OxiplexTS (10 participants) or ISS Imagent (12 participants), wavelengths 690 and 830 nm, source-detector distance 35 mm, probe on the forehead over the prefrontal cortex, according to the paper.\n- Events: none. The release carries no event markers.\n- `code/` holds the conversion, processing, review and quality-control files. `derivatives/neuralreport/` holds a per-recording signal check computed with h5py.\n## Scope of the conversion\n- Converted: the time, and the `Ch_<k>` delta [HbT] columns, of sheet `time_traces` in all 22 workbooks (one per participant).\n- Not converted: the cuff, heart-rate and blood-pressure columns, the transfer-function sheets (`Ch_<k>_TF`), the 10 figures and the 2 summary tables. Get them from the Figshare source.\n- No signal was filtered, resampled, cropped or rescaled during conversion.\n## Known limitations\n- The release gives no optode positions. `optodes.tsv` coordinates are n/a and the SNIRF positions are NaN. Source and detector indices are channel numbers of the export, not optode identities.\n- `mne.io.read_raw_snirf` does not open these files because MNE-Python has no HbT channel type. Read them with h5py or a SNIRF library.\n- The paper's demographic table is not copied into `participants.tsv`.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Kristen T. Tgavalekos",
+    "Thao Pham",
+    "Nishanth Krishnamurthy",
+    "Angelo Sassaroli",
+    "Sergio Fantini"
+  ],
+  "funding": [
+    "National Institutes of Health, R01-NS095334",
+    "National Institutes of Health, R21-EB020347"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000830",
+  "associated_paper_doi": null,
+  "tasks": [
+    "cuff"
+  ],
+  "sessions": [],
+  "total_files": 22,
+  "size_bytes": 19516204,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 22,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Sergio Fantini",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:41:56.332114+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:36:51"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000830",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000830",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the source data record (Figshare article 7708514, version 1) and the associated paper (doi:10.1371/journal.pone.0211710).",
+  "ethics_approvals": [
+    "The Tufts University Institutional Review Board approved the experimental protocol"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1371/journal.pone.0211710"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The release holds haemoglobin concentration changes (total haemoglobin only) and no measured light intensities; this copy converts the released values unchanged. The associated paper (doi:10.1371/journal.pone.0211710) says: \"The modified Beer Lambert law translated these intensity time traces into temporal traces of total hemoglobin concentration (\u0394[HbT]).\""
+    },
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "ca02b73ce3",
+      "CodeURL": "https://github.com/nemarDatasets/nm000830/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://plos.figshare.com/articles/dataset/Frequency-resolved_analysis_of_coherent_oscillations_of_local_cerebral_blood_volume_measured_with_near-infrared_spectroscopy_and_systemic_arterial_pressure_in_healthy_human_subjects/7708514",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "bb7217d61266fd48ff57028bf9d7f7e67ee61e341e2b7c8f4c7b4ff17b94f6e3"
+}

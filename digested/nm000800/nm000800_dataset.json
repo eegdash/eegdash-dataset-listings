@@ -1,0 +1,112 @@
+{
+  "dataset_id": "nm000800",
+  "name": "Cognitive Fatigue (Varandas et al., 2025)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000800-blue)](https://doi.org/10.82901/nemar.nm000800)\n# Cognitive Fatigue (Varandas et al., 2025)\nThis BIDS-NIRS dataset contains the raw fNIRS subset of *Cognitive Fatigue*. It includes 10 continuous SNIRF recordings from 10 participants, one run per person. Each recording has 4 light-intensity channels sampled at 100 Hz. Together they span 11.561 hours.\n## Source\nRui Varandas, In\u00eas Silveira and Hugo Gamboa (2025). **Cognitive Fatigue**. Figshare, version 3. The dataset name adds the author and year to this short registry title.\n- Dataset DOI [10.6084/m9.figshare.28188143.v3](https://doi.org/10.6084/m9.figshare.28188143.v3)\n- Versioned record https://figshare.com/articles/dataset/Cognitive_Fatigue/28188143/3\n- Licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (CC-BY-4.0). See `LICENSE` for the terms.\nPlease cite the original dataset and the [Cognitive Lab data descriptor](https://doi.org/10.1016/j.cmpb.2025.108863). The [fNIRS study](https://doi.org/10.3390/s22114010) describes the acquisition, wavelengths and ethics approval.\n## Scope and task\nOf the 171 files listed for version 3, all 10 fNIRS signal tables were converted and the participant table supplied age and sex. The other 160 files were not converted. This copy excludes EEG, ECG, skin conductance, respiration, accelerometry, push-button data, keyboard and mouse activity, screenshots and task results. The 160 excluded files include 30 hidden desktop metadata entries. The source description says one participant was omitted for insufficient recording duration. The released participant table nevertheless has ten entries and the release contains ten corresponding fNIRS files. This conversion follows the files and does not exclude an additional participant.\n## Timing and file history\nThe current tree has 145 tracked files, including ten SNIRF recordings and no source tables. An earlier revision included 131 annex pointers under `sourcedata/`, including ten for the original fNIRS tables. The SHA-256 checksums in those ten pointers match the Figshare version 3 tables. Of their 4,162,064 rows, 4,161,911 contain absolute Unix timestamps and 153 have an empty timestamp field. Removing the directory from the current tree left the earlier pointers in Git history. The SNIRF files store elapsed seconds and use `unknown` for MeasurementDate and MeasurementTime.\nThe label `task-cognitivefatigue` covers the full protocol, including a digital lesson, three repetitions of the Corsi block task, two repetitions of a concentration test and baseline periods. Figshare notes that the initial baseline is not explicitly present in the dataset. The fNIRS tables have no event markers. Timing information from separate push-button files was not mapped to BIDS events, so the runs have no event tables.\n## Acquisition and conversion\nPLUX Wireless Biosignals biosignalsplux devices recorded two frontal sites. Figshare describes placement around F7 and F8 in the 10\u201320 system. The source columns use AF7 and AF8, represented here by S1\u2013D1 and S2\u2013D2 respectively. Each pair has red (660 nm) and infrared (860 nm) measurements, using the wavelengths reported in the fNIRS study. The fNIRS study reports a 2 cm emitter-to-detector distance. The source gives no numerical optode coordinates. Positions are NaN in SNIRF and `n/a` in the optode tables.\nFigshare reports that the signals were already converted to physical units. The converter stored the four intensity columns as continuous-wave amplitude channels without filtering, resampling, scaling or conversion to haemoglobin concentrations. The source does not specify a unit for these values, so the channel tables use `n/a`. The time axis starts at zero and advances by 0.01 seconds per row at the acquisition rate of 100 Hz. This avoids copying the repeated host timestamps and does not preserve any irregular timing between rows.\n## Signal limitations\nAll 10 recordings contain missing values. Of 4,162,064 rows, 276 lack at least one intensity value (10 to 69 rows per recording). These gaps account for 552 NaNs across 16,648,256 values. On 153 rows, the timestamp and both AF7 fields are empty. On 123 rows, both AF8 fields are empty. An earlier parser collapsed consecutive spaces and misassigned AF8 values on the first group of rows. The corrected parser preserves empty columns and retains all rows without interpolation. Handle missing values before filtering.\nThree recordings contain zero or negative intensities in 11 of the 40 channel series. Their cause is uncertain. A logarithmic optical-density conversion is undefined at these samples.\n## Directory layout\n- `sub-01/` through `sub-10/` each contain a `nirs/` directory with 1 SNIRF file, its acquisition sidecar, channel and optode tables and a coordinate-system sidecar.\n- `participants.tsv` lists participant IDs, age in years and sex. `participants.json` defines all three columns.\n- `code/conversion/run.sh` runs the signal conversion after a separate download of the release. See `code/README` for the scripts and checks and `code/processing/README` for the optional analysis pipeline. The reports under `code/qc/` and `code/review/` describe the earlier conversion.\n- `derivatives/neuralreport/` contains a QC report in HTML, a JSON summary, a README and a dataset description.\n## Ethics\nThe Institutional Review Board Statement in [Varandas et al. (2022)](https://doi.org/10.3390/s22114010) reads\n> The study was conducted according to the guidelines of the Declaration of Helsinki, and approved by the Ethics Committee of NOVA University of Lisbon (approved on the 7 June 2021).\nSection 2.2 of the Figshare release states\n> Written informed consent was obtained before participating and all Ethical Procedures approved by the Ethics Committee of NOVA University of Lisbon were thoroughly followed.\nThe 2022 article also reports\n> Informed consent was obtained from all subjects involved in the study.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Varandas, Rui",
+    "Silveira, In\u00eas",
+    "Gamboa, Hugo"
+  ],
+  "funding": [
+    "Foundation for Science and Technology, PD/BDE/150304/2019"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000800",
+  "associated_paper_doi": null,
+  "tasks": [
+    "cognitivefatigue"
+  ],
+  "sessions": [],
+  "total_files": 10,
+  "size_bytes": 168035101,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 10,
+    "ages": [
+      26,
+      22,
+      31,
+      24,
+      34,
+      25,
+      22,
+      23,
+      27,
+      48
+    ],
+    "age_min": 22,
+    "age_max": 48,
+    "age_mean": 28.2,
+    "species": null,
+    "sex_distribution": {
+      "m": 6,
+      "f": 4
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Gamboa, Hugo",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:40:34.116564+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:50:10"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000800",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000800",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1016/j.cmpb.2025.108863).",
+  "ethics_approvals": [
+    "The study was conducted according to the guidelines of the Declaration of Helsinki, and approved by the Ethics Committee of NOVA University of Lisbon (approved on the 7 June 2021)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.28188143.v3",
+    "https://figshare.com/articles/dataset/Cognitive_Fatigue/28188143/3",
+    "https://doi.org/10.1016/j.cmpb.2025.108863",
+    "https://doi.org/10.3390/s22114010"
+  ],
+  "generated_by": [
+    {
+      "Name": "fNIRS BIDS converter",
+      "Version": "1.0.28",
+      "CodeURL": "https://github.com/nemarDatasets/nm000800/tree/main/code",
+      "Description": "BIDS-NIRS conversion based on c23d9f42a1 with a correction for empty fields in space-delimited tables."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.28188143.v3",
+      "URL": "https://figshare.com/articles/dataset/Cognitive_Fatigue/28188143/3",
+      "Version": "3"
+    }
+  ],
+  "ingestion_fingerprint": "f9fc4e0bde750fe881a095220fc3e69ea4b087082da7b84324ee84283da780c5"
+}

@@ -1,0 +1,104 @@
+{
+  "dataset_id": "nm000616",
+  "name": "Cholinergic blockade reveals a role for human hippocampal theta in memory encoding but not retrieval",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000616-blue)](https://doi.org/10.82901/nemar.nm000616)\n# Cholinergic blockade reveals a role for human hippocampal theta in memory encoding but not retrieval\nThis dataset is a derivative: hippocampal local field potentials (LFP) from depth electrodes, bipolar-referenced and already cut into 4.5-s epochs by the original authors, converted to BIDS iEEG. It is not continuous raw data.\nIt holds 11 participants, 2 sessions each (`placebo`, `scopolamine`), 22 recordings, 5,143 epochs and 6.43 h of epoched signal, sampled at 1000 Hz, in microvolts.\n**Epoch boundaries.** Each recording joins all epochs of one participant and session in source array order. An `epoch_start` event in `*_events.tsv` and a `New Segment` marker in the BrainVision marker file give the start of every epoch. Do not filter or analyse across these boundaries.\n## Source\n- Data: Gedankien T, Kriegel J, Zabeh E, McDonagh D, Lega B, Jacobs J. Zenodo record 23327706, published 2026-10-13. https://doi.org/10.5281/zenodo.23327706 (CC BY 4.0)\n- Paper: Gedankien et al. (2026), eLife 14. https://doi.org/10.7554/eLife.108972\nPlease cite both when you use the data.\n## Study\nEpilepsy patients with implanted depth electrodes did an associative recognition memory task in two randomized, double-blind sessions, one with scopolamine and one with placebo (saline). They studied word pairs, did a math distractor, and then judged whether each test pair was intact, rearranged or new. The paper reports 12 participants; the Zenodo record has signal files for 11.\nAccording to the paper, the signal was sampled at 1 kHz on a Nihon Kohden 2100 clinical system under a bipolar montage with adjacent electrodes as reference.\nThe paper also reports exclusions that matter for reuse:\n- a kurtosis threshold of 4 was applied to each trial to exclude abnormal events and interictal activity;\n- subject 3 was left out of the electrophysiological analyses because of a problem with the trigger pulses;\n- subjects 8, 10 and 11 were left out of the behavioral and electrophysiological analyses because of logfile errors.\nThe paper numbers its subjects, while the Zenodo signal files use study codes. The signal files do not link the two, but `behavioral.xlsx` in the same Zenodo record lists a subject number beside the study code for nine participants: eight of the 11 with signal files, and one without. Three participants with signal files have no rows in it. Check that workbook on Zenodo before you apply the exclusions above. The signal files also do not say whether the kurtosis threshold was already applied to the deposited epochs. All 11 participants with signal files are included here.\n| label | meaning |\n|---|---|\n| `ses-placebo` | session with placebo (saline) |\n| `ses-scopolamine` | session with scopolamine |\n| `task-assocrecog` | associative recognition memory task (encoding and retrieval) |\n## What was converted\nThe Zenodo record names 87 signal files, one per condition, block and participant (one block file is missing upstream). Within each participant and condition all block files are byte-identical, so the record holds only 22 distinct arrays. Each array is stored here once, as one recording. Because the block files are identical, blocks cannot be told apart in this dataset.\nThe conversion did not filter, resample or re-reference the signal. Values were stored as 32-bit floats and read back to check them against the source. The conversion script and its report are in `code/`. An automatic signal quality report is in `derivatives/neuralreport/`.\nNot included:\n- the original signal files, which are Python pickles; download them from Zenodo if you need them;\n- `behavioral.xlsx` from the same record; it was not converted, so the events have no trial types, encoding/retrieval labels or responses;\n- electrode coordinates and contact labels, which the signal files do not carry. Channel names (`hip01`, `hip02`, ...) were assigned by the conversion.\n| participant | session | channels | epochs |\n|---|---|---|---|\n| sub-UT316 | ses-placebo | 5 | 240 |\n| sub-UT316 | ses-scopolamine | 5 | 239 |\n| sub-UT325 | ses-placebo | 8 | 240 |\n| sub-UT325 | ses-scopolamine | 8 | 240 |\n| sub-UT350 | ses-placebo | 10 | 240 |\n| sub-UT350 | ses-scopolamine | 10 | 240 |\n| sub-UT357 | ses-placebo | 9 | 240 |\n| sub-UT357 | ses-scopolamine | 9 | 240 |\n| sub-UT360 | ses-placebo | 10 | 240 |\n| sub-UT360 | ses-scopolamine | 10 | 240 |\n| sub-UT367 | ses-placebo | 10 | 240 |\n| sub-UT367 | ses-scopolamine | 10 | 240 |\n| sub-UT372 | ses-placebo | 4 | 240 |\n| sub-UT372 | ses-scopolamine | 4 | 209 |\n| sub-UT377 | ses-placebo | 6 | 240 |\n| sub-UT377 | ses-scopolamine | 6 | 239 |\n| sub-UT381 | ses-placebo | 6 | 240 |\n| sub-UT381 | ses-scopolamine | 6 | 240 |\n| sub-UT385 | ses-placebo | 11 | 176 |\n| sub-UT385 | ses-scopolamine | 11 | 240 |\n| sub-UT389 | ses-placebo | 7 | 200 |\n| sub-UT389 | ses-scopolamine | 7 | 240 |\n## Possible participant overlap\nAnother public dataset from the same laboratory and hospital (Seger, Lega and Ekstrom 2023, https://doi.org/10.5281/zenodo.8058006) also has 11 patients. The files do not show whether some people took part in both studies, so do not count the two groups as distinct people without asking the authors.\n## Ethics\nFrom the paper: \"All participants provided written informed consent to participate in the study and for the publication of the results. The study protocol was approved by the IRB of Human Subjects Research of the UTSW prior to data collection.\" (UTSW: University of Texas Southwestern Medical Center.)\n## License\nCC BY 4.0, the license of the Zenodo record. See `LICENSE`.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Tamara Gedankien",
+    "Jennifer Kriegel",
+    "Erfan Zabeh",
+    "David McDonagh",
+    "Bradley Lega",
+    "Joshua Jacobs"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000616",
+  "associated_paper_doi": null,
+  "tasks": [
+    "assocrecog"
+  ],
+  "sessions": [
+    "placebo",
+    "scopolamine"
+  ],
+  "total_files": 22,
+  "size_bytes": 723523396,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 11,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Joshua Jacobs",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:39.104112+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:08:14"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000616",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000616",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Data released by the authors on Zenodo (record 23327706) under CC BY 4.0.",
+  "how_to_acknowledge": "Cite the Zenodo record https://doi.org/10.5281/zenodo.23327706 and the paper https://doi.org/10.7554/eLife.108972.",
+  "ethics_approvals": [
+    "All participants provided written informed consent to participate in the study and for the publication of the results. The study protocol was approved by the IRB of Human Subjects Research of the UTSW prior to data collection."
+  ],
+  "references_and_links": [
+    "Gedankien T, Kriegel J, Zabeh E, McDonagh D, Lega BC, Jacobs J (2026). Cholinergic blockade reveals a role for human hippocampal theta in memory encoding but not retrieval. eLife 14. https://doi.org/10.7554/eLife.108972",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13754277/"
+  ],
+  "generated_by": [
+    {
+      "Name": "Author preprocessing",
+      "Description": "Bipolar-referenced hippocampal LFP segmented by the original authors into 4.5-s epochs per drug condition."
+    },
+    {
+      "Name": "convert_lega.py",
+      "Description": "BIDS conversion: the epochs of each subject and session are concatenated into one BrainVision file with a boundary event at every epoch start."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5281/zenodo.23327706",
+      "DOI": "10.5281/zenodo.23327706",
+      "Version": "Zenodo record 23327706 (2026-10-13)"
+    }
+  ],
+  "ingestion_fingerprint": "dd9b1897b2350d0f2136a6080b0daaa6f2d805b36b9f91b4b072da71da6cfbaf"
+}

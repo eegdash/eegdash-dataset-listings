@@ -1,0 +1,120 @@
+{
+  "dataset_id": "nm000614",
+  "name": "Common signatures of loss of responsiveness in human and macaque electrocorticogram",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000614-blue)](https://doi.org/10.82901/nemar.nm000614)\n# Common signatures of loss of responsiveness in human and macaque electrocorticogram\nThis BIDS-iEEG derivative contains only the human frontal subdural ECoG epochs from the propofol study. Eight participants contribute 11 single-channel BrainVision files. The 9,692 noncontiguous epochs contain 1,948,092 samples in total (0.5411 hours of stored data).\n## Source\nMonash University Figshare, version 1, DOI [10.26180/32817989.v1](https://doi.org/10.26180/32817989.v1). The creators are Daisuke Shimaoka, Hemmi Chikayo, Angus Leung, Nicholas Price, Matthew I. Banks, Kirill V. Nourski, Nao Tsuchiya. The dataset is distributed under CC-BY-4.0 (see LICENSE). Please cite the dataset and the [Stage 2 registered report](https://doi.org/10.31234/osf.io/7gync_v2).\n## Scope and labels\nThe converter scanned the ten figure MATLAB files of the source release. It took 692 human epochs first encountered in `data_figure2A.mat` and 9,000 in `data_figure6.mat`, checking repeated epoch keys for identical values. The other eight files added no unique human epochs. The release excludes macaque data, full continuous recordings, original MATLAB files, separate analysis products and redundant NumPy arrays.\n`task-propofol` denotes the propofol titration protocol. The session labels follow the source tables and the paper's Summary Table.\n- `ses-2018` covers five auditory stimulation sets.\n- `ses-2020` covers five no-task resting sets. Two participants also contributed auditory data.\n- `ses-pilot` separates the Stage 1 discovery epochs from the evaluation sets. The paper links them to an auditory participant, so this label does not indicate a ninth person or a separate visit. The pilot demographics in the Methods differ from the release labels. The participant table follows the release.\n## Processing and timing\nThe authors used a Tucker-Davis Technologies RZ2. For the auditory protocol they describe acquisition at 2034.5 Hz, downsampling to 1000 Hz and denoising. They describe mean subtraction and Chronux line noise removal for the pilot. The no-task Methods do not separately specify the original sampling rate. The analysis rate of 1000 Hz comes from the paper. The source does not specify the voltage unit or reference for the deposited series.\nThe converter in `code/conv32817989.py` writes IEEE float32 samples back to back. Each epoch spans 200 ms from first to last sample and occupies 201 sample intervals (0.201 s) in the file. A New Segment marker and an event row mark each start. Event onsets refer to the concatenated file. The state labels are `awake`, `sedated` and `unconscious` (unresponsive). The dose and epoch numbers come from the source labels.\n## Ethics\nFrom the Methods section of the Stage 2 report\n> Research protocols involving human ECoG recording were approved by the University of Iowa Institutional Review Board and the National Institutes of Health, and written informed consent was obtained from all subjects.\n## File Organization\nThis dataset follows the BIDS-iEEG layout:\n- `dataset_description.json`, `participants.tsv`, `participants.json`, `README.md`, `CHANGES`, `LICENSE`: dataset-level metadata and documentation.\n- `code/`: conversion script (`conv32817989.py`), a short summary (`summary.json`) and a `README.md`. The script is kept for reference. It cannot be run as it is, because it reads a conversion report that is not part of this release.\n- `sub-*/ieeg/`: BrainVision iEEG recordings (`.vhdr`, `.vmrk`, `.eeg`) with corresponding `*_ieeg.json`, `*_channels.tsv`, `*_events.tsv`, and electrode files.\n- `derivatives/neuralreport/report.html`: automated QC report.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Daisuke Shimaoka",
+    "Chikayo Hemmi",
+    "Angus Leung",
+    "Nicholas Seow Chiang Price",
+    "Matthew I. Banks",
+    "Kirill V. Nourski",
+    "Nao Tsuchiya"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000614",
+  "associated_paper_doi": null,
+  "tasks": [
+    "propofol"
+  ],
+  "sessions": [
+    "2018",
+    "2020",
+    "pilot"
+  ],
+  "total_files": 11,
+  "size_bytes": 8613470,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 8,
+    "ages": [
+      34,
+      48,
+      24,
+      22,
+      59,
+      56,
+      31,
+      51
+    ],
+    "age_min": 22,
+    "age_max": 59,
+    "age_mean": 40.625,
+    "species": null,
+    "sex_distribution": {
+      "m": 3,
+      "f": 5
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Nao Tsuchiya",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:39.073430+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 22:02:57"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000614",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "space-Other_electrodes.json",
+      "task-propofol_channels.json",
+      "task-propofol_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000614",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite \"Common signatures of loss of responsiveness in human and macaque electrocorticogram\" (https://doi.org/10.26180/32817989.v1) and the associated study (https://doi.org/10.31234/osf.io/7gync_v2).",
+  "ethics_approvals": [
+    "Research protocols involving human ECoG recording were approved by the University of Iowa Institutional Review Board and the National Institutes of Health, and written informed consent was obtained from all subjects."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.26180/32817989.v1",
+    "https://doi.org/10.31234/osf.io/7gync_v2",
+    "https://github.com/Chikayo-SH/xspecies-hctsa-stage2-public"
+  ],
+  "generated_by": [
+    {
+      "Name": "Upstream author preprocessing (Shimaoka et al.)",
+      "Description": "Human frontal subdural ECoG epochs under propofol, sampled at 1000 Hz for analysis. The authors describe downsampling from 2034.5 Hz and denoising for the auditory protocol, and epoch mean subtraction and Chronux line noise removal for the pilot."
+    },
+    {
+      "Name": "conv32817989.py",
+      "Description": "Extraction of the human-only 200-ms ECoG epoch arrays (TimeSeries_all and data_barcode(2).TimeSeries) from Monash Figshare 10.26180/32817989.v1 into BrainVision IEEE float32 BIDS-iEEG format (macaque recordings excluded)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.26180/32817989.v1",
+      "URL": "https://doi.org/10.26180/32817989.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "b6db0c128dad2fe627406353667ae046f508309a7ddc6e57733bd69cdfdbca23"
+}

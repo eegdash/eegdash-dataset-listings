@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nm000781",
+  "name": "Defenderfer 2019; fNIRS data files for event-related vocoding/background noise study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000781-blue)](https://doi.org/10.82901/nemar.nm000781)\n# Defenderfer 2019; fNIRS data files for event-related vocoding/background noise study\n## Overview and scope of this NEMAR deposit\nBIDS-NIRS (`BIDSVersion` `1.10.0`, SNIRF 1.1) conversion of the public functional near-infrared spectroscopy (fNIRS) release **\"Defenderfer 2019; fNIRS data files for event-related vocoding/background noise study\"** (`10.17632/4cjgvyg5p2.1`, Version `1`, https://data.mendeley.com/datasets/4cjgvyg5p2/1). This release includes all `38` participants (`sub-S1001` through `sub-S1040`, with codes `S1002` and `S1015` absent in the upstream Mendeley archive) and all `38` event-related speech-perception fNIRS SNIRF recordings (`task-speechperception`, `28` channels per recording: `14` source-detector pairs across two wavelengths sampled at `25 Hz`) converted without filtering or rescaling from the upstream Homer `.nirs` files.\n## Experimental paradigm (from the associated article)\nConditions and procedure below are summarised from Defenderfer et al. (2021), *NeuroImage*, https://doi.org/10.1016/j.neuroimage.2021.118385.\n- **Participants**: right-handed, native English-speaking adults aged 18 to 30 years who passed a hearing screening (25 dB HL or better at 500, 1000, 2000 and 4000 Hz). The article reports 39 participants, one of whom was excluded from the group analyses, and bases its results on 38 adults. The Mendeley archive contains 38 recordings. Age and sex are not given per participant in the archive, so `participants.tsv` holds `participant_id` only.\n- **Task**: participants listened to a sentence from the Hearing in Noise Test (HINT), waited for a click, and repeated the sentence aloud.\n- **Trial**: 500 ms silence, 3000 ms sentence, jittered silence (500, 1500 or 2000 ms), 250 ms click, 3000 ms repetition period, then jittered silence (1000, 1500 or 2000 ms).\n- **Design**: event-related, 170 trials per participant; the trials of one condition were presented together, in randomised block order, with breaks between blocks. Familiarization trials (three or six) preceded each block.\n| Condition | Stimulus | Trials |\n| --- | --- | --- |\n| SQ | speech in quiet | 30 |\n| HV | 8-channel vocoded speech (high intelligibility) | 30 |\n| HN | speech in noise at +10 dB SNR (high intelligibility) | 30 |\n| LN | speech in noise at -4 dB SNR (low intelligibility) | 40 |\n| LV | speech in noise at +7 dB SNR, then 8-channel vocoded (low intelligibility) | 40 |\n- **Hardware**: TechEn CW7 continuous-wave system with 4 sources and 8 detectors at 690 and 830 nm.\n- **Optode placement**: left hemisphere, over T3, F3 and F7 of the 10-20 system (left frontal and temporal cortex). The article describes thirteen 30 mm channels and one 10 mm short-separation channel, which together are the 14 source-detector pairs stored here. `*_optodes.tsv` gives a 2D layout (`x`, `y`; `z` is `n/a`), not individually digitised 3D positions.\n## Event markers and known limitations\n- `*_events.tsv` lists the pulses on two auxiliary trigger channels, `aux1` (7,379 events in total, 187 to 196 per recording) and `aux2` (7,340 events in total, 186 to 194 per recording).\n- The source archive does not state what `aux1` and `aux2` mark, and the files hold no condition code. The markers therefore cannot be assigned to SQ, HV, HN, LN or LV from this deposit alone, and their number per recording is larger than the 170 trials in the article.\n- Every event has `value` `1.0`, and onsets are in seconds from the start of the recording.\n- Event durations are `n/a` because the source marks onsets only.\n## Source and citation\n- **Source title**: Defenderfer 2019; fNIRS data files for event-related vocoding/background noise study\n- **Source dataset DOI**: https://doi.org/10.17632/4cjgvyg5p2.1\n- **Source URL**: https://data.mendeley.com/datasets/4cjgvyg5p2/1\n- **Pinned source version**: `1`\n- **Creators (repository metadata)**: Defenderfer, Jessica\n- **Licence**: `CC-BY-4.0` (full official text in `LICENSE`)\n- **How to cite**: Please cite Defenderfer, J. et al. (2021), *NeuroImage*, https://doi.org/10.1016/j.neuroimage.2021.118385, and Defenderfer, Jessica (2019), \"Defenderfer 2019; fNIRS data files for event-related vocoding/background noise study\" (Mendeley Data Version 1, https://doi.org/10.17632/4cjgvyg5p2.1).\n## Dataset summary (measured at HEAD)\n- **Modality**: Raw continuous-wave functional near-infrared spectroscopy (`DatasetType: \"raw\"`, `nirs`, SNIRF 1.1)\n- **Participants**: `38` (`sub-S1001`..`sub-S1040`, 0 BIDS session levels; `participants.tsv` column: `participant_id`; see the paradigm section for the participant count in the article)\n- **SNIRF recordings**: `38` recordings (`1` run per participant; `23.24` hours total)\n- **BIDS task label**: `speechperception` (`task-speechperception`; events in `*_events.tsv` capture rising edges of analog auxiliary trigger channels `aux1` and `aux2` from the Homer `.nirs` files)\n- **Channels per recording**: `28` optical `NIRSCWAMPLITUDE` channels per recording (`14` source-detector pairs x `2` wavelengths)\n- **Sampling frequency**: `25 Hz` (`25.0 Hz`)\n- **Header acquisition dates (`MeasurementDate`)**: `unknown` (scrubbed so no day-level acquisition dates are retained)\n## Licence and ethics\n- **Licence**: Distributed under `CC-BY-4.0`, matching the open licence of the upstream Mendeley Data release (`LICENSE`).\n- **Ethics**: `\"The Institutional Review Board of the University of Tennessee Knoxville approved the experimental protocol and plan of research.\"` (verbatim from Defenderfer et al., 2021, *NeuroImage*, `doi:10.1016/j.neuroimage.2021.118385`). The article also states: \"All participants completed a consent form, handedness questionnaire, and demographic inventory prior to the experiment.\"\n## Conversion, derivatives, and files not included\n- Continuous-wave optical time-series samples (`d`), time vectors (`t`), optode/probe coordinates (`SD`), and auxiliary pulse event onsets (`aux1`/`aux2`) were converted from Homer `.nirs` to BIDS-NIRS SNIRF 1.1 without filtering, resampling, or rescaling (`code/` holds the sanitized conversion, pipeline, paper-match, processing, and QC scripts).\n- `derivatives/neuralreport/` contains the 4-file automated BIDS quality-control summary (`dataset_description.json`, `README.md`, `summary.json`, and `report.html`), and `derivatives/fnirs-montage/` holds optode and channel montage tables.\n- The original Homer `.nirs` files are not included in this copy. They are available from the source record (https://data.mendeley.com/datasets/4cjgvyg5p2/1). To re-run `code/conversion/run.sh`, download them first into the input folder named in the header of that script.\n- `code/paper_match/MATCH.md` compares the deposit with the article, fact by fact.\nNote: Any timestamps in `derivatives/neuralreport/` or `code/` reflect automated QC processing or upstream retrieval times, not participant recording dates.\n## Directory layout\n```text\nnm000781/\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 README\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 task-speechperception_events.json\n\u251c\u2500\u2500 sub-S1001/ .. sub-S1040/      # 38 participant directories (S1002 and S1015 absent upstream)\n\u2502   \u2514\u2500\u2500 nirs/                     # 38 runs: *_nirs.snirf, *_nirs.json, *_channels.tsv, *_events.tsv, *_coordsystem.json, *_optodes.tsv\n\u251c\u2500\u2500 derivatives/\n\u2502   \u251c\u2500\u2500 fnirs-montage/            # Optode and channel montage coordinate tables\n\u2502   \u2514\u2500\u2500 neuralreport/             # dataset_description.json, README.md, summary.json, report.html\n\u2514\u2500\u2500 code/                         # Sanitized conversion, pipeline, paper_match, processing, and QC scripts\n```",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Defenderfer, Jessica"
+  ],
+  "funding": [
+    "NIH, R01HD092484"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000781",
+  "associated_paper_doi": "10.1016/j.neuroimage.2021.118385",
+  "tasks": [
+    "speechperception"
+  ],
+  "sessions": [],
+  "total_files": 38,
+  "size_bytes": 491262299,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 38,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Defenderfer, Jessica",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:40:04.962262+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:48:37"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000781",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-speechperception_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000781",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Defenderfer, J. et al. (2021), NeuroImage (https://doi.org/10.1016/j.neuroimage.2021.118385) and Defenderfer, Jessica (2019), \"Defenderfer 2019; fNIRS data files for event-related vocoding/background noise study\" (Mendeley Data Version 1, https://doi.org/10.17632/4cjgvyg5p2.1).",
+  "ethics_approvals": [
+    "The Institutional Review Board of the University of Tennessee Knoxville approved the experimental protocol and plan of research."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17632/4cjgvyg5p2.1",
+    "https://data.mendeley.com/datasets/4cjgvyg5p2/1",
+    "https://doi.org/10.1016/j.neuroimage.2021.118385"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (scripts/fnirs_bids)",
+      "Version": "fc1fc6c232",
+      "CodeURL": "https://github.com/nemarDatasets/nm000781/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/4cjgvyg5p2.1",
+      "URL": "https://data.mendeley.com/datasets/4cjgvyg5p2/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "a9560b28a080d1c12f5fcc6355af3cfca6d9c3069fe571f5ddc25f7a2853a6c5"
+}

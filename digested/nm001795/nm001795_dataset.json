@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm001795",
+  "name": "Data and code for: Neurocomputational Mechanisms Underlying Dynamic Impression Updating in Cooperative Partner Choice",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001795-blue)](https://doi.org/10.82901/nemar.nm001795)\n# Data and code for: Neurocomputational Mechanisms Underlying Dynamic Impression Updating in Cooperative Partner Choice\nThis EEG derivative contains outcome-locked event-related potential (ERP) averages for 45 university students. The earlier export labelled two files as 500 Hz resting recordings. The cited release contains no such data and provides no basis for assigning those files to two individuals. The source distributes processed measures, with no continuous EEG or individual EEG trials.\n## Source\nQiang Xu, Mengting Qian, Yuman Jiang and Peng Li. [Zenodo release 1.0](https://zenodo.org/records/24333989), DOI [10.5281/zenodo.24333989](https://doi.org/10.5281/zenodo.24333989). The data and this conversion are licensed under CC BY 4.0 (see LICENSE). The source README describes the study, exclusions and processing.\n## Participants and scope\nOf 48 students tested, one had interrupted recordings and one met a response exclusion criterion. Of the 46 analysed, one had fewer than eight artefact-free trials in a condition. The participant folders contain all 45 remaining participants in the condition-average analysis. The conversion uses the data, channel names, conditions and time axis from data/eeg/erp_condition_averages.npz in partner_learning_data.zip. The ERP conversion excludes the regression coefficients, behavioural data, model results, tabulated EEG measures, preprocessing log and software. These are separate analyses or supporting materials.\n## Task and processing\nIn each of two 144-trial reversal-learning tasks, students predicted whether a partner would cooperate or succeed, rated confidence and saw the outcome. The partnerchoice label covers both tasks. Will denotes willingness to cooperate and Ability denotes ability to succeed. Good and bad indicate positive and negative outcomes. Confirmed and contradicted refer to whether the outcome matched the prediction.\nThe authors acquired EEG with 64 electrodes (Brain Products) at 1,000 Hz with FCz as reference. They downsampled to 250 Hz, re-referenced to the mastoids, removed ocular components by ICA, filtered at 0.1\u201330 Hz and baseline-corrected outcome epochs using \u2212200 to 0 ms. The averages retain 60 channels in microvolts.\n## Reading the files\nEach participant\u2019s eeg folder contains a BrainVision header (.vhdr), float32 data (.eeg), markers (.vmrk), an EEG JSON sidecar and channel and event tables. Each of eight successive segments is a separate condition mean. Reshape the sample axis into eight blocks of 251 samples. Within each block the first sample is \u2212200 ms, sample 51 is outcome onset and the last sample is +800 ms. Events mark block starts at 1.004 s intervals in file order. These times describe storage only. Do not filter across boundaries or interpret file duration as time spent in the experiment.\n## Quality control\nThe NeuralReport summary covers the 45 condition-average files. Its 0.1004 hours measure stored averages only. See derivatives/neuralreport/README.md for the reader limitation and the scope of the check.\n## Ethics\nThe Zenodo record states\n> The study was approved by the Ethics Committee of Shenzhen University (SZU_PSY_2024_083); all participants gave written informed consent.\n## Earlier conversion\nVersion 1.0.0 held two exports labelled as resting recordings of two individuals. Their sizes correspond to the complete 45-person ERP array and 46-person regression array, respectively, and their headers and subject assignments were invalid. They are no longer part of the dataset; the 45 participant folders replace them.\n## File layout\n- dataset_description.json, participants.tsv, participants.json, CHANGES, LICENSE, README.md\n- sub-001/ .. sub-045/: eeg/sub-XXX_task-partnerchoice_{eeg.vhdr,eeg.vmrk,eeg.eeg,eeg.json,channels.tsv,events.tsv}\n- derivatives/neuralreport/: report.html, summary.json, dataset_description.json, README.md",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Xu, Qiang",
+    "Qian, Mengting",
+    "Jiang, Yuman",
+    "Li, Peng"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001795",
+  "associated_paper_doi": null,
+  "tasks": [
+    "partnerchoice"
+  ],
+  "sessions": [],
+  "total_files": 45,
+  "size_bytes": 22005687,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 45,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Li, Peng",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:46:01.244024+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 20:18:19"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001795",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-partnerchoice_channels.json",
+      "task-partnerchoice_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001795",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Xu, Qian, Jiang and Li, Zenodo release 1.0, https://doi.org/10.5281/zenodo.24333989.",
+  "ethics_approvals": [
+    "The study was approved by the Ethics Committee of Shenzhen University (SZU_PSY_2024_083); all participants gave written informed consent."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.24333989"
+  ],
+  "generated_by": [
+    {
+      "Name": "Xu et al. ERP analysis",
+      "Description": "Outcome-locked averages after preprocessing and artefact rejection."
+    },
+    {
+      "Name": "Partner choice ERP export",
+      "Description": "Reordered the source condition averages into participant-specific BrainVision segments without changing the values."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/24333989",
+      "DOI": "10.5281/zenodo.24333989",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "a39f5965b62070f3fbc67d25c3b60c794a0fbea6591b7a2765ce712013dec7f7"
+}

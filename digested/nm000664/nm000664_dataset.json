@@ -1,0 +1,121 @@
+{
+  "dataset_id": "nm000664",
+  "name": "Human cortical processing of interaural coherence",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000664-blue)](https://doi.org/10.82901/nemar.nm000664)\n# Human cortical processing of interaural coherence\n## Overview\nfNIRS recordings made while participants passively listened to 400 Hz bandpass noise bursts (centred at 500 Hz, 5 s each, randomised order) with varying interaural coherence (IAC), while watching a silent subtitled film. Data were acquired with a NIRx NIRScout device (16 sources, 16 detectors, 760 and 850 nm) over the superior temporal gyrus and inferior parietal lobe (Luke et al. 2022).\nThis is a BIDS-NIRS copy of the public OSF release. Signal samples, time vectors and probe layout come from the source SNIRF files; only SNIRF metadata tags were rewritten (subject label, acquisition date set to the fixed anonymized placeholder `1985-01-01` / `00:00:00`.\n## Contents\n- 20 participants, one session and one SNIRF recording each, task InterauralCoherence, about 18.9 hours in total.\n- Each recording has 176 channels (88 source-detector pairs at two wavelengths, 760 and 850 nm), stored as continuous-wave amplitude.\n- The recordings fall into two groups that differ in conditions and sampling rate:\n  - sub-01 to sub-10: 7.8125 Hz; conditions IAC100, IAC050, IAC025, IAC000 and Control (25 events each, 125 per recording).\n  - sub-11 to sub-20: 3.90625 Hz; conditions IAC100, IAC089, IAC000 and Control (25 events each, 100 per recording).\n- The numeric `value` column in events.tsv is the source marker code and differs between the two groups (for example 3 means IAC050 in sub-01 to sub-10 and IAC100 in sub-11 to sub-20). Use `trial_type` to identify conditions; there the sound conditions carry the prefix `Audio/` (for example `Audio/IAC100`).\n- Behavioural experiments and computational modelling described in the paper are not part of this dataset.\n## Participants\nparticipants.tsv copies age (25 to 34 years) and sex from the source participants.tsv, which lists 12 female and 8 male participants. The paper reports \"Twenty participants (11 female)\"; this copy keeps the values of the source release.\n## Source\n- OSF record: https://osf.io/tyzag (licence CC-BY 4.0, set on the OSF project on 2026-12-22; the released archive was uploaded on 2022-07-19 and retrieved for this copy on 2026-11-03)\n- Paper: https://doi.org/10.1016/j.isci.2022.104181\n- Creators: Robert Luke, Hamish Innes-Brown, Jaime A. Undurraga, David McAlpine\n## Licence\nCC-BY-4.0, the licence of the source OSF project. See LICENSE. Please cite the paper and the OSF record.\n## Ethics\nFrom the paper (https://doi.org/10.1016/j.isci.2022.104181):\n> All data were collected under the Macquarie University Ethics Application Reference 52020640814625 and all participants provided informed consent to participate in the experiments.\n## What is not included\nThe source analysis code, notebooks and figures were not converted. A sourcedata/ folder present in an earlier version of this copy was removed; the original files are available from the OSF record.\n## Code and quality reports\n- code/conversion/: record of the converter scripts and inputs used to make this copy.\n- code/processing/: an fNIRS processing script (see code/processing/README).\n- code/qc/: signal unit and channel layout checks.\n- derivatives/neuralreport/: automatically generated signal quality report.\n## Sampling rates\nRecordings use sampling rates of 3.91 Hz and 7.81 Hz.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Robert Luke",
+    "Hamish Innes-Brown",
+    "Jaime A. Undurraga",
+    "David McAlpine"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000664",
+  "associated_paper_doi": null,
+  "tasks": [
+    "InterauralCoherence"
+  ],
+  "sessions": [
+    "01"
+  ],
+  "total_files": 20,
+  "size_bytes": 606440339,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [
+      27,
+      30,
+      28,
+      25,
+      30,
+      28,
+      29,
+      25,
+      25,
+      28,
+      34,
+      30,
+      32,
+      26,
+      27,
+      27,
+      27,
+      30,
+      27,
+      26
+    ],
+    "age_min": 25,
+    "age_max": 34,
+    "age_mean": 28.05,
+    "species": null,
+    "sex_distribution": {
+      "m": 8,
+      "f": 12
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "David McAlpine",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:55.434641+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:33:45"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000664",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-InterauralCoherence_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000664",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1016/j.isci.2022.104181).",
+  "ethics_approvals": [
+    "All data were collected under the Macquarie University Ethics Application Reference 52020640814625 and all participants provided informed consent to participate in the experiments."
+  ],
+  "references_and_links": [
+    "https://osf.io/tyzag",
+    "https://doi.org/10.1016/j.isci.2022.104181"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "4efc8a880f",
+      "CodeURL": "https://github.com/nemarDatasets/nm000664/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS for this NEMAR deposit"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/tyzag",
+      "Version": "2022-07-19"
+    }
+  ],
+  "ingestion_fingerprint": "13f36b5cee789148093d95aadc7e7ecd803fa17e73db985e79ab08bb0904b45f"
+}

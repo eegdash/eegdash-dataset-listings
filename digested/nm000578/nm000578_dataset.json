@@ -1,0 +1,90 @@
+{
+  "dataset_id": "nm000578",
+  "name": "Analysis of non-linearities in local field potential oscillations: subthalamic nucleus recordings in Parkinson's disease OFF and ON medication",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000578-blue)](https://doi.org/10.82901/nemar.nm000578)\n# Analysis of non-linearities in local field potential oscillations: subthalamic nucleus recordings in Parkinson's disease OFF and ON medication\nThis raw BIDS iEEG dataset contains two examples of subthalamic local field potentials from one participant with Parkinson\u2019s disease, recorded off and on levodopa.\n## Source\nYeh CH (Chien-Hung Yeh), [Analysis of non-linearities in local field potential oscillations](https://data.mrc.ox.ac.uk/data-set/analysis_of_non-linearities), MRC BNDU, University of Oxford, 2020. The record lists CC-BY-SA-4.0 and requires login for downloads. The Oxford record and package README agree on the licence. This conversion is distributed under the same terms (see `LICENSE`).\nThe archive `PD_sharp_DoN_share.zip` contains 7,538,929 bytes. Its SHA-256 is `1c9e8955842747b0c35af19c8568441edb281f340acbf52821a118bf8efa14e0`. The archive checksum identifies the release because the record gives no dataset DOI.\n## Scope and acquisition\nBoth example tables were converted. The remaining 16 package files, the tables themselves and the ZIP are absent from this revision. The examples cover one person from the wider study. There are two continuous runs and no session folders.\n- `task-lfp_acq-medoff` is the OFF levodopa example from `OFFx.txt`, lasting 196.425 seconds.\n- `task-lfp_acq-medon` is the ON levodopa example from `ONx.txt`, lasting 188.716 seconds.\nThe study recorded local field potentials while participants sat quietly. The six channels are adjacent bipolar contact pairs 01, 12 and 23 on right and left Medtronic 3389 leads. The study used a Texas Instruments INA 128 amplifier with a 1\u2013250 Hz bandpass and a Cambridge Electronic Design 1401 digitizer at 1000 Hz. Both runs retain that rate. The source tables give no physical unit.\nThe converter wrote multiplexed float32 samples without additional filtering. The empty first value in the ON table is stored as NaN. The event tables mark that gap and the two medication intervals.\n## Privacy and history\nThe two BrainVision headers specify six channels sampled at 1000 Hz. Each marker file contains a single New Segment marker without a date or time. Neither header nor marker file includes a participant name or a recording date. The OFF and ON signal files contain 196,425 and 188,716 six-channel samples, respectively. Reconstructing the multiplexed float32 data from the historical tables reproduced both files byte for byte.\nThe earlier screen could not inspect three MATLAB P-code files and one MEX binary inside the source ZIP. The ZIP and its 18 extracted files are present only in earlier commits. Those 19 paths account for 27 distinct Git blobs, including the archive pointer and earlier versions of the MATLAB scripts. A search of the four compiled files found no readable email addresses or user home paths. That search cannot exclude concealed content.\n## Quality control\nNeuralReport covers both recordings and their timelines. Its five timeline entries include internal markers. The BIDS event tables contain three annotations. The report does not establish signal quality.\n## Ethics\nThe [study methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC7115847/) state the following.\n> All experimental protocols were approved by the local ethics committee (at the Charit\u00e9, University Medicine Berlin, Campus Virchow, Berlin, Germany) and all participants gave their written informed consent.\n## Directory layout\nThe root participant table and JSON dictionary describe the labels used in the subject folders. Each `sub-*/ieeg/` directory groups the BrainVision signal (.eeg), header (.vhdr) and marker (.vmrk) files with their recording metadata, channel and event tables, and electrode information. Conversion scripts are in `code/`. The QC report and its summary are in `derivatives/neuralreport/`.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-SA-4.0",
+  "authors": [
+    "Yeh CH"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000578",
+  "associated_paper_doi": null,
+  "tasks": [
+    "lfp"
+  ],
+  "sessions": [],
+  "total_files": 2,
+  "size_bytes": 9431693,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Yeh CH",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:32.784084+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:09:39"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000578",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-lfp_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000578",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite Yeh CH, Analysis of non-linearities in local field potential oscillations, University of Oxford (2020), and Yeh et al., Clinical Neurophysiology 131, 2086\u20132099 (2020).",
+  "ethics_approvals": [
+    "All experimental protocols were approved by the local ethics committee (at the Charit\u00e9, University Medicine Berlin, Campus Virchow, Berlin, Germany) and all participants gave their written informed consent."
+  ],
+  "references_and_links": [
+    "https://data.mrc.ox.ac.uk/data-set/analysis_of_non-linearities",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7115847/"
+  ],
+  "generated_by": [
+    {
+      "Name": "convert_mrc_stnlfp.py",
+      "Description": "Converted the six signal columns in OFFx.txt and ONx.txt to multiplexed BrainVision float32. The source package is available separately from Oxford."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://data.mrc.ox.ac.uk/data-set/analysis_of_non-linearities",
+      "Version": "PD_sharp_DoN_share.zip 7,538,929 B sha256 1c9e8955842747b0c35af19c8568441edb281f340acbf52821a118bf8efa14e0"
+    }
+  ],
+  "ingestion_fingerprint": "0ddf8c626980d57f4e6e62ca3fa0e2f3359bb2bde9978e7b1d59b70c64c2ae79"
+}

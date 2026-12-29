@@ -1,0 +1,105 @@
+{
+  "dataset_id": "nm000866",
+  "name": "Auditory Discomfort and Visual Sensitivity: fNIRS recordings during amplitude-modulated tone listening",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000866-blue)](https://doi.org/10.82901/nemar.nm000866)\n# Auditory Discomfort and Visual Sensitivity: fNIRS recordings during amplitude-modulated tone listening\nThis BIDS-NIRS derivative contains Study 2 fNIRS recordings from nine participants who listened to amplitude-modulated tones. The authors released oxygenated (HbO) and deoxygenated (HbR) haemoglobin concentration changes. The release does not document the conversion from light intensity to concentration.\n## Overview\n- 9 participants, 9 SNIRF recordings (one per participant), no sessions.\n- 36 channels per recording: 18 HbO and 18 HbR.\n- Sampling rate 10.172526 Hz (10.17 Hz acquisition rate in the paper); 1.821 h in total.\n- 183 events.\n## Source\n- Record: https://osf.io/s9eyv\n- Dataset DOI: https://doi.org/10.17605/OSF.IO/S9EYV. OSF projects have no version numbers, so `SourceDatasets` gives the date the project was last modified (2026-08-14). The files were retrieved on 2026-11-03.\n- Creator: Sarah M Haigh\n- Licence stated by the source: CC0-1.0. This dataset is distributed under the same licence (see `LICENSE`).\n- Paper: Haigh, Haggerty and Delgado (2025), \"Auditory discomfort and visual sensitivity\", Vision Research 234, 108655, https://doi.org/10.1016/j.visres.2025.108655\n## What was converted\nAll 27 Study 2 tables were converted, one HbO, one HbR and one event table per participant. The [source snapshot linked by OSF](https://github.com/SarahMHaigh/AuditoryDiscomfortInVisuallySensitiveIndividuals/tree/3957c6797a69e0458a422cc2d603aa55e39243ce) also contains a Study 1 spreadsheet, two MATLAB scripts and a project README. These four files remain upstream.\n## Task and events\nParticipants listened to 1 kHz tones modulated at 2 Hz or 16 Hz. The 16 Hz sound is the more uncomfortable one. The task label is `auditorydiscomfort`.\n`trial_type` keeps the two condition flags of the source event tables. Their meaning comes from the analysis script of the release:\n| trial_type | Meaning | Events |\n|---|---|---|\n| 10 | 2 Hz modulation (condition 1) | 72 |\n| 01 | 16 Hz modulation (condition 2) | 72 |\n| 11 | attention catch trial | 39 |\nRead `trial_type` as text, so that `01` keeps its zero. The source gives onsets only, so `duration` is n/a. The converter used a unit marker value for each event.\n## Participants\n`participants.tsv` has only `participant_id`. The paper and the analysis script both describe nine participants.\n## Ethics\nThe paper states for this study: \"Participants gave their written consent to take part. All procedures were approved by the Institutional Review Board at the University of Nevada, Reno (#1333057) and were in accordance with the Declaration of Helsinki.\"\n## Recording details\n| Item | Value | Basis |\n|---|---|---|\n| Device | NIRx NIRSport 2, recorded with Aurora | paper |\n| Sampling rate | 10.172526 Hz | analysis script of the release |\n| Placement | \u201cTwo emitters and two detectors were placed over TP7 and TP8 in a grid.\u201d | paper |\n| Wavelengths | 760 and 850 nm | inferred from the device specification |\n| Haemoglobin unit | mM | inferred from the size of the released values |\nThe wavelengths and the unit are inferences; neither the release nor the paper states them.\n## How to read the channel labels\nThe paper describes an eight-channel system. Each released haemoglobin table has 18 columns. In `AuditoryNIRS_analysis.m`, the authors select columns 1\u20134 and 15\u201318 for the auditory analysis. The function of columns 5\u201314 is undocumented. This derivative preserves all 18 columns for each haemoglobin species.\nThe tables give no physical source\u2013detector map. For column *k*, the SNIRF file uses *k* for both indices. The channel name `S1_D1 hbo`, for example, means HbO from column 1. The corresponding `virtualS1` and `virtualD1` rows represent that column. Use `table_column` to select signals. Physical source and detector identities are `n/a`.\nBIDS counts the rows of each type in optodes.tsv. All 18 source and 18 detector entries are virtual SNIRF indices, one pair per table column shared by HbO and HbR. Physical optode counts and pairings cannot be recovered from the tables. The [BIDS 1.10 NIRS schema](https://github.com/bids-standard/bids-specification/blob/v1.10.0/src/schema/rules/sidecars/nirs.yaml) requires both integer counts. Do not infer hardware layout, short channels or distances from these indices. Coordinates are `n/a` in the tables and NaN in SNIRF. The montage derivative gives template locations for the two landmarks only.\n## Conversion\nValues were not filtered, resampled, cropped or rescaled. The signal samples match the released tables. Event onsets use the one-based sample indices and the sampling rate in the analysis script.\n## File organization\n- `sub-<label>/nirs/`: recording (`_nirs.snirf`), sidecar (`_nirs.json`), events, channels, optodes and coordinate system.\n- `derivatives/neuralreport/`: automated signal-quality report (`report.html`, `summary.json`).\n- `derivatives/fnirs-montage/`: placements quoted from the paper.\n- `code/`: conversion code, quality checks (`code/qc/`) and a processing example (`code/processing/`).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Sarah M Haigh"
+  ],
+  "funding": [
+    "National Institute of Mental Health, R15MH122935",
+    "National Institute of General Medical Sciences, PG20GM103650",
+    "National Institute of Mental Health, MH122935",
+    "National Institutes of Health"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000866",
+  "associated_paper_doi": null,
+  "tasks": [
+    "auditorydiscomfort"
+  ],
+  "sessions": [],
+  "total_files": 9,
+  "size_bytes": 22531491,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 9,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Sarah M Haigh",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:42:54.458509+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:59:50"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000866",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "optodes.json",
+      "participants.json",
+      "participants.tsv",
+      "task-auditorydiscomfort_channels.json",
+      "task-auditorydiscomfort_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000866",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1016/j.visres.2025.108655).",
+  "ethics_approvals": [
+    "All procedures were approved by the Institutional Review Board at the University of Nevada, Reno (#1333057) and were in accordance with the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17605/OSF.IO/S9EYV",
+    "https://osf.io/s9eyv",
+    "https://doi.org/10.1016/j.visres.2025.108655"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The authors released HbO and HbR concentration changes as text tables. Their conversion from light intensities is undocumented."
+    },
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "2d263f964f",
+      "CodeURL": "https://github.com/nemarDatasets/nm000866/tree/main/code",
+      "Description": "Conversion of the released columns to SNIRF. Each column has a virtual source and detector index because the physical pairing is unknown."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/s9eyv",
+      "DOI": "10.17605/OSF.IO/S9EYV",
+      "Version": "2026-08-14"
+    }
+  ],
+  "ingestion_fingerprint": "1073d32c6ba45044e43c169aeae5c82ad5f299aac3c0e83b54524390323ac9bf"
+}

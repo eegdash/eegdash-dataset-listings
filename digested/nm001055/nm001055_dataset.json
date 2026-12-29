@@ -1,0 +1,112 @@
+{
+  "dataset_id": "nm001055",
+  "name": "EEG and ECoG dataset of Cortical evoked potentials from deep brain stimulation of the superolateral medial forebrain bundle: An exploratory study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001055-blue)](https://doi.org/10.82901/nemar.nm001055)\n# EEG and ECoG dataset of Cortical evoked potentials from deep brain stimulation of the superolateral medial forebrain bundle: An exploratory study\nCortical evoked potentials from single-pulse deep brain stimulation of the superolateral medial forebrain bundle (slMFB-DBS). This repository contains the ECoG part of FreiData release 1 (DOI: 10.60493/2zetz-24k45), with exactly 4 subjects, 8 sessions, and 8 recordings. Each session contains one continuous EEGLAB `.set` recording for task `slMFBDBSSinglePulse`.\n## Participants and sessions\nThe exact subjects are `sub-01`, `sub-02`, `sub-03`, and `sub-04`. The exact sessions are `sub-01/ses-S1d3`, `sub-02/ses-S1d2`, `sub-02/ses-S2d3`, `sub-03/ses-S1d3`, `sub-03/ses-S2d4`, `sub-04/ses-S1d1`, `sub-04/ses-S2d2`, and `sub-04/ses-S3d3`. All participants are female, aged 37\u201369 years, with major depressive disorder as recorded in `participants.tsv`.\n## Recordings\nEvery recording is sampled at 22000 Hz and has six channels in recording order: four ECoG channels (`ECoG01`\u2013`ECoG04`) followed by two EOG channels (`EOG vertical`, `EOG horizontal`). The four Misc channels declared in an earlier sidecar version are not present in this curated copy; all eight sidecars now report `MiscChannelCount: 0`.\n| Subject | Session | Recording | Channels | Sampling rate |\n| --- | --- | --- | ---: | ---: |\n| sub-01 | ses-S1d3 | `sub-01_ses-S1d3_task-slMFBDBSSinglePulse_ieeg.set` | 6 (4 ECoG, 2 EOG, 0 Misc) | 22000 Hz |\n| sub-02 | ses-S1d2 | `sub-02_ses-S1d2_task-slMFBDBSSinglePulse_ieeg.set` | 6 (4 ECoG, 2 EOG, 0 Misc) | 22000 Hz |\n| sub-02 | ses-S2d3 | `sub-02_ses-S2d3_task-slMFBDBSSinglePulse_ieeg.set` | 6 (4 ECoG, 2 EOG, 0 Misc) | 22000 Hz |\n| sub-03 | ses-S1d3 | `sub-03_ses-S1d3_task-slMFBDBSSinglePulse_ieeg.set` | 6 (4 ECoG, 2 EOG, 0 Misc) | 22000 Hz |\n| sub-03 | ses-S2d4 | `sub-03_ses-S2d4_task-slMFBDBSSinglePulse_ieeg.set` | 6 (4 ECoG, 2 EOG, 0 Misc) | 22000 Hz |\n| sub-04 | ses-S1d1 | `sub-04_ses-S1d1_task-slMFBDBSSinglePulse_ieeg.set` | 6 (4 ECoG, 2 EOG, 0 Misc) | 22000 Hz |\n| sub-04 | ses-S2d2 | `sub-04_ses-S2d2_task-slMFBDBSSinglePulse_ieeg.set` | 6 (4 ECoG, 2 EOG, 0 Misc) | 22000 Hz |\n| sub-04 | ses-S3d3 | `sub-04_ses-S3d3_task-slMFBDBSSinglePulse_ieeg.set` | 6 (4 ECoG, 2 EOG, 0 Misc) | 22000 Hz |\nRecordings were segmented into stimulation blocks; segments outside the blocks are not included and blocks are separated by boundary events (discontinuities). Stimulation parameters for each block are in the corresponding `events.tsv`; DBS pulses are marked as `dbs_pulse` and/or `stimulator_trigger` events. Electrode positions are provided in MNI152NLin2009cAsym coordinates in millimetres.\n### HDF5 `.set` screening evidence\nAll 8 hydrated MATLAB v7.3 HDF5 recordings were screened in place with `h5py` (inspecting all `180,374` HDF5 `uint16` character/metadata datasets across all 8 files). The files retain their original `float32` signal arrays and structures; each has `nbchan=6`, `srate=22000`, unchanged signal shape (`5,280,000` to `45,540,000` samples), and channel labels in this exact order: `ECoG01`, `ECoG02`, `ECoG03`, `ECoG04`, `EOG vertical`, `EOG horizontal`. Subject identifiers (`01`..`04`), set names (`01_S1d3`..`04_S3d3`), workstation paths, and dates finer than year were verified clean across all character datasets, with 0 remaining personal names, paths, or identifying dates.\n## Privacy and acquisition times\nThe identifier/privacy screen was applied to all eight recordings. Acquisition dates and times are not retained: each session-level `*_scans.tsv` records `acq_time` as `n/a`, and no recording-date field is present in the recording JSON sidecars. Subject labels are dataset-local (`sub-01`\u2013`sub-04`) and no direct identifiers are included.\n## Directory layout\n```text\ndataset_description.json\nparticipants.tsv\nparticipants.json\ntask-slMFBDBSSinglePulse_events.json\nCHANGES\nLICENSE\nREADME\nderivatives/neuralreport/\n  summary.json\n  report.html\n  README.md\n  dataset_description.json\nsub-01/ses-S1d3/\n  sub-01_ses-S1d3_scans.tsv\n  ieeg/sub-01_ses-S1d3_task-slMFBDBSSinglePulse_ieeg.set\n  ieeg/sub-01_ses-S1d3_task-slMFBDBSSinglePulse_ieeg.json\n  ieeg/sub-01_ses-S1d3_task-slMFBDBSSinglePulse_channels.tsv\n  ieeg/sub-01_ses-S1d3_task-slMFBDBSSinglePulse_events.tsv\n  ieeg/sub-01_ses-S1d3_space-MNI152NLin2009cAsym_electrodes.tsv\n  ieeg/sub-01_ses-S1d3_space-MNI152NLin2009cAsym_coordsystem.json\nsub-02/ses-S1d2/\n  sub-02_ses-S1d2_scans.tsv\n  ieeg/sub-02_ses-S1d2_task-slMFBDBSSinglePulse_ieeg.set\n  ieeg/sub-02_ses-S1d2_task-slMFBDBSSinglePulse_ieeg.json\n  ieeg/sub-02_ses-S1d2_task-slMFBDBSSinglePulse_channels.tsv\n  ieeg/sub-02_ses-S1d2_task-slMFBDBSSinglePulse_events.tsv\n  ieeg/sub-02_ses-S1d2_space-MNI152NLin2009cAsym_electrodes.tsv\n  ieeg/sub-02_ses-S1d2_space-MNI152NLin2009cAsym_coordsystem.json\nsub-02/ses-S2d3/\n  sub-02_ses-S2d3_scans.tsv\n  ieeg/sub-02_ses-S2d3_task-slMFBDBSSinglePulse_ieeg.set\n  ieeg/sub-02_ses-S2d3_task-slMFBDBSSinglePulse_ieeg.json\n  ieeg/sub-02_ses-S2d3_task-slMFBDBSSinglePulse_channels.tsv\n  ieeg/sub-02_ses-S2d3_task-slMFBDBSSinglePulse_events.tsv\n  ieeg/sub-02_ses-S2d3_space-MNI152NLin2009cAsym_electrodes.tsv\n  ieeg/sub-02_ses-S2d3_space-MNI152NLin2009cAsym_coordsystem.json\nsub-03/ses-S1d3/\n  sub-03_ses-S1d3_scans.tsv\n  ieeg/sub-03_ses-S1d3_task-slMFBDBSSinglePulse_ieeg.set\n  ieeg/sub-03_ses-S1d3_task-slMFBDBSSinglePulse_ieeg.json\n  ieeg/sub-03_ses-S1d3_task-slMFBDBSSinglePulse_channels.tsv\n  ieeg/sub-03_ses-S1d3_task-slMFBDBSSinglePulse_events.tsv\n  ieeg/sub-03_ses-S1d3_space-MNI152NLin2009cAsym_electrodes.tsv\n  ieeg/sub-03_ses-S1d3_space-MNI152NLin2009cAsym_coordsystem.json\nsub-03/ses-S2d4/\n  sub-03_ses-S2d4_scans.tsv\n  ieeg/sub-03_ses-S2d4_task-slMFBDBSSinglePulse_ieeg.set\n  ieeg/sub-03_ses-S2d4_task-slMFBDBSSinglePulse_ieeg.json\n  ieeg/sub-03_ses-S2d4_task-slMFBDBSSinglePulse_channels.tsv\n  ieeg/sub-03_ses-S2d4_task-slMFBDBSSinglePulse_events.tsv\n  ieeg/sub-03_ses-S2d4_space-MNI152NLin2009cAsym_electrodes.tsv\n  ieeg/sub-03_ses-S2d4_space-MNI152NLin2009cAsym_coordsystem.json\nsub-04/ses-S1d1/\n  sub-04_ses-S1d1_scans.tsv\n  ieeg/sub-04_ses-S1d1_task-slMFBDBSSinglePulse_ieeg.set\n  ieeg/sub-04_ses-S1d1_task-slMFBDBSSinglePulse_ieeg.json\n  ieeg/sub-04_ses-S1d1_task-slMFBDBSSinglePulse_channels.tsv\n  ieeg/sub-04_ses-S1d1_task-slMFBDBSSinglePulse_events.tsv\n  ieeg/sub-04_ses-S1d1_space-MNI152NLin2009cAsym_electrodes.tsv\n  ieeg/sub-04_ses-S1d1_space-MNI152NLin2009cAsym_coordsystem.json\nsub-04/ses-S2d2/\n  sub-04_ses-S2d2_scans.tsv\n  ieeg/sub-04_ses-S2d2_task-slMFBDBSSinglePulse_ieeg.set\n  ieeg/sub-04_ses-S2d2_task-slMFBDBSSinglePulse_ieeg.json\n  ieeg/sub-04_ses-S2d2_task-slMFBDBSSinglePulse_channels.tsv\n  ieeg/sub-04_ses-S2d2_task-slMFBDBSSinglePulse_events.tsv\n  ieeg/sub-04_ses-S2d2_space-MNI152NLin2009cAsym_electrodes.tsv\n  ieeg/sub-04_ses-S2d2_space-MNI152NLin2009cAsym_coordsystem.json\nsub-04/ses-S3d3/\n  sub-04_ses-S3d3_scans.tsv\n  ieeg/sub-04_ses-S3d3_task-slMFBDBSSinglePulse_ieeg.set\n  ieeg/sub-04_ses-S3d3_task-slMFBDBSSinglePulse_ieeg.json\n  ieeg/sub-04_ses-S3d3_task-slMFBDBSSinglePulse_channels.tsv\n  ieeg/sub-04_ses-S3d3_task-slMFBDBSSinglePulse_events.tsv\n  ieeg/sub-04_ses-S3d3_space-MNI152NLin2009cAsym_electrodes.tsv\n  ieeg/sub-04_ses-S3d3_space-MNI152NLin2009cAsym_coordsystem.json\n```\nThe `.set` files are hydrated HDF5 recordings and remain in place; no recording content is deleted.\n## Citation and license\nPlease cite Pereira et al. (2026), *Clinical Neurophysiology*, doi:10.1016/j.clinph.2026.2112451, and the FreiData source release DOI 10.60493/2zetz-24k45. This dataset is distributed under CC BY 4.0; see `LICENSE`.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.8.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Joana Pereira",
+    "Volker Coenen"
+  ],
+  "funding": [
+    "DFG Walter Benjamin Programme (510112977)",
+    "Volker-Homann Stiftung",
+    "PPP Allowance Health Holland / Dutch Brain Foundation (Dareplane)"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001055",
+  "associated_paper_doi": null,
+  "tasks": [
+    "slMFBDBSSinglePulse"
+  ],
+  "sessions": [
+    "S1d1",
+    "S1d2",
+    "S1d3",
+    "S2d2",
+    "S2d3",
+    "S2d4",
+    "S3d3"
+  ],
+  "total_files": 8,
+  "size_bytes": 3674114350,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 4,
+    "ages": [
+      49,
+      69,
+      52,
+      37
+    ],
+    "age_min": 37,
+    "age_max": 69,
+    "age_mean": 51.75,
+    "species": null,
+    "sex_distribution": {
+      "f": 4
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Volker Coenen",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:44:51.897349+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 08:21:10"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001055",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-slMFBDBSSinglePulse_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001055",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Pereira et al. (2026).",
+  "ethics_approvals": [
+    "Patients provided informed consent in agreement with the ethics committee of the University of Freiburg \u2212 Medical Center (382/17 and 22\u20131041, respectively). (elsevier_xml:10.1016/j.clinph.2026.2112451)"
+  ],
+  "references_and_links": [
+    "Pereira et al. (2026), Clinical Neurophysiology, doi:10.1016/j.clinph.2026.2112451",
+    "https://freidata.uni-freiburg.de/doi/10.60493/2zetz-24k45",
+    "https://doi.org/10.1016/j.clinph.2026.2112451"
+  ],
+  "generated_by": [
+    {
+      "Name": "EEG-BIDS",
+      "Version": "10.5"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://freidata.uni-freiburg.de/doi/10.60493/2zetz-24k45",
+      "DOI": "doi:10.60493/2zetz-24k45",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "79f5b75d52841abff61629e14434c33ecac9709ef728b6549fdcb34bdd5a5480"
+}

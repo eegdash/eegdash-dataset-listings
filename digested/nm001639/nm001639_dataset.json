@@ -1,0 +1,84 @@
+{
+  "dataset_id": "nm001639",
+  "name": "A Kinematic and Electromyographic Dataset for Ergonomic Risk Assessment in Manual Material Handling",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001639-blue)](https://doi.org/10.82901/nemar.nm001639)\n# A Kinematic and Electromyographic Dataset for Ergonomic Risk Assessment in Manual Material Handling\nThis is an EMG-only BIDS conversion of the raw forearm EMG signals in the source release. It contains 40 participants, 467 BDF EMG recordings with 8 channels per recording, sampled at 500 Hz, totalling 14.540833333 hours measured from sample counts. The recording sidecars sum to 14.540574 hours. The difference is one sampling interval (2 ms) per recording, or 0.934 seconds overall.\nEvents: every recording has an `events.tsv` built from the source video-based activity annotations (Lifting-Lowering, Transition, Push, Pull). No hardware trigger or marker channel exists in this dataset (TriggerChannelCount 0), so no hardware event markers are included.\n## Source\nZenodo record 24949663, https://doi.org/10.5281/zenodo.24949663 (CC-BY-4.0). The conversion uses the EMG Files.zip archive only.\nStudy methods: https://doi.org/10.1038/s41597-026-08812-w.\nThe source release contains 40 participant EMG CSVs. Only EMG_CH1 through EMG_CH8 are converted, in source order, from microvolts to BDF physical microvolt values. Filtered/normalized EMG_MVC channels, demographic and anthropometric columns, wall-clock timestamps, IMU and Kinect recordings, source archives and documents are omitted. The source paper documents missing trials and a partially missing final trial; no missing samples or trials are fabricated. Additionally, 4 source trials are omitted because their timestamps are discontinuous at the expected 2 ms sampling interval; no gap is filled or silently compressed.\n## Acquisition and conversion\nThe Mindrove armband recorded eight channels at 500 Hz on the dominant right forearm. Electrodes 7 and 8 were over brachioradialis and extensor carpi radialis longus; the other positions were distributed around the forearm without a specific muscle assignment. The paper identifies EMG_CH channels as unfiltered raw data, separate from filtered and normalized EMG_MVC channels.\nNo filtering, resampling, interpolation or rereferencing is applied by this conversion. BDF quantization is checked by reading every recording back. Source dates and identifying header fields are omitted; the BDF writer uses a non-source placeholder date. Source CSVs and demographics are not included. The reference and ground locations are left unspecified in the sidecars because the source metadata does not identify them.\n## Labels and events\nSubject labels come from the P-prefixed source filenames and remain consistent across trials. The task label materialhandling denotes the paper's lifting/lowering and cart pushing/pulling protocol. Run numbers are the source Trial Number. Events retain the source Activity strings (Lifting-Lowering, Transition, Push and Pull) and use sample-relative onset and duration. The source trial label is retained in the event column source_trial, including the documented Fatigue suffix where present. The events reflect source video-based annotations, not newly detected hardware triggers. Source timestamps are checked for monotonic 2 ms spacing within each trial and then omitted.\n## Ethics\nFrom the ethics statement of the data descriptor (https://doi.org/10.1038/s41597-026-08812-w): \"The study procedures were approved by the Institutional Review Board (IRB) of Virginia Tech (IRB-24\u2013376), and conducted in compliance with the ethical principles for research involving human subjects expressed in the Declaration of Helsinki.\"\n## Citation\nCite the pinned dataset and its paper. Creators are listed in dataset_description.json in source order.\n## License\nReleased under CC-BY-4.0, as declared in dataset_description.json. The LICENSE file in this dataset is the official CC-BY-4.0 text.\n## File layout\n```\nREADME.md                           this file\nLICENSE                             CC-BY-4.0 license text\nCHANGES                             version history\ndataset_description.json            BIDS dataset metadata\nparticipants.tsv                    one row per participant (40)\nparticipants.json                   description of participants.tsv columns\n.bidsignore                         excludes .nemar/ from BIDS validation\n.gitattributes                      git-annex large-file rules\n.gitignore                          ignores .nemar/\n.nemar/metadata.json                NEMAR platform metadata\n.github/workflows/                  bids-validation.yml, pr-merge.yml, version-check.yml\nsub-P1/ ... sub-P40/                one folder per participant (40 folders)\n    sub-<label>_scans.tsv           scan list for the participant\n    emg/                            EMG recordings for the participant\n        sub-<label>_task-materialhandling_run-<N>_emg.bdf         raw EMG (BDF, 8 channels, 500 Hz)\n        sub-<label>_task-materialhandling_run-<N>_emg.json        recording sidecar\n        sub-<label>_task-materialhandling_run-<N>_channels.tsv    channel list (EMG_CH1-EMG_CH8)\n        sub-<label>_task-materialhandling_run-<N>_events.tsv      activity annotations (onset, duration, trial_type, source_trial)\n        sub-<label>_task-materialhandling_run-<N>_events.json     event column and code descriptions\nderivatives/neuralreport/           NeuralReport QC output (not signal analysis)\n    README.md                       QC summary\n    dataset_description.json        derivative metadata\n    report.html                     QC report\n    summary.json                    QC metrics\n```\nThe 467 recordings are spread across the 40 `sub-*/emg/` folders, one `_emg.bdf` per recording with its sidecars.\n## Local quality checks\nAll retained recordings were read back and compared with the source values within BDF quantization precision. Header durations, participant identities and source trial counts were reconciled. NeuralReport summarizes metadata and recording timelines. It does not assess task decoding or signal quality across all samples.",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Taori, Sakshi",
+    "Nussbaum, Maury",
+    "Lim, Sol"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001639",
+  "associated_paper_doi": null,
+  "tasks": [
+    "materialhandling"
+  ],
+  "sessions": [],
+  "total_files": 467,
+  "size_bytes": 632427340,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 40,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Lim, Sol",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:45:43.492279+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 08:57:38"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001639",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001639",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "The study procedures were approved by the Institutional Review Board (IRB) of Virginia Tech (IRB-24\u2013376), and conducted in compliance with the ethical principles for research involving human subjects expressed in the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-026-08812-w"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5281/zenodo.24949663",
+      "DOI": "10.5281/zenodo.24949663",
+      "Version": "24949663"
+    }
+  ],
+  "ingestion_fingerprint": "04271909a65702735c3500475fb43772150dfb748c351b3ad06cfc37203115c5"
+}

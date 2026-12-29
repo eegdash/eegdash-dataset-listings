@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nm000648",
+  "name": "An fNIRS Study using the Luria Neuropsychological Battery for Older Adults: Pilot fNIRS Data, Analysis Plan, and Preliminary Code",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000648-blue)](https://doi.org/10.82901/nemar.nm000648)\n# An fNIRS Study using the Luria Neuropsychological Battery for Older Adults: Pilot fNIRS Data, Analysis Plan, and Preliminary Code\nfNIRS recordings from a pilot study with 5 community-dwelling older adults during the Luria Neuropsychological Diagnosis for Adults 2 (Luria DNA-2) battery. BIDS-NIRS conversion of the authors' SNIRF files.\n## Source\n- Zenodo record: https://zenodo.org/records/25597920 (DOI https://doi.org/10.5281/zenodo.25597920), published 2026-12-24.\n- Creators: Alzola Bord\u00f3n, Patricia; D\u00edez, Emiliano; Contador, Israel (University of Salamanca).\n- Study protocol: preregistered by the authors on OSF Registries on 2026-09-11 (registration NEJPB; link in `ReferencesAndLinks` of dataset_description.json). It is the protocol, not the source of the recordings.\n- Related article listed by the Zenodo record: https://doi.org/10.1111/jnp.70096\n## Licence\nCC BY 4.0, as stated by the Zenodo record. See LICENSE.\n## Ethics\nFrom the authors' OSF preregistration of this study protocol (NEJPB, linked in `ReferencesAndLinks`), which also describes the pilot testing with N = 5 participants:\n> This protocol has been approved by the Bioethics Committee of the University of Salamanca (ID: 1167) and adheres to the fundamental principles set out in the Declaration of Helsinki (1964-2013).\n## Contents\n- 5 participants (sub-P01 to sub-P05, the labels used by the source), one recording each, task `luriadna2`, 4.6 h in total.\n- NIRx NIRScout, 16 sources, 16 detectors, 78 continuous-wave channels (39 pairs at 760 and 850 nm), sampled at 3.90625 Hz (3.91 Hz when rounded).\n- 2329 events in the events.tsv files; `trial_type` is the stimulus name stored in the source SNIRF file.\n- derivatives/fnirs-montage/: montage description. derivatives/neuralreport/: signal quality report.\n- participants.tsv holds only participant_id; the source gives no per-participant demographics.\n## Channel quality\nIn `*_channels.tsv`, 9 of the 390 channel entries are marked `bad`: S13_D5, S13_D14 and S13_D15 at 760 nm in sub-P02, sub-P04 and sub-P05. `status_description` gives the reason. These channels get less than 0.05% of the typical light (the median over the channels of the recording) and show no heartbeat. The 850 nm channels of the same pairs are not affected. Without the 760 nm values, HbO and HbR cannot be computed for these pairs. No recording was changed.\nThe rule: each recording was divided into windows of one second. A channel is marked `bad` if, for at least half of the recording, it is zero or negative, constant, flat at a ceiling, or below 1% of the typical light without a visible heartbeat. A heartbeat is a peak in the spectrum, at the pulse frequency common to the channels, at least twice as high as its surroundings. At 3.91 Hz only a pulse up to about 1.5 Hz can be found this way. In each recording, at least 80% of the channels with normal light show one.\nIn sub-P03, no heartbeat is visible in S3_D9 (760 and 850 nm) and S16_D10 (760 nm). They have normal light and are not marked.\n## Conversion\nThe signal and time arrays of all 5 recordings were compared with `fNIRS_pilot_snirfs.zip` of the Zenodo record and are identical. SNIRF metadata tags were reduced during conversion (subject label, technical tags only; measurement date and time are the placeholders 1970-01-01 and 00:00:00Z). Optode positions are kept as stored in the source files.\n## Not included\nThe analysis plan document and the two preliminary notebooks of the Zenodo record are not part of this copy, and there is no sourcedata/ folder. Get them from the Zenodo record.\n## Code\ncode/ holds the conversion scripts and the reports written when the data were first converted from the OSF project. Those reports predate the Zenodo record, so their licence and source statements are out of date; this README and dataset_description.json are current. Re-running the conversion needs the source files downloaded from the Zenodo record.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Alzola Bord\u00f3n, Patricia",
+    "D\u00edez, Emiliano",
+    "Contador, Israel"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000648",
+  "associated_paper_doi": null,
+  "tasks": [
+    "luriadna2"
+  ],
+  "sessions": [],
+  "total_files": 5,
+  "size_bytes": 47260591,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 5,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Alzola Bord\u00f3n, Patricia",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:49.359753+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:51:46"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000648",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-luriadna2_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000648",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite Alzola Bord\u00f3n P., D\u00edez E., Contador I. (2026). An fNIRS Study using the Luria Neuropsychological Battery for Older Adults: Pilot fNIRS Data, Analysis Plan, and Preliminary Code. Zenodo. https://doi.org/10.5281/zenodo.25597920 (CC BY 4.0).",
+  "ethics_approvals": [
+    "This protocol has been approved by the Bioethics Committee of the University of Salamanca (ID: 1167) and adheres to the fundamental principles set out in the Declaration of Helsinki (1964-2013)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.25597920",
+    "https://doi.org/10.1111/jnp.70096",
+    "https://doi.org/10.17605/OSF.IO/NEJPB"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "4efc8a880f",
+      "CodeURL": "https://github.com/nemarDatasets/nm000648/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS for this NEMAR deposit"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/25597920",
+      "DOI": "10.5281/zenodo.25597920",
+      "Version": "10.5281/zenodo.25597920"
+    }
+  ],
+  "ingestion_fingerprint": "9c9636c6c0a987b3d7c15d7157412f0dd602311372825837a42dae4b591662b9"
+}

@@ -1,0 +1,113 @@
+{
+  "dataset_id": "nm000624",
+  "name": "A tight relationship between BOLD fMRI activation/deactivation and increase/decrease in single neuron responses in human association cortex",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000624-blue)](https://doi.org/10.82901/nemar.nm000624)\n# A tight relationship between BOLD fMRI activation/deactivation and increase/decrease in single neuron responses in human association cortex\nThis is a derivative (preprocessed) intracranial dataset: the original authors band-pass filtered and segmented the signals before release.\nIt holds microwire recordings from 2 epilepsy patients (CHRU Nancy) with intracerebral electrodes in the fusiform gyrus,\nrecorded during a fast periodic visual stimulation face localizer (6 Hz objects, a face every 5th image = 1.2 Hz).\n## Source\n- Dataset record: OSF project hnafv, https://osf.io/hnafv/, declared there as CC-BY-4.0. OSF projects carry no version number, so `SourceDatasets` gives the project's last-modified date, 2025-04-04.\n- Paper: Laurent M.-A. et al. (2025), eLife, https://doi.org/10.7554/eLife.104779.\n- The dataset DOI written in the source release's own metadata did not resolve when checked on 2026-12-25, so it is not repeated here. The OSF URL is the reference.\n## Scope\n- Converted: all 11 face-localizer microwire runs of the release, 4 from `sub-01` and 7 from `sub-02`. Total 0.402 h.\n- Not converted: the fMRI and anatomical MRI part of the release. The original Letswave `.mat`/`.lw6` files are not shipped here.\n## Processing before release\nThe authors imported the Blackrock .ns5 files in Letswave 6, band-pass filtered them at 300-6000 Hz, and cut each\nstimulation sequence from 2 s after its onset, a whole number of 1.2 Hz cycles; each deposited segment lasts 65.83 s.\nThe paper gives a 30 kHz acquisition rate and a 0.3-7500 Hz band-pass at recording (Blackrock Microsystems amplifier).\nThe deposited sampling rate is also 30000 Hz.\n## Conversion\nEach source run became one BrainVision run with 2 sequence segments joined end to end, with a New Segment marker at each start.\nSamples are stored as 32-bit floats with no further filtering, re-referencing or resampling. No scaling was applied.\n`events.tsv` lists the segments and the trigger codes from the Letswave headers. The release does not define those codes.\nNo contact coordinates are released.\n## Signal units\nThe source README, the Letswave headers and the paper do not state the unit of the deposited values, so the unit is `n/a` in\nevery `channels.tsv` and BrainVision header. The numbers are exactly those in the source files. As a guide only: in the first\nsequence of run-01 of each participant, the channel standard deviations lie between 5.8 and 9.5. Confirm the scale with the\nauthors before using absolute amplitudes. Versions up to 1.0.5 labelled the values uV, which was an assumption.\nSome readers treat channels without a voltage unit as miscellaneous; `channels.tsv` gives their type as `SEEG`.\n## Recordings\n- 2 participants, 0 sessions, 11 recordings.\n| recording | channels | sampling rate (Hz) |\n|---|---:|---:|\n| `sub-01` run-01 | 8 | 30000 |\n| `sub-01` run-02 | 8 | 30000 |\n| `sub-01` run-03 | 8 | 30000 |\n| `sub-01` run-04 | 8 | 30000 |\n| `sub-02` run-01 | 8 | 30000 |\n| `sub-02` run-02 | 8 | 30000 |\n| `sub-02` run-03 | 8 | 30000 |\n| `sub-02` run-04 | 8 | 30000 |\n| `sub-02` run-05 | 8 | 30000 |\n| `sub-02` run-06 | 8 | 30000 |\n| `sub-02` run-07 | 8 | 30000 |\n## Participant overlap\nOther intracranial datasets from the same hospital may include the same 2 patients. The labels are not comparable, so do not add subject counts together.\n## Ethics\nQuoted from the Methods of the paper: \"The participants gave written informed consent to participate in the study (REUNIE, 2015-A01951-48), which was approved by a national ethical committee (CPP Est III, N\u00b016.02.01).\"\n## Licence\nCC-BY-4.0, as declared by the OSF project. Anyone may reuse the data under those terms with attribution.\nEarly versions of this deposit carried an access note calling it a private copy that was not to be published. The note came from\nthe text used while the deposit was a private draft. It did not come from the authors or the OSF project, and it no longer applies.\n## Directory layout\n```text\n.gitattributes\nCHANGES\nLICENSE\nREADME\ndataset_description.json\nparticipants.tsv\nparticipants.json\ntask-facelocalizer_events.json\ncode/\nderivatives/neuralreport/\nsub-01/ieeg/\nsub-02/ieeg/\n```\n`derivatives/neuralreport/` holds an automated metadata and timing report. It does not assess stimulus responses.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Marie-Alphee Laurent",
+    "Corentin Jacques",
+    "Xiaoqian Yan",
+    "Pauline Jurczynski",
+    "Sophie Colnat-Coulbois",
+    "Louis Maillard",
+    "Steven Le Cam",
+    "Radu Ranta",
+    "Benoit R. Cottereau",
+    "Laurent Koessler",
+    "Jacques Jonas",
+    "Bruno Rossion"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000624",
+  "associated_paper_doi": null,
+  "tasks": [
+    "facelocalizer"
+  ],
+  "sessions": [],
+  "total_files": 11,
+  "size_bytes": 1390942391,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 2,
+    "ages": [
+      23,
+      46
+    ],
+    "age_min": 23,
+    "age_max": 46,
+    "age_mean": 34.5,
+    "species": null,
+    "sex_distribution": {
+      "m": 2
+    },
+    "handedness_distribution": {
+      "r": 2
+    }
+  },
+  "senior_author": "Bruno Rossion",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:40.149797+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 07:30:10"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000624",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-facelocalizer_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000624",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "OSF project hnafv, data of Laurent M.-A. et al. (2025) 'A tight relationship between BOLD fMRI activation/deactivation and increase/decrease in single neuron responses in human association cortex', eLife, doi:10.7554/eLife.104779 (CHRU Nancy).",
+  "how_to_acknowledge": "Cite Laurent M.-A. et al. (2025) A tight relationship between BOLD fMRI activation/deactivation and increase/decrease in single neuron responses in human association cortex, eLife, doi:10.7554/eLife.104779, and the OSF project https://osf.io/hnafv/.",
+  "ethics_approvals": [
+    "The participants gave written informed consent to participate in the study (REUNIE, 2015-A01951-48), which was approved by a national ethical committee (CPP Est III, N\u00b016.02.01)."
+  ],
+  "references_and_links": [
+    "https://osf.io/hnafv/",
+    "https://doi.org/10.7554/eLife.104779"
+  ],
+  "generated_by": [
+    {
+      "Name": "Letswave 6",
+      "Description": "Processing by the original authors: Blackrock .ns5 import, 300-6000 Hz band-pass filter, segmentation of each stimulation sequence"
+    },
+    {
+      "Name": "convert_rossion.py",
+      "Description": "Letswave .mat/.lw6 to epoched BrainVision conversion"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/hnafv/",
+      "Version": "2025-04-04"
+    }
+  ],
+  "ingestion_fingerprint": "3fa7e5c42a094a0844b71942bffc4d644fedea16ef814e684615c7a07c19843b"
+}

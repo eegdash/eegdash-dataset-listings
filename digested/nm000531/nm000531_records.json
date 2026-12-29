@@ -1,0 +1,85 @@
+{
+  "dataset": "nm000531",
+  "source": "nemar",
+  "digested_at": "2026-12-29T09:36:24.199315+00:00",
+  "record_count": 1,
+  "records_with_integrity_issues": 0,
+  "records": [
+    {
+      "dataset": "nm000531",
+      "data_name": "nm000531_sub-01_task-handmotor_run-01_ieeg.vhdr",
+      "bidspath": "nm000531/sub-01/ieeg/sub-01_task-handmotor_run-01_ieeg.vhdr",
+      "bids_relpath": "sub-01/ieeg/sub-01_task-handmotor_run-01_ieeg.vhdr",
+      "datatype": "ieeg",
+      "suffix": "ieeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "ieeg"
+      ],
+      "entities": {
+        "subject": "01",
+        "session": null,
+        "task": "handmotor",
+        "run": "01",
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "01",
+        "session": null,
+        "task": "handmotor",
+        "run": "01",
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm000531",
+        "raw_key": "sub-01/ieeg/sub-01_task-handmotor_run-01_ieeg.vhdr",
+        "dep_keys": [
+          "sub-01/ieeg/sub-01_task-handmotor_run-01_channels.tsv",
+          "sub-01/ieeg/sub-01_task-handmotor_run-01_events.tsv",
+          "sub-01/ieeg/sub-01_task-handmotor_run-01_events.json",
+          "sub-01/ieeg/sub-01_task-handmotor_run-01_ieeg.json",
+          "sub-01/ieeg/sub-01_space-Other_electrodes.tsv",
+          "sub-01/ieeg/sub-01_space-Other_coordsystem.json",
+          "sub-01/ieeg/sub-01_task-handmotor_run-01_ieeg.eeg",
+          "sub-01/ieeg/sub-01_task-handmotor_run-01_ieeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-01/ieeg/sub-01_task-handmotor_run-01_ieeg.eeg": "SHA256E-s45832000--ee2563b715bb4d2aa0678177039fdb82a8c226406b57dac533a0dd101e989fe1.eeg"
+        }
+      },
+      "ch_names": [
+        "ECoG",
+        "TTL"
+      ],
+      "sampling_frequency": 1000.0,
+      "nchans": 2,
+      "ntimes": 5729000,
+      "duration_seconds": 5729.0,
+      "digested_at": "2026-12-29T09:36:24.199315+00:00",
+      "participant_tsv": {
+        "age": null,
+        "sex": null
+      },
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "binary_parser",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "power_line_frequency": "n/a",
+      "ieeg_reference": "n/a (not stated in the release)",
+      "software_filters": "n/a",
+      "hardware_filters": "n/a",
+      "manufacturer": "Nihon Kohden",
+      "manufacturers_model_name": "EEG-1200AA",
+      "recording_type": "continuous",
+      "recording_duration": 5729.0,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    }
+  ]
+}

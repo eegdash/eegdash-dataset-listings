@@ -1,0 +1,95 @@
+{
+  "dataset_id": "nm000692",
+  "name": "Yoga Asana Increases Pre-Frontal Cortex Activity and Reduces Resting State Functional Connectivity",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000692-blue)](https://doi.org/10.82901/nemar.nm000692)\n# Yoga Asana Increases Pre-Frontal Cortex Activity and Reduces Resting State Functional Connectivity\nThis BIDS-NIRS conversion contains continuous-wave fNIRS recordings from 27 healthy adults during Yoga Asana and resting-state tasks. It preserves the released signal values, sampling rates, channel lists, and event markers.\n## Source\nAssociated paper: Goodrick M, Kolosovas-Machuca ES, Guevara E (2025). \u201cYoga Asana Increases Prefrontal Cortex Activity and Reduces Resting-State Functional Connectivity.\u201d Complementary Medicine Research 32(3), 214-223. https://doi.org/10.1159/000545381\nSource release: Goodrick, Michelle, and Guevara, Edgar. Zenodo record 11098997, https://doi.org/10.5281/zenodo.11098997 (version 1, published 2024-05-01). The source and this conversion are licensed CC-BY-4.0. The original source files are not included in this repository; download them from the Zenodo record.\n## Dataset summary\n- Participants: 27 subjects listed in `participants.tsv`; no sessions are present.\n- Recordings: 80 SNIRF recordings: 27 Asana recordings and 53 Rest recordings.\n- Channel counts: every recording has 48 channels (`channel_counts=48` for 80/80 recordings).\n- Sampling rates: 25.0 Hz for 50 recordings and 50.0 Hz for 30 recordings.\n- Device: continuous-wave fNIRS with 10 sources, 8 detectors, and 48 channels (24 source-detector pairs) at 757 and 843 nm.\n- Signals: raw continuous-wave intensity; no filtering, resampling, cropping, or rescaling was applied.\n- Events: 1,301 events across the recordings with stimulus labels A, B, C, and D. The Zenodo record gives their meaning: A = Tadasana, B = Uttanasana, C = Adho Mukah Svasana, D = Urdhva Muka Svasana (spelling as in the record).\n## Participants\n`participants.tsv` contains only `participant_id`; the source provides group-level demographics rather than per-subject demographic data. The source release reports 27 volunteers, 20 women, and 7 men.\n## Ethics\n\"Experimental procedures were performed in accordance with the Declaration of Helsinki, reviewed and approved by the Coordinaci\u00f3n para la Innovaci\u00f3n y la Aplicaci\u00f3n de la Ciencia y la Tecnolog\u00eda (CIACYT), Universidad Aut\u00f3noma de San Luis Potos\u00ed Ethics Committee Institutional Review Board (CIACYT-CEI-003).\" (Goodrick et al. 2025, https://doi.org/10.1159/000545381)\n## Conversion notes\nSNIRF signals, time vectors, probes, stimuli, and auxiliary groups were copied object by object. Only technical metadata needed for BIDS curation was normalized: `SubjectID` uses the BIDS label, recording dates are coarsened to `2023-01-01`, the clock time of each recording (`MeasurementTime`) is kept as released, and non-technical metadata is omitted. All 80 outputs were re-read and compared with the source records; signal values, time vectors, channel lists, and events matched.\nOne duplicate source resting-state file for subject 01 had the same signal fingerprint as another source file. It was represented once in this repository.\n## Optode positions\nThe recordings contain a flat 2-D probe layout. `optodes.tsv` provides layout coordinates, not anatomical positions; the z coordinate is not available.\n## Directory layout\nThe repository contains:\n- `LICENSE`, `README`, `CHANGES`, `dataset_description.json`, `participants.tsv`, `participants.json`, and `task-Asana_events.json`.\n- `code/`, including `conversion/`, `paper_match/`, `pipeline/`, `processing/`, `qc/`, `review/`, and `summary.json`.\n- `derivatives/neuralreport/` with `dataset_description.json`, `README.md`, `summary.json`, and `report.html`.\n- `sub-*/nirs/` directories containing each subject\u2019s `*_nirs.snirf`, `*_nirs.json`, `*_channels.tsv`, events where present, `*_optodes.tsv`, and `*_coordsystem.json` files.\nThe upstream archive and group-statistics workbook are not copied into this repository; they remain available from the cited source release. The source-file-to-BIDS subject mapping is likewise not distributed.\n## Quality and known limitation\nAll 80 recordings load as SNIRF files, and their BIDS sidecars report the measured sampling rates above. The source optode layout is a flat 2-D layout, so source-detector distances inferred from it should not be used as anatomical distances for downstream Beer-Lambert calculations; use distances reported by the source or paper instead.\n### Channel quality\nIn `*_channels.tsv`, 24 of the 3,840 channel entries in 12 recordings (8 participants) are marked `bad`. `status_description` gives the reason. No recording was changed.\nEach recording was divided into windows of one second. The typical light of a recording is the median over its channels of each channel's median. A channel is marked `bad` if, for at least half of the windows, one of these holds:\n- it is constant, or it is bright and flat at a ceiling (standard deviation below 0.01% of the mean);\n- its mean is below 1% of the typical light, and no heartbeat is visible in its spectrum.\n| Reason | Channels | Recordings | Participants |\n| --- | --- | --- | --- |\n| Saturated at about 0.95 | 18 | 7 | 6 |\n| Dark, no heartbeat | 6 | 5 | 3 |\n**Heartbeat test.** The spectrum is the median over segments of 25 seconds. At the pulse frequency common to the recording's channels (searched from 0.8 to 2 Hz), a peak at least twice as high as its surroundings counts as a heartbeat. The test needs a sampling rate of at least 8 Hz and two minutes of data, and it is used only where at least 80% of the channels with normal light pass it. It did not work in 10 recordings: sub-09_task-Asana, sub-11_task-Asana, sub-12_task-Asana, sub-13_task-Asana, sub-16_task-Asana, sub-17_task-Asana, sub-18_task-Asana, sub-23_task-Asana, sub-26_task-Asana, sub-28_task-Asana. Movement can hide a heartbeat, and channels close to the limit can fall on either side.\n**Dark channels.** The table lists the 16 channels below 1% of the typical light in at least half of the windows. The 6 marked `bad` are in bold. The other 10 are still marked `good`: 9 show a heartbeat, and in sub-28_task-Asana the test did not work. They are weak; check them before computing HbO and HbR.\n| Recording | Dark channels |\n| --- | --- |\n| sub-04_task-Asana | S8_D7 757 |\n| sub-04_task-Rest_run-2 | S8_D7 757 |\n| sub-06_task-Asana | **S8_D7 757** |\n| sub-06_task-Rest_run-1 | S8_D7 757 |\n| sub-06_task-Rest_run-2 | S8_D7 757 |\n| sub-21_task-Asana | **S8_D7 757** |\n| sub-21_task-Rest_run-1 | S4_D3 757, S4_D3 843, S5_D3 757, **S8_D7 757** |\n| sub-21_task-Rest_run-2 | S6_D7 757, **S8_D7 757**, S8_D7 843 |\n| sub-28_task-Asana | S4_D3 757 |\n| sub-28_task-Rest_run-1 | **S8_D7 757**, **S8_D7 843** |\n**Saturation.** Bright channels stop at a ceiling of about 0.95. In 111 channels (17 recordings, 15 participants), at least 10% of the windows are flat and above 0.9. The 18 channels where it is at least half are marked `bad` and are in bold. Check the others before computing HbO and HbR.\n| Recording | Channels at the ceiling |\n| --- | --- |\n| sub-03_task-Asana | S8_D7 757, S8_D7 843, S9_D8 757 |\n| sub-05_task-Asana | S10_D8 757, S10_D8 843 |\n| sub-07_task-Asana | S5_D3 757, S5_D3 843, S5_D5 757, S5_D5 843, S6_D5 757, S6_D5 843, S6_D7 757, **S6_D7 843**, **S8_D7 757**, **S8_D7 843** |\n| sub-09_task-Asana | S4_D3 757, S4_D3 843, S5_D3 757, S5_D3 843, S6_D7 757, **S6_D7 843** |\n| sub-11_task-Asana | S5_D3 757, S5_D3 843, S8_D7 757, **S8_D7 843** |\n| sub-12_task-Asana | S8_D8 757, S8_D8 843 |\n| sub-14_task-Asana | S1_D2 757 |\n| sub-16_task-Asana | **S10_D8 757**, **S10_D8 843**, S4_D3 757, S4_D3 843, S5_D4 757, S5_D4 843, **S9_D8 757**, **S9_D8 843** |\n| sub-17_task-Asana | S5_D3 757, S5_D3 843, S5_D5 757, S5_D5 843, S6_D5 757, S6_D5 843, S6_D7 757, S6_D7 843 |\n| sub-18_task-Asana | S4_D2 757, S4_D2 843, S5_D2 757, S5_D2 843, S8_D6 843, S8_D8 757, S8_D8 843 |\n| sub-20_task-Asana | S3_D1 843, S5_D5 843, S7_D4 757, S7_D4 843, S8_D7 757, S8_D7 843 |\n| sub-22_task-Asana | S10_D8 757, S10_D8 843, S4_D3 757, S4_D3 843, S5_D2 757, S5_D2 843, S5_D3 757, S5_D3 843, **S5_D4 757**, **S5_D4 843**, **S5_D5 757**, **S5_D5 843**, S6_D4 757, S6_D4 843, **S6_D5 757**, **S6_D5 843**, S6_D7 757, S6_D7 843, S8_D6 757, S8_D6 843, S8_D7 757, S8_D7 843, S8_D8 757, S8_D8 843 |\n| sub-22_task-Rest_run-1 | **S5_D2 757** |\n| sub-25_task-Asana | S5_D4 757, S5_D4 843 |\n| sub-28_task-Asana | S3_D1 757, S3_D1 843, S5_D4 757, S5_D4 843, **S5_D5 757**, **S5_D5 843**, S6_D4 757, S6_D4 843, S6_D5 757, S6_D5 843, S8_D6 757, S8_D6 843, S8_D8 757, S8_D8 843 |\n| sub-30_task-Asana | S5_D3 757, S5_D3 843, S5_D4 757, S5_D4 843, S5_D5 757, S5_D5 843, S6_D5 757, S6_D5 843, S6_D7 757, S6_D7 843, S8_D7 757, S8_D7 843 |\n| sub-30_task-Rest_run-2 | S4_D2 757 |\n**No heartbeat in other channels.** In 99 more channels, no heartbeat is visible, but they get at least 1% of the typical light, so they are not marked. Number of channels by recording: sub-01_task-Asana (3), sub-02_task-Asana (3), sub-03_task-Asana (4), sub-05_task-Asana (7), sub-07_task-Asana (10), sub-09_task-Rest_run-1 (2), sub-09_task-Rest_run-2 (1), sub-10_task-Asana (4), sub-14_task-Asana (6), sub-17_task-Rest_run-1 (3), sub-20_task-Asana (7), sub-21_task-Asana (10), sub-21_task-Rest_run-2 (1), sub-22_task-Asana (14), sub-22_task-Rest_run-2 (2), sub-25_task-Asana (8), sub-26_task-Rest_run-1 (1), sub-27_task-Asana (3), sub-29_task-Asana (6), sub-30_task-Asana (4).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Goodrick, Michelle",
+    "Guevara, Edgar"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000692",
+  "associated_paper_doi": null,
+  "tasks": [
+    "Asana",
+    "Rest"
+  ],
+  "sessions": [],
+  "total_files": 80,
+  "size_bytes": 1277917137,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 27,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Guevara, Edgar",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T09:36:59.479595+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-28 23:36:00"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000692",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-Asana_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000692",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1159/000545381).",
+  "ethics_approvals": [
+    "Experimental procedures were performed in accordance with the Declaration of Helsinki, reviewed and approved by the Coordinaci\u00f3n para la Innovaci\u00f3n y la Aplicaci\u00f3n de la Ciencia y la Tecnolog\u00eda (CIACYT), Universidad Aut\u00f3noma de San Luis Potos\u00ed Ethics Committee Institutional Review Board (CIACYT-CEI-003)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.11098997",
+    "https://doi.org/10.1159/000545381"
+  ],
+  "generated_by": [
+    {
+      "Name": "BIDS-NIRS converter",
+      "Version": "f39c2bb7ec",
+      "CodeURL": "https://github.com/nemarDatasets/nm000692/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.11098997",
+      "URL": "https://doi.org/10.5281/zenodo.11098997",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "e71595f0daf0e3344d7b51f73c472127255175f47829f926e2ae384caf0b715d"
+}
