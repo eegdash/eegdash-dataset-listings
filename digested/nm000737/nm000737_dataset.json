@@ -1,0 +1,129 @@
+{
+  "dataset_id": "nm000737",
+  "name": "Dataset of natural conversations about appearance using fNIRS",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000737-blue)](https://doi.org/10.82901/nemar.nm000737)\n# Dataset of natural conversations about appearance using fNIRS\nThis BIDS-NIRS dataset contains raw continuous-wave fNIRS intensity recordings from 31 participants. Each participant has one continuous SNIRF file, for 31 recordings and 13.868 hours in total. There are no separate session folders.\n## Source\nYinying Hu (2025). *Dataset of natural conversations about appearance using fNIRS*. [Open Science Framework](https://osf.io/hmvsu), DOI [10.17605/osf.io/hmvsu](https://doi.org/10.17605/osf.io/hmvsu). The source version is identified by the OSF project modification timestamp (2025-05-16T01:17:23.050247 UTC). OSF gives no numbered release for this DOI. The data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).\nPlease cite the data release and [Hu et al. (2025), Scientific Data](https://doi.org/10.1038/s41597-025-05574-9).\n## File layout\nEach participant directory contains a nirs folder with the recording, acquisition metadata, channel and optode tables, coordinates and events. The root participant table describes the cohort. The derivatives folder contains the montage and NeuralReport.\n## Scope and acquisition\nAll 31 recording folders in the OSF fNIRS data collection contributed one SNIRF file each. Alternate Homer and NIRx formats, behavioral measures, questionnaires, conversation transcripts and source analysis files remain on OSF. The participant table includes a BIDS label, age and sex.\nThe paper reports 40 source\u2013detector pairs on a NIRSport system with 16 sources and 16 detectors. Each pair yields two intensity channels at 760 and 850 nm, giving 80 channels per recording. The paper rounds the sampling frequency to 7.6 Hz. The SNIRF time vectors give 7.62939453125 Hz, recorded as 7.62939 Hz in the sidecars. The manufacturer field follows the SNIRF headers (NIRx Medizintechnik GmbH). The paper names Hanxiang Company for the same model.\nEight channel rows are marked `bad` in `*_channels.tsv`: `S1_D3` and `S2_D3` at both wavelengths in `sub-p015`, `S14_D16` at both wavelengths and `S16_D15` at 760 nm in `sub-p012`, and `S16_D15` at 760 nm in `sub-p020`. For at least half of the recording they receive less than 1 % of its typical light, and two tests find no heartbeat. Seven more rows are as dark but stay `good`: six show a heartbeat in the second test (`S8_D7` and `S16_D15` at 760 nm in `sub-p004` and `sub-p008`, `S6_D7` at both wavelengths in `sub-p009`), and `S6_D6` at 760 nm lies in `sub-p018`, where it cannot be tested reliably.\nThe conversion preserves the intensity samples and relative time vectors. SNIRF subject tags use study labels. Measurement dates and times are fixed placeholders. The montage derivative supplies template coordinates separately from the raw recordings.\n## Task and events\nThe label `task-conversation` covers three five-minute conversations with a confederate in order. The pre-test and post-test conversations cover neutral topics. The intervening \u201cfat talk\u201d focuses on appearance. The event tables retain 331 source markers across the recordings. The trial types 1, 2, 4, 8 and 255 are instrument codes. Marker durations describe the triggers, not the length of a conversation. The codes alone do not establish the conversation boundaries.\n## Ethics and consent\nThe [study methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12381086/) state\n> This study received ethical approval from the Human Participants Ethics Committee of Shanghai Normal University (2022-069).\n> All participants provided informed consent and voluntarily agreed to take part in the study. The consent explicitly included permission for the anonymous and open publication of their data, including interview transcripts.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Hu, Yinying"
+  ],
+  "funding": [
+    "Zhejiang Provincial Natural Science Foundation of China (No. LMS25C090002)",
+    "National Natural Science Foundation of China (Nos. 62207025, 62337001)"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000737",
+  "associated_paper_doi": null,
+  "tasks": [
+    "conversation"
+  ],
+  "sessions": [],
+  "total_files": 31,
+  "size_bytes": 108354329,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 31,
+    "ages": [
+      21,
+      22,
+      21,
+      20,
+      19,
+      20,
+      18,
+      20,
+      19,
+      19,
+      20,
+      20,
+      20,
+      19,
+      19,
+      19,
+      21,
+      20,
+      19,
+      20,
+      19,
+      18,
+      19,
+      19,
+      20,
+      19,
+      19,
+      19,
+      20,
+      19,
+      19
+    ],
+    "age_min": 18,
+    "age_max": 22,
+    "age_mean": 19.548387096774192,
+    "species": null,
+    "sex_distribution": {
+      "f": 31
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Hu, Yinying",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:10:38.645168+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:34:17"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000737",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-conversation_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000737",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1038/s41597-025-05574-9).",
+  "ethics_approvals": [
+    "This study received ethical approval from the Human Participants Ethics Committee of Shanghai Normal University (2022-069)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17605/osf.io/hmvsu",
+    "https://doi.org/10.1038/s41597-025-05574-9"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "911207ec88",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/osf.io/hmvsu",
+      "URL": "https://osf.io/hmvsu",
+      "Version": "2025-05-16T01:17:23.050247Z"
+    }
+  ],
+  "ingestion_fingerprint": "6e3b4cc24a5b5ff7ca7e6466f110d890d7bfa7ec5fd6c94c30a41a5791593316"
+}

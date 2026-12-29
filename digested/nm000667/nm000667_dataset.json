@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm000667",
+  "name": "fNIRS Hackathon Data (podcast dialogue listening, 8 adults)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000667-blue)](https://doi.org/10.82901/nemar.nm000667)\n# fNIRS Hackathon Data (podcast dialogue listening, 8 adults)\nBIDS-NIRS conversion (SNIRF) of the raw functional near-infrared spectroscopy recordings in \"fNIRS Hackathon Data\" by Jaimy Hannah and Giovanni M. Di Liberto. Eight people sat together and listened to podcast dialogue clips while fNIRS was recorded from all of them at the same time.\n## Overview\n- 8 participants, 1 recording each, 8 SNIRF recordings, 9.914 h in total (about 74 minutes per participant).\n- Raw continuous-wave light intensity at 760 and 850 nm, 100 Hz.\n- 18 source-detector pairs (16 long-separation and 2 short-separation), 2 wavelengths: 36 channels per recording.\n## Source\n- Repository: OSF project vsb8h, version 1 (14 April 2026, as stated in the source README)\n- URL: https://osf.io/vsb8h\n- DOI: the OSF project has no DOI of its own; the URL above is its identifier.\n- Creators: Jaimy Hannah; Giovanni M. Di Liberto\n- Licence stated by the source: CC-BY-4.0\n- Paper describing the experiment: Wilroth et al. (2026), \"Investigating neural speech processing with functional near infrared spectroscopy: considerations for temporal response functions\", bioRxiv, https://doi.org/10.64898/2026.03.20.713212\n## Task\nThe label `task-podcastlistening` stands for the podcast listening experiment described in the source README and the paper. The experiment took place at the 1st CNSP Hackathon in Maastricht, the Netherlands. The 28 clips were presented through loudspeakers in one session, in a pre-determined random order, each followed by a short break in which participants rated their interest in the dialogue. The original audio is available from the authors on request and is not included.\n## Participants\nparticipants.tsv lists the 8 participants by the code used in the source release. The release has no per-participant table. The paper reports the group only: four female and four male, 25 to 43 years of age (mean 30.63).\n## Recording\nBrite Ultra System with Brite MKII devices (Artinis Medical Systems), 10 sources and 8 detectors per person, over frontal and temporal regions. The paper gives 16 long-separation and two short-separation channels, which matches the 18 pairs in the files. The source README instead counts 16 channels including the 2 short-separation ones.\n## Events\nEach recording has 60 events: 28 clip starts (\"Device 1: S - Start (12130)\"), 28 clip ends (\"Device 1: E - End (12130)\") and four rest markers (\"R - Rest\", \"Q - End of Rest\", \"R - test\", \"Q - rest end\"), 480 events in all. `trial_type` is the stimulus name stored in the source file. The paper notes that triggers were sent by hand with button presses, so event times are not precise to the sample. The release does not say which clip was played in which trial of the raw files.\n## Conversion\n- Signals, time vector and probe were copied unchanged from the 8 raw SNIRF files of the source. Nothing was filtered, resampled, cropped or rescaled.\n- Only the metadata tags of the SNIRF files were rewritten: the subject identifier is the BIDS label and the measurement date is reduced to 1 January of the recording year. The device, export, recording-software and study tags were dropped; units and the time of day were kept.\n- The source and detector labels are stored without compression; their values are unchanged.\n- The source stores a flat 2-D probe layout. optodes.tsv gives x and y of that layout, with z as n/a; these are not anatomical positions.\n## Not included\nThe source also holds 10 MATLAB files: 8 with preprocessed fNIRS at 25 Hz (one per participant) and 2 with stimulus features. They are not needed to use the raw recordings and are not part of this copy. They remain available, with the original SNIRF files, at https://osf.io/vsb8h.\n## Quality report\nderivatives/neuralreport/ holds an automatic quality summary of the recordings.\n## Ethics\nFrom the paper: \"The study was approved by the School of Computer Science and Statistics Research Ethics Committee at the University of Dublin, Trinity College, and all participants provided written informed consent.\"\n## Licence and citation\nCC-BY-4.0, as in the source; see LICENSE. Please cite Jaimy Hannah and Giovanni M. Di Liberto, \"fNIRS Hackathon Data\", https://osf.io/vsb8h, and the paper above.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Jaimy Hannah",
+    "Giovanni M. Di Liberto"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000667",
+  "associated_paper_doi": null,
+  "tasks": [
+    "podcastlistening"
+  ],
+  "sessions": [],
+  "total_files": 8,
+  "size_bytes": 253102552,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 8,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Giovanni M. Di Liberto",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:10:24.343341+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:24:18"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000667",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-podcastlistening_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000667",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Jaimy Hannah, Giovanni M. Di Liberto. \"fNIRS Hackathon Data\". https://osf.io/vsb8h, and this NEMAR deposit.",
+  "ethics_approvals": [
+    "The study was approved by the School of Computer Science and Statistics Research Ethics Committee at the University of Dublin, Trinity College, and all participants provided written informed consent."
+  ],
+  "references_and_links": [
+    "https://osf.io/vsb8h",
+    "https://doi.org/10.64898/2026.03.20.713212"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "4efc8a880f",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/vsb8h",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "1c8a9b38e6ecd545bdc2a851733f7829e2aef8287776c9822740fceb2847518d"
+}

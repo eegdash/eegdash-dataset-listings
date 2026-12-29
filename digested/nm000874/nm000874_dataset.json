@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm000874",
+  "name": "Effects of empathy on emotional responses to Pipa music (behavioural and fNIRS data)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000874-blue)](https://doi.org/10.82901/nemar.nm000874)\n# Effects of empathy on emotional responses to Pipa music (behavioural and fNIRS data)\nThe original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25.\nThis copy contains only the fNIRS recordings. The behavioural data named in the title are not included; the source release holds them in a separate SPSS file.\nNEMAR BIDS-NIRS release of the ScienceDB dataset identified by DOI [10.57760/sciencedb.14924](https://doi.org/10.57760/sciencedb.14924). The dataset is licensed CC-BY-4.0.\n## At a glance\n- Subjects: **45** (`sub-01` through `sub-46`, with `sub-20` absent).\n- Sessions: no session labels; recordings are organized under each subject.\n- Recordings: **45** task-music SNIRF recordings.\n- Device: NIRx Medizintechnik GmbH NIRScoutX 64x32.\n- Sampling rate: **2.6 Hz** (`2.60417` in every `*_nirs.json` sidecar).\n- Channels: **162** for every recording.\n## Recording metadata\nEvery recording has 162 channels and the same `SamplingFrequency`: `2.60417` Hz, as recorded in its `*_nirs.json` sidecar. The 45 recordings are `sub-01_task-music` through `sub-46_task-music`, excluding `sub-20_task-music`.\n## Source and citation\n- Source dataset: ScienceDB, version `1`, DOI [10.57760/sciencedb.14924](https://doi.org/10.57760/sciencedb.14924).\n- Source URL: https://www.scidb.cn/en/detail?dataSetId=08be4b5830104bcfa4d337a07a62a777\n- Authors: Ge, Qiong; Li, Xu; Meiqi Yu; Quanwei Shen; HuilingZhou; Jiamei Lu.\n- Associated paper: [10.12074/202411.00062](https://doi.org/10.12074/202411.00062).\n- Licence: CC-BY-4.0 ([legal code](https://creativecommons.org/licenses/by/4.0/legalcode)).\n## Conversion notes\nThe 45 NIRx exports were converted to SNIRF 1.1 without filtering, resampling, cropping, or rescaling. Event tables preserve converted trigger events. Optode coordinates are unavailable in the source recordings and are represented as `n/a` in the optode tables.\nConversion code and quality-control reports are under `code/`; the NeuralReport summary is under `derivatives/neuralreport/`.\n## Notes on Converted Runs and Channel Quality\n- Folder 20 has no NIRx light-intensity files (`.wl1`/`.wl2`) in the release, so 45 of the 46 participant folders are converted (the 46th source run has no signal files).\n- In `sub-17`, four channels (0-indexed channels 36, 37, 40, and 41) have very weak signal amplitude (~0.5%\u20131.3% of the median) and are marked `bad` with `status_description: \"very weak signal\"` in `sub-17/nirs/sub-17_task-music_channels.tsv`.\n- In `sub-42`, `S5_D7` at 760 and 850 nm receives only about 0.5% of the typical light of the recording. Both rows stay `good`, because a heartbeat cannot be tested reliably at a sampling rate of 2.6 Hz. Check them before use.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Ge, Qiong",
+    "Li, Xu",
+    "Meiqi Yu",
+    "Quanwei Shen",
+    "HuilingZhou",
+    "Jiamei Lu"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000874",
+  "associated_paper_doi": null,
+  "tasks": [
+    "music"
+  ],
+  "sessions": [],
+  "total_files": 45,
+  "size_bytes": 351484530,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 45,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Jiamei Lu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:10:53.468874+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:49:44"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000874",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-music_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000874",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.12074/202411.00062).",
+  "ethics_approvals": [
+    "Shanghai Normal University Ethics Committee (\u4e0a\u6d77\u5e08\u8303\u5927\u5b66\u4f26\u7406\u59d4\u5458\u4f1a, Approval No. 2023-083)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.57760/sciencedb.14924",
+    "https://www.scidb.cn/en/detail?dataSetId=08be4b5830104bcfa4d337a07a62a777",
+    "https://doi.org/10.12074/202411.00062"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (BIDS-NIRS conversion)",
+      "Version": "f1ef712333",
+      "Description": "Conversion of the public release to BIDS-NIRS (SNIRF) for this NEMAR dataset"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.57760/sciencedb.14924",
+      "URL": "https://www.scidb.cn/en/detail?dataSetId=08be4b5830104bcfa4d337a07a62a777",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "3f8cc7b4bccbf47ab2ac55907cad60a829bf34546d005bc92fe835fe339f80bc"
+}

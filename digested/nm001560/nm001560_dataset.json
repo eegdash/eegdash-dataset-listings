@@ -1,0 +1,95 @@
+{
+  "dataset_id": "nm001560",
+  "name": "Replication Data for Gang Effects Study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001560-blue)](https://doi.org/10.82901/nemar.nm001560)\n# Replication Data for Gang Effects Study\nThis derivative contains 320 continuous FIF recordings of simultaneous MEG and EEG from 20 participants performing an auditory lexical decision task. Each participant completed 16 blocks.\n## Source\nDavid Gow (2024), *Replication Data for Gang Effects Study*, Harvard Dataverse, version 1.0.\n[Dataset record](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/8FOV1J&version=1.0) \u00b7 [DOI 10.7910/DVN/8FOV1J](https://doi.org/10.7910/DVN/8FOV1J). The source data are available under CC0-1.0.\nSorensen et al. (2024), [Neural representation of phonological wordform in temporal cortex](https://doi.org/10.3758/s13423-024-02511-6), describe the protocol and cite this deposit in their data availability statement.\n## Scope and labels\nThe conversion covers the 320 electrophysiology recordings. The source MRI data, behavioral files and decoding code are outside this distribution. No separate trial timing tables are provided.\nEach `sub-` directory groups 16 recordings with identical digitization metadata from one acquisition day. These 20 distinct groups match the participant and block counts reported in the paper. The scans tables omit acquisition timestamps, and the date in every recording header is replaced by the placeholder 2000-01-01. The `run-` numbers give chronological block order within each participant. The label `task-lexicaldecision` denotes the word versus nonword judgment. Participants listened to spoken stimuli and responded by keypress.\n## Recording and processing\nThe study used a MEGIN Vectorview system with 306 MEG channels and 70 EEG channels referenced to a nose electrode. Each channel table also lists two EOG channels, one ECG channel and three trigger channels. The paper reports acquisition at 1,000 Hz with a 330 Hz low-pass filter. The deposited continuous signals retain the 1,000 Hz sampling rate. Their MEG channel metadata give cutoffs of 0.1 and 50 Hz, consistent with the paper's description of low-pass filtering before epoch extraction.\n## Quality report\n`derivatives/neuralreport/` holds an automated signal-quality report. Its basic check opens all 320 recordings and samples up to three short windows from each. Channels marked `bad` in the channel tables follow the bad-channel flags in the recording headers.\n## Ethics\nSorensen et al., Methods, Participants\n> Human participation was approved by the Human Subjects Review Board, and all procedures were conducted in compliance with the principles for ethical research established by the Declaration of Helsinki.\n## Software and data standards\nAppelhoff, S., Sanderson, M., Brooks, T., Vliet, M., Quentin, R., Holdgraf, C., Chaumon, M., Mikulan, E., Tavabi, K., H\u00f6chenberger, R., Welke, D., Brunner, C., Rockhill, A., Larson, E., Gramfort, A. and Jas, M. (2019). MNE-BIDS: Organizing electrophysiological data into the BIDS format and facilitating their analysis. Journal of Open Source Software 4: (1896). https://doi.org/10.21105/joss.01896\nNiso, G., Gorgolewski, K. J., Bock, E., Brooks, T. L., Flandin, G., Gramfort, A., Henson, R. N., Jas, M., Litvak, V., Moreau, J., Oostenveld, R., Schoffelen, J., Tadel, F., Wexler, J., Baillet, S. (2018). MEG-BIDS, the brain imaging data structure extended to magnetoencephalography. Scientific Data, 5, 180110. https://doi.org/10.1038/sdata.2018.110\n## Recording Parameters\nRecordings are sampled at **1000 Hz** with **382 channels per recording**.",
+  "recording_modality": [
+    "meg"
+  ],
+  "datatypes": [
+    "meg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Gow, David"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001560",
+  "associated_paper_doi": null,
+  "tasks": [
+    "lexicaldecision"
+  ],
+  "sessions": [],
+  "total_files": 320,
+  "size_bytes": 50564604910,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Gow, David",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:11:09.075606+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 21:47:30"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001560",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "channels.json",
+      "participants.json",
+      "participants.tsv",
+      "scans.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001560",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Human participation was approved by the Human Subjects Review Board, and all procedures were conducted in compliance with the principles for ethical research established by the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3758/s13423-024-02511-6"
+  ],
+  "generated_by": [
+    {
+      "Name": "Source preprocessing",
+      "Description": "Continuous MEG and EEG with a 50 Hz low-pass cutoff reported in the channel metadata."
+    },
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.21.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.7910/DVN/8FOV1J",
+      "URL": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/8FOV1J&version=1.0",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "03b162ea00cccb34b1ffba210a4b101f857051c3da0edcc5559784e77001a69f"
+}

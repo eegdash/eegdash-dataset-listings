@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm000691",
+  "name": "The 21st Century Prototyping Affordance study: fNIRS of 88 participants evaluating physical, virtual and mixed-reality prototypes",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000691-blue)](https://doi.org/10.82901/nemar.nm000691)\n# The 21st Century Prototyping Affordance study: fNIRS of 88 participants evaluating physical, virtual and mixed-reality prototypes\n## Overview and scope of this NEMAR deposit\nThis repository is a curated BIDS-NIRS (`BIDSVersion` `1.10.0`, SNIRF) release derived from the public dataset \"The 21st Century Prototyping Affordance study\" (`10.17605/osf.io/xh9yw`, Version `2025-06-02`, https://osf.io/xh9yw/). This BIDS-NIRS conversion includes all 88 participants and all 88 continuous-wave fNIRS SNIRF recordings (`task-prototypeevaluation`, 52 channels: 26 source-detector pairs across two wavelengths recorded on NIRx at 10.1725 Hz (10.17 Hz); `MeasurementDate` is the placeholder `1985-01-01`). The upstream `fnirsdata.zip` archive, auxiliary texture images, and the 88 PsychoPy CSV logs from the upstream OSF archive are not included.\n## Source and citation\n- **Source title**: The 21st Century Prototyping Affordance study\n- **Source dataset DOI**: https://doi.org/10.17605/osf.io/xh9yw\n- **Source URL**: https://osf.io/xh9yw/\n- **Pinned source version**: `2025-06-02`\n- **Creators (repository metadata)**: Dybvik, Henrikke; Snider, Chris\n- **Licence**: `CC-BY-4.0`\n- **How to cite**: Please cite Dybvik, H. et al. (2025), Scientific Reports (https://doi.org/10.1038/s41598-025-23557-z) and Dybvik, Henrikke & Snider, Chris (2024), \"The 21st Century Prototyping Affordance study\" (OSF Version 2025-06-02, https://doi.org/10.17605/osf.io/xh9yw).\n## Dataset summary (measured at HEAD)\n- **Modality**: Functional near-infrared spectroscopy (`nirs`, continuous-wave SNIRF)\n- **Participants**: 88 (`participants.tsv` columns: `participant_id`)\n- **SNIRF recordings**: 88 files (`18.79` hours total)\n- **BIDS task labels**: `prototypeevaluation` (`task-prototypeevaluation`)\n- **Channels per recording**: 52 optical channels (2 wavelengths)\n- **Sampling frequency**: 10.1725 Hz (10.17 Hz)\n- **Header acquisition dates (`MeasurementDate`)**: `1985-01-01`, a placeholder in every file\n## Licence and ethics\n- **Licence**: Distributed under `CC-BY-4.0`, matching the open licence of the upstream release.\n- **Ethics**: Approved by The Faculty of Engineering Research Ethics Committee at the University of Bristol (Ref: 18404; verbatim quote from Dybvik et al. 2025, Scientific Reports).\n## Quality-control derivatives\n- `derivatives/neuralreport/` contains the 4-file automated BIDS quality-control summary (`dataset_description.json`, `README.md`, `summary.json`, and `report.html`) tracked in regular Git under the dataset's `CC-BY-4.0` licence; `derivatives/fnirs-montage/` holds optode montage coordinates.\n## Conversion and provenance notes\n- Continuous-wave optical time-series samples, time vectors, optode/probe coordinates, and event onsets/durations were converted to BIDS-NIRS SNIRF without filtering, resampling, or rescaling (`code/` documents the conversion scripts).\n## Directory layout\n- `dataset_description.json`, `README.md`, `CHANGES`, `LICENSE`, `participants.tsv`, `participants.json`, `task-prototypeevaluation_events.json`: BIDS root metadata and official CC-BY-4.0 license text.\n- `sub-p001/`..`sub-p088/nirs/`: 88 subject directories containing 88 continuous-wave SNIRF recordings (`*_task-prototypeevaluation_nirs.snirf`, 52 channels at 10.1725 Hz (10.17 Hz)) with per-file `*_nirs.json`, `*_channels.tsv`, `*_events.tsv`, `*_optodes.tsv`, and `*_coordsystem.json`.\n- `code/`: BIDS-NIRS conversion, QC, and scripts.\n- `derivatives/neuralreport/` and `derivatives/fnirs-montage/`: automated signal-quality report and optode montage coordinates.\n## Experiment and task\nHuman participants evaluated physical/virtual prototyping affordance conditions in the `prototypeevaluation` task while continuous-wave fNIRS (52 channels, 26 source-detector pairs across two wavelengths, NIRx at 10.1725 Hz, optode positions in `*_optodes.tsv` and `derivatives/fnirs-montage/`) was recorded across structured evaluation trials. Event markers and durations for each recording are stored in `*_task-prototypeevaluation_events.tsv` with descriptions in `task-prototypeevaluation_events.json`. For full experimental protocol, prototype conditions, and behavioral outcomes, see Dybvik et al. (2025), Scientific Reports (https://doi.org/10.1038/s41598-025-23557-z).\n## Participants\n`participants.tsv` contains only the `participant_id` column (`sub-p001` through `sub-p088`); no shareable demographic or group-assignment variables are included in this release.\n## Channel quality\n52 channels in 14 recordings receive too little light and are marked `bad`, with the reason in `status_description`: 46 are below 0.1% and 6 below 1% of the recording's typical channel intensity in most of the recording, and neither of two tests finds a heartbeat. 43 of them use detector D4 (with sources S5, S6 and S7).\nAnother 21 channels are as weak but show a heartbeat in at least one test. They stay `good`; check them before use: `sub-p001` S7_D4 (850 nm); `sub-p009` S6_D4 (850 nm); `sub-p016` S7_D4 (760 and 850 nm); `sub-p021` S6_D4 (760 and 850 nm), S7_D4 (760 nm); `sub-p036` S5_D4 (760 nm); `sub-p046` S7_D13 (850 nm); `sub-p050` S6_D5 (850 nm); `sub-p054` S1_D2 (760 nm), S5_D4 (760 and 850 nm), S5_D5 (760 and 850 nm); `sub-p056` S7_D4 (760 nm); `sub-p059` S7_D4 (760 and 850 nm); `sub-p072` S7_D4 (760 and 850 nm); `sub-p085` S5_D4 (760 nm).\nMethod: the typical intensity is the median over the channels of a recording. The heartbeat was searched between 0.8 and 2 Hz with two tests, a peak in the spectrum and a pulse in step with the bright channels.\n## Known issues\nThe published paper (Dybvik et al., 2025) and the upstream OSF archive (`10.17605/osf.io/xh9yw`) differ in minor points; the raw data are kept as released. Two recordings were flagged as signal-quality outliers; see `derivatives/neuralreport/`.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Dybvik, Henrikke",
+    "Snider, Chris"
+  ],
+  "funding": [
+    "EPSRC, EP/W024152/1"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000691",
+  "associated_paper_doi": null,
+  "tasks": [
+    "prototypeevaluation"
+  ],
+  "sessions": [],
+  "total_files": 88,
+  "size_bytes": 959935216,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 88,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Snider, Chris",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:10:28.427856+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:37:17"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000691",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-prototypeevaluation_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000691",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Dybvik, H. et al. (2025), Scientific Reports (https://doi.org/10.1038/s41598-025-23557-z) and Dybvik, Henrikke & Snider, Chris (2024), \"The 21st Century Prototyping Affordance study\" (OSF Version 2025-06-02, https://doi.org/10.17605/osf.io/xh9yw).",
+  "ethics_approvals": [
+    "Ethical approval was obtained from The Faculty of Engineering Research Ethics Committee at University of Bristol (Ref: 18404)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17605/osf.io/xh9yw",
+    "https://osf.io/xh9yw/",
+    "https://doi.org/10.1038/s41598-025-23557-z"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (bids-converter, scripts/fnirs_bids)",
+      "Version": "f39c2bb7ec",
+      "CodeURL": "https://github.com/nemarDatasets/nm000691/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/osf.io/xh9yw",
+      "URL": "https://osf.io/xh9yw",
+      "Version": "2025-06-02"
+    }
+  ],
+  "ingestion_fingerprint": "553e89ccfc9ea06bf3b4a5c160a7bf3db7d516c77b7a5c553a7024b31be575d2"
+}

@@ -1,0 +1,100 @@
+{
+  "dataset_id": "nm000854",
+  "name": "Learning States (Varandas et al., 2025): frontal fNIRS during a digital lesson",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000854-blue)](https://doi.org/10.82901/nemar.nm000854)\n# Learning States (Varandas et al., 2025): frontal fNIRS during a digital lesson\nRaw functional near-infrared spectroscopy (fNIRS) recordings from 18 participant folders of the public \"Learning States\" release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release and paper.\n**Before use:** sub-01 and sub-17 hold the same recording. See \"Duplicate recording in the source\".\n## Overview\n- 18 participants, 18 SNIRF recordings (one per participant), no sessions.\n- 4 channels per recording: raw light intensity at 660 and 860 nm for two sensors (AF7 and AF8).\n- Sampling rate 100 Hz; 10.069 h in total, counting the duplicated recording twice.\n## Source\n- Record: \"Learning States\", https://figshare.com/articles/dataset/Learning_States/28194431/1\n- Dataset DOI: https://doi.org/10.6084/m9.figshare.28194431.v1 (version 1, 2025)\n- Creators: Rui Varandas, In\u00eas Silveira, Hugo Gamboa\n- Licence stated by the source: CC-BY-4.0. This dataset is distributed under the same licence (see `LICENSE`).\n- Paper: \"Cognitive Lab: A dataset of biosignals and HCI features for cognitive process investigation\", https://doi.org/10.1016/j.cmpb.2025.108863. This release is Dataset 3 of the paper.\n## What was converted\nOnly the fNIRS signal files were converted, one per participant (18 files). The following stay at the source and are not included:\n- EEG, ECG, EDA, respiration, accelerometer and push-button data;\n- keyboard, mouse and screenshot data;\n- questionnaires (initial status and final survey);\n- the self-reported learning-state labels.\nNo other signal is embedded in the SNIRF files.\n## Task\nParticipants worked through a lesson on the electrocardiogram in a Jupyter Notebook. The lesson had open-ended questions that asked them to recall and apply what they had read. Text and images were blurred until the participant moved the mouse over them, so that reading could be tracked.\nAfter the session, participants watched a video of their screen, face and signals and labelled their own state as neutral, interest/flow, surprise, boredom, distraction, confusion, eureka or frustration.\nThe BIDS task label is `learningstates`.\n## Events\nNo condition labels or event markers are kept, and there are no events.tsv files. The learning-state labels and push-button files are at the source. Time in the SNIRF files is the sample index divided by 100 Hz.\n## Duplicate recording in the source\nThe source files `D3_S1_fNIRS.txt` and `D3_S17_fNIRS.txt` are identical (same MD5 checksum on figshare). sub-01 and sub-17 therefore hold the same data, and the 18 recordings contain 17 distinct signals. The source does not say which participant the signal belongs to. Leave out both, or keep only one, in any analysis across participants.\n## Participants\n- The source record reports 18 volunteers, 13 of them female, aged 18 to 28 (mean 21.7, SD 3.2), all right-handed.\n- `participants.tsv` gives sex from the source participant file: 12 F, 4 M and 2 n/a (unknown in that file). Ages are given only as the summary above.\n## Ethics\nThe source record states: \"Written informed consent was obtained before participating and all Ethical Procedures approved by the Ethics Committee of NOVA University of Lisbon were thoroughly followed.\"\n## Recording details\n| Item | Value | Basis |\n|---|---|---|\n| Device | PLUX biosignalsplux, two fNIRS sensors | source record |\n| Sampling rate | 100 Hz | source record |\n| Wavelengths | 660 and 860 nm | paper; manufacturer datasheet |\n| Source-detector distance | 2 cm | paper |\n| Placement | around F7 and F8 (record); columns named AF7 and AF8 (files) | source record and file headers |\n| Signal unit | n/a | not stated by the source |\nThe record and the file headers name different positions. The column names were kept.\n## Conversion\n- Values were not filtered, resampled, cropped or rescaled. Each SNIRF file was read back and compared with its source file: samples and channel list were equal.\n- Participant labels follow the numbers in the source file names.\n- The release has no optode positions. `optodes.tsv` lists the optodes with n/a coordinates, and the SNIRF probe stores NaN.\n## File organization\n- `sub-<label>/nirs/`: recording (`_nirs.snirf`), sidecar (`_nirs.json`), channels, optodes and coordinate system.\n- `derivatives/neuralreport/`: automated signal-quality report (`report.html`, `summary.json`).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Varandas, Rui",
+    "Silveira, In\u00eas",
+    "Gamboa, Hugo"
+  ],
+  "funding": [
+    "Funda\u00e7\u00e3o para a Ci\u00eancia e Tecnologia, PD/BDE/150304/2019"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000854",
+  "associated_paper_doi": null,
+  "tasks": [
+    "learningstates"
+  ],
+  "sessions": [],
+  "total_files": 18,
+  "size_bytes": 146996223,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 18,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "f": 12,
+      "m": 4
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Gamboa, Hugo",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:10:52.395245+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 10:04:03"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000854",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000854",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release (https://doi.org/10.6084/m9.figshare.28194431.v1) and the associated paper (https://doi.org/10.1016/j.cmpb.2025.108863).",
+  "ethics_approvals": [
+    "Written informed consent was obtained before participating and all Ethical Procedures approved by the Ethics Committee of NOVA University of Lisbon were thoroughly followed."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.28194431.v1",
+    "https://figshare.com/articles/dataset/Learning_States/28194431",
+    "https://doi.org/10.1016/j.cmpb.2025.108863"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "9358c77f67",
+      "CodeURL": "https://github.com/nemarDatasets/nm000854/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://figshare.com/articles/dataset/Learning_States/28194431/1",
+      "DOI": "10.6084/m9.figshare.28194431.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "0ca1623075735068e9e1b24b1e3f3b4a2e0521894cd4a8e63ca0991bdf51e470"
+}

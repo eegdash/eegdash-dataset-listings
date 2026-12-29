@@ -1,0 +1,100 @@
+{
+  "dataset_id": "nm000867",
+  "name": "Neurophysiological Dataset of Stress Resilience During Human-Computer Interaction (prefrontal fNIRS)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000867-blue)](https://doi.org/10.82901/nemar.nm000867)\n# Neurophysiological Dataset of Stress Resilience During Human-Computer Interaction (prefrontal fNIRS)\nThis BIDS-NIRS derivative contains only the fNIRS concentration signals from the PhysioNet study by Roy and Nuamah. Participants performed the Multi-Attribute Task Battery-II (MATB-II) under stress.\n## Recording inventory\nEach of the 35 participants has one continuous SNIRF recording. The 35 recordings total 19.244 hours and have no separate session directories. The files are sampled at 250 Hz, the rate given by the source. The signal itself was updated more slowly: in all 560 channels the values change only about 30 to 50 times per second, and 80 to 88% of the samples repeat the one before.\nThe authors describe eight prefrontal fNIRS channels measured with a g.tec g.Nautilus fNIRS-32 at 760 and 850 nm. Each source\u2013detector pair contributes two concentration signals, oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR). This gives 16 channels per recording in the SNIRF data, channel tables and NIRS sidecars.\nThe task label `matb` covers Resting Baseline, Working Baseline, Stress 1, Recovery 1, Stress 2 and Recovery 2.\n## Source\n- Dataset: Roy, S., & Nuamah, J. (2026). Neurophysiological Dataset of Stress Resilience During Human-Computer Interaction (version 1.0.0). PhysioNet.\n- DOI: https://doi.org/10.13026/x3vc-p627\n- URL: https://physionet.org/content/neuro-stress-resilience-hci/1.0.0/\n- Version converted: 1.0.0\n## What is included and what is not\nFor each of the 35 participants in the release, the conversion uses rows 18\u201333 of the multimodal table for concentration changes and the last row for event markers. The source authors excluded two additional participants because of missing values.\nThe original tables, EEG, optical density (rows 2\u201317), eye tracking, wristband measurements, task performance files and sensor coordinate files remain on PhysioNet. This copy includes no raw light intensities.\n## File layout\n- `sub-<label>/nirs/`: one folder per participant with the recording (`*_task-matb_nirs.snirf`), its description (`*_nirs.json`), the channel table (`*_channels.tsv`), the events (`*_events.tsv`), the optode table (`*_optodes.tsv`) and the coordinate system file (`*_coordsystem.json`).\n- `task-matb_events.json`: description of the event columns and labels.\n- `participants.tsv` and `participants.json`: participant table and column descriptions.\n- `code/`: conversion code, facts and checks. `derivatives/neuralreport/`: signal quality report.\n## Participants\n`participants.tsv` has one row per participant with `sex`, `age_range` (5-year bands) and `cd_risc_score` (10-item Connor-Davidson Resilience Scale). The values come from the source table `demographicCDrisk.csv`. The source also gives ethnic background, which is not copied here.\n## Conversion\n- The released values were written to SNIRF unchanged: no filtering, resampling, cropping or rescaling.\n- Channels are SNIRF processed data (dataType 99999, labels HbO and HbR) and BIDS types NIRSCWHBO and NIRSCWHBR.\n- The archived converter in `code/` is incomplete. See `code/README` for the missing inputs and limits on reproducing the conversion.\n## Facts derived from the data\nThe converter inferred the following details. The supporting calculations and layout assumptions are in `code/facts.json`.\n- Row order (HbO then HbR for each successive pair): the concentration rows are an exact linear combination of the optical-density rows, and the coefficients match the 850 and 760 nm extinction of HbO and HbR.\n- Channel pairs: channels 1 to 4 use sources S1 to S4 with detector D1 (right, AF6); channels 5 to 8 use sources S5 to S8 with detector D2 (left, AF5).\n## Units\nThe source does not state the unit of the HbO and HbR values, and the unit could not be verified from the release. `*_channels.tsv` therefore gives n/a and the SNIRF files have no `dataUnit` field. Absolute amplitudes should be interpreted only if the unit can be established independently.\n## Events\nThe event tables contain 179 markers from the last row of the source tables. The published phase order and depositor notes guide the interpretation of these unlabelled markers. The interval before `working_baseline` represents Resting Baseline. Durations are recorded as `n/a`.\nThe first four transitions each occur in 35 recordings. The early-ending recording lacks a Recovery 2 marker, leaving 34 such transitions. Five additional markers across four recordings have the label `unassigned_marker`. In one recording without a depositor note, the conversion set aside the first marker because the other five were spaced six minutes apart. The tables preserve irregular intervals.\n## Known limitations\n- The markers are in `*_events.tsv` only, not in the SNIRF files.\n- `*_optodes.tsv` coordinates are n/a. The source has a coordinate file (`fNIRS_frontal.xyz`) that was not converted.\n- Every recording starts with 24 to 44 zero-valued samples (0.10 to 0.18 seconds), kept as converted.\n- Recording lengths range from 1260.66 to 2125.89 seconds.\n## Quality report\n`derivatives/neuralreport/` holds an automated signal quality report. `code/qc/` contains historical checks from before phase markers were added and the inferred concentration unit was withdrawn.\n## Licence\nODbL-1.0, the licence stated by the PhysioNet record. See `LICENSE`.\n## Ethics\nFrom the PhysioNet ethics statement\n> This study was approved by the Institutional Review Board at Oklahoma State University (IRB-23-326) and conducted in accordance with the Declaration of Helsinki ethical guidelines. All participants provided written informed consent before participation and were informed of their right to withdraw at any time without consequences.\n## Citation\nPlease cite the PhysioNet release above.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "ODbL-1.0",
+  "authors": [
+    "Roy, Shotabdi",
+    "Nuamah, Joseph"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000867",
+  "associated_paper_doi": null,
+  "tasks": [
+    "matb"
+  ],
+  "sessions": [],
+  "total_files": 35,
+  "size_bytes": 2298115297,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 35,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "m": 22,
+      "f": 13
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Nuamah, Joseph",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:10:53.448688+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:45:05"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000867",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-matb_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000867",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Roy, Shotabdi, Nuamah, Joseph. \"Neurophysiological Dataset of Stress Resilience During Human-Computer Interaction\". https://physionet.org/content/neuro-stress-resilience-hci/1.0.0/, and this NEMAR deposit.",
+  "ethics_approvals": [
+    "This study was approved by the Institutional Review Board at Oklahoma State University (IRB-23-326) and conducted in accordance with the Declaration of Helsinki ethical guidelines."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.13026/x3vc-p627",
+    "https://physionet.org/content/neuro-stress-resilience-hci/1.0.0/"
+  ],
+  "generated_by": [
+    {
+      "Name": "PhysioNet source concentration data",
+      "Description": "The authors supplied haemoglobin concentration changes in rows 18\u201333 alongside optical density in rows 2\u201317. The conversion uses the concentration rows directly. PhysioNet does not specify the calculation or concentration units."
+    },
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "bfd3ff0319",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.13026/x3vc-p627",
+      "URL": "https://physionet.org/content/neuro-stress-resilience-hci/1.0.0/",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "51dff574d4bf4e6ccfef86adf27fdcdc1e5d19bd8df70e2e364318ab4613133e"
+}

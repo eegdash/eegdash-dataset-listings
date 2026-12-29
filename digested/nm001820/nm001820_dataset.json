@@ -1,0 +1,90 @@
+{
+  "dataset_id": "nm001820",
+  "name": "Individual EEG profiling of attention deficits in left spatial neglect: A pilot study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001820-blue)](https://doi.org/10.82901/nemar.nm001820)\n# Individual EEG profiling of attention deficits in left spatial neglect: A pilot study\nThis raw EEG dataset contains 28 BrainVision recordings from 15 participants performing a spatial cueing task. It covers all complete recordings in the authors\u2019 archive, a subset of the 18 participants described in the paper.\n## Scope\nThe study included six participants per group. The archive provides complete recordings for 6 healthy controls, 4 patients with left spatial neglect and 5 patients without neglect. Both patient groups had right brain damage. The group prefixes distinguish people whose numbers overlap across cohorts. Repeated files within a group and participant number belong to one participant.\nOf 29 signal files, 29 headers and 29 marker files, 28 matched sets are included. One signal lacks a matching header and markers. A header and marker pair names a different, absent signal. These three files were excluded because their relationship cannot be established. In one complete control set the header omitted the group prefix from the signal filename. The matching marker file identifies the signal by its full name. The BIDS headers and markers point to the renamed files.\n## Task and events\n`task-spatialCueing` denotes the central cueing task. Participants pressed a button for lateral targets and withheld responses on catch trials. Run numbers follow the source recording suffixes, with run 01 for single unsuffixed files. They index files, not experimental days. Several segments can occur within a file, and multiple files can share a day. The four sessions in the protocol cannot be assigned one-to-one to the files.\nEvent tables preserve stimulus codes without spaces and mark each new segment. The archive provides no key linking individual codes to trial conditions. Onsets use the first sample as zero and durations reflect marker widths, not stimulus display times.\n## Acquisition\nEvery recording has 64 channels at 250 Hz, comprising 62 EEG and 2 EOG channels according to the header labels. Channel order and names follow each file. The authors describe a Brain Vision system from Brain Products, a 10\u201310 montage and a left mastoid (M1) online scalp reference. They report a 0.01\u201360 Hz amplifier band-pass and 50 Hz notch. Recorder setup comments instead list a 10 s low-cutoff time constant, a 1000 Hz high cutoff and notch off. The effective filter settings remain uncertain.\nThe conversion preserves the 16-bit samples at the acquired 250 Hz and the 0.1 \u00b5V resolution. The paper\u2019s offline average reference, epoching and ocular correction are analysis steps and were not applied during conversion.\n## Ethics\nThe study paper, section 2.1, states \u201cPatients and controls gave their informed consent for participating in the study that the Institutional Ethical Committee approved of the Fondazione Santa Lucia IRCCS (Rome, Italy).\u201d\n## Privacy\nThe 2021 paper raised participant privacy concerns about data sharing. The authors subsequently released the archive openly on Zenodo in 2022. This conversion removes acquisition timestamps and free-text recorder comments, uses dataset-specific participant labels and retains cohort membership without individual clinical histories.\n## Source\nStefano Lasaponara, Marianna D'Onofrio, Mario Pinto, Marilena Aiello, Michele Pellegrino, Gabriele Scozia, Marzia De Lucia, Fabrizio Doricchi (2022). Individual EEG profiling of attention deficits in left spatial neglect: A pilot study. Zenodo, release 1. https://zenodo.org/records/6223150 (DOI 10.5281/zenodo.6223150).\nStudy paper \u2014 https://doi.org/10.1016/j.neulet.2021.136097\nThe data are licensed under CC BY 4.0 (CC-BY-4.0). See LICENSE. The BIDS organization, event tables and metadata document the changes to the source release.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Stefano Lasaponara",
+    "Marianna D'Onofrio",
+    "Mario Pinto",
+    "Marilena Aiello",
+    "Michele Pellegrino",
+    "Gabriele Scozia",
+    "Marzia De Lucia",
+    "Fabrizio Doricchi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001820",
+  "associated_paper_doi": null,
+  "tasks": [
+    "spatialCueing"
+  ],
+  "sessions": [],
+  "total_files": 28,
+  "size_bytes": 1055655407,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 15,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Fabrizio Doricchi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:11:25.313600+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:25:46"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001820",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-spatialCueing_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001820",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Patients and controls gave their informed consent for participating in the study that the Institutional Ethical Committee approved of the Fondazione Santa Lucia IRCCS (Rome, Italy)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.neulet.2021.136097"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/6223150",
+      "DOI": "10.5281/zenodo.6223150",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "5fb8cf360dc17f1521f10fc934d6a891ac1f1fb68075b616cc5f1a210df04183"
+}

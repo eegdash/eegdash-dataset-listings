@@ -1,0 +1,132 @@
+{
+  "dataset_id": "nm000859",
+  "name": "A simultaneous EEG-fNIRS dataset of the visual cognitive motivation study in healthy adults",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000859-blue)](https://doi.org/10.82901/nemar.nm000859)\n# A simultaneous EEG-fNIRS dataset of the visual cognitive motivation study in healthy adults\nThis BIDS derivative pairs continuous EEG with device-processed fNIRS from 16 healthy adults performing a visual memory task. The 56 recordings comprise 28 EEG files and 28 fNIRS files. The modalities were acquired together and have separate time origins. The 14.20 hours of EEG and 14.36 hours of fNIRS cover overlapping periods.\n## Source\nKaewkamnerdpong, Iramina, Angsuwatanakul and Phukhachee released the data on [Mendeley Data, version 1](https://data.mendeley.com/datasets/z92nw4n73t/1), DOI [10.17632/z92nw4n73t.1](https://doi.org/10.17632/z92nw4n73t.1). The Mendeley data are licensed under CC-BY-4.0. The root LICENSE contains the [Creative Commons legal text](https://creativecommons.org/licenses/by/4.0/legalcode). The [SPDX rendering](https://spdx.org/licenses/CC-BY-4.0.html) of the same license is in `code/LICENSES/CC-BY-4.0.txt`. Please cite the release and the [data descriptor by Phukhachee et al. (2024)](https://doi.org/10.1016/j.dib.2024.110260). Article quotations are from that paper and retain its [CC BY-NC 4.0 license](https://creativecommons.org/licenses/by-nc/4.0/).\n## Scope and task\nAll 16 participants are represented. The conversion uses all 28 continuous EDF files and combines 112 Hitachi CSV exports into 28 SNIRF files, with two probes and two haemoglobin species per run. The original CSV files, 33 MATLAB files including processed epochs, 29 text files, 20 spreadsheets, electrode location file and head diagram are omitted. The channel descriptions incorporate the source electrode mapping. The per-epoch memory outcomes remain available from Mendeley.\nThe label `task-motivation` denotes the visual cognitive motivation task. Participants decided whether they wanted to remember each scene. For 12 participants, `run-1` and `run-2` denote successive parts of the task. The other four have one continuous recording per modality without a run label. There are no session directories.\nIn the fNIRS event tables, 1 marks scene onset, 2 marks offset and 3 marks the response. EEG annotations use the common marker `DC trigger 9`. The EEG marker alone cannot distinguish these events. Across 28 runs, 11,970 of 12,377 EEG annotations matched an event among the 11,978 fNIRS markers within 0.1 s after estimating a separate offset for each run. Add the run\u2019s `sync.offset_s` in `code/modalities/eeg_report.json` to an EEG onset to estimate its time on the fNIRS clock. The report uses BIDS labels and omits source filenames.\n## Acquisition and conversion\nThe Nihon Kohden Neurofax EEG-1100 acquired EEG at 500 Hz. The paper describes 32 electrodes. Each EDF stores 31 EEG signals, labelled by amplifier input. One A26 signal is stored at 250 Hz in one recording. All other signals are stored at 500 Hz. The channel tables give the individual rates and electrode positions. The paper describes average referencing for the separate processed epochs and leaves the acquisition reference unspecified.\nThe EEG converter replaces patient text with `X X X X` and recording text with `Startdate X X X X`. It sets the EDF date and time to the same fixed placeholders `01.01.85` and `00.00.00` for every run. These values carry no calendar or between-run timing information.\nThe Hitachi ETG-7100 sampled at 10 Hz. Each SNIRF file retains 96 channels at 10 Hz, with 48 oxygenated and 48 deoxygenated haemoglobin traces. The device exports specify a 0.1 s moving average. Channel tables give the source unit mM.mm. The magnitude check in `code/qc/README` flags uncertainty about scaling. Values have not been rescaled. Measurement date and time are marked unknown in the SNIRF metadata. Probe coordinates are unavailable in these files and represented by NaN.\n## Ethics\nPhukhachee et al. report \u201cAll experimental procedures were approved by the Experimental Ethics Committee of the Faculty of Information Science and Electrical Engineering, Kyushu University.\u201d They also state \u201cAll participants in the experiment of this dataset volunteered, read, and signed written informed consent.\u201d\n## Directory layout\n- `sub-*/eeg/` and `sub-*/nirs/` contain recordings, JSON sidecars, channel tables and events.\n- `participants.tsv` and `participants.json` describe the cohort. `task-motivation_events.json` describes markers.\n- `code/` contains conversion scripts, historical checks and processing examples.\n- `derivatives/neuralreport/report.html` presents EEG quality checks.\n- `dataset_description.json`, `CHANGES` and `LICENSE` give provenance, revisions and data license terms.",
+  "recording_modality": [
+    "eeg",
+    "fnirs"
+  ],
+  "datatypes": [
+    "eeg",
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Kaewkamnerdpong, Boonserm",
+    "Iramina, Keiji",
+    "Angsuwatanakul, Thanate",
+    "Phukhachee, Tustanah"
+  ],
+  "funding": [
+    "Hitachi Scholarship Foundation",
+    "King Mongkut's University of Technology Thonburi"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000859",
+  "associated_paper_doi": null,
+  "tasks": [
+    "motivation"
+  ],
+  "sessions": [],
+  "total_files": 56,
+  "size_bytes": 2014837188,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 16,
+    "ages": [
+      21,
+      22,
+      26,
+      24,
+      26,
+      24,
+      29,
+      28,
+      25,
+      25,
+      24,
+      29,
+      25,
+      25,
+      33,
+      37
+    ],
+    "age_min": 21,
+    "age_max": 37,
+    "age_mean": 26.4375,
+    "species": null,
+    "sex_distribution": {
+      "m": 14,
+      "f": 2
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Phukhachee, Tustanah",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:10:52.411977+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:28:58"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000859",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-motivation_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000859",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1016/j.dib.2024.110260).",
+  "ethics_approvals": [
+    "All experimental procedures were approved by the Experimental Ethics Committee of the Faculty of Information Science and Electrical Engineering, Kyushu University."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17632/z92nw4n73t.1",
+    "https://data.mendeley.com/datasets/z92nw4n73t/1",
+    "https://doi.org/10.1016/j.dib.2024.110260"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "Hitachi ETG-7100 exports contain HbO and HbR changes with a 0.1 s moving average. The conversion preserves the exported values."
+    },
+    {
+      "Name": "fNIRS BIDS conversion",
+      "Version": "518b640682",
+      "CodeURL": "https://github.com/nemarDatasets/nm000859/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    },
+    {
+      "Name": "EEG modality complement",
+      "Version": "fcf7fc8e53",
+      "CodeURL": "https://github.com/nemarDatasets/nm000859/tree/main/code",
+      "Description": "Adds the EEG recordings of the same public release to this NEMAR deposit (BIDS 1.10 datatypes; fNIRS files unchanged)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/z92nw4n73t.1",
+      "URL": "https://data.mendeley.com/datasets/z92nw4n73t/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "7b3833506deb665e85421c368c95fab6b5c3ec562c51b1750a2a8a69e9c6c490"
+}

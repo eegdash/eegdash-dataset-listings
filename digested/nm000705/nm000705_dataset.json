@@ -1,0 +1,94 @@
+{
+  "dataset_id": "nm000705",
+  "name": "the fNIRS and SCR data of HTA and LTA groups: fNIRS recordings of 64 university students with high or low trait anxiety during observational fear learning",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000705-blue)](https://doi.org/10.82901/nemar.nm000705)\n# the fNIRS and SCR data of HTA and LTA groups: fNIRS recordings of 64 university students with high or low trait anxiety during observational fear learning\n`the fNIRS and SCR data of HTA and LTA groups` is the title of the source record. HTA and LTA stand for high and low trait anxiety, SCR for skin conductance response. The skin conductance data are not included.\nThis BIDS-NIRS conversion contains the raw fNIRS recordings from 64 university students who took part in an observational fear learning experiment. It covers the fNIRS portion of the release. The skin conductance recordings (SCR) remain at the source.\n## Source\nming, xianchao (2023). the fNIRS and SCR data of HTA and LTA groups. Mendeley Data, version 1. [Dataset record](https://data.mendeley.com/datasets/ybk48nnr9z/1) \u00b7 DOI [10.17632/ybk48nnr9z.1](https://doi.org/10.17632/ybk48nnr9z.1).\nThe source licence is [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). See LICENSE for the terms. Please cite the original dataset and acknowledge this conversion.\n## Scope and participants\nThe source has two RAR archives. All 64 Homer .nirs recordings in the fNIRS archive were converted to SNIRF. Neither archive is included here. The separate SCR archive contains 64 BIOPAC .acq files, which were outside the fNIRS conversion. The auxiliary arrays in the Homer files were also omitted.\nEach participant has one recording in a sub-*/nirs/ directory. The group column in participants.tsv uses the source filename prefix. The 32 participants in group h had high trait anxiety (HTA) and the 32 in group l had low trait anxiety (LTA). These are groups selected by questionnaire score. The release uses participant codes, which are retained as subject labels.\n## Study and ethics\n[Ming et al. (2025), NeuroImage](https://doi.org/10.1016/j.neuroimage.2025.121037) describe the acquisition and task in sections 2.1\u20132.3. Their data statement identifies an Open Science Framework project (ypa2c). It was used only to check the study association. All recordings in this conversion come from Mendeley Data v1. The Mendeley record does not cite the paper. The creator, group sizes, instrument configuration and sampling rate agree with the study. The 64 .nirs file sizes in the study archive match the source inventory as a set, and a comparison of one recording confirmed identical intensity samples.\nSection 2.1 states\n> The study was conducted in accordance with the principles outlined in the Declaration of Helsinki, with approval granted by the Ethics Committee of Sichuan Normal University. Informed consent was obtained from all participants prior to the experiment and they received monetary compensation upon completion.\n## Acquisition and conversion\nThe HuiChuang NirsScan system sampled at 11 Hz. The 15 sources and 16 detectors form 48 source\u2013detector pairs. Each pair contributes one intensity channel at 730 nm and one at 850 nm, giving 96 channels per recording. The optode tables describe a flat probe layout with unspecified coordinate units. They do not give anatomical locations.\nThe conversion preserved the intensity matrix and time vector at 11 Hz without filtering or resampling. The 64 continuous recordings total 24.0448 hours. The channel tables use NIRSCWAMPLITUDE with units marked n/a because the source does not specify an intensity unit.\nTen recordings contain nonpositive values in 59 of the 6,144 channel recordings. These 114,190 samples were retained. Check them before applying a logarithmic optical density transform.\n23 channel rows are marked `bad` in `*_channels.tsv`, because they carry no usable light for at least half of the recording and show no heartbeat in two tests: all eight pairs of the sources `S7` and `S8` at both wavelengths in `sub-l11`; `S1_D1` and `S7_D1` at both wavelengths and `S2_D1` at 730 nm in `sub-l9`; `S15_D16` at 730 nm in `sub-h1`; and `S1_D6` at 730 nm in `sub-h8`. Four more are as dark but show a heartbeat and stay `good`: `S15_D16` in `sub-h15` and `sub-h31`, `S8_D8` in `sub-h22` and `S12_D12` in `sub-h8`, all at 730 nm. The signals are unchanged.\n## Task and events\nThe label task-observationalfearlearning refers to the two phases described by Ming et al. Participants watched a demonstrator during fear acquisition, rested for two minutes and then took part in a direct test.\nEach events.tsv contains 48 onsets, giving 3,072 events in total. The numbered trial types follow the six columns of the Homer stimulus matrix. Durations are n/a because the source marks onsets only. The phase interpretation below follows the trial order. The files do not establish which marker within each pair represents CS+ or CS\u2212.\n| Trials | Markers | Interpretation |\n| --- | --- | --- |\n| 1\u201324 | condition_1 and condition_4 | Observational acquisition |\n| 25\u201336 | condition_2 and condition_5 | First half of direct test |\n| 37\u201348 | condition_3 and condition_6 | Second half of direct test |\n## Code and quality checks\nThe conversion scripts are in code/conversion/ and optional analysis scripts in code/processing/. The historical conversion checks in code/review/ describe the initial conversion. The current NeuralReport summary and HTML report are in derivatives/neuralreport/.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "ming, xianchao"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000705",
+  "associated_paper_doi": null,
+  "tasks": [
+    "observationalfearlearning"
+  ],
+  "sessions": [],
+  "total_files": 64,
+  "size_bytes": 758615147,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 64,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "ming, xianchao",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:10:33.518550+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:41:44"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000705",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-observationalfearlearning_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000705",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite ming, xianchao (2023). the fNIRS and SCR data of HTA and LTA groups. Mendeley Data, V1. https://doi.org/10.17632/ybk48nnr9z.1 and acknowledge this BIDS conversion.",
+  "ethics_approvals": [
+    "The study was conducted in accordance with the principles outlined in the Declaration of Helsinki, with approval granted by the Ethics Committee of Sichuan Normal University. Informed consent was obtained from all participants prior to the experiment and they received monetary compensation upon completion."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17632/ybk48nnr9z.1",
+    "https://data.mendeley.com/datasets/ybk48nnr9z/1",
+    "https://doi.org/10.1016/j.neuroimage.2025.121037"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (bids-converter, scripts/fnirs_bids)",
+      "Version": "ca02b73ce3",
+      "CodeURL": "https://github.com/nemarDatasets/nm000705/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/ybk48nnr9z.1",
+      "URL": "https://data.mendeley.com/datasets/ybk48nnr9z/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "ee10f7aef3595497c1f81505bdb6eaf5491d2e8b9b858b5fbf6474ebae1dcba3"
+}

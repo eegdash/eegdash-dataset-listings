@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm000811",
+  "name": "\"NERD\" = \"Neuroimaging EEG and fNIRS Dataset\" (fNIRS subset: affective picture viewing)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000811-blue)](https://doi.org/10.82901/nemar.nm000811)\n# \"NERD\" = \"Neuroimaging EEG and fNIRS Dataset\" (fNIRS subset: affective picture viewing)\nThis BIDS release contains raw fNIRS light intensities for 28 of the 30 fNIRS participants in NERD. Each participant has one continuous SNIRF recording. The task label `oasisimages` denotes viewing affective pictures from the Open Affective Standardized Image Set (OASIS).\n## Source\n[OSF project](https://osf.io/d5yrf) \u00b7 [Dataset DOI](https://doi.org/10.17605/osf.io/d5yrf) \u00b7 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)\nLuckiewicz, Adrian; Lysiak, Adam; Ruszczak, Bogdan; Pelc, Mariusz; Jaroslaw Zygarlicki; Kawala-Sterniuk, Aleksandra; Gorzelanczyk, Edward J. (2024). Please also cite Kurdi, Lozano and Banaji, *Introducing the Open Affective Standardized Image Set (OASIS)*, Behavior Research Methods 49, 457\u2013470 (2017), as requested by the creators.\nThe source version in `dataset_description.json` refers to version 1 of the individual fNIRS CSV files in OSF storage. The project DOI covers the collection. The [study paper](https://doi.org/10.24425/bpasts.2024.152605) describes acquisition in section 2.1 and cites this dataset in reference 34.\n## File layout\nEach `sub-*/nirs/` directory contains one SNIRF recording, its JSON sidecar, channel and optode tables and coordinate metadata. The root participant table lists one label per recording. The `derivatives/` directory holds the montage and NeuralReport summaries.\n## Scope and timing\nThe conversion retained 28 of 30 fNIRS exports. The two omitted exports (fnirs29 and fnirs30) have multiple samples per whole-second timestamp and lack the subsecond timing needed to reconstruct their sample times reliably. The 31 EEG exports, images, questionnaires, stimulus logs, original CSV files and device-derived haemoglobin concentrations are excluded from this tree.\nThe SNIRF time vectors give seconds since each recording began. The 28 intervals from first to last sample total 8.1565 hours. Including one final sample interval per recording gives about 8.157 hours. Sampling is irregular. Sidecar rates of 10.0 to 12.5 Hz are reciprocals of median sample intervals. The conversion preserved the intensity samples without resampling or filtering.\n## Channels and geometry\nThe Cortivision PHOTON+ recorded 12 measurement pairs at 760 and 850 nm, giving 24 continuous-wave amplitude channels per file. The exports do not specify intensity units. The paper describes 12 light sources and 10 detectors. The conversion uses 12 source and 12 detector indices to represent the pairs in table order because the export does not distinguish source from detector in each pair. These indices cannot establish which detectors were shared. SNIRF positions are NaN. The montage derivative gives template landmarks only.\n## Privacy and events\nThe current tree omits the original stimulus logs, including questionnaire responses and absolute times. The conversion inventory omits dated export filenames. SNIRF measurement date and time fields contain `1985-01-01` / `00:00:00`. The source does not establish a shared clock between logs and recordings, and some logs extend beyond the signal. No event onsets were inferred. For public distribution, the current tree omits original stimulus logs, questionnaire responses, and dated export filenames.\n## Ethics\nSection 2.1 of the [study paper](https://doi.org/10.24425/bpasts.2024.152605) states\n> The research adhered to the principles outlined in the Declaration of Helsinki and obtained approval from the Bioethics Committee of the Nicolaus Copernicus University in Torun\u2014Collegium Medicum in Bydgoszcz, Poland (protocol code no. KB 416/2008, dated September 17, 2008, valid until December 31, 2027).\n## Quality checks\nNeuralReport loaded all 28 recordings for the quality summary. The light-tier validation in the HTML report uses the first three participants. The earlier channel checks in `code/qc` flagged one recording as an outlier. All 28 recordings remain available for analysis.\n## Channel Quality Notes\n6 flat, partial-flat, or saturated-ceiling channels were marked `status=\"bad\"` with `status_description` in their respective `*_channels.tsv` tables:\n- `sub-01/nirs/sub-01_task-oasisimages_channels.tsv#20(S8_D8 850): partial-flat signal (zero_diff_frac=0.36)`\n- `sub-02/nirs/sub-02_task-oasisimages_channels.tsv#13(S1_D1 850): constant/flat signal (val=1)`\n- `sub-10/nirs/sub-10_task-oasisimages_channels.tsv#8(S8_D8 760): constant/flat signal (val=1)`\n- `sub-10/nirs/sub-10_task-oasisimages_channels.tsv#13(S1_D1 850): constant/flat signal (val=1)`\n- `sub-10/nirs/sub-10_task-oasisimages_channels.tsv#20(S8_D8 850): constant/flat signal (val=1)`\n- `sub-22/nirs/sub-22_task-oasisimages_channels.tsv#20(S8_D8 850): constant/flat signal (val=1)`\n## Procedure Summary\nParticipants viewed affective pictures from the Open Affective Standardized Image Set (OASIS) while continuous fNIRS light intensities were recorded. Each of the 28 included participants has one continuous SNIRF recording; event onsets are not inferred in this release because source logs do not share a verified clock with the recordings.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Luckiewicz, Adrian",
+    "Lysiak, Adam",
+    "Ruszczak, Bogdan",
+    "Pelc, Mariusz",
+    "Jaroslaw Zygarlicki",
+    "Kawala-Sterniuk, Aleksandra",
+    "Gorzelanczyk, Edward J."
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000811",
+  "associated_paper_doi": null,
+  "tasks": [
+    "oasisimages"
+  ],
+  "sessions": [],
+  "total_files": 28,
+  "size_bytes": 70910189,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 28,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Gorzelanczyk, Edward J.",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:10:50.197548+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:48:07"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000811",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000811",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the NERD dataset (https://doi.org/10.17605/osf.io/d5yrf) and the OASIS stimulus set (Kurdi, Lozano and Banaji, 2017).",
+  "ethics_approvals": [
+    "The research adhered to the principles outlined in the Declaration of Helsinki and obtained approval from the Bioethics Committee of the Nicolaus Copernicus University in Torun\u2014Collegium Medicum in Bydgoszcz, Poland (protocol code no. KB 416/2008, dated September 17, 2008, valid until December 31, 2027)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17605/osf.io/d5yrf",
+    "https://osf.io/d5yrf",
+    "https://doi.org/10.24425/bpasts.2024.152605"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "ca02b73ce3",
+      "Description": "Conversion of raw fNIRS intensity tables to BIDS-NIRS. See code/conversion for the archived converter."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/osf.io/d5yrf",
+      "URL": "https://osf.io/d5yrf",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "0b780d76f3ae9f31f6013361242ea1f42e10e15fd4273ff286f82418add06105"
+}

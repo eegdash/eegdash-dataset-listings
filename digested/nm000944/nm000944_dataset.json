@@ -1,0 +1,103 @@
+{
+  "dataset_id": "nm000944",
+  "name": "The effects of interaction quality on neural synchrony during mother-child problem solving",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000944-blue)](https://doi.org/10.82901/nemar.nm000944)\n# The effects of interaction quality on neural synchrony during mother-child problem solving\nBIDS-NIRS 1.10 conversion of the fNIRS recordings in the OSF release [75fet](https://osf.io/75fet). Mothers and their preschool children were recorded together (hyperscanning) while they solved tangram puzzles cooperatively and individually, with rest phases between tasks.\n## Source\n- Dataset: https://osf.io/75fet, DOI [10.17605/osf.io/75fet](https://doi.org/10.17605/osf.io/75fet)\n- Version converted: the release with OSF project revision date 2026-11-23\n- Paper: Nguyen T, Schleihauf H, Kayhan E, Matthes D, Vrticka P, Hoehl S (2020). The effects of interaction quality on neural synchrony during mother-child problem solving. *Cortex* 124:235-249. https://doi.org/10.1016/j.cortex.2019.11.020\nPlease cite both the OSF release and the paper.\n## Licence\nCC-BY-4.0. The OSF project states CC BY 4.0 as its licence. The public OSF project log shows that Trinh Nguyen, the first author of the paper, set it on 2026-11-23. The licence applies to the OSF project, which includes the `.nirs` recordings converted here. See `LICENSE`.\nThe 2020 paper says that the \"NIRS, demographics, questionnaire and behavioral data as well as all digital study materials are stored on OSF\". It also says that the ethics approval does \"not permit public archiving of video data\", and that readers seeking access to the data should contact the first author and complete a data sharing agreement. This dataset contains only recordings that the authors made public on OSF. It contains no video.\n## Ethics\nThe approving body was the authors' local ethics committee; the paper refers to it only in those words. Section 2.1 (Participants) states: \"Procedures were approved by the local ethics committee.\" This sentence is quoted in full in `EthicsApprovals`. The paper also states that \"mothers gave written consent for both themselves and their children before participating in the study.\"\n## Dataset at a glance\n- 78 participants, one SNIRF recording each (78 recordings), task label `problemsolving`.\n- 40 dyads: 38 with both members and 2 (dyads 05 and 11) with one member. The `group` column in `participants.tsv` is the dyad number.\n- 32 channels per recording: 16 source-detector pairs (8 sources, 8 detectors) at 760 and 850 nm.\n- Sampling rate 7.8125 Hz (the paper gives the rounded value 7.81 Hz).\n- Total recording duration: 31.37 hours.\n- Device: NIRx NIRScout 8-16.\n- Raw light intensity. The conversion did not filter, resample, crop or rescale the signals.\n## Files converted and not converted\nThe release holds 85 Homer `.nirs` recordings; 78 were converted to SNIRF 1.1. The other seven have no readable MATLAB file header. Two `.mat` recordings were not converted because the release does not say whether they hold raw or processed intensity.\nThe original release files are not part of this dataset. Questionnaire, demographic, behavioural and wavelet-coherence tables, stimulus scripts and tangram templates remain available from OSF.\n## Privacy\nParticipant labels are the study codes used in the public release file names; they contain no names or initials. The BIDS files give no acquisition dates.\n## Events\nThere are 1192 events. They are the onsets in the marker matrix of each source file. The release does not say which condition each marker column stands for, so `condition_1` to `condition_6` are marker column numbers within one recording, and the same label can mean different conditions in different dyads. Durations are not available (`n/a`).\nThe Presentation scripts `CARE_1212_.sce`, `CARE_1221_.sce` and `CARE_2121_.sce` in the OSF release send port codes 10 (instruction screens), 11 (cooperative puzzle), 12 (individual puzzle), 13 (rest) and 14 (conversation). The release does not link these codes to the marker columns, so they are not used as labels here. The paper gives the planned durations: 120 s per puzzle task, 80 s per rest and 240 s for the final conversation.\n## Known limitations\n- The release does not say which member of a dyad (`a` or `b`) is the mother.\n- The paper analyses 42 dyads (84 people); the converted files cover 40 dyads (78 people).\n- Optode positions are template positions from the source files, not measured on participants.\n## Directory layout\n- `sub-*/nirs/`: recordings with channel, event, optode and coordinate files.\n- `code/`: conversion code, processing configuration and quality-check records; see `code/README`.\n- `derivatives/neuralreport/`: automated metadata and timeline report. It did not run a signal analysis.\n- `CHANGES`: version history.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Trinh Nguyen",
+    "Stefanie Hoehl",
+    "Hanna Schleihauf",
+    "Ezgi Kayhan",
+    "Pascal Vrticka",
+    "Daniel Matthes"
+  ],
+  "funding": [
+    "Studienstiftung des Deutschen Volkes",
+    "Max-Planck-Gesellschaft",
+    "Deutsche Forschungsgemeinschaft"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000944",
+  "associated_paper_doi": null,
+  "tasks": [
+    "problemsolving"
+  ],
+  "sessions": [],
+  "total_files": 78,
+  "size_bytes": 243713697,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 78,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Daniel Matthes",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:10:55.736867+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 20:22:35"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000944",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-problemsolving_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000944",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1016/j.cortex.2019.11.020).",
+  "ethics_approvals": [
+    "Procedures were approved by the local ethics committee."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17605/osf.io/75fet",
+    "https://osf.io/75fet",
+    "https://doi.org/10.1016/j.cortex.2019.11.020"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "7487420284",
+      "CodeURL": "https://github.com/nemarDatasets/nm000944/tree/main/code",
+      "Description": "Conversion of the OSF release to BIDS-NIRS."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/osf.io/75fet",
+      "URL": "https://osf.io/75fet",
+      "Version": "2026-11-23"
+    }
+  ],
+  "ingestion_fingerprint": "441db34b6a937b0c7ade966a2eaa9dcc00a92414ad6f6764a0b9046140f47b28"
+}

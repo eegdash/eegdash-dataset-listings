@@ -1,0 +1,103 @@
+{
+  "dataset_id": "nm000663",
+  "name": "Effects of Motor Pacing on Frontal-Haemodynamic Responses during Continuous Finger and Whole-Body Movements",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000663-blue)](https://doi.org/10.82901/nemar.nm000663)\n# Effects of Motor Pacing on Frontal-Haemodynamic Responses during Continuous Finger and Whole-Body Movements\nThis raw BIDS-NIRS dataset contains 52 frontal continuous-wave fNIRS recordings from 26 participant labels in the Zenodo deposit. Each label has one circle drawing run and one walking run. The release covers the deposited recordings before the article\u2019s analysis exclusions.\n## Source\nGu\u00e9rin, Vincent and Delevoye-Turrell, [Zenodo record 5147920](https://zenodo.org/records/5147920), Version 1, DOI https://doi.org/10.5281/zenodo.5147920. The data are licensed under CC-BY-4.0 (see `LICENSE`). Please cite the dataset, [the associated article](https://doi.org/10.1111/psyp.14226) and this BIDS release.\nThe conversion covers the 52 SNIRF filenames in `nirs_data.zip`. The ten standalone SNIRF files on Zenodo match names and sizes in that archive and do not count as additional runs. The archive\u2019s Wavelet configuration, behavioural measurements, motion capture and original analysis scripts remain at the source. None of the four source ZIP archives is included here.\n## Recordings and events\n- `task-CD` denotes clockwise circle drawing on a touchscreen. `task-WK` denotes walking in place. Both use `run-1`, with no session directories.\n- The Shimadzu FOIRE-3000/16 recordings have 14 sources, 15 detectors and 129 light-intensity channels each. Each channel table has 129 rows. The montage covers frontal and motor regions with Cz as a placement reference.\n- The SNIRF time vectors advance by 0.22 seconds per sample (4.54545 Hz, approximately 4.55 Hz). The conversion preserves the time vectors and signal samples without filtering or resampling.\n- The 52 event tables contain 988 events (494 in `task-CD`, 494 in `task-WK`). Numeric `trial_type` trigger codes are preserved directly from the source SNIRF stim groups (exact semantic labels are not encoded in the source SNIRF): `3` (468 total: 234 in `task-CD` [9/run], 234 in `task-WK` [9/run]), `5` (156 total: 78 in `task-CD` [3/run], 78 in `task-WK` [3/run]), `6` (26 total: `task-WK` only [1/run]), `7` (156 total: 78 in `task-CD` [3/run], 78 in `task-WK` [3/run]), `8` (156 total: 78 in `task-CD` [3/run], 78 in `task-WK` [3/run]), and `9` (26 total: `task-CD` only [1/run]). Each table lists duplicate stimulus entries once and excludes empty condition placeholders. The SNIRF stimulus groups retain their original structure; see `task-CD_events.json` and `task-WK_events.json` for `Levels`.\n- `participants.tsv` contains only `participant_id`. SNIRF headers use the BIDS label and fixed placeholders of 1985-01-01 and 00:00:00 for the acquisition date and time.\n## Comparison with the article\nThe article reports 25 participants in the footnote to section 3.1 and a sampling rate of 2.27 Hz in section 2.4.1. The deposit contains 26 paired labels and a 4.54545 Hz time base. The source does not explain both discrepancies or identify which label to exclude. This release keeps all 26 pairs and makes no assignment to the article\u2019s analysis sample.\n## Ethics\nGu\u00e9rin et al. (2023), section 2.1, state \u201cThe ethics committee of the University of Lille (France) approved the study (reference 2017-8-S52).\u201d\n## Code and derivatives\n`code/conversion/` contains the converter and configuration. `code/processing/` contains a separate processing workflow. The historical checks in `code/review/` describe earlier conversion stages. The montage derivative includes fsaverage coordinates. NeuralReport provides the QC summary and HTML report.\n## Directory layout\n```text\nREADME.md  CHANGES  LICENSE  dataset_description.json\nparticipants.tsv  participants.json\ntask-CD_events.json  task-WK_events.json\nsub-*/nirs/  (*_nirs.snirf, *_nirs.json, *_channels.tsv, *_events.tsv,\n              *_optodes.tsv, *_coordsystem.json)\ncode/README  code/conversion/  code/pipeline/  code/processing/\ncode/qc/  code/review/  code/track2/  code/summary.json\nderivatives/fnirs-montage/\nderivatives/neuralreport/\n```",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "S\u00e9gol\u00e8ne M. R. Gu\u00e9rin",
+    "Marion A. Vincent",
+    "Yvonne N. Delevoye-Turrell"
+  ],
+  "funding": [
+    "Agence Nationale de la Recherche, 11-EQPX-0023",
+    "Agence Nationale de la Recherche, ANR\u201011\u2010EQPX\u20100023",
+    "Centre National de la Recherche Scientifique, CNRS 80PRIME\u2010 2020\u2010KinAImotion",
+    "Universit\u00e9 de Lille, PhD ministerial grant 2018"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000663",
+  "associated_paper_doi": null,
+  "tasks": [
+    "CD",
+    "WK"
+  ],
+  "sessions": [],
+  "total_files": 52,
+  "size_bytes": 239916499,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 26,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Yvonne N. Delevoye-Turrell",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:10:23.299023+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:31:39"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000663",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-CD_events.json",
+      "task-WK_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000663",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Gu\u00e9rin, S\u00e9gol\u00e8ne M. R., Vincent, Marion A., & Delevoye-Turrell, Yvonne N. (2021), \"Effects of Motor Pacing on Frontal-Haemodynamic Responses during Continuous Finger and Whole-Body Movements\" (Zenodo Version 1, https://doi.org/10.5281/zenodo.5147920), Gu\u00e9rin et al. (2023, Psychophysiology, https://doi.org/10.1111/psyp.14226), and this NEMAR deposit.",
+  "ethics_approvals": [
+    "The ethics committee of the University of Lille (France) approved the study (reference 2017-8-S52)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.5147920",
+    "https://zenodo.org/records/5147920",
+    "https://doi.org/10.1111/psyp.14226"
+  ],
+  "generated_by": [
+    {
+      "Name": "bids_nirs",
+      "Version": "4efc8a880f",
+      "CodeURL": "https://github.com/nemarDatasets/nm000663/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.5147920",
+      "URL": "https://zenodo.org/records/5147920",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "ea0df05f532011bbe014a875082d8cf8b2bd7239045c9a26c46f92b07f0e13b9"
+}

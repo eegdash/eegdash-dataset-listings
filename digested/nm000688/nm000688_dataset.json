@@ -1,0 +1,158 @@
+{
+  "dataset_id": "nm000688",
+  "name": "mENACT v1.0.0 \u2014 Open neurophysiological and behavioral data: fNIRS of 53 actors and non-actors during emotion tasks",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000688-blue)](https://doi.org/10.82901/nemar.nm000688)\n# mENACT v1.0.0 \u2014 Open neurophysiological and behavioral data: fNIRS of 53 actors and non-actors during emotion tasks\nThis is a BIDS-NIRS copy of the raw fNIRS recordings of mENACT (Multimodal Expression-centered Neurophysiological Affective Computing Tasks) v1.0.0. It holds 53 participants, 202 SNIRF recordings and 211.07 hours of continuous-wave light intensity (98 channels, 11 Hz). The participants are native Mandarin Chinese speakers. The authors collected the data between January and April 2024.\n## Source\n- Title: mENACT v1.0.0 \u2014 Open neurophysiological and behavioral data\n- Record: https://zenodo.org/records/20707429 (version 1.0.0, published 2026-06-18)\n- DOI: https://doi.org/10.5281/zenodo.20707429\n- Authors' code and documentation: https://github.com/BAK262/mENACT/tree/v1.0.0\n- Creators: Li, Ming; Liu, Sihan; Wu, Yuhong; Huang, Minzhi; Zhang, Dan (Tsinghua University)\nPlease cite the original release:\nLi, M., Liu, S., Wu, Y., Huang, M., & Zhang, D. (2026). mENACT v1.0.0 \u2014 Open neurophysiological and behavioral data (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.20707429\n## License\nCC-BY-NC-4.0 (Creative Commons Attribution-NonCommercial 4.0 International), the license of the Zenodo record. The full text is in LICENSE.\n## Ethics\nThe authors\u2019 [experiment documentation](https://github.com/BAK262/mENACT/blob/v1.0.0/experiments/README.md#ethics) states: \"IRB THU202312 (Tsinghua University).\" This reference is also in dataset_description.json.\n## Tasks\nEvery participant did three tasks. The task labels follow the source file names.\n| BIDS label | Task | Description | Recordings |\n| --- | --- | --- | --- |\n| task-exp1 | Passive Perception | viewing video clips | 71 |\n| task-exp2 | Spontaneous Production | telling a personal narrative | 63 |\n| task-exp3 | Deliberate Performance | acting out a script | 68 |\nWhen a participant took a break during an experiment, the source stores it in parts (for example exp1_1 and exp1_2). These parts are runs here (run-1, run-2, run-3).\n## Participants\nparticipants.tsv has one row for each of the 53 participants, with age, sex (27 male, 26 female) and group: professional actors (19), amateur actors (15) and non-actors (19, labelled \"general\" in the source). The values come from the participant table of the release.\n## Recordings\n- Signal: raw continuous-wave light intensity at 730 and 850 nm.\n- Montage: 19 sources and 16 detectors forming 49 source-detector pairs, so 98 channels per recording.\n- Sampling rate: 11 Hz, as in the source files.\n- The raw data guide does not identify the instrument manufacturer.\n- Optodes: the source stores a flat two-dimensional probe layout. optodes.tsv gives those x and y values, with z set to n/a. They are layout coordinates, not positions on the head.\n## Channel quality\nRead the `status` and `status_description` columns in each `*_channels.tsv` before analysis. We tested every channel over the entire recording at its original sampling rate. Counts below refer to a channel in one recording, so the same optode pair and wavelength can be counted in different recordings.\n- **Low signal** \u2014 We calculated the standard deviation (SD) over all samples for each of the 98 channels. We marked a channel `bad` if its SD was below 1% of the median of those 98 SDs. This flagged 2,356 channels in 187 recordings. Low variability alone cannot establish that a signal is completely absent.\n- **Partial flatline** \u2014 We marked a channel `bad` if at least 12 consecutive samples were identical. At 11 Hz, the first and last samples of such a run span at least one second. The description gives the longest run in samples. This flagged 3,349 channels, including 2,066 that also met the low-signal rule.\n- **Low light** \u2014 We marked a channel `bad` if its light level was below 1% of the usual level of the recording (median over its channels) in at least half of the one-second windows, and neither of two tests found a heartbeat. The first test looks for a peak at the pulse frequency in the channel's spectrum (0.8 to 2 Hz). The second measures the coherence with the common pulse of the bright channels and compares it with time-shifted copies (199 to 1,999 per run, five runs with different random shifts; heartbeat if p \u2264 0.01 in any run). This flagged 122 more channels in 68 recordings that had passed the first two rules; 14 of them are below 0.1% of the usual level.\nAny one flag is sufficient. Across 202 recordings, 3,761 of 19,796 channels (19.00%) met at least one rule: 3,639 by the first two rules, including 1,283 flagged only for a partial flatline, and 122 by the light level alone. There was at least one flagged channel in 199 recordings. The other 16,035 channels are marked `good`, meaning they passed these checks. Among them, 93 channels in 54 recordings are as dark but show a heartbeat in at least one test, and 32 are as dark in recordings where the first test cannot be used; check them before use. All original samples are retained.\nWith the SNIRF recordings available, run `python code/qc/check_channel_flags.py` with NumPy and h5py to check channel order, flags and reasons against the samples. For the low-light rule it checks the level, not the two heartbeat tests. The earlier aggregate measures in `code/qc/` use different thresholds.\n## Events\nThere are 8160 events in 202 events.tsv files. trial_type is condition_N, where N is the trigger number in the source file. The meanings come from the authors' trigger table (experiments/task_event.xlsx) and are written out in the task-*_events.json files.\n| trial_type | Meaning |\n| --- | --- |\n| condition_1 to condition_28 | index of the video clip (task-exp1) |\n| condition_48, condition_49 | experiment start, experiment end |\n| condition_50 | trial skipped |\n| condition_51, condition_52 | video clip start, video clip end |\n| condition_53, condition_54 | recall start, recall end |\n| condition_55, condition_56 | telling or acting start, telling or acting end |\nThe clip index gives the target emotion of each task-exp1 trial. The trigger table also reserves 29 to 37 for the emotion of the other two tasks, but these triggers do not occur in the recordings. For task-exp2 and task-exp3 the emotion of each trial is in the rating CSV files of the source release. The source marks onsets only, so duration is n/a.\n## Conversion\nThe raw Homer .nirs files under data/all_raw/ in the release were written to SNIRF 1.1. The 202 SNIRF recordings cover all 202 raw .nirs files. The original Homer files are available from Zenodo. Nothing was filtered, resampled, cropped or rescaled. The conversion report in code/review/conv_conversion_report.json records the comparison with the source samples and time vectors. The source .nirs auxiliary channels were not converted. MeasurementDate and MeasurementTime are set to \"unknown\".\nThese parts of the release are not included here and remain available from Zenodo:\n- the authors' preprocessed fNIRS (Homer3 artifact correction and 0.01-0.2 Hz band-pass);\n- the behavioral rating and math-task CSV files;\n- other supplementary files.\nParticipant videos and enactment scripts are not in the open release. The authors share them through separate restricted Zenodo records.\n## Other files\n- code/: the conversion code and its review and check reports, plus an example fNIRS processing script in code/processing/. See code/README.\n- code/qc/: unit and channel checks. All 202 recordings share one channel layout. Over all recordings, about 9% of the channels are flat for more than half of the recording and about 13% have more than 5% saturated samples. Ten recordings are listed as signal-quality outliers in code/qc/channels.json.\n- derivatives/neuralreport/: an automatic loading and quality report for this copy (53 participants, 202 recordings, 211.07 hours).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-NC-4.0",
+  "authors": [
+    "Li, Ming",
+    "Liu, Sihan",
+    "Wu, Yuhong",
+    "Huang, Minzhi",
+    "Zhang, Dan"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000688",
+  "associated_paper_doi": null,
+  "tasks": [
+    "exp1",
+    "exp2",
+    "exp3"
+  ],
+  "sessions": [],
+  "total_files": 202,
+  "size_bytes": 6681839619,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 53,
+    "ages": [
+      22,
+      36,
+      25,
+      24,
+      23,
+      34,
+      38,
+      21,
+      30,
+      28,
+      39,
+      23,
+      30,
+      22,
+      32,
+      44,
+      36,
+      23,
+      24,
+      52,
+      28,
+      21,
+      23,
+      24,
+      24,
+      27,
+      19,
+      26,
+      27,
+      31,
+      25,
+      27,
+      35,
+      27,
+      24,
+      24,
+      21,
+      25,
+      28,
+      22,
+      24,
+      27,
+      23,
+      22,
+      29,
+      25,
+      25,
+      24,
+      23,
+      29,
+      26,
+      23,
+      22
+    ],
+    "age_min": 19,
+    "age_max": 52,
+    "age_mean": 27.09433962264151,
+    "species": null,
+    "sex_distribution": {
+      "m": 27,
+      "f": 26
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Zhang, Dan",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:10:27.392336+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:51:53"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000688",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-exp1_events.json",
+      "task-exp2_events.json",
+      "task-exp3_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000688",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original release: Li, M., Liu, S., Wu, Y., Huang, M., & Zhang, D. (2026). mENACT v1.0.0 \u2014 Open neurophysiological and behavioral data (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.20707429",
+  "ethics_approvals": [
+    "IRB THU202312 (Tsinghua University)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.20707429",
+    "https://github.com/BAK262/mENACT/tree/v1.0.0"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "f39c2bb7ec",
+      "CodeURL": "https://github.com/nemarDatasets/nm000688/tree/main/code",
+      "Description": "Conversion of the raw Homer .nirs files of the public release to BIDS-NIRS (SNIRF); code in code/conversion/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/20707429",
+      "DOI": "10.5281/zenodo.20707429",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "f64ad3880c610ca2d150b90c76347715c924163f213198e41619212736d74813"
+}

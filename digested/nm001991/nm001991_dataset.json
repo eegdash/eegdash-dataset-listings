@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm001991",
+  "name": "cap32-ssvep \u2014 SSVEP calibration on a 32-channel dry-electrode cap",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001991-blue)](https://doi.org/10.82901/nemar.nm001991)\n# cap32-ssvep \u2014 SSVEP calibration on a 32-channel dry-electrode cap\nThis EEG derivative contains 183 flicker epochs from three steady-state visual evoked potential (SSVEP) calibration sessions (`ses-01`, `ses-02`, `ses-04`) with one participant (session `ses-03`, 120 all-zero epochs / 240 s, was removed for being 100% flatline). The source saved 10 posterior channels from a 32-channel dry-electrode cap. The three retained recordings span 489 seconds (0.1358 hours).\n## Source\n[Twu31/cap32-ssvep on Hugging Face](https://huggingface.co/datasets/Twu31/cap32-ssvep/tree/8096d4bc410dee7b936ea2cfb4cb2016986f693d), revision `8096d4bc410dee7b936ea2cfb4cb2016986f693d`, by **Tianyao Wu** (HF handle `Twu31`, linked GitHub profile `https://github.com/twu3202`). The source distributes the recordings under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the author's [drone-control project](https://github.com/twu3202/EEG_SSVEP_Drone) for code and analysis. The [project license section](https://github.com/twu3202/EEG_SSVEP_Drone#license) distinguishes the CC BY 4.0 recordings from the MIT-licensed code.\nEach of the four source NPZ files contributed one BrainVision recording. Session numbers follow the order of the source card's session table. The original archives, four companion JSON files and PDF analysis report remain at the source.\n## File layout\nThe participant directory contains three retained session directories (`ses-01`, `ses-02`, `ses-04`). Each session has a scans table and an EEG directory with BrainVision data (`.eeg`), header (`.vhdr`) and marker (`.vmrk`) files. Trial timing is in the events table. The marker files have no event entries. The channel tables describe the electrodes and their quality flags.\n## Task and timing\n`task-ssvep` denotes calibration with flickering targets that represent drone commands. Each trial comprised a 1 s cue, a flicker window and 0.5 s of rest. The source saved only the flicker windows. The conversion joined them in trial order, so adjacent epochs are discontinuous. Event onsets refer to the joined signal. Each events table gives the command, zero-based target index, frequency and phase for each window. The source already accounts for a 0.14 s display latency.\n| Session | Trials | Targets | Window (s) | Frequencies (Hz) |\n|---|---:|---:|---:|---|\n| ses-01 | 120 | 12 | 3 | 8.0 to 15.7 in steps of 0.7 |\n| ses-02 | 3 | 1 | 3 | 8.0 |\n| ses-04 | 60 | 4 | 2 | 8.57, 10, 12, 15 |\n## Acquisition and conversion\nThe cap uses Texas Instruments ADS1299 converters and transmits samples over WiFi via UDP. The source identifies the converter but leaves the cap manufacturer, acquisition reference and power line frequency unspecified. The recorded channels are P7, P3, PZ, P4, P8, PO3, PO4, O1, OZ and O2.\nAcquisition and deposited sampling rates are both nominally 250 Hz. The source describes unfiltered microvolt values without re-referencing. BrainVision stores each value multiplied by 10\u2077 with a header resolution of 0.0000001 \u00b5V per unit. Release 1.0.1 corrected a header error that made values in 1.0.0 read a million times too large.\n## Quality and limitations\n- **`ses-03` was removed from this release** because every sample in its source array was zero (100% flatline). The three retained sessions (`ses-01`, `ses-02`, `ses-04`) total 489 seconds (0.1358 hours).\n- Use the events column `reconstructed_fraction` to identify trials affected by UDP packet loss. It preserves the source `filled` fraction for every trial. Three trials in ses-01 have nonzero values (up to 5.33%).\n- The author reports a sample clock running 3235 ppm fast and poor dry-electrode contact over the occiput.\n## Ethics statement\nThe dataset card states, \u201cRecordings are from a single consenting adult subject (the author).\u201d\nThe only participant is the author, who states consent. The source names no ethics committee. No committee approval is claimed here, because this is a self-recording by the author.\n## QC Note\nAutomated signal quality checking detected that `sub-01/ses-03/eeg/sub-01_ses-03_task-ssvep_eeg.vhdr` was 100% flatline (constant signal). It was removed in version 1.0.4, leaving the three clean sessions (`ses-01`, `ses-02`, `ses-04`).",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Tianyao Wu"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001991",
+  "associated_paper_doi": null,
+  "tasks": [
+    "ssvep"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "04"
+  ],
+  "total_files": 3,
+  "size_bytes": 4938754,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Tianyao Wu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:11:27.472740+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:53:28"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001991",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001991",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Hugging Face dataset Twu31/cap32-ssvep and link https://huggingface.co/datasets/Twu31/cap32-ssvep and https://github.com/twu3202/EEG_SSVEP_Drone",
+  "references_and_links": [
+    "https://huggingface.co/datasets/Twu31/cap32-ssvep",
+    "https://github.com/twu3202/EEG_SSVEP_Drone"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.21.0",
+      "CodeURL": "https://mne.tools/mne-bids/",
+      "Description": "Converted the source epochs to BrainVision and organized them by calibration session."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://huggingface.co/datasets/Twu31/cap32-ssvep/tree/8096d4bc410dee7b936ea2cfb4cb2016986f693d",
+      "Version": "8096d4bc410dee7b936ea2cfb4cb2016986f693d"
+    }
+  ],
+  "ingestion_fingerprint": "c45bd11858424cfdbf258cce80fe9a41c0c654af707c9ff8b10e5bbeb1cc679b"
+}

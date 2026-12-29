@@ -1,0 +1,103 @@
+{
+  "dataset_id": "nm000722",
+  "name": "DT_Data: fNIRS cognitive-motor dual-task dataset (OU, 2023)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000722-blue)](https://doi.org/10.82901/nemar.nm000722)\n# DT_Data: fNIRS cognitive-motor dual-task dataset (OU, 2023)\nThis BIDS-NIRS conversion contains 240 raw continuous-wave fNIRS recordings from 40 young adults. Each participant contributed a resting recording and five task recordings. The recordings total 11.923 hours.\n## Source\nZitong OU (2023). *DT_Data*, Figshare, version 1. https://doi.org/10.6084/m9.figshare.24566443.v1\nThe [DataCite record for this release](https://api.datacite.org/dois/10.6084/m9.figshare.24566443.v1) lists CC-BY-4.0, which also applies to this conversion. See LICENSE for the terms. Please cite the dataset and the associated paper, https://doi.org/10.1111/ejn.16333.\nAll 240 Homer recordings in the source archive were converted to SNIRF. The current tree omits the original ZIP, the behavioural workbook and operating system files. Auxiliary channels and processed haemoglobin estimates from the Homer files were excluded. The raw intensity samples were neither filtered nor resampled.\n## Participants and privacy\nThe only column in `participants.tsv` is `participant_id`. Each identifier consists of the BIDS prefix `sub-` and the study code shared across that participant\u2019s six recordings. The converter has a general rule for replacing names, initials or dates in source labels. None of the 40 study codes required replacement. The SNIRF headers mark the measurement date and time as unknown.\nEarlier revisions included a two-column table, first among the conversion notes and later under `sourcedata/`. Both columns repeated the same 40 study codes without the BIDS prefix. The table contained no filenames, names, initials, dates or additional identifiers. It remains in Git history. The current tree omits the table. The converter reads the Homer filenames from the original archive and checks for six tasks per participant. The study codes and task labels come from those filenames.\nThe quality statistics are in `code/qc/`.\n## Ethics\nThe Participants section of the paper states, \u201cEthical clearance was obtained from the Guangdong Provincial People's Hospital. All participants signed the informed consent.\u201d\n## Acquisition and channel counts\nThe paper identifies the instrument as a BS-3000 from Wuhan Znion Technology Co. Acquisition and deposited sampling rates are both 11 Hz. The 23 sources and 15 detectors form 49 measured pairs. Each pair has two wavelengths, yielding 98 intensity channels per recording. All 240 SNIRF probe tables and channel tables specify 730 and 850 nm. The paper reports 760 and 850 nm. The conversion retains the file values. The optode tables give two-dimensional layout coordinates with z unavailable.\nIn total 69 of the 23,520 channel rows are marked `bad` in the channel tables. The signals are unchanged.\nIn 61 of them, in 43 recordings of 12 participants, the light is below 1 % of the typical light of the recording for at least half of the time, and two tests find no heartbeat. Most are `S9_D4`, `S10_D7` and `S6_D4`. Another 16 rows are as dark but stay `good`: 12 show a heartbeat in one of the tests, and 4 lie in recordings where it cannot be tested reliably.\nThe other eight, all at 850 nm, are flat. Four hold no signal: `S12_D9` in `sub-DT04` (resting), and `S12_D8`, `S12_D9` and `S18_D9` in `sub-DT21` (counting3). Four are partly flat: `S11_D6` in `sub-DT04` (resting), and `S15_D12` in `sub-DT21` (2back, counting3 and walking).\n## Tasks and events\nEach task label occurs in 40 recordings. The labels follow the source filenames.\n| Label | Condition |\n| --- | --- |\n| resting | Rest |\n| walking | Walking alone |\n| 2back | Standing 2-back task |\n| counting3 | Standing serial subtraction by three |\n| walkingand2back | Walking with the 2-back task |\n| walkingandcounting3 | Walking with serial subtraction by three |\nThe 240 event tables contain 640 onsets. The source labels in trial_type are `1` (479 markers) and `condition_1` (161 markers). The source does not define a separate meaning for these labels. The value column records stimulus amplitude, 1.0 throughout. Durations are unavailable in the source markers.\n## Directory layout\nEach participant's nirs directory contains six SNIRF files with recording sidecars, channel tables and event tables. One optode table and one coordinate system sidecar serve all six tasks per participant. The six task-level event dictionaries are at the dataset root.\nConversion scripts are in `code/conversion/`, optional processing scripts in `code/processing/` and quality checks in `code/qc/`. To repeat the conversion, use a separate working copy and supply the original Figshare files in the input directory specified by `code/conversion/run.sh`. The automated quality report is in `derivatives/neuralreport/report.html`.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "OU, Zitong"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000722",
+  "associated_paper_doi": null,
+  "tasks": [
+    "2back",
+    "counting3",
+    "resting",
+    "walking",
+    "walkingand2back",
+    "walkingandcounting3"
+  ],
+  "sessions": [],
+  "total_files": 240,
+  "size_bytes": 440095107,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 40,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "OU, Zitong",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:10:36.584324+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:43:29"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000722",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-2back_events.json",
+      "task-counting3_events.json",
+      "task-resting_events.json",
+      "task-walking_events.json",
+      "task-walkingand2back_events.json",
+      "task-walkingandcounting3_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000722",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1111/ejn.16333).",
+  "ethics_approvals": [
+    "Ethical clearance was obtained from the Guangdong Provincial People's Hospital. All participants signed the informed consent."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.24566443.v1",
+    "https://figshare.com/articles/dataset/DT_Data/24566443",
+    "https://doi.org/10.1111/ejn.16333"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids",
+      "Version": "911207ec88",
+      "Description": "Homer to BIDS-NIRS conversion using the scripts in code/conversion/scripts/fnirs_bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.24566443.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.24566443.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "1f09e440e82d2f3d2faeb2d954f953dd2c38e948f2bc84e8f5e0e41c60697078"
+}

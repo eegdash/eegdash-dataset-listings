@@ -1,0 +1,99 @@
+{
+  "dataset_id": "nm000778",
+  "name": "Both Knees fNIRS MI dataset",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000778-blue)](https://doi.org/10.82901/nemar.nm000778)\n# Both Knees fNIRS MI dataset\n## Overview\nBIDS-NIRS (BIDS 1.10.0, raw SNIRF 1.1) dataset from exactly 12 subjects, with no sessions, and exactly 12 continuous-wave fNIRS recordings for task-motorimagery. Each recording has exactly 40 channels and a sampling rate of 10.17 Hz (10.1725 Hz in sidecars). The source deposit is Figshare 10.6084/m9.figshare.29979529.v1 (Version 1), licensed CC-BY-4.0.\nThe recordings were acquired with a NIRx NIRSport2 using 8 sources, 8 detectors, 20 source-detector pairs, and wavelengths 760 nm and 850 nm. All 12 SNIRF files were rebuilt in HDF5 write mode with fixed placeholder measurement metadata (MeasurementDate = 1985-01-01, MeasurementTime = 00:00:00) and BIDS SubjectID labels (sub-<label>); no original recording dates or times are retained. The repository also contains the fNIRS montage derivative and a four-file NeuralReport quality-control summary under `derivatives/neuralreport/`.\n## Recording inventory\nThere are exactly 12 subjects (`sub-01, sub-03, sub-07, sub-08, sub-10, sub-11, sub-15, sub-16, sub-17, sub-18, sub-19, sub-21`), no sessions, and exactly 12 recordings. While the associated publication describes a larger 22-participant study (the remaining participant labels are distributed separately), this Figshare release (`10.6084/m9.figshare.29979529.v1`) contains only these 12 participant labels.\nAll recordings use task `motorimagery`; each has 40 channel rows and a 10.1725 Hz sidecar sampling rate. Eleven of the 12 recordings have `*_events.tsv` files totaling 162 events (numeric `trial_type` trigger codes preserved from the source SNIRF stim groups: `0` = 96 occurrences [8 in sub-01/07/11, 9 in sub-03/08/10/15/16/17/18/19], `1` = 33 [3 per run], `2` = 33 [3 per run]; see `task-motorimagery_events.json`). `sub-21` has no `*_events.tsv` file because no stimulus markers were present in the source recording (it is retained as deposited). It also lacks the six motion channels (`aux`: three accelerometer and three gyroscope axes) that the other 11 SNIRF files contain. The source files do not explain what the trigger codes `0`, `1` and `2` stand for, so this copy gives them no meaning.\n| Subject | Recording | Channels | Sampling rate (Hz) |\n| --- | --- | ---: | ---: |\n| sub-01 | sub-01/nirs/sub-01_task-motorimagery_nirs.snirf | 40 | 10.1725 |\n| sub-03 | sub-03/nirs/sub-03_task-motorimagery_nirs.snirf | 40 | 10.1725 |\n| sub-07 | sub-07/nirs/sub-07_task-motorimagery_nirs.snirf | 40 | 10.1725 |\n| sub-08 | sub-08/nirs/sub-08_task-motorimagery_nirs.snirf | 40 | 10.1725 |\n| sub-10 | sub-10/nirs/sub-10_task-motorimagery_nirs.snirf | 40 | 10.1725 |\n| sub-11 | sub-11/nirs/sub-11_task-motorimagery_nirs.snirf | 40 | 10.1725 |\n| sub-15 | sub-15/nirs/sub-15_task-motorimagery_nirs.snirf | 40 | 10.1725 |\n| sub-16 | sub-16/nirs/sub-16_task-motorimagery_nirs.snirf | 40 | 10.1725 |\n| sub-17 | sub-17/nirs/sub-17_task-motorimagery_nirs.snirf | 40 | 10.1725 |\n| sub-18 | sub-18/nirs/sub-18_task-motorimagery_nirs.snirf | 40 | 10.1725 |\n| sub-19 | sub-19/nirs/sub-19_task-motorimagery_nirs.snirf | 40 | 10.1725 |\n| sub-21 | sub-21/nirs/sub-21_task-motorimagery_nirs.snirf | 40 | 10.1725 |\n## Upstream citation\nPlease cite the original upstream dataset: Gilani, Hammad; Khan, Haroon; Minhas, Hamza Shabbir; Naseer, Noman; Mirtaheri, Peyman (2025), \u201cBoth Knees fNIRS MI dataset\u201d, Figshare, Version 1, https://doi.org/10.6084/m9.figshare.29979529.v1.\nThe associated publication is Khan, H., Minhas, H. S., Naseer, N., Nazeer, H., & Mirtaheri, P. (2025), *Open-access fNIRS dataset for motor imagery of lower-limb knee and ankle joint tasks*, *Frontiers in Robotics and AI*, https://doi.org/10.3389/frobt.2025.1695169.\n## Licence and ethics\nThe repository license is CC-BY-4.0, matching `dataset_description.json` and the official text in `LICENSE`.\nEthical approval was granted by the Ethical Committee at Air University. The [associated paper](https://doi.org/10.3389/frobt.2025.1695169) gives two approval numbers: AU/EA/2021/03/003 in the participants section and AU/EA/2023/02/008 in the ethics statement. It also reports written informed consent of all participants. Both numbers are recorded in `dataset_description.json`.\n## Directory layout\nThe repository contains the BIDS-NIRS root files, 12 subject `nirs/` directories, conversion and QC code under `code/`, and montage and NeuralReport derivatives under `derivatives/`.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Gilani, Hammad",
+    "Khan, Haroon",
+    "Minhas, Hamza Shabbir",
+    "Naseer, Noman",
+    "Mirtaheri, Peyman"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000778",
+  "associated_paper_doi": null,
+  "tasks": [
+    "motorimagery"
+  ],
+  "sessions": [],
+  "total_files": 12,
+  "size_bytes": 29088260,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 12,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Mirtaheri, Peyman",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:10:46.948199+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:46:44"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000778",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-motorimagery_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000778",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original upstream dataset (\"Both Knees fNIRS MI dataset\", https://doi.org/10.6084/m9.figshare.29979529.v1, Version 1) and the associated publication (https://doi.org/10.3389/frobt.2025.1695169).",
+  "ethics_approvals": [
+    "Ethical approval for the study was granted by the Ethical Committee at Air University (Approval No. AU/EA/2021/03/003).",
+    "Ethics statement of the paper: Ethical Committee at Air University (Approval No. AU/EA/2023/02/008)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.29979529.v1",
+    "https://figshare.com/articles/dataset/29979529",
+    "https://doi.org/10.3389/frobt.2025.1695169"
+  ],
+  "generated_by": [
+    {
+      "Name": "fNIRS BIDS converter",
+      "Version": "fc1fc6c232",
+      "CodeURL": "https://github.com/nemarDatasets/nm000778/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.29979529.v1",
+      "URL": "https://doi.org/10.6084/m9.figshare.29979529.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "3fbc0d11bbe211ef1c31b140bc131b214f9a3af94cbf6c6cda86b28526c2b058"
+}

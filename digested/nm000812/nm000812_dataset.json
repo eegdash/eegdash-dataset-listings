@@ -1,0 +1,103 @@
+{
+  "dataset_id": "nm000812",
+  "name": "The Ashtanga Vinyasa Yoga Data Set (fNIRS during home practice, one participant)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000812-blue)](https://doi.org/10.82901/nemar.nm000812)\n# The Ashtanga Vinyasa Yoga Data Set (fNIRS during home practice, one participant)\nThis BIDS-NIRS release contains raw fNIRS intensity measurements from one participant practicing Ashtanga Vinyasa yoga at home. The seven SNIRF files cover all seven sessions, totaling 7.9893 hours. The first session was a pilot shortened by software problems.\n## Source\nHenrikke Dybvik and Martin Steinert, *The Ashtanga Vinyasa Yoga Data Set*, [OSF](https://osf.io/f8sq3), DOI [10.17605/osf.io/f8sq3](https://doi.org/10.17605/osf.io/f8sq3). Source version 1 refers to the first file version of each of the seven session archives in the OSF data folder. The recordings are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).\nPlease cite the dataset and the associated paper by Dybvik and Steinert (2021), [Real-World fNIRS Brain Activity Measurements during Ashtanga Vinyasa Yoga](https://doi.org/10.3390/brainsci11060742).\n## Scope and conversion\nThe label `task-yoga` denotes the home practice. Sessions 1 through 7 follow the numbering of the OSF archives. Each session contains one continuous recording converted from the fNIRS columns of an iMotions table. This copy holds the fNIRS recordings and their tables only. There are no event tables.\nThe NIRx NIRSport recorded at 7.8125 Hz (reported as 7.81 Hz in the paper). Elapsed time is the difference from the first fNIRS frame number multiplied by 0.128 seconds. The converter retained the original sampling rate and missing values without filtering or rescaling. Five recordings contain missing samples in some channels.\nEach recording has 40 continuous-wave amplitude channels from 20 source\u2013detector pairs at 760 and 850 nm. The paper describes an eight-source, eight-detector device. The exported pairs use eight sources and seven detectors, which are the counts in the sidecars. The source and detector indices come from the column headers. Intensity units are unspecified. The SNIRF files use NaN for unknown coordinates and the optode tables use n/a.\n## Supporting files\nThe `code/` directory contains analysis and pipeline scripts and historical quality checks. The conversion scripts are not part of this release. The montage derivative under `derivatives/fnirs-montage/` describes template placements based on the paper. These coordinates were not measured on the participant. The signal quality report is in `derivatives/neuralreport/report.html`.\n## Ethics and consent\nThe OSF README and paper state:\n> The study was conducted in accordance with the Declaration of Helsinki, and approved by the Norwegian Centre for Research Data (NSD) (reference: 124330).\n> Informed consent was obtained from all participants involved in the study.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Dybvik, Henrikke",
+    "Steinert, Martin"
+  ],
+  "funding": [
+    "Norges Teknisk-Naturvitenskapelige Universitet, SO position"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000812",
+  "associated_paper_doi": null,
+  "tasks": [
+    "yoga"
+  ],
+  "sessions": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "total_files": 7,
+  "size_bytes": 74866135,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Steinert, Martin",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:10:50.216418+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:40:13"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000812",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000812",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.3390/brainsci11060742).",
+  "ethics_approvals": [
+    "The study was conducted in accordance with the Declaration of Helsinki, and approved by the Norwegian Centre for Research Data (NSD) (reference: 124330)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17605/osf.io/f8sq3",
+    "https://osf.io/f8sq3",
+    "https://doi.org/10.3390/brainsci11060742"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "9f43008597",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/osf.io/f8sq3",
+      "URL": "https://osf.io/f8sq3",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "b31fcd16fd526177a7d3f9230d8dfc7f37f5cebc9d9fec65d43a2cce9ab872d9"
+}

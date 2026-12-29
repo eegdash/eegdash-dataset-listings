@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm001823",
+  "name": "Data for \u2018The interplay of computational complexity and memory load during quantifier verification\u2019",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001823-blue)](https://doi.org/10.82901/nemar.nm001823)\n# Data for \u2018The interplay of computational complexity and memory load during quantifier verification\u2019\nThis BIDS dataset contains the raw, continuous BrainVision EEG recordings from 48 participants in the picture\u2013sentence verification experiment. During the `quantifier` task, participants remembered two or four digits while judging whether a sentence described a picture. The event table below identifies the word, quantifier class and memory load for each stimulus marker.\n## Recording scope\nThe conversion covers the 48 recordings from `EEG.zip`, one per participant. The source documentation uses SM for \u201csubject + memory\u201d and says that participants excluded from analysis are absent from the deposit. The other 27 files in the source release comprise documentation, behavioural data, derived measures and analysis scripts. They remain available from DataverseNO.\nEach participant directory contains a BrainVision signal file (`.eeg`), header (`.vhdr`), markers (`.vmrk`), EEG sidecar, channel and event tables, event definitions and a scan table. Across all recordings there are 27,648 stimulus markers and approximately 63.59 hours of EEG. The NeuralReport summary in `derivatives/neuralreport/` describes the recording inventory and timeline checks.\n## Acquisition\nThe researchers used a Brain Products actiCAP system with 32 electrodes and a left mastoid reference. Acquisition and stored sampling rates are both 1000 Hz. The BrainVision Recorder headers specify a 10 s amplifier time constant, a 1000 Hz amplifier high cutoff and a 150 Hz software high cutoff, with notch filtering off. The paper describes offline re-referencing to the average of the mastoids for analysis. The EEG sidecars describe the acquisition reference.\n## Event codes\nThe `trial_type` column of each `*_events.tsv` file holds the recorder marker, for example `Stimulus/S 11`. The key below comes from the comments in the source script `individual_compmemory.m`, and every `*_events.json` file repeats it for each code.\n| Quantifier class | Digit load | Quantifier | Noun | Adjective, true | Adjective, false |\n|---|---|---|---|---|---|\n| Aristotelian | 2 | S 11 | S 12 | S 13 | S 14 |\n| Aristotelian | 4 | S 15 | S 16 | S 17 | S 18 |\n| Numerical | 2 | S 21 | S 22 | S 23 | S 24 |\n| Numerical | 4 | S 25 | S 26 | S 27 | S 28 |\n| Proportional positive | 2 | S 31 | S 32 | S 33 | S 34 |\n| Proportional positive | 4 | S 35 | S 36 | S 37 | S 38 |\n| Proportional negative | 2 | S 41 | S 42 | S 43 | S 44 |\n| Proportional negative | 4 | S 45 | S 46 | S 47 | S 48 |\nThe `value` column is an integer from 1 to 32 assigned to these markers during conversion.\nIn `*_channels.tsv`, `low_cutoff` is 0.0159 Hz, which is the amplifier's 10 s time constant converted with 1/(2\u03c0\u03c4), and `high_cutoff` is the 150 Hz recording software cutoff.\n## Ethics & Informed Consent\nThe paper (https://doi.org/10.1080/23273798.2023.2236253) states: \"All participants gave their written informed consent and were compensated with a voucher. The study had been approved prior to commencement by the Norwegian Centre for Research Data (NSD; project nr. 455 334).\"\n## How to acknowledge\nBremnes, H. S., Szymanik, J., & Baggio, G. (2024). *The interplay of computational complexity and memory load during quantifier verification*. Language, Cognition and Neuroscience. https://doi.org/10.1080/23273798.2023.2236253\n## Source\nBremnes, H. S., Szymanik, J., & Baggio, G. DataverseNO, version 1.0. DOI [10.18710/LODKEF](https://doi.org/10.18710/LODKEF). The data are released under CC0-1.0 (see `LICENSE`).\n## De-identification\nThe current 48 BrainVision headers omit the impedance measurement clock time and retain the impedance values. The 48 marker files omit the New Segment timestamps, and the 48 scan tables use `n/a` for `acq_time`.\nEarlier commits retain 48 marker files and 48 scan tables with recording dates and times. Earlier versions of the 48 headers also contain impedance measurement times.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Heming Str\u00f8mholt Bremnes",
+    "Jakub Szymanik",
+    "Giosu\u00e8 Baggio"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001823",
+  "associated_paper_doi": null,
+  "tasks": [
+    "quantifier"
+  ],
+  "sessions": [],
+  "total_files": 48,
+  "size_bytes": 14653671524,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 48,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Giosu\u00e8 Baggio",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:11:25.333051+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 09:18:52"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001823",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001823",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the paper: Bremnes, H. S., Szymanik, J., & Baggio, G. The interplay of computational complexity and memory load during quantifier verification. Language, Cognition and Neuroscience. https://doi.org/10.1080/23273798.2023.2236253. Cite the source data: https://doi.org/10.18710/LODKEF",
+  "ethics_approvals": [
+    "All participants gave their written informed consent and were compensated with a voucher. The study had been approved prior to commencement by the Norwegian Centre for Research Data (NSD; project nr. 455 334)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1080/23273798.2023.2236253",
+    "https://doi.org/10.18710/LODKEF"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.18710/LODKEF",
+      "URL": "https://doi.org/10.18710/LODKEF",
+      "Version": "1.0"
+    }
+  ],
+  "ingestion_fingerprint": "43add91ffd6f7c92d1b1041fdee7c654b4d65c51d5d425ea7eade489a1159af7"
+}

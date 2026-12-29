@@ -1,0 +1,110 @@
+{
+  "dataset_id": "nm000721",
+  "name": "Widespread nociceptive maps in the human neonatal somatosensory cortex - RAW DATA",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000721-blue)](https://doi.org/10.82901/nemar.nm000721)\n# Widespread nociceptive maps in the human neonatal somatosensory cortex - RAW DATA\nThis BIDS-NIRS conversion contains raw continuous-wave fNIRS intensity recordings from 32 newborn infants. Each infant has one SNIRF recording. The 32 recordings cover two tasks and have no separate session directories.\n## Source\nLaura Jones, Madeleine Verriotis, Robert Cooper, Maria Pureza Laudiano-Dray, Mohammed Rupawala, Judith Meek, Lorenzo Fabrizi and Maria Fitzgerald published the data on [Figshare, version 3](https://doi.org/10.6084/m9.figshare.13252388.v3) under CC-BY-4.0 (see `LICENSE`). Please cite the data release and the [eLife paper](https://doi.org/10.7554/elife.71655).\nAll 32 Homer recordings from `Raw NIRS files.zip` were converted to SNIRF 1.1. The conversion kept the intensity samples and time vectors without filtering or resampling. It omitted Homer auxiliary channels and processed results. `participants.tsv` gives six fields for each infant, defined in `participants.json`. The original files are not included.\nEach BIDS subject label uses the public numeric test code with a `sub-` prefix. This release contains no separate subject mapping table.\n## Acquisition and channel counts\nThe investigators recorded at 10 Hz with a Gowerlabs NTS system and a custom textile cap from EasyCap. The paper counts 21 source\u2013detector pairs formed by eight sources and eight detectors. Each pair contributes one intensity measurement at 780 nm and one at 850 nm. Each SNIRF file and its channels table therefore contain 42 `NIRSCWAMPLITUDE` channels at 10 Hz. Together the recordings span 12.879 hours.\n## Tasks and events\nThe task labels follow the two folders in the source archive.\n| BIDS task | Source folder | Recordings | Event labels and counts |\n| --- | --- | ---: | --- |\n| `HandHeelTouch` | `Hand_Heel Touch` | 21 | Foot tap (184), Hand tap (117), Foot brush (80) |\n| `HeelLance` | `Heel Lance` | 11 | Lance (12), Control (10) |\nThe 403 event rows include excluded triggers. The `trial_type` column gives the source condition and `value` gives the Homer stimulus amplitude. Of these rows, 361 have value 1.0 and 42 have value \u22121.0 (23 foot taps, 15 hand taps and 4 foot brushes). Figshare explains the exclusion flag in these words.\n> Triggers currently 'excluded' (dashed lines) during heel or hand touches, denote those during which movement of the baby was observed.\nThe authors removed accidental triggers before release. Event counts describe markers, not the number of infants or trials used in the paper.\n## Ethics\nThe following excerpt comes from the human subjects statement in the eLife paper.\n> Ethical approval for this study was given by the NHS Health Research Authority (London - Surrey Borders) and the study conformed to the standards set by the Declaration of Helsinki. Informed written parental consent was obtained before each study (REC no: 11/LO/0350; NIHR Portfolio Study ID: 12036).\n## Channel quality\nAll 1,344 channel entries were measured. Twelve entries in 6 of the 32 recordings are marked `bad` in the channels tables: their light level is below 1% of the usual level of the recording (median over its channels) in at least half of the one-second windows, and neither of two tests found a heartbeat. They are S2-D5 850 nm in sub-290201; S2-D5, S4-D5 and S5-D6 850 nm in sub-290401; S3-D6 850 nm in sub-292301; S5-D6 at both wavelengths in sub-292601; S3-D6 850 nm in sub-293401; and S2-D5 and S3-D6 at both wavelengths in sub-293501.\nS5-D6 at both wavelengths in sub-292801 is as dark, but the second test found the heartbeat, so it stays good. Check it before use.\nThe first test looks for a peak at the pulse frequency in the spectrum of the channel. Newborn hearts beat fast, so it searched 1.5 to 3.4 Hz; it could be used in 31 of the 32 recordings, including all with dark channels. The second test compares the channel with the common pulse of the bright channels; it found the pulse in all 21 bright channels taken as a control. A missing heartbeat alone is weak evidence here: the first test also found none in 142 channels that are not dark. These stay good, and the marks rest on the low light first.\n## Conversion and quality checks\nThe conversion script `code/conversion/run.sh` expects a separately downloaded source release. The original conversion checks in `code/review/conv_conversion_report.json` compare sample values and time vectors for all 32 recordings. The [NeuralReport summary](derivatives/neuralreport/README.md) and [HTML report](derivatives/neuralreport/report.html) describe signal quality.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Laura Jones",
+    "Madeleine Verriotis",
+    "Robert Cooper",
+    "Maria Pureza Laudiano-Dray",
+    "Mohammed Rupawala",
+    "Judith Meek",
+    "Lorenzo Fabrizi",
+    "Maria Fitzgerald"
+  ],
+  "funding": [
+    "Medical Research Council, MR/M006468/1",
+    "Medical Research Council, MR/L019248/1",
+    "Medical Research Council, MR/S003207/1"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000721",
+  "associated_paper_doi": null,
+  "tasks": [
+    "HandHeelTouch",
+    "HeelLance"
+  ],
+  "sessions": [],
+  "total_files": 32,
+  "size_bytes": 165097357,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 32,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "m": 20,
+      "f": 12
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Maria Fitzgerald",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-29T23:10:35.563258+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-29 10:12:40"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000721",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-HandHeelTouch_events.json",
+      "task-HeelLance_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000721",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.7554/elife.71655).",
+  "ethics_approvals": [
+    "Ethical approval for this study was given by the NHS Health Research Authority (London - Surrey Borders) and the study conformed to the standards set by the Declaration of Helsinki. Informed written parental consent was obtained before each study (REC no: 11/LO/0350; NIHR Portfolio Study ID: 12036)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.13252388.v3",
+    "https://doi.org/10.7554/elife.71655",
+    "https://doi.org/10.1101/2021.07.29.454164"
+  ],
+  "generated_by": [
+    {
+      "Name": "fNIRS BIDS converter (code/conversion/scripts/fnirs_bids)",
+      "Version": "911207ec88",
+      "CodeURL": "code/conversion/scripts/fnirs_bids",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.13252388.v3",
+      "URL": "https://doi.org/10.6084/m9.figshare.13252388.v3",
+      "Version": "3"
+    }
+  ],
+  "ingestion_fingerprint": "2cd4274ad8956f521493a39813dab388c2175a43293b7af163d179e9df257ad4"
+}
