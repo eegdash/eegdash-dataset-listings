@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nm002059",
+  "name": "Beta power and phase synchronisation across syllable positions during auditory statistical learning",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm002059-blue)](https://doi.org/10.82901/nemar.nm002059)\n# Beta power and phase synchronisation across syllable positions during auditory statistical learning\nThis derivative contains cleaned, epoched EEG from 20 adults in the static visual condition of an auditory statistical learning experiment. The 20 BrainVision recordings contain 7,717 epochs and total 1.92925 hours.\n## Source\nJarrad Lum deposited the cleaned EEG at https://osf.io/vsqht under CC-BY-4.0. The conversion covers all 20 distinct `P*_C3_2_RELAX.set` files in the Figure 2 folder. Each is OSF file version 1. The Figure 3 folder repeats the same 20 files with identical SHA-256 hashes. Each recording appears once here. OSF lists no registered project DOI.\nThe analysis appears in [Lum et al. (2026), Language, Cognition and Neuroscience](https://doi.org/10.1080/23273798.2026.2776200). The [OSF project wiki](https://osf.io/vsqht/wiki/home/) identifies the cohort as the static control group from [Batterink, Mulgrew and Gibbings (2024)](https://doi.org/10.1162/jocn_a_02079). The parent raw EEG deposit is listed in `ReferencesAndLinks` for context. Its recordings and the other experimental conditions were excluded. The conversion also excludes scripts, stimuli, figures, behavioural tables, connectivity matrices and intermediate analysis files.\n## Task and processing\n`task-auditoryStatLearn` denotes exposure to a continuous stream of four trisyllabic words. Syllable order was fixed within each word and transitions between words varied.\nThe parent study used a BioSemi ActiveTwo system at 512 Hz with a common mode sensor during acquisition. The deposited RELAX-cleaned files are average-referenced at 250 Hz. Each recording has 66 channels, comprising 64 scalp EEG channels and two mastoid channels (M1 and M2, classified as MISC).\nRecordings contain 362 to 397 epochs each. Each epoch spans 225 samples (0.9 s), with its last sample at 0.896 s. The conversion concatenated epochs without further filtering, resampling or re-referencing. **Treat every 225-sample boundary as a discontinuity.**\n## Events\nThe event tables and BrainVision markers retain all 29,581 source events. Each fractional EEGLAB latency is assigned to the nearest sample within its original epoch. This keeps events near the edges inside that epoch. The `epoch` column starts at 1 and `sample` starts at 0. A word marker near an epoch edge can also appear in the adjacent epoch. Each epoch starts with exactly one word onset. Use that marker to identify the aligned word, even when an eye event shares the same sample.\nThe source script `Figure2.m` maps 112, 110, 105 and 111 to words 1, 2, 3 and 4 respectively. Other numeric codes retain their values and eye event labels retain their original wording.\n## File layout\nEach participant has one `eeg/` directory containing the BrainVision triplet, EEG sidecar, channel table and event table. The root contains the participant table and data dictionaries. Automated quality summaries are in `derivatives/neuralreport/`.\n## Ethics\nBatterink, Mulgrew and Gibbings (2024), [accepted manuscript](https://hdl.handle.net/20.500.14721/15177), Participants section, report written consent for the parent experiment.\n> The experiment was undertaken with the understanding and written consent of each participant.\nThe committee approval is reproduced in Mulgrew, J.-J. (2020), [The Role of Neural Entrainment in Statistical Learning](https://hdl.handle.net/20.500.14721/30281), thesis, Western University, Appendix D: Ethics Approval, page 57 (PDF page 66). The thesis reports the same experiment (Western University, principal investigator Laura Batterink, static, congruent and incongruent visual conditions, there also called match and mismatch). The letter is addressed to Dr Laura Batterink and gives Project ID 112359, study title \"Behavioral and EEG studies of language learning\", application type \"Continuing Ethics Review (CER) Form\", approval issued 16 August 2019 and expiry 24 August 2020.\n> The Western University Non-Medical Research Ethics Board has reviewed this application. This study, including all currently approved documents, has been re-approved until the expiry date noted above.\n## License\nCC-BY-4.0 applies to the cleaned EEG from Jarrad Lum\u2019s OSF project. See `LICENSE`. The separate parent raw-data project lists no license.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Jarrad Lum"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm002059",
+  "associated_paper_doi": null,
+  "tasks": [
+    "auditoryStatLearn"
+  ],
+  "sessions": [],
+  "total_files": 20,
+  "size_bytes": 460634828,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 20,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Jarrad Lum",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:26:46.999029+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-30 19:24:16"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm002059",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-auditoryStatLearn_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm002059",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Jarrad Lum deposited the cleaned EEG on OSF. The parent study was conducted by Batterink, Mulgrew and Gibbings (2024).",
+  "how_to_acknowledge": "Please cite the OSF deposit https://osf.io/vsqht, Lum et al. (2026) https://doi.org/10.1080/23273798.2026.2776200 and the parent study https://doi.org/10.1162/jocn_a_02079. The parent raw data deposit is listed in ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Western University Non-Medical Research Ethics Board (NMREB), Project ID 112359, 'Behavioral and EEG studies of language learning', principal investigator Laura Batterink; continuing ethics review approval issued 16 August 2019, expiring 24 August 2020."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1080/23273798.2026.2776200",
+    "https://doi.org/10.1162/jocn_a_02079",
+    "https://osf.io/xk87m/"
+  ],
+  "generated_by": [
+    {
+      "Name": "NEMAR BIDS conversion",
+      "Description": "Upstream epoched EEGLAB .set files concatenated and written as BrainVision; events taken from the EEGLAB event structure."
+    },
+    {
+      "Name": "Upstream preprocessing",
+      "Description": "RELAX cleaning and epoching by the source authors (files P*_C3_2_RELAX.set)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/vsqht",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "2a503903d63d7066d7cfdbabd7c5de0d2c18d6e29f63c6d0ff3ee06288f633ed"
+}

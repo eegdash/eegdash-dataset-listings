@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm000662",
+  "name": "LeoCad experiment: 28 fNIRS recordings during a Lego design task with physical bricks or digital software (Steinert et al., 2023) (osf:yjr62)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000662-blue)](https://doi.org/10.82901/nemar.nm000662)\n# LeoCad experiment: 28 fNIRS recordings during a Lego design task with physical bricks or digital software (Steinert et al., 2023) (osf:yjr62)\nThis BIDS-NIRS release contains 28 raw continuous-wave fNIRS recordings (23.50 hours) from a study comparing physical and digital prototyping. In the `task-design` experiment, participants designed Lego spaceships under open and constrained rules using physical bricks and LeoCad.\n## Source\n- **Source title**: LeoCad experiment\n- **Source dataset DOI**: https://doi.org/10.17605/osf.io/yjr62\n- **Source URL**: https://osf.io/yjr62\n- **Pinned source version**: `2024-02-12`\n- **Creators (repository metadata)**: Steinert, Martin; Goudswaard, Mark; Dybvik, Henrikke; Aalto, Pasi\n- **Licence**: `CC-BY-4.0`\n- **How to cite**: Please cite Goudswaard, M., Dybvik, H., Aalto, P., & Steinert, M. (2024), Proceedings of the Design Society (https://doi.org/10.1017/pds.2024.97) and Steinert, M. et al. (2023), \"LeoCad experiment\" (OSF Version 2024-02-12, https://doi.org/10.17605/osf.io/yjr62).\n## Recording scope and participant counts\nThe OSF archive `data/fnirs/fnirs.zip` contains 29 SNIRF files. This release includes 28, with one BIDS label per recording. The omitted file is the 484-sample test capture excluded by the authors in `analysis/DESIGN2024/fnirs_analysis_DESIGN2024_overall_activation.m`. The optical signal arrays match the source samples without filtering, resampling or rescaling. The conversion preserves the time vectors, probe geometry and stimulus markers.\nThe authors' script also excludes two incomplete records and removes a record without stimulus markers. All three are retained here. This leaves 25 recordings for analysis, consistent with the OSF summary. Section 2.2 of the paper reports 27 participants and 25 analysed. The source holds 28 recordings under 28 different numeric codes after the test capture is excluded. `participants.tsv` has one row with a neutral label for each. The source does not establish how the extra recording relates to the 27 people.\nThe current release omits the original ZIP archives, duplicate NIRx and Homer representations, MATLAB analysis files, video, design outputs, PsychoPy files and experiment software. The OSF project provides these materials. The conversion scripts and review reports under `code/` document the BIDS conversion and earlier quality checks.\n## Acquisition and events\nA NIRx NIRSport2 measured prefrontal activity at 10.17 Hz (10.1725 Hz in the sidecars). The manufacturer field follows the SNIRF header, NIRx Medizintechnik GmbH. The paper describes eight sources, eight detectors and eight short channels. The deposited montage uses eight source labels and 15 detector labels across 28 source-detector pairs, including eight short pairs. Each pair has measurements at 760 and 850 nm, giving 56 channels per recording.\nThe 27 events tables contain 208 markers. The condition key in `task-design_events.json` follows the authors' analysis script.\n| Marker | Task | Tool |\n| --- | --- | --- |\n| 1 | Open | Physical |\n| 2 | Constrained | Physical |\n| 3 | Open | Digital |\n| 4 | Constrained | Digital |\nThe event durations describe individual markers. The authors calculated task durations from the interval between paired markers. There are eight markers in each of 24 recordings. Three more have incomplete marker sets (3, 6 and 7 markers). The recording without markers has no events table.\n## Data quality and privacy\nFour recordings are noisy. The table counts channels whose standard deviation exceeds 15% of the absolute mean amplitude over the recording. The highest count is 50 of 56 channels in `sub-p016`.\n| Recording | Channels above 15% |\n| --- | ---: |\n| sub-p014 | 21 |\n| sub-p016 | 50 |\n| sub-p020 | 16 |\n| sub-p025 | 22 |\nAll 28 SNIRF files were rebuilt in fresh HDF5 files to avoid retaining old acquisition timestamps in unused space. The fixed placeholders are `1985-01-01` and `00:00:00`.\n`derivatives/neuralreport/report.html` provides the automated light-tier report. Its bad-channel fraction reflects channel flags and does not measure the variability shown above. The montage derivative under `derivatives/fnirs-montage/` provides optode coordinates in fsaverage space.\n## Licence and ethics\n- **Licence**: Distributed under `CC-BY-4.0`, matching the open licence of the upstream release.\n- **Ethics**: \"Ethical approval for the study was obtained from University of Bristol Research Ethics Committee, reference 14498.\" The paper also states that participants took part \"after providing written, informed consent\" (Goudswaard et al., 2024, section 2.2, https://doi.org/10.1017/pds.2024.97).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Steinert, Martin",
+    "Goudswaard, Mark",
+    "Dybvik, Henrikke",
+    "Aalto, Pasi"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000662",
+  "associated_paper_doi": null,
+  "tasks": [
+    "design"
+  ],
+  "sessions": [],
+  "total_files": 28,
+  "size_bytes": 1101034766,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 28,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Aalto, Pasi",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:23:26.546050+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:50:52"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000662",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-design_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000662",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Goudswaard, M., Dybvik, H., Aalto, P., & Steinert, M. (2024), Proceedings of the Design Society (https://doi.org/10.1017/pds.2024.97) and Steinert, M. et al. (2023), \"LeoCad experiment\" (OSF Version 2024-02-12, https://doi.org/10.17605/osf.io/yjr62).",
+  "ethics_approvals": [
+    "Ethical approval for the study was obtained from University of Bristol Research Ethics Committee, reference 14498."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17605/osf.io/yjr62",
+    "https://osf.io/yjr62",
+    "https://doi.org/10.1017/pds.2024.97"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (NEMAR conversion toolkit, scripts/fnirs_bids)",
+      "Version": "e51079b965",
+      "CodeURL": "https://github.com/nemarDatasets/nm000662/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS for this NEMAR deposit"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/osf.io/yjr62",
+      "URL": "https://osf.io/yjr62",
+      "Version": "2024-02-12"
+    }
+  ],
+  "ingestion_fingerprint": "a475a0cfab55f3435da59b5e73baf11677c835a12a45ff4e8bc956d6c686b902"
+}

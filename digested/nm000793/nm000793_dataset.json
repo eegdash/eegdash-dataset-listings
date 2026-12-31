@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm000793",
+  "name": "fNIRS Recordings During Temporal Reproduction of Biological and Non-Biological Motion (17 Participants)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000793-blue)](https://doi.org/10.82901/nemar.nm000793)\n# fNIRS Recordings During Temporal Reproduction of Biological and Non-Biological Motion (17 Participants)\nThis raw BIDS-NIRS dataset contains all 17 continuous fNIRS recordings from Experiment III of Giorjiani, Biazoli and Caetano (2021). Each participant contributed one recording. The 17 SNIRF files total 13.3842 hours. Experiments I and II are outside the scope of this conversion.\n## Source\nGiuliana Martinatti Giorjiani, Claudinei Eduardo Biazoli and Marcelo Salvador Caetano released the data on GitHub. The conversion uses commit `bd32d44a19054b2a4c81d22412c83f679407143f` at https://github.com/Gmgiorjiani/Timing_BiologicalMotion_fNIRSdataset/tree/bd32d44a19054b2a4c81d22412c83f679407143f.\nPlease cite the data release and the study, \u201cDifferences in perceived durations between plausible biological and non-biological stimuli\u201d, *Experimental Brain Research* 239, 161\u2013173 (2021), https://doi.org/10.1007/s00221-020-05904-w.\n## License and ethics\nThe authors granted written permission to distribute this BIDS conversion under Creative Commons Attribution 4.0 International (CC-BY-4.0). See `LICENSE` for the terms. The pinned GitHub tree has no license file.\nGiorjiani et al. (2021) report the following in the Methods section.\n> All experimental protocols in the three experiments were approved by the Institutional Review Board of Universidade Federal do ABC (UFABC).\n## Task and markers\nThe same 17 participants took part in Experiments I and III. In Experiment III (`task-timingbiologicalmotion`), participants reproduced the durations of biological and non-biological motion clips. The clips lasted 15 seconds and played at 0.2, 0.4, 6.4, 12.8 or 25.6 frames per second.\nThe 17 `*_events.tsv` tables contain 3,066 hardware markers. Code 12 marks the onset of temporal reproduction and 13 marks the start of the interval between stimuli. Codes 1\u201311 preserve the stimulus markers as recorded. The separate trigger legend uses different labels for the ten stimulus conditions. The hardware tables contain 179 markers in one recording, 180 in nine and 181 in seven, whereas the legend describes 180 rows per recording. We retained the hardware codes without assigning a motion type or speed by row order. Marker durations are `n/a` because the hardware logged onsets only.\n## Acquisition and conversion\nNIRx NIRScout recordings contain 43 active source\u2013detector pairs across 14 sources and 16 detectors. Each pair has two wavelength channels, giving 86 continuous-wave amplitude channels at 3.90625 Hz (3.91 Hz rounded). The study describes a NIRScout 16\u00d716. The sidecars preserve the NIRStar model strings, NIRScout 16x24 for one recording and NIRScout System for 16.\nOne recording header specifies 760 and 850 nm. The other 16 specify only the wavelength count. The conversion uses the explicit values for all recordings with this layout. It preserves the uncalibrated detector amplitudes from the wavelength files without filtering, resampling or conversion to haemoglobin concentration. Channel units are `n/a`.\nThe study reports a 10\u201310 montage targeting the superior temporal sulcus and middle temporal gyrus. The recording headers lacked 3D positions and the conversion did not merge the separate probe files. Coordinates are NaN in SNIRF and `n/a` in the optode tables. Distance-dependent analyses require independently verified positions.\n## File coverage and privacy\nThe source tree contains 163 files. The conversion uses the signal, header and marker information from 17 NIRx acquisitions. The BIDS tree stores each recording in a self-contained SNIRF file with a coded SubjectID and `unknown` for MeasurementDate and MeasurementTime. It requires no native companion files.\nNative files remain upstream. These include 34 compressed wavelength files, 17 each of the HDR, INF, EVT, SET and TPL files, 34 text files (including 17 trigger tables and their legend), three MAT files, three DAT files, one AVG file and one NIRS file. The original README and RStudio project also remain upstream. The native headers and information files can contain names and acquisition dates.\n## Using the files\n- `participants.tsv` and `participants.json` list and define the coded identifiers.\n- Each `sub-*/nirs/` directory holds the recording, acquisition sidecar, channel and optode tables, coordinate metadata and events. See `task-timingbiologicalmotion_events.json` for column definitions.\n- `derivatives/neuralreport/report.html` presents automated quality checks. See `code/qc/README` for signal checks and the two flagged outliers. All 17 recordings are retained.\n- `code/README` describes the conversion snapshot and example processing scripts. The snapshot lacks the original census inputs required to rerun the converter.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Giuliana Martinatti Giorjiani",
+    "Claudinei Eduardo Biazoli",
+    "Marcelo Salvador Caetano"
+  ],
+  "funding": [
+    "Universidade Federal do ABC",
+    "Brazilian National Research Council, 465686/2014-1",
+    "S\u00e3o Paulo Research Foundation, 2014/50909-8"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000793",
+  "associated_paper_doi": null,
+  "tasks": [
+    "timingbiologicalmotion"
+  ],
+  "sessions": [],
+  "total_files": 17,
+  "size_bytes": 136007911,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 17,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Marcelo Salvador Caetano",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:24:28.890668+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:56:32"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000793",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-timingbiologicalmotion_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000793",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release (https://github.com/Gmgiorjiani/Timing_BiologicalMotion_fNIRSdataset/tree/bd32d44a19054b2a4c81d22412c83f679407143f) and the associated paper: Giorjiani, G. M., Biazoli, C. E., & Caetano, M. S. (2021). Differences in perceived durations between plausible biological and non-biological stimuli. Experimental Brain Research, 239, 161-173 (https://doi.org/10.1007/s00221-020-05904-w).",
+  "ethics_approvals": [
+    "All experimental protocols in the three experiments were approved by the Institutional Review Board of Universidade Federal do ABC (UFABC)."
+  ],
+  "references_and_links": [
+    "https://github.com/Gmgiorjiani/Timing_BiologicalMotion_fNIRSdataset/tree/bd32d44a19054b2a4c81d22412c83f679407143f",
+    "https://doi.org/10.1007/s00221-020-05904-w"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (scripts/fnirs_bids)",
+      "Version": "c23d9f42a1",
+      "CodeURL": "https://github.com/nemarDatasets/nm000793/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS for this NEMAR deposit"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://github.com/Gmgiorjiani/Timing_BiologicalMotion_fNIRSdataset/tree/bd32d44a19054b2a4c81d22412c83f679407143f",
+      "Version": "bd32d44a19054b2a4c81d22412c83f679407143f"
+    }
+  ],
+  "ingestion_fingerprint": "bb16a5d6f711e193ebd11ac7664ebf9ce8402000ab43785974112618034123b3"
+}

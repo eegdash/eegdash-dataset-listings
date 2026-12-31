@@ -1,0 +1,103 @@
+{
+  "dataset_id": "nm000440",
+  "name": "Simultaneous STN LFPs and EEGs from Human patients during a finger joystick movement task",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000440-blue)](https://doi.org/10.82901/nemar.nm000440)\n# Simultaneous STN LFPs and EEGs from Human patients during a finger joystick movement task\nThis BIDS derivative contains simultaneous subthalamic nucleus (STN) local field potentials and scalp EEG from 12 people with Parkinson\u2019s disease. Each person made fast out-and-back movements with a finger joystick toward one of three visual targets. The label `task-joystick` denotes this right-hand reaching task.\n## Source\nFlavie Torrecillos, Peter Brown and Huiling Tan. *Simultaneous STN LFPs and EEGs from Human patients during a finger joystick movement task*. University of Oxford, 2019 release (STN_LFP_and_EEG_Joystick.zip). [Dataset DOI 10.5287/bodleian:rbR9ARpjB](https://doi.org/10.5287/bodleian:rbR9ARpjB) \u00b7 [Oxford Cambium record](https://data.mrc.ox.ac.uk/data-set/simultaneous-stn-lfps-and-eegs-human-patients-during-finger-joystick-movement-task).\nArchive SHA-256: `89ee1e636efdf1311b263384d5d0b60ec495b15b01715a78cab5f1d159ffad5f`.\nAll 12 MATLAB recordings in this release were converted to continuous BrainVision files, one per participant. The ZIP, native MATLAB files and accompanying text files are omitted from this revision. The archive describes 12 participants. The participant table gives diagnosis and lead model without linking participants to the clinical table in the paper.\nPlease cite the dataset above and Torrecillos et al. (2018), [Modulation of Beta Bursts in the Subthalamic Nucleus Predicts Motor Performance](https://doi.org/10.1523/JNEUROSCI.1314-18.2018), *Journal of Neuroscience* 38, 8905\u20138917.\n## Licence and attribution\nThe 2019 archive\u2019s `License.txt` begins \u201cAttribution-NonCommercial-ShareAlike 4.0 International\u201d. The [DataCite record](https://api.datacite.org/dois/10.5287/bodleian:rbR9ARpjB) links to [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt). The [Oxford University Research Archive](https://ora.ox.ac.uk/objects/uuid:ccbdf24f-42c0-45a3-b42e-eaa97b2c31ac) names the University of Oxford as the copyright holder and lists CC BY-NC-SA under Terms of use. The existing `License` field and `LICENSE` retain those terms, including attribution, noncommercial use and ShareAlike.\nOxford\u2019s Cambium page for the same DOI lists [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), which permits commercial reuse. Both licences require attribution and ShareAlike. The commercial-use terms conflict. This BIDS conversion follows the licence in the DataCite and Oxford University Research Archive records, CC BY-NC-SA 4.0. The Cambium page names another one.\n## File layout\nEach `sub-*/ieeg/` directory contains a BrainVision header (`.vhdr`), sample file (`.eeg`) and marker file (`.vmrk`). The accompanying JSON describes acquisition and the TSV tables list channels, contacts and events. Each participant\u2019s scans table points to the header. The root `task-joystick_events.json` defines the event labels.\nThe conversion script is `code/b3w12_convert_joystick.py`. When run on the original release, it reads back each BrainVision sample file and compares it with the source array. It prints a summary of the round-trip checks. The signal quality report is `derivatives/neuralreport/report.html`.\n## Recordings and events\nThe paper reports acquisition with a 32-channel TMSi Porti amplifier at 2048 Hz, with a 550 Hz low-pass filter and common average reference for the LFPs. Oxford describes common reference rejection for EEG and LFP. The authors released continuous FieldTrip arrays at 1000 Hz. Conversion stored the samples as float32 at that rate. Recordings span 172.354\u2013386.992 seconds and total 0.743 hours.\n- Each recording includes eight monopolar STN contacts and seven scalp EEG sites. Contact coordinates are unavailable. The electrode tables list the contacts and hemispheres.\n- The archive notes describe 19\u201323 channels. The actual arrays contain 19\u201328, including triggers, joystick signals, optional EMG and miscellaneous channels. The 28-channel recording also includes six bipolar STN derivations and one bipolar EEG derivation. Each channels table lists all signals in file order.\n- Ten channels have constant values across their entire recordings. The channel tables flag five EEG channels, four EMG channels and one light-diode trigger (`Trg`) as bad. All samples are retained. The separate `Cue` channel provides the go-cue times.\n- The source labels units as unknown. The BrainVision headers and channel tables use \u00b5V for DBS, EEG and EMG, inferred from signal amplitudes and the amplifier. Confirm scaling before absolute-amplitude analyses. Trigger and miscellaneous channels use `n/a` and retain their numerical scale.\n- The events tables contain 600 `go_cue` events (50 rising edges of `Cue` per recording) and 11 `recording_start` events from Mark. One recording lacks Mark. The BrainVision segment markers carry no recording timestamps.\n## Ethics\nThe [study\u2019s Subjects section](https://pmc.ncbi.nlm.nih.gov/articles/PMC6181312/) reports the following approval and consent.\n> Twelve patients (5 females) with PD gave their written informed consent to participate in the experiment, which was approved by the local ethics committees.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-NC-SA-4.0",
+  "authors": [
+    "Flavie Torrecillos",
+    "Peter Brown",
+    "Huiling Tan"
+  ],
+  "funding": [
+    "Medical Research Council (MR/P012272/1, MC_UU_12024/1)",
+    "Rosetrees Trust",
+    "National Institute for Health Research Oxford Biomedical Research Centre"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000440",
+  "associated_paper_doi": null,
+  "tasks": [
+    "joystick"
+  ],
+  "sessions": [],
+  "total_files": 12,
+  "size_bytes": 240666586,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 12,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Huiling Tan",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:22:27.989174+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 03:52:10"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000440",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-joystick_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000440",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Data collected and shared by the MRC Brain Network Dynamics Unit, University of Oxford (Tan Group).",
+  "how_to_acknowledge": "Cite the dataset (Torrecillos F, Brown P, Tan H. University of Oxford, 2019, doi:10.5287/bodleian:rbR9ARpjB) and Torrecillos F, et al. (2018) Modulation of Beta Bursts in the Subthalamic Nucleus Predicts Motor Performance. J Neurosci 38(41):8905-8917, doi:10.1523/JNEUROSCI.1314-18.2018.",
+  "ethics_approvals": [
+    "Twelve patients (5 females) with PD gave their written informed consent to participate in the experiment, which was approved by the local ethics committees."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5287/bodleian:rbR9ARpjB",
+    "https://doi.org/10.1523/JNEUROSCI.1314-18.2018",
+    "https://data.mrc.ox.ac.uk/data-set/simultaneous-stn-lfps-and-eegs-human-patients-during-finger-joystick-movement-task"
+  ],
+  "generated_by": [
+    {
+      "Name": "Authors' processing",
+      "Description": "TMSi Porti recordings at 2048 Hz exported via Spike2 and downsampled to 1000 Hz in FieldTrip (Torrecillos et al. 2018); one continuous FieldTrip structure per patient, no filtering listed in the stored cfg."
+    },
+    {
+      "Name": "b3w12_convert_joystick.py",
+      "Description": "Converted continuous FieldTrip arrays to BrainVision float32 and derived events from Cue and Mark where present."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5287/bodleian:rbR9ARpjB",
+      "URL": "https://data.mrc.ox.ac.uk/data-set/simultaneous-stn-lfps-and-eegs-human-patients-during-finger-joystick-movement-task",
+      "Version": "2019 release (STN_LFP_and_EEG_Joystick.zip)"
+    }
+  ],
+  "ingestion_fingerprint": "55506d67f9fe45b313ab75da71c6f6074a073c37560c541dc79802bf6a22d1ff"
+}

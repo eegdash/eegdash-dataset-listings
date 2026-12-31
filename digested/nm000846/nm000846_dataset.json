@@ -1,0 +1,100 @@
+{
+  "dataset_id": "nm000846",
+  "name": "Neural correlates of conflict between gestures and words: A domain-specific role for a temporal-parietal complex",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000846-blue)](https://doi.org/10.82901/nemar.nm000846)\n# Neural correlates of conflict between gestures and words: A domain-specific role for a temporal-parietal complex\nThis derivative BIDS-NIRS dataset holds relative haemoglobin concentration changes (HbO and HbR) from 31 healthy participants who performed a Gesture and a Color Stroop-type task. It was converted to SNIRF from the text exports of a public release. The text exports contain processed haemoglobin values. The SNIRF files contain no light intensity measurements.\n## Source\n- Dataset: J. Dr. Noah (2017). Neural correlates of conflict between gestures and words: A domain-specific role for a temporal-parietal complex. DANS Data Station Social Sciences and Humanities, version 2.1.\n- URL: https://doi.org/10.17026/dans-x75-ksb6\n- DOI: 10.17026/dans-x75-ksb6\n- Licence stated by the source record: CC0-1.0. This copy is distributed under the same licence (see LICENSE).\n- Paper: Noah JA, Dravida S, Zhang X, Yahil S, Hirsch J (2017). Neural correlates of conflict between gestures and words: A domain-specific role for a temporal-parietal complex. PLOS ONE. https://doi.org/10.1371/journal.pone.0173525\n## Contents\n- 31 participants, 62 recordings (one per task and participant), 6.41 h in total.\n- Tasks: `task-Gesture` is the gesture task and `task-Color` is the colour-word task of the paper; the labels are the folder names of the release.\n- Device: Shimadzu LABNIRS, 30 sources, 29 detectors, 98 source-detector pairs.\n- Each recording has 196 channels (98 HbO and 98 HbR) sampled at 10.7527 Hz.\n## File organization\n```\ndataset_description.json, participants.tsv, participants.json, README.md, CHANGES, LICENSE\nsub-<label>/nirs/sub-<label>_task-<Color|Gesture>_nirs.snirf     recording\nsub-<label>/nirs/sub-<label>_task-<Color|Gesture>_nirs.json      acquisition metadata\nsub-<label>/nirs/sub-<label>_task-<Color|Gesture>_channels.tsv   channel table\nsub-<label>/nirs/sub-<label>_optodes.tsv, _coordsystem.json      optode list, no coordinates\nderivatives/neuralreport/                                        automated quality report\ncode/                                                            conversion and checking scripts and reports\n```\nSubject labels run from sub-p001 to sub-p031.\n## Tasks\nIn the gesture task, participants watched videos of an actor making an affirmative or negative gesture while a voice said \"yes\" or \"no\", and pressed a key to indicate the meaning of the gesture. In the colour task, they pressed a key to indicate whether the colour of a word was red or green. Both tasks were answered with the right hand (paper, Materials and methods).\n## Participants\nThe paper reports 31 participants in the analysis and two additional exclusions. The 62 exports give 31 recordings per task. They lack a common participant identifier, so the converter paired Color and Gesture recordings by acquisition day and proximity of start times. The two starts in each inferred pair were 7\u201330 minutes apart. The sequential labels describe those pairs. The pairing is an inference from timing and cannot independently establish identity. The participant table contains only participant_id.\n## Scope of the conversion\nAll 62 text exports in DANS 2.1 contributed HbO and HbR time series. The source also lists 62 native OMM files, 62 protocol CSVs, 12 IMG/HDR pairs, four MAT files and one ZIP archive. None of those additional files are included here.\n## Processing and conversion\n- By the authors: \"Raw optical density variations were translated into changes in relative chromophore concentrations using a modified Beer-Lambert equation\" (paper). The release does not state whether other steps described in the paper were applied to the exported values.\n- In this conversion: the values were written to SNIRF 1.1 without filtering, resampling, cropping or rescaling, and every output file was compared with its source export (all equal). Total haemoglobin (HbT) was left out because it equals HbO + HbR.\n- Sampling rate: the paper states 27 ms per sample (about 37 Hz), while the released exports are sampled at 10.7527 Hz. The released values were kept.\n- Unit: the release does not state the haemoglobin unit. channels.tsv gives mM.cm, the unit in the manufacturer's documentation for this family of systems (Shimadzu brochure C297-E089C). The unit check in code/qc/ flags this value as unconfirmed, so treat amplitudes with care.\n## Events\nDANS describes a trigger column. The conversion review reports zeros and a start flag in the inspected Mark columns, and zero events in the protocol files. The conversion recovered no trial onsets from the 62 recordings. There are no events.tsv files. Figure 1 of the paper describes the task design.\n## Optode positions\nThe text exports supply no optode positions. The DANS description mentions coordinate files, but this conversion used only the text exports. Coordinates are n/a in optodes.tsv and NaN in the SNIRF files. Source-detector pairs are those listed in the export headers.\n## Privacy\nThe SNIRF MeasurementDate and MeasurementTime fields contain `unknown`. The time axis measures seconds from recording start.\n## Ethics\nThe paper states: \"Participants provided written informed consent in accordance with guidelines approved by the Yale University Human Investigation Committee (HIC #1501015178), which specifically approved this study.\" (https://doi.org/10.1371/journal.pone.0173525).\n## Citation\nPlease cite the source dataset and the paper listed under Source.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "J. Dr. Noah"
+  ],
+  "funding": [
+    "NIH Medical Scientist Training Program, T32GM007205",
+    "National Institute of Mental Health, R01MH107513"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000846",
+  "associated_paper_doi": null,
+  "tasks": [
+    "Color",
+    "Gesture"
+  ],
+  "sessions": [],
+  "total_files": 62,
+  "size_bytes": 419450932,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 31,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "J. Dr. Noah",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:24:48.534852+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:14:03"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000846",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000846",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1371/journal.pone.0173525).",
+  "ethics_approvals": [
+    "Participants provided written informed consent in accordance with guidelines approved by the Yale University Human Investigation Committee (HIC #1501015178), which specifically approved this study."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17026/dans-x75-ksb6",
+    "https://doi.org/10.1371/journal.pone.0173525"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The Shimadzu text exports contain relative haemoglobin concentration changes. The paper describes conversion of optical density to concentrations using a modified Beer-Lambert equation. The extent of further processing in these exports is uncertain."
+    },
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "db69ab7eac",
+      "CodeURL": "https://github.com/nemarDatasets/nm000846/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17026/dans-x75-ksb6",
+      "URL": "https://doi.org/10.17026/dans-x75-ksb6",
+      "Version": "2.1"
+    }
+  ],
+  "ingestion_fingerprint": "7a604b1423e23da6f24f0459c492dfef12c821c10168269c5d7306574e378d93"
+}

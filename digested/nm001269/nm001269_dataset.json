@@ -1,0 +1,109 @@
+{
+  "dataset_id": "nm001269",
+  "name": "EEGET-ALS Dataset: EEG of six ALS patients and 170 healthy people during motor imagery, movement and eye-tracking typing (Le et al., 2024)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001269-blue)](https://doi.org/10.82901/nemar.nm001269)\n# EEGET-ALS Dataset: EEG of six ALS patients and 170 healthy people during motor imagery, movement and eye-tracking typing (Le et al., 2024)\nThis EEG-only BIDS conversion includes raw EEG from 176 people, six patients with amyotrophic lateral sclerosis (ALS) and 170 healthy individuals, recorded while they imagined and performed simple movements or demands and then typed the matching sentence with an eye-tracking keyboard. The 1989 recordings (1989 EDF files) cover 221 visits and contain 238,763 seconds (66.32 hours) of EEG.\n## Source\n- Dataset: EEGET-ALS Dataset, figshare version 1, https://springernature.figshare.com/articles/dataset/EEGET-ALS_Dataset/24485689/1 (DOI 10.6084/m9.figshare.24485689.v1), released under CC0.\n- Data descriptor: Le et al., 2024, Scientific Data, https://doi.org/10.1038/s41597-024-03501-y\nThe paper cites the [Figshare collection](https://doi.org/10.6084/m9.figshare.c.6910027.v1). Its sole dataset is the versioned EEGET-ALS record above. This conversion covers the EEG component only.\n## Participants and sessions\nThe source uses pseudonymous labels for both groups. Session labels follow the source visit folders (`time1` to `time10`). Healthy individuals were recorded once in a laboratory. Five patients were visited ten times at home, and one patient was visited once. Every visit has nine recordings, one per scenario.\n`participants.tsv` gives the group only. Age and sex were omitted because some reported ages vary inconsistently across visits and the age range in the source differs from the paper.\n## Tasks\n| Task label | Scenario | Typed sentence |\n|---|---|---|\n| `scenario1` | Lifting the left hand | N\u00e2ng tay tr\u00e1i |\n| `scenario2` | Lifting the right hand | N\u00e2ng tay ph\u1ea3i |\n| `scenario3` | Lifting the left leg | N\u00e2ng ch\u00e2n tr\u00e1i |\n| `scenario4` | Lifting the right leg | N\u00e2ng ch\u00e2n ph\u1ea3i |\n| `scenario5` | Opening the mouth | H\u00e1 mi\u1ec7ng |\n| `scenario6` | Nodding the head | G\u1eadt \u0111\u1ea7u |\n| `scenario7` | Shaking head | L\u1eafc \u0111\u1ea7u |\n| `scenario8` | Desiring to drink water | T\u00f4i mu\u1ed1n u\u1ed1ng n\u01b0\u1edbc |\n| `scenario9` | Desiring to use the bathroom | T\u00f4i mu\u1ed1n \u0111i v\u1ec7 sinh |\nIn scenarios 1 to 7 participants imagined the movement with closed eyes, then performed it, three times in alternation, and finally typed the sentence. In scenarios 8 and 9 they imagined the demand three times and typed the sentence, with no movement step. Patients performed the movements to the extent they could.\n`events.tsv` holds the annotations stored in each EDF file with their original wording. The paper calls the physical task \u201cActing\u201d (task ii). The EDF labels `Think_Acting` and `Thinking and Acting` mark this phase. A marker identifies the scheduled phase and does not establish whether the participant could perform the movement.\n## Recording\nEEG was recorded with an Emotiv EPOC Flex with saline sensors: 32 channels in the 10-10 system at 128 Hz. The paper describes two reference electrodes and places the reference behind the ear. The 32 EEG channels exclude the reference electrodes.\nThe EDF headers give the channel unit as mV, and `channels.tsv` repeats that. The amplitudes appear unusually large for that unit. Check the scale before using absolute amplitudes.\nEight source recordings end before the last annotated phase. The 1,988 event tables retain 21,066 annotations and omit 48 whose onsets fall outside the recorded signals. The one-second recording has no in-range events and therefore has no event table.\n## File Organization\nThe dataset follows the BIDS EEG directory layout (176 participants, 221 sessions, 1989 recordings):\n- `dataset_description.json`: dataset metadata, license (`CC0-1.0`), ethics approval, and source links.\n- `participants.tsv` and `participants.json`: participant group labels (`ALS` / `healthy`).\n- `events.json`: column definitions for recording-level `*_events.tsv` files.\n- `sub-ALS*/ses-time*/eeg/` and `sub-*/ses-time*/eeg/`: raw EEG recordings (`*_eeg.edf`) with matching `*_eeg.json`, `*_channels.tsv`, and (for 1988 recordings) `*_events.tsv`.\n- `derivatives/neuralreport/`: recording metadata and timeline QC report (`report.html`, `summary.json`).\n- `CHANGES`, `LICENSE`, `README.md`: release history, license text, and documentation.\n## Conversion\nEach source EDF corresponds to one BIDS recording. Patient and recording fields contain placeholders, and the start date and time are neutral. The conversion preserved the samples, scaling and embedded phase annotations.\nThe conversion excludes 1,989 eye-tracking tables (`ET.csv`), 1,989 EEG timestamp lists (`EEGTimeStamp.txt`), 4,205 source JSON files and one PDF (`bb_determine.pdf`). They remain available from the source record.\nThe NeuralReport in `derivatives/neuralreport/` summarizes recording metadata and timelines. It does not assess signal quality.\n## Ethics\nThe data descriptor states: \"The experiment described in this study was approved by the Institutional Review Board in Human Research Dinh Tien Hoang Institute of Medicine, which has the operating codes as IRB-VN02010 issued by Vietnam Ministry of Health & as IRB00010830 and IORG0009080 issued by U.S. Department of Health and Human Services.\" It also states: \"Written informed consent was obtained from all participants, including both healthy individuals and patients or their legal representatives, to permit publication of their data.\"\n## License\nCC0-1.0, as in the source record. See `LICENSE`.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Thanh Ha Le",
+    "Thi Duyen Ngo",
+    "Ba Hung Nguyen",
+    "Hai Dang Kieu",
+    "Minh Hoa Nguyen",
+    "The Hoang Anh Nguyen",
+    "Van Mao Can"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001269",
+  "associated_paper_doi": null,
+  "tasks": [
+    "scenario1",
+    "scenario2",
+    "scenario3",
+    "scenario4",
+    "scenario5",
+    "scenario6",
+    "scenario7",
+    "scenario8",
+    "scenario9"
+  ],
+  "sessions": [
+    "time1",
+    "time10",
+    "time2",
+    "time3",
+    "time4",
+    "time5",
+    "time6",
+    "time7",
+    "time8",
+    "time9"
+  ],
+  "total_files": 1989,
+  "size_bytes": 2003930127,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 176,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Van Mao Can",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:26:02.009622+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:15:07"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001269",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001269",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the source dataset (https://doi.org/10.6084/m9.figshare.24485689.v1) and the data descriptor (https://doi.org/10.1038/s41597-024-03501-y).",
+  "ethics_approvals": [
+    "The experiment described in this study was approved by the Institutional Review Board in Human Research Dinh Tien Hoang Institute of Medicine, which has the operating codes as IRB-VN02010 issued by Vietnam Ministry of Health & as IRB00010830 and IORG0009080 issued by U.S. Department of Health and Human Services."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-024-03501-y"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://springernature.figshare.com/articles/dataset/EEGET-ALS_Dataset/24485689/1",
+      "DOI": "10.6084/m9.figshare.24485689.v1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "0c8b777b1e711dbb085de164603b7ad82048dce80a96deb6d855dbbbe74609aa"
+}

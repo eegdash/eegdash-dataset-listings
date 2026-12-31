@@ -1,0 +1,109 @@
+{
+  "dataset_id": "nm000805",
+  "name": "EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2) \u2013 motor execution in 15 healthy men",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000805-blue)](https://doi.org/10.82901/nemar.nm000805)\n# EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2) \u2013 motor execution in 15 healthy men\nThis BIDS conversion combines raw EEG and fNIRS recorded simultaneously from 15 healthy men during motor execution. It includes both modalities from all 15 MATLAB files across the two Figshare releases (eight participants and seven participants). The two source ZIP archives, 15 MATLAB originals and both copies of `DataOrganization.txt` are excluded. The paper is linked below.\n## Source\n- Buccino, Alessio. *EEG-fNIRShybrid SMR BCI data S1-S8*. Figshare, version 1. [Record](https://figshare.com/articles/dataset/EEG_fNIRShybrid_SMR_BCI_data_S1_S8/1619640/1) \u00b7 https://doi.org/10.6084/m9.figshare.1619640.v1\n- Buccino, Alessio. *EEG-fNIRS hybrid SMR BCI data S9-S15*. Figshare, version 1. [Record](https://figshare.com/articles/dataset/EEG_fNIRS_hybrid_SMR_BCI_data_S9_S15/1619641/1) \u00b7 https://doi.org/10.6084/m9.figshare.1619641.v1\n- Buccino, Keles and Omurtag (2016). [Hybrid EEG-fNIRS Asynchronous Brain-Computer Interface for Multiple Motor Tasks](https://doi.org/10.1371/journal.pone.0146610). *PLOS ONE*.\nBoth Figshare records use the Creative Commons Attribution 4.0 International license (CC-BY-4.0). See LICENSE. Please cite both releases and the paper.\n## Directory layout\nThe root contains the dataset description, license, change history, participant table and dictionary, and task event dictionary. Each of the 15 `sub-*` folders has an `eeg/` directory with a BrainVision triplet and a `nirs/` directory with a SNIRF recording. Both contain recording sidecars, channel tables and event tables. The fNIRS folders also contain optode tables and coordinate system descriptions.\n## Recording inventory\n| Data type | Participants | Recordings | Format | Signals per recording | Sampling rate |\n| --- | ---: | ---: | --- | ---: | ---: |\n| EEG | 15 | 15 | BrainVision | 21 EEG channels | 250 Hz |\n| fNIRS | 15 | 15 | SNIRF | 68 amplitude signals | 10.42 Hz |\nThere are 15 participant directories and no separate session directories. The 30 recordings comprise 15 BrainVision EEG triplets (.vhdr, .vmrk, .eeg) and 15 SNIRF files (.snirf), one recording of each modality per participant. The channel tables contain 315 EEG rows and 1,020 NIRSCWAMPLITUDE rows in total. The 15 pairs cover about 6.248 hours of simultaneous acquisition. Summing sample counts divided by sampling frequency gives 6.2481 hours for EEG and 6.2482 hours for fNIRS. The two totals describe the same experiments. Conversion preserved the sampling rates without filtering, cropping or resampling.\n- EEG uses BrainVision format at 250 Hz with 21 channels per recording. The paper describes a BioSignal Group microEEG, FCz reference, Fpz ground and Brain Products actiCAP 128. The recorded labels T3 and T4 are retained where the paper lists C5 and C6. The converter interpreted the source amplitudes as microvolts based on their distribution. The BrainVision headers specify \u00b5V.\n- fNIRS uses SNIRF 1.1 at 10.42 Hz with 68 continuous-wave amplitude signals per recording. The NIRx NIRScout 8\u201316 acquired 34 optical channels at two wavelengths. The conversion assigns 760 and 850 nm to the first and second arrays following NIRScout conventions and the order in the paper. The source labels the arrays by number. The paper describes 12 sources and 12 detectors. The 34 pairs of source and detector indices in the files represent channel order because the MATLAB data lack physical pair assignments. Coordinates are unavailable (NaN in SNIRF and n/a in the optode tables).\n## Task and events\nThe task label `motorexecution` covers five blocks of 20 trials each. Each modality has 3,075 event rows (205 per participant). Use `trial_type` to compare conditions across modalities. The EEG event tables use zero duration for instantaneous markers. The fNIRS tables use `n/a` for duration. The source codes come from `DataOrganization.txt` in both archives. The EEG values are the marker identifiers assigned during BrainVision conversion. The fNIRS value is a stimulus amplitude of 1 for every marker.\n| Trial type | Meaning | Source code | EEG value |\n| --- | --- | --- | --- |\n| block_start | Beginning of a block | 10 | 1 |\n| left_arm | Raise the left arm | 4 | 2 |\n| left_hand | Grip with the left hand | 8 | 3 |\n| rest | Rest cue | 1 | 4 |\n| right_arm | Raise the right arm | 3 | 5 |\n| right_hand | Grip with the right hand | 7 | 6 |\n## Ethics\nBuccino et al. (2016), Methods, describe consent and approval.\n> Subjects completed and signed a written informed consent document before each experiment and were compensated for their participation. The research was approved by the Institutional Review Board (IRB) at University of Houston.\n## Conversion and quality control\nThe fNIRS conversion scripts and historical checks are in `code/`. The historical fNIRS quality table covers eight recordings. Reproduction requires external archives and input records as described in `code/README`. The EEG metadata and timeline checks cover all 15 EEG recordings. The light report uses a subset of up to three participants for its figures and is in `derivatives/neuralreport/report.html`. The fNIRS quality measures are in `code/qc/recordings.tsv`.",
+  "recording_modality": [
+    "eeg",
+    "fnirs"
+  ],
+  "datatypes": [
+    "eeg",
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Buccino, Alessio"
+  ],
+  "funding": [
+    "Department of Biomedical Engineering and the Cullen College of Engineering at University of Houston"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000805",
+  "associated_paper_doi": null,
+  "tasks": [
+    "motorexecution"
+  ],
+  "sessions": [],
+  "total_files": 30,
+  "size_bytes": 607130526,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 15,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Buccino, Alessio",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:24:31.039837+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 02:55:18"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000805",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-motorexecution_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000805",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite both Figshare v1 records (10.6084/m9.figshare.1619640.v1 and 10.6084/m9.figshare.1619641.v1) and the associated paper (10.1371/journal.pone.0146610).",
+  "ethics_approvals": [
+    "The research was approved by the Institutional Review Board (IRB) at University of Houston."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.1619640.v1",
+    "https://doi.org/10.6084/m9.figshare.1619641.v1",
+    "https://doi.org/10.1371/journal.pone.0146610"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids",
+      "Version": "d609946830",
+      "CodeURL": "https://github.com/nemarDatasets/nm000805/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    },
+    {
+      "Name": "fnirs_modal",
+      "Version": "3f1686894c",
+      "CodeURL": "https://github.com/eegdash/bids-converter/tree/fnirs-modal-1108/scripts/fnirs_modal",
+      "Description": "Adds the EEG recordings of the same public release to this NEMAR deposit (BIDS 1.10 datatypes; fNIRS files unchanged)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.1619640.v1",
+      "URL": "https://figshare.com/articles/dataset/EEG_fNIRShybrid_SMR_BCI_data_S1_S8/1619640/1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.1619641.v1",
+      "URL": "https://figshare.com/articles/dataset/EEG_fNIRS_hybrid_SMR_BCI_data_S9_S15/1619641/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "4447c0c9f8e5f3859fec0ba00ca0ea9690f3563f2cd3a8a30212a79c6520f3de"
+}

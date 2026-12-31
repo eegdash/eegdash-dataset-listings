@@ -1,0 +1,113 @@
+{
+  "dataset_id": "nm000822",
+  "name": "Data from: Investigating face processing in online interactions via UK-US Hyperscanning using fNIRS.",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000822-blue)](https://doi.org/10.82901/nemar.nm000822)\n# Data from: Investigating face processing in online interactions via UK-US Hyperscanning using fNIRS.\nfNIRS hyperscanning during live and video-mediated face viewing in adult dyads recorded at Yale and UCL. This NEMAR copy is a BIDS-NIRS (BIDS 1.10, SNIRF) conversion of the public Dryad release.\n## Dataset type: derivative\nThe release holds oxygenated (HbO) and deoxygenated (HbR) haemoglobin concentration changes, not measured light intensities, so `DatasetType` is `derivative`. The paper states that optical densities were converted with the modified Beer-Lambert law in the Shimadzu LABNIRS software. The source README calls the released files unprocessed, which we read as no processing after that conversion; the filtering and global mean removal reported in the paper belong to its analysis. The released values are unchanged.\n## Contents\n- 40 participants: 20 from UCL (`sub-CLS*`) and 20 from Yale (`sub-leS*`). Both sites number their source folders `S<nn>`, so the site prefix keeps different people apart.\n- 179 SNIRF recordings, 15.3 hours in total, task label `faceviewing`.\n- `participants.tsv` holds participant IDs only; the release has no per-subject demographic table. The paper reports 40 participants (26 female, 11 male, 3 self-classified \"others\"), mean age 28.2 +/- 8.\n- Device (paper): Shimadzu LABNIRS at both sites, wavelengths 780, 805 and 830 nm, 3 cm source-detector distance (2.75 cm at Yale for head circumference under 56.5 cm).\n## Channels and sampling rates\n| Site | Participants | Recordings | HbO/HbR channel pairs | Rows in `*_channels.tsv` | Time step (s) | Sampling frequency (Hz) |\n|---|---|---|---|---|---|---|\n| UCL | `sub-CLS19` to `sub-CLS21` | 3 | 76 | 152 | 0.081 | 12.346 (12.35) |\n| UCL | the other 17 | 17 | 88 | 176 | 0.081 | 12.346 (12.35) |\n| Yale | `sub-leS06` to `sub-leS17` | 96 | 128 | 256, 257, 258 | 0.117 | 8.547 (8.55) |\n| Yale | `sub-leS18` to `sub-leS25` | 63 | 134 | 268, 269, 270, 271, 273, 274, 278, 279, 281 | 0.123 | 8.130 |\nThe sampling frequency is the inverse of the time step in the released files. At Yale it goes with the channel layout: every 128-channel recording has 8.547 Hz and every 134-channel recording has 8.130 Hz. The paper gives one value per site (8.13 Hz and 134 channels at Yale, 12.34 Hz and 88 channels at UCL), which matches only the 134-channel Yale recordings. The source README gives 128 channels for Yale and lists the three UCL participants with 76 channels. Use the `SamplingFrequency` of each recording, not one value per site.\nHbO and HbR channels are typed `NIRSCWHBO` and `NIRSCWHBR`. In 22 Yale recordings the released total haemoglobin (HbT) differs from HbO + HbR on some channels; those HbT channels are kept in a second data block (`/nirs/data2`) and listed as `MISC` channels (row counts above 256 and 268). MNE-Python reads the HbO/HbR block only.\n42 HbO and HbR channels in 9 UCL recordings are marked `bad` in `*_channels.tsv`, with the reason in `status_description`: each holds one constant value in more than half of its samples. In all 179 recordings, no channel marked `good` does.\n## Units\nThe source files, the source README and the paper call the values haemoglobin concentrations but give no unit, so `channels.tsv` gives `units` as `n/a` and the SNIRF files carry no `dataUnit`. The Shimadzu LABNIRS brochure (C297-E089) describes the output of this system as concentration change multiplied by path length, in mM cm. That is the likely unit, but the release does not confirm it. Do not treat the values as molar concentrations.\n## Events\n179 `events.tsv` files with 1453 events. `trial_type` is the trigger code from column 2 (`flag`) of the source CSV, which the source README describes as \"trigger indicating the onset of a task condition starting\".\n| Code | Events | Where it occurs |\n|---|---|---|\n| `576` | 711 | UCL only, after the start of the recording |\n| `1088` | 563 | Yale only, after the start of the recording |\n| `2` | 178 | first sample (onset 0) of 178 recordings |\n| `578` | 1 | first sample of `sub-CLS07`, in place of code `2` |\n- `576` and `1088` are the task triggers of the two sites. They come in groups with 30.1 to 30.8 s between triggers, up to 4 per run at Yale. This fits the 30 s task and rest cycle and the 2 min condition length given in the paper. They do not say which condition was shown.\n- `2` and `578` occur only at the first sample. The source does not define them; from their position they mark the start of the recording, not a stimulus.\n- 16 Yale recordings contain only code `2`: all 7 of `sub-leS23`, all 8 of `sub-leS24`, and `sub-leS17` run 5. Nine other Yale recordings have 3 task triggers instead of 4.\n## Conditions and runs\nThe study crossed two factors: the partner's face shown live over video or as a static photograph, and the partner with or without a face mask. The source defines four conditions:\n| Condition | Face | Mask |\n|---|---|---|\n| 1 | live | on |\n| 2 | live | off |\n| 3 | static | on |\n| 4 | static | off |\nThe source file `RunOrder.txt` gives the order of eight 2 min runs for each participant number (`06` is the row for `sub-leS06` and `sub-CLS06`):\n| Participant number | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|---|---|\n| 06 | 4 | 3 | 2 | 3 | 1 | 4 | 2 | 1 |\n| 07 | 2 | 3 | 4 | 1 | 1 | 2 | 3 | 4 |\n| 08 | 3 | 1 | 2 | 4 | 2 | 3 | 4 | 1 |\n| 09 | 4 | 2 | 3 | 1 | 2 | 3 | 4 | 1 |\n| 10 | 1 | 3 | 2 | 4 | 4 | 3 | 1 | 2 |\n| 11 | 2 | 1 | 3 | 4 | 4 | 2 | 1 | 3 |\n| 12 | 4 | 1 | 3 | 2 | 2 | 3 | 4 | 1 |\n| 13 | 4 | 2 | 1 | 3 | 2 | 4 | 1 | 3 |\n| 14 | 2 | 3 | 1 | 4 | 4 | 2 | 3 | 1 |\n| 15 | 4 | 2 | 1 | 3 | 1 | 2 | 4 | 3 |\n| 16 | 2 | 1 | 3 | 4 | 2 | 4 | 1 | 3 |\n| 17 | 1 | 3 | 2 | 4 | 1 | 4 | 3 | 2 |\n| 18 | 3 | 4 | 1 | 2 | 3 | 4 | 2 | 1 |\n| 19 | 3 | 2 | 4 | 1 | 4 | 2 | 1 | 3 |\n| 20 | 4 | 2 | 3 | 1 | 2 | 1 | 3 | 4 |\n| 21 | 2 | 3 | 4 | 1 | 4 | 1 | 3 | 2 |\n| 22 | 4 | 3 | 1 | 2 | 4 | 3 | 1 | 2 |\n| 23 | 1 | 4 | 2 | 3 | 1 | 4 | 2 | 3 |\n| 24 | 2 | 4 | 1 | 3 | 4 | 3 | 1 | 2 |\n| 25 | 1 | 2 | 4 | 3 | 1 | 2 | 3 | 4 |\nHow this applies to the files:\n- Yale, one file per run. The source README says that each file is one condition run and that `RunOrder.txt` gives its condition. For the 14 participants with 8 full-length runs numbered in time order (`sub-leS06`, `09`, `10`, `11`, `13` to `16`, `18` to `22`, `25`), run *k* is therefore expected to be column *k*. The files themselves carry no condition label, so this cannot be checked from the data.\n- Yale, not mapped: `sub-leS07` and `sub-leS08` have 9 runs, `sub-leS12` has 6, `sub-leS23` has 7, and `sub-leS17` has 8 of which run 5 stops after 42.7 s. The source does not say which runs were repeated or are missing.\n- Run numbers of two participants are not in time order. In time order the runs of `sub-leS17` are 4, 5, 6, 7, 8, 1, 2, 3 and those of `sub-leS24` are 1, 2, 3, 8, 4, 5, 6, 7. For `sub-leS24`, that sequence is expected to follow columns 1 to 8.\n- UCL, one continuous file per participant. Most hold more than 8 groups of task triggers, and the source does not say which group belongs to which condition, so they are not mapped.\nBecause the condition is not recorded in the files, all recordings share the task label `faceviewing` and the condition is not added to `events.tsv`.\n## Positions and probe layout\nThe converted tables carry no source-detector pair list and no positions. Source and detector indices (`S<k>_D<k>`) are the channel numbers of the export, not optode identities, and positions are stored as `n/a` (NaN in SNIRF). The release has a channel position file with MNI coordinates (`MNI.txt`) for each participant; these files are not converted.\n## Ethics and licence\n- Ethics (paper, doi:10.1162/imag.a.1101): \"Ethics approval was granted by the Yale University Human Investigation Committee (HIC#: 1501015178) and the UCL Research Ethics Committee (5975/003).\"\n- Licence: CC0-1.0, as stated by the source record; see `LICENSE`.\n## Source and citation\nHirsch, Joy; Hakim, Uzair; Noah, JA; Zhang, Xian; Gunasekaraa, N.; Hamilton, A.; Pinti, P.; Tachtsidis, Ilias. \"Data from: Investigating face processing in online interactions via UK-US Hyperscanning using fNIRS.\" Dryad, version 6. https://doi.org/10.5061/dryad.2ngf1vj10\nAssociated paper: Investigating face processing in online interactions via UK-US hyperscanning using fNIRS. Imaging Neuroscience. https://doi.org/10.1162/imag.a.1101\n## Files\nThis copy has no `sourcedata/` folder.\n`sub-*/nirs/` (recordings and sidecars), `participants.tsv`, `participants.json`, `task-faceviewing_events.json`, `dataset_description.json`, `CHANGES`, `LICENSE`, `derivatives/neuralreport/` (quality-control summary).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Hirsch, Joy",
+    "Hakim, Uzair",
+    "Noah, JA",
+    "Zhang, Xian",
+    "Gunasekaraa, N.",
+    "Hamilton, A.",
+    "Pinti, P.",
+    "Tachtsidis, Ilias"
+  ],
+  "funding": [
+    "Engineering and Physical Sciences Research Council, EP/S021930/1",
+    "Wellcome Trust, 212979/Z/18/Z",
+    "National Institute of Mental Health, 1R01MH111629-01",
+    "National Institute of Mental Health, 1R01MH107573-01A1",
+    "National Institute of Mental Health, 1R01MH119430-01",
+    "NIH NIMH, R01MH111629",
+    "NIH NIMH, R01MH107573",
+    "NIH NIMH, R01 MH119430",
+    "Yale-UCL Collaborative and the graduate exchange program"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000822",
+  "associated_paper_doi": null,
+  "tasks": [
+    "faceviewing"
+  ],
+  "sessions": [],
+  "total_files": 179,
+  "size_bytes": 1094531261,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 40,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Tachtsidis, Ilias",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:24:33.258585+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 03:45:48"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000822",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-faceviewing_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000822",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1162/imag.a.1101).",
+  "ethics_approvals": [
+    "Ethics approval was granted by the Yale University Human Investigation Committee (HIC#: 1501015178) and the UCL Research Ethics Committee (5975/003)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5061/dryad.2ngf1vj10",
+    "https://doi.org/10.1162/imag.a.1101"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The Dryad release holds oxygenated (HbO) and deoxygenated (HbR) haemoglobin concentration changes, not measured light intensities. The associated paper (doi:10.1162/imag.a.1101) states that optical densities were converted with the modified Beer-Lambert law in the Shimadzu LABNIRS software. The source README calls the released files unprocessed."
+    },
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "2d263f964f",
+      "Description": "Conversion of the released Shimadzu LABNIRS CSV tables to BIDS-NIRS (SNIRF), without changing the values."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5061/dryad.2ngf1vj10",
+      "URL": "https://doi.org/10.5061/dryad.2ngf1vj10",
+      "Version": "6"
+    }
+  ],
+  "ingestion_fingerprint": "da8e238aeec96e29bdfdd549139cd165226af9cc9c3a5ad1304d928c912584c7"
+}

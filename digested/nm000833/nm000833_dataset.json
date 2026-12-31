@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm000833",
+  "name": "Task-based dynamic functional connectivity in infants after exposure to regular white noise during natural sleep: An fNIRS study",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000833-blue)](https://doi.org/10.82901/nemar.nm000833)\n# Task-based dynamic functional connectivity in infants after exposure to regular white noise during natural sleep: An fNIRS study\nThe original source files are not part of this NEMAR copy (`sourcedata/` was removed on 2026-12-25); they remain available from the Mendeley Data record cited below.\nBIDS-NIRS (`BIDSVersion` `1.10.0`, SNIRF 1.1) conversion of the public infant functional near-infrared spectroscopy (fNIRS) release **\"Task-based dynamic functional connectivity in infants after exposure to regular white noise during natural sleep: An fNIRS study\"** from Mendeley Data (`10.17632/c3sdcp2m5b`, Version `1`, https://data.mendeley.com/datasets/c3sdcp2m5b) and its companion *Scientific Reports* article (Li et al., 2025, https://doi.org/10.1038/s41598-025-14774-7, `PMC12340116`).\n## Source\n- **Upstream title**: `\"Task-based dynamic functional connectivity in infants after exposure to regular white noise during natural sleep: An fNIRS study\"`\n- **Pinned upstream dataset DOI & version**: https://doi.org/10.17632/c3sdcp2m5b (`Version 1`, Mendeley Data `c3sdcp2m5b`)\n- **Upstream URL**: https://data.mendeley.com/datasets/c3sdcp2m5b\n- **Creator**: Kanghui Li / \u674e, \u5eb7\u6167 (Publication year: 2024)\n- **Companion publication**: Li, K., et al. (2025). *Task-based functional connectivity in infants after exposure to regular white noise during natural sleep measured by fNIRS*. *Scientific Reports*, https://doi.org/10.1038/s41598-025-14774-7 (`PMC12340116`).\n## Dataset type: derivative (hemoglobin concentration changes)\n- `dataset_description.json` declares `DatasetType: \"derivative\"` because the converted NIRS-KIT MATLAB structs store oxygenated (`HbO`), deoxygenated (`HbR`), and total (`HbT`) hemoglobin concentration-by-path-length series (`mM*mm`, Hitachi ETG convention) rather than raw optical intensities. All sample values are preserved unchanged.\n## Licence and ethics\n- **Licence**: `CC-BY-4.0` (matching Creative Commons Attribution 4.0 International on Mendeley Data `c3sdcp2m5b`; full official text in `LICENSE`).\n- **Ethics approval** (recorded in `dataset_description.json` `EthicsApprovals` from Li et al., 2025, `doi:10.1038/s41598-025-14774-7`):\n  > \"The protocol was approved by the Ethics Committee of Xi\u2019an People\u2019s Hospital (Xi\u2019an Fourth Hospital) and the ethical approval number was KJLL-Z-K-2024047.\"\n## Dataset summary (At a glance)\n- **Modality**: Infant natural-sleep fNIRS (`nirs`, SNIRF 1.1)\n- **Participants**: `21` infants (`19` non-contiguous numeric labels within `sub-06`\u2013`sub-39` plus `sub-A3` and `sub-A4`, matching `participants.tsv`; 0 BIDS session levels; `participants.tsv` lists `participant_id` only)\n- **Recordings & duration**: `23` SNIRF recordings (`task-whitenoise`, including `acq-STIM` and `acq-TASK` runs for `sub-17` and `sub-30`), `2.85` hours (`2.847` h) total\n- **Device & wavelengths**: Hitachi ETG-one / ETG-4000 multichannel fNIRS (`3 x 5` probe with `8` sources and `7` detectors forming `22` optical channels at `695` and `830` nm)\n- **Channels per recording**: `66` channels per recording across the `22` source-detector pairs (`22` `NIRSCWHBO` + `22` `NIRSCWHBR` channels in `/nirs/data1`, and `22` `MISC` `HbT` channels in `/nirs/data2`; `1,518` channels summed across all 23 runs)\n- **Sampling rate**: `10 Hz` (`0.1 s` sampling period)\n## Conversion, optodes, events, and cross-dataset note\n- **NIRS-KIT struct conversion**: The `23` full-band NIRS-KIT MATLAB `.mat` recordings were converted to SNIRF 1.1 (`dataType` `99999`, `HbO`/`HbR`/`HbT`) without filtering, resampling, cropping, or rescaling. Source-detector pair indices were decoded from `probe2d.probeSet`; because no 3-D coordinates are stored in the structs, `*_optodes.tsv` lists `n/a` coordinates and SNIRF probe coordinate arrays hold `NaN`. All `23` SNIRF files open cleanly with `mne.io.read_raw_snirf`.\n- **Events**: `213` stimulus events across `22` `*_events.tsv` files. The source stores one marker code only, so every `trial_type` is `1`. The `sub-30` recording without an `acq` label has no markers in the source and therefore no `events.tsv`.\n- **`acq` labels**: `acq-TASK` (`sub-17`) and `acq-STIM` (`sub-30`) keep the suffixes of the upstream file names; the source does not explain them.\n- **Related Mendeley release warning**: `14` recordings in this release (`sub-A3`, `sub-07`, `sub-08`, `sub-11`, `sub-12`, `sub-13`, `sub-16`, `sub-17` `acq-TASK`, `sub-18`, `sub-25`, `sub-28`, `sub-29`, `sub-30` `acq-STIM`, `sub-39`) also appear as `0.01`\u2013`0.08` Hz band-pass-filtered versions in sibling Mendeley dataset `ts9bgxht4z` by the same depositor; do not pool the two datasets as independent infants.\n## Scope of the conversion\n- **Converted**: the `23` full-band NIRS-KIT hemoglobin `.mat` recordings of the Mendeley Data release.\n- **Not converted and not included**: seven further files that share the name `A4.mat` in other folders of the release, the release's narrow sub-band filtered `<id> a-b.mat` files, its `22 x 22` functional-connectivity matrices (`.txt`), and its Hitachi ETG `.csv` export tables. Obtain these from https://data.mendeley.com/datasets/c3sdcp2m5b.\nNote: Any timestamps appearing in `derivatives/neuralreport/` or `code/` provenance records reflect automated QC processing or upstream download/retrieval times, not participant recording/acquisition dates.\n## Directory layout\n```text\nnm000833/\n\u251c\u2500\u2500 dataset_description.json\n\u251c\u2500\u2500 README\n\u251c\u2500\u2500 CHANGES\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 participants.tsv\n\u251c\u2500\u2500 participants.json\n\u251c\u2500\u2500 task-whitenoise_events.json\n\u251c\u2500\u2500 sub-06/..sub-39/, sub-A3/, sub-A4/  # 21 infant directories (19 non-contiguous numeric codes in 06..39 + A3, A4)\n\u2502   \u2514\u2500\u2500 nirs/                           # 23 runs: *_nirs.snirf, *_nirs.json, *_channels.tsv, *_events.tsv, *_coordsystem.json, *_optodes.tsv\n\u251c\u2500\u2500 derivatives/\n\u2502   \u2514\u2500\u2500 neuralreport/                   # dataset_description.json, README.md, summary.json, report.html\n\u2514\u2500\u2500 code/                               # Conversion, pipeline, processing, and QC scripts\n```",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "\u674e, \u5eb7\u6167"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000833",
+  "associated_paper_doi": null,
+  "tasks": [
+    "whitenoise"
+  ],
+  "sessions": [],
+  "total_files": 23,
+  "size_bytes": 60676064,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 21,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "\u674e, \u5eb7\u6167",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:24:41.407542+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:37:13"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000833",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-whitenoise_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000833",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1038/s41598-025-14774-7).",
+  "ethics_approvals": [
+    "The protocol was approved by the Ethics Committee of Xi\u2019an People\u2019s Hospital (Xi\u2019an Fourth Hospital) and the ethical approval number was KJLL-Z-K-2024047."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17632/c3sdcp2m5b",
+    "https://data.mendeley.com/datasets/c3sdcp2m5b",
+    "https://doi.org/10.1038/s41598-025-14774-7"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. Processing not described by the source: neither the repository record nor the files of the release say how these values were produced from the measured intensities. Source format as read by the converter: NIRS-KIT-style MATLAB structs."
+    },
+    {
+      "Name": "fnirs_bids converter (scripts/fnirs_bids)",
+      "Version": "518b640682",
+      "CodeURL": "https://github.com/nemarDatasets/nm000833/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS (SNIRF) for this NEMAR dataset"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/c3sdcp2m5b",
+      "URL": "https://data.mendeley.com/datasets/c3sdcp2m5b",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "dd4622498efb5b49020abd710e0147957b4223fc51f04ff32dfadf9ad801ff95"
+}

@@ -3,7 +3,7 @@
   "name": "Very-High-Density Diffuse Optical Tomography System Validation Dataset",
   "canonical_name": null,
   "source": "nemar",
-  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on007463-blue)](https://doi.org/10.82901/nemar.on007463)\nThis dataset consists of 8 participants completing functional localizer and movie-viewing tasks in both Very High Density Diffuse Optical Tomography (VHD-DOT) and fMRI. Sessions 1 and 2 for each subject include the VHD-DOT data in SNIRF format while sessions 3 or more include the fMRI data in NIFTI format.\nPreprocessed fMRI data used for comparisons to VHD-DOT are in the /derivatives folder and are in NIFTI format.\nMore information on this data can be found here:\nMorgan Fogarty, Sean M. Rafferty, Zachary E. Markow, Anthony C. O\u2019Sullivan, Calamity F. Svoboda, Tessa George, Kelsey King, Dana Wilhelm, Kalyan Tripathy, Emily M. Mugler, Stephanie Naufel, Allen Yin, Jason W. Trobaugh, Adam T. Eggebrecht, Edward J. Richter, Joseph P. Culver; Functional brain mapping using whole-head very high-density diffuse optical tomography. Imaging Neuroscience 2025; 3 IMAG.a.54. doi: https://doi.org/10.1162/IMAG.a.54",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on007463-blue)](https://doi.org/10.82901/nemar.on007463)\nThis dataset consists of 8 participants completing functional localizer and movie-viewing tasks in both Very High Density Diffuse Optical Tomography (VHD-DOT) and fMRI. Sessions 1 and 2 for each subject include the VHD-DOT data in SNIRF format while sessions 3 or more include the fMRI data in NIFTI format.\nPreprocessed fMRI data used for comparisons to VHD-DOT are in the /derivatives folder and are in NIFTI format.\nMore information on this data can be found here:\nMorgan Fogarty, Sean M. Rafferty, Zachary E. Markow, Anthony C. O\u2019Sullivan, Calamity F. Svoboda, Tessa George, Kelsey King, Dana Wilhelm, Kalyan Tripathy, Emily M. Mugler, Stephanie Naufel, Allen Yin, Jason W. Trobaugh, Adam T. Eggebrecht, Edward J. Richter, Joseph P. Culver; Functional brain mapping using whole-head very high-density diffuse optical tomography. Imaging Neuroscience 2025; 3 IMAG.a.54. doi: https://doi.org/10.1162/IMAG.a.54\n## Contributed notes (version 1.1.2)\n- The SNIRF files store /nirs/probe/landmarkLabels as a 2-D (1, N) string array; SNIRF v1.1 specifies a 1-D string array, and MNE-Python 1.13 fails on the 2-D form, so the files do not open in MNE. The SNIRF files are unchanged in this version.\n- The 11 channels.tsv files of sub-S06 are stored as annexed files (not as text in git); they are not changed in this version and still name both wavelengths of a channel S1-D1 (duplicate names).",
   "recording_modality": [
     "fnirs"
   ],
@@ -11,7 +11,7 @@
     "fnirs"
   ],
   "experimental_modalities": null,
-  "bids_version": "",
+  "bids_version": "1.10.0",
   "license": "CC0",
   "authors": [
     "Morgan Fogarty",
@@ -31,7 +31,14 @@
     "Edward J. Richter",
     "Joseph P. Culver"
   ],
-  "funding": [],
+  "funding": [
+    "U01EB027005",
+    "R01NS090874",
+    "R01EB03491902",
+    "R01MH122751",
+    "F31NS110261",
+    "T32EB014855"
+  ],
   "dataset_doi": "10.82901/nemar.on007463",
   "associated_paper_doi": null,
   "tasks": [
@@ -55,7 +62,7 @@
     "2"
   ],
   "total_files": 88,
-  "size_bytes": 254406828867,
+  "size_bytes": 254494134376,
   "data_processed": true,
   "study_domain": null,
   "study_design": null,
@@ -74,9 +81,9 @@
   "senior_author": "Joseph P. Culver",
   "contact_info": null,
   "timestamps": {
-    "digested_at": "2026-12-29T09:53:14.199128+00:00",
+    "digested_at": "2026-12-31T09:27:26.579994+00:00",
     "dataset_created_at": null,
-    "dataset_modified_at": "2026-06-20 18:49:21"
+    "dataset_modified_at": "2026-12-31 07:37:59"
   },
   "storage": {
     "backend": "nemar",
@@ -95,10 +102,17 @@
     "github_url": null,
     "paper_url": null
   },
+  "how_to_acknowledge": "Please cite the associated paper (doi:10.1162/imag.a.54).",
+  "ethics_approvals": [
+    "consent procedures followed the IRB protocol approved by the Human Research Protection Office at Washington University School of Medicine"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1162/imag.a.54"
+  ],
   "source_datasets": [
     {
       "DOI": "doi:10.18112/openneuro.ds007463.v1.1.1"
     }
   ],
-  "ingestion_fingerprint": "71f2d2af6a8d7dd02d8a6b95bb4f00238ee22215d2cbf13202e0e05fb3be4770"
+  "ingestion_fingerprint": "be8073b4ac2201186b1fa41c13524eb7a17b192ca13c98da98dca1874321f586"
 }

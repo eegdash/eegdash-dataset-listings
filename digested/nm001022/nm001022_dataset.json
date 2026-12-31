@@ -1,0 +1,106 @@
+{
+  "dataset_id": "nm001022",
+  "name": "taskDemandsECoG: intracranial EEG from human visual cortex in two patients during categorization and fixation tasks (Qadir et al., 2026)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001022-blue)](https://doi.org/10.82901/nemar.nm001022)\n# taskDemandsECoG: intracranial EEG from human visual cortex in two patients during categorization and fixation tasks (Qadir et al., 2026)\nDataset corresponding to the publication [Task demands modulate neural representations in human intracranial electroencephalography](https://doi.org/10.1101/2025.04.23.648016) (PMC13105061) and the [OSF source record](https://osf.io/tw2c3).\n## Source\nOSF project \"taskDemandsECoG\", https://osf.io/tw2c3, https://doi.org/10.17605/OSF.IO/TW2C3 (folder `ecogTaskDemands-raw`, retrieved 2026-11-04).\n## Licence\nCC-BY-NC-SA-4.0. The OSF project licence was set to \"CC-BY Attribution-NonCommercial-ShareAlike 4.0 International\" on 2026-12-23, after the files were retrieved. The `dataset_description.json` inside the OSF release reads \"CC BY\". This deposit follows the more restrictive project licence; earlier versions of this deposit said CC-BY-4.0.\nThe OSF README now cites the article: Qadir et al., \"Dissociating stimulus encoding and task demands in ECoG responses from human visual cortex\", J Neurophysiol, https://doi.org/10.1152/jn.90115.2026.\n## Ethics\nQuoted from the preprint (https://doi.org/10.1101/2025.04.23.648016): \"The experimental protocol was approved by the Institutional Review Board of the Baylor College of Medicine.\"\n## Known discrepancy\n`participants.tsv` gives the ages in the OSF release (23 and 45 years); the preprint reports 30 and 52 years. A free-text health comment column in the upstream table is not included.\n## At a glance\n- 2 subjects (`sub-01`, `sub-02`) and 2 sessions (`sub-01/ses-ieeg01`, `sub-02/ses-ieeg01`).\n- 8 BrainVision iEEG recordings (0.7244 hours total) across the `Categorization1`, `Categorization2`, `Fixation1`, and `Fixation2` tasks.\n- All recordings were sampled at 2000 Hz. The 4 recordings for `sub-01` each have 94 channels; the 4 recordings for `sub-02` each have 122 channels, as specified in the BrainVision `.vhdr` files and corresponding `*_ieeg.json` sidecars.\n- No `*_channels.tsv` files are present upstream in this deposit; electrode coordinate files are provided as `*_electrodes.tsv` with their JSON sidecars.\n## Directory layout\n- `LICENSE` \u2014 CC-BY-NC-SA-4.0 license text.\n- `dataset_description.json` \u2014 dataset metadata.\n- `participants.tsv` and `participants.json` \u2014 participant data and column definitions.\n- `CHANGES` \u2014 release history.\n- `sub-01/sub-01_sessions.tsv` and `sub-01/sub-01_sessions.json` \u2014 `sub-01` session metadata.\n- `sub-02/sub-02_sessions.tsv` and `sub-02/sub-02_sessions.json` \u2014 `sub-02` session metadata.\n- `sub-01/ses-ieeg01/ieeg/` \u2014 `sub-01` BrainVision iEEG recordings, events, and electrode coordinates.\n- `sub-02/ses-ieeg01/ieeg/` \u2014 `sub-02` BrainVision iEEG recordings, events, and electrode coordinates.\n- `derivatives/neuralreport/` \u2014 NeuralReport QC summary and report.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.11.1",
+  "license": "CC-BY-NC-SA-4.0",
+  "authors": [
+    "Qadir, Z.",
+    "Huang, H.",
+    "Ozker, M.",
+    "Yoshor, D.",
+    "Beauchamp, M.",
+    "Kay, K.",
+    "Hermes, D."
+  ],
+  "funding": [
+    "NIH-NEI R01EY035533",
+    "NIH-NEI R01EY023336",
+    "NIH-NINDS R01NS065395"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001022",
+  "associated_paper_doi": null,
+  "tasks": [
+    "Categorization1",
+    "Categorization2",
+    "Fixation1",
+    "Fixation2"
+  ],
+  "sessions": [
+    "ieeg01"
+  ],
+  "total_files": 8,
+  "size_bytes": 2271461546,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 2,
+    "ages": [
+      23,
+      45
+    ],
+    "age_min": 23,
+    "age_max": 45,
+    "age_mean": 34.0,
+    "species": null,
+    "sex_distribution": {
+      "f": 2
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Hermes, D.",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:25:45.358165+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:20:44"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001022",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001022",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "The authors thank the patients and staff at the Baylor College of Medicine. The authors also thank Lupita Yanez and Kai Miller for their constructive feedback, Zhengjia Wang for rendering electrode coordinates, and Morgan Montoya for helping with the BIDS conversion of the dataset.",
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The experimental protocol was approved by the Institutional Review Board of the Baylor College of Medicine."
+  ],
+  "references_and_links": [
+    "https://osf.io/tw2c3",
+    "https://doi.org/10.1101/2025.04.23.648016",
+    "https://doi.org/10.1152/jn.90115.2026"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/tw2c3",
+      "DOI": "10.17605/OSF.IO/TW2C3",
+      "Version": "osf-tw2c3-2026-11-04"
+    }
+  ],
+  "ingestion_fingerprint": "397df1a0ec1090e2236f62fd0e68879c5db035460a214252dedd9d145ed15f28"
+}

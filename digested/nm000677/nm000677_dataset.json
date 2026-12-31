@@ -1,0 +1,108 @@
+{
+  "dataset_id": "nm000677",
+  "name": "Time-normalization approach for fNIRS data during tasks with high variability in duration",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000677-blue)](https://doi.org/10.82901/nemar.nm000677)\n# Time-normalization approach for fNIRS data during tasks with high variability in duration\nThis BIDS-NIRS conversion contains raw functional near-infrared spectroscopy (fNIRS) recordings of 8 children aged 8 to 10 years, 4 with developmental coordination disorder (DCD) and 4 typically developing, during three motor and balance tasks. It has 24 recordings, one per child and task, 1.257 hours in total.\n## Source\n- Record: Time-normalization approach for fNIRS data during tasks with high variability in duration, by Falivene, Johnson, Klingels, Meyns, Verbecque, Hallemans, Biffi, Piazza and Crippa (2025)\n- URL: https://zenodo.org/records/10124956\n- DOI: https://doi.org/10.5281/zenodo.10124956\n- Paper: Time-Normalization Approach for fNIRS Data During Tasks with High Variability in Duration, Sensors 2025, https://doi.org/10.3390/s25061768\n- Licence: CC BY-NC 4.0 (CC-BY-NC-4.0), as stated by the Zenodo record\nPlease cite the record and the paper.\n## Contents\n- sub-01 to sub-08: 24 SNIRF recordings with their channels.tsv, events.tsv and JSON sidecars, and optode positions per participant.\n- derivatives/fnirs-montage/: optode and channel positions mapped to fsaverage space (heuristic; see its README).\n- derivatives/neuralreport/: an automatic quality report.\n- code/: the conversion scripts and the records of the checks made during conversion. They are kept as documentation. The scripts reflect the original conversion. Running them requires the Zenodo archive and configuration files omitted from this release.\nNot included: the original Zenodo archive (one ZIP file) and the text or PDF of the paper. All 24 SNIRF recordings from Zenodo record 10124956 were converted.\n## Participants\nLabels are neutral. The group (DCD or typically developing), age and sex of individual children are not given here.\n## Tasks and events\n| task label | task in the source record | events |\n| --- | --- | --- |\n| Alternatestairtouching | tapping a stool alternately with the left and right foot, as fast and controlled as possible | steps (40) |\n| Leaning | leaning sideways as far as possible while seated | LeanL (35), LeanR (45) |\n| Walking | walking 6 metres over level ground | BWA (48) |\nThere are 168 events. trial_type is the stimulus name stored in the source file, and durations differ because the tasks are self-paced. In one Leaning recording the source file labels all 10 events LeanR, while the other seven have 5 LeanL and 5 LeanR; this was kept as released. In that recording, both stimulus groups have the same name.\n## Recordings\n- NIRx NIRSport2, raw continuous-wave intensity at 760 and 850 nm, sampled at 10.1725 Hz (10.17 Hz when rounded). The paper gives the rate as 10.27 Hz; the value here is the one in the files.\n- 60 channels per recording: 30 source-detector pairs at two wavelengths, from 8 sources and 15 detectors. The paper states 8 dual-tip detectors; the files list 15 detector positions.\n- Optode positions are those stored in the source files. Their coordinate frame is not stated.\n## Conversion\nThe conversion retains the optical intensity samples, relative time vectors, probe geometry and stimuli. It also retains three accelerometer axes and three gyroscope axes in each SNIRF file. No filtering, resampling or time normalization was applied during conversion.\nThe SNIRF files were rebuilt with neutral metadata. SubjectID contains the numeric part of the BIDS label. MeasurementDate and MeasurementTime are fixed placeholders (1985-01-01 and 00:00:00) in every file. The remaining metadata tags describe units and, in 15 files, the manufacturer. The paper identifies the NIRx NIRSport2 as the instrument for the study, so all 24 recording sidecars specify the manufacturer and model.\n## Ethics\nThe paper states: \"This study was conducted in accordance with the Declaration of Helsinki and approved by the Committee for Medical Ethics UZA-UAntwerp (B300201941833).\" It also states: \"Parents, on behalf of their children, signed official informed consent to participate in the study.\"",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-NC-4.0",
+  "authors": [
+    "Falivene, Anna",
+    "Johnson, Charlotte",
+    "Klingels, Katrijn",
+    "Meyns, Pieter",
+    "Verbecque, Evi",
+    "Hallemans, Ann",
+    "Biffi, Emilia",
+    "Piazza, Caterina",
+    "Crippa, Alessandro"
+  ],
+  "funding": [
+    "Italian Ministry of Health (Ricerca Corrente)",
+    "Research Foundation - Flanders (FWO), grant number 43498"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000677",
+  "associated_paper_doi": null,
+  "tasks": [
+    "Alternatestairtouching",
+    "Leaning",
+    "Walking"
+  ],
+  "sessions": [],
+  "total_files": 24,
+  "size_bytes": 58098672,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 8,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Crippa, Alessandro",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:23:35.711029+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:28:09"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000677",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-Alternatestairtouching_events.json",
+      "task-Leaning_events.json",
+      "task-Walking_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000677",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.3390/s25061768).",
+  "ethics_approvals": [
+    "This study was conducted in accordance with the Declaration of Helsinki and approved by the Committee for Medical Ethics UZA-UAntwerp (B300201941833)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.10124956",
+    "https://doi.org/10.3390/s25061768"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "f39c2bb7ec",
+      "CodeURL": "https://github.com/nemarDatasets/nm000677/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.10124956",
+      "URL": "https://zenodo.org/records/10124956",
+      "Version": "10124956"
+    }
+  ],
+  "ingestion_fingerprint": "61451b00c5ee80ba403f96180a9f52632429cceba9d0691ae36aeecbf42f31c6"
+}

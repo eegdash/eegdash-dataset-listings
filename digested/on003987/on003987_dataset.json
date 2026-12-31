@@ -1,0 +1,112 @@
+{
+  "dataset_id": "on003987",
+  "name": "EEG: Amphetamine trials 5CCPT and Probabilistic Learning",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on003987-blue)](https://doi.org/10.82901/nemar.on003987)\nTwo different tasks.   From: \"Electrophysiological biomarkers of behavioral dimensions from cross-species paradigms\"   Second phase (UH3 phase): Amphetamine trials.    Data for both Bhakta et al. 5CCPT paper (humans only) and Cavanagh et al. PLT paper (humans and mice).      N=23 humans.  3 drug conditions: placebo, 10mg, 20mg.  N=28 mice in code folder.  4 drug condis:  placebo, 0.1, 0.3, 1.0 mg/kg.    EEG Triggers were odd binary recombinations that were re-translated into 0-255 in Matlab.   See .m scripts and Trigger Translator.xls *********** OK!  LISTEN!   The .bdf files were to big to import using this function.  So I imported them in EEGLab, downsampled to 500 Hz, then saved them as .set files.  THEN I ran the import script on these .set files.  So you do not need to re-downsample in STEP1 if you run anything from the code folder.   *********** Data collected circa 2016-2019 in San Diego.  Data analyzed circa 2017-2021 in New Mexico.   - James F Cavanagh 06/16/2021",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.1.1",
+  "license": "CC0",
+  "authors": [
+    "James F Cavanagh",
+    "Greg Light",
+    "Neal Swerdlow",
+    "Jonathan Brigman",
+    "Jared Young"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.on003987",
+  "associated_paper_doi": null,
+  "tasks": [
+    "5CCPTxPSTxAmphetamine"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03"
+  ],
+  "total_files": 69,
+  "size_bytes": 28360961412,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 23,
+    "ages": [
+      18,
+      20,
+      20,
+      18,
+      21,
+      24,
+      35,
+      22,
+      22,
+      20,
+      23,
+      31,
+      21,
+      19,
+      19,
+      22,
+      20,
+      18,
+      32,
+      18,
+      19,
+      29,
+      22
+    ],
+    "age_min": 18,
+    "age_max": 35,
+    "age_mean": 22.304347826086957,
+    "species": null,
+    "sex_distribution": {
+      "m": 12,
+      "f": 11
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Jared Young",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:26:52.714164+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 06:08:45"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on003987",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on003987",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "references_and_links": [
+    "pending"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds003987.v1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "c9fa796090754b9f618b6f9576817993889b8789290865ac694be7574eff5cc8"
+}

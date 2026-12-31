@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm000568",
+  "name": "Delta Oscillation Coupled Propagating Fast Ripples Precede Epileptiform Discharges",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000568-blue)](https://doi.org/10.82901/nemar.nm000568)\n# Delta Oscillation Coupled Propagating Fast Ripples Precede Epileptiform Discharges\nThis raw BIDS-iEEG dataset contains 44 BrainVision recordings from 12 participants with focal epilepsy. These are the interictal NREM sleep blocks released for figure generation, a subset of the 46 patients studied by Weiss et al. (2022). Together the blocks span 7.33334 hours. Each recording contains one uninterrupted sequence of samples from a single source array. Runs are separate blocks and should not be concatenated as a continuous night.\n## Source\nShennan Weiss released both parts on Zenodo under CC-BY-4.0 (see LICENSE). Please cite both records and the article.\n- Part I, v1, https://doi.org/10.5281/zenodo.6529724\n- Part II, v1, https://doi.org/10.5281/zenodo.6532325\n- Weiss et al. (2022), *Neurobiology of Disease* 175, 105928. https://doi.org/10.1016/j.nbd.2022.105928\n## File selection\nAll 35 MATLAB files in Part I contributed one recording each. Of the 14 files in Part II, 12 contain signals. The conversion used every signal file except `IO015J_s1_block2.mat`, `IO015J_s1_block3.mat` and `IO015J_s1_block4.mat`. Their signal arrays duplicate `IO015J_s1_block1.mat`, which is included once. This leaves nine distinct recordings from Part II. The two other files, `IO015J_s1_chnames.mat` and `IO022J_s2_chnames.mat`, supplied or confirmed channel labels.\nThe native MATLAB files, electrode coordinates and the authors' separate analysis database are outside this release. The electrode tables use n/a for unavailable coordinates. The scans tables list the BIDS headers without acquisition times or source filenames.\n## File layout\nEach participant directory contains a scans table and an ieeg directory. Each BrainVision recording has a .vhdr header, .eeg data file and .vmrk marker file alongside a JSON sidecar and a channels table. The quality report is in `derivatives/neuralreport/report.html`.\nThe 44 recordings have 44 headers and 44 marker files. Git annex tracks the 44 signal files and 44 headers. The marker files and quality report are stored directly in Git.\n`derivatives/superseded_headers/` keeps four de-identified BrainVision headers and their four marker files from an earlier revision, when the block in `IO015J_s1_block1.mat` to `block4.mat` was written four times as runs 01 to 04. The four `.eeg` entries beside them are git-annex pointers to the same stored object as `sub-IO015J_task-sleep_ieeg.eeg`, so each header resolves. They are provenance records, not four more recordings. Do not count or analyse them as additional data. This release therefore contains 48 header files (44 current, 4 superseded) and 48 marker files.\n## Acquisition and conversion\n`task-sleep` denotes an approximately ten-minute block of interictal NREM sleep. Where present, `run-NN` preserves the block number in the source filename. The study used Nihon Kohden JE-120 systems (0.1\u2013600 Hz bandwidth). UCLA used a scalp electrode at Fz as the reference and Thomas Jefferson University used a white-matter contact. Site assignments in participants.tsv and the corresponding references in the sidecars follow the conversion's interpretation of the source naming convention.\nAcquisition and output sampling rates are both 2000 Hz. The converter in `code/d1k011_convert.py` used the peak absolute value of each MATLAB array to infer scaling. It multiplied values by one million when the peak was below one and otherwise retained the numerical scale. It wrote float32 BrainVision data with microvolt units and omitted rows labelled EDF Annotations. The marker files contain no event entries.\nAcross recordings the channel totals are 80, 110, 161, 167, 186, 191, 192, 193, 219, 257 and 263. These counts include SEEG and any scalp EEG, ECG, EMG, EOG, trigger and miscellaneous channels. Each channels table gives the types and marks flat channels as bad.\n## Ethics\nWeiss et al. (2022) describe approval and consent in [Materials and methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12323987/).\n> All data were acquired with approval from the local institutional review board (IRB) at Thomas Jefferson University (TJU) and University of California, Los Angeles (UCLA). Informed consent was given at each clinical center.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Shennan Weiss"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000568",
+  "associated_paper_doi": null,
+  "tasks": [
+    "sleep"
+  ],
+  "sessions": [],
+  "total_files": 44,
+  "size_bytes": 42624994533,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 12,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Shennan Weiss",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:22:49.474718+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-30 20:26:14"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000568",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "scans.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000568",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite both Zenodo data releases by Shennan Weiss (https://doi.org/10.5281/zenodo.6529724 and https://doi.org/10.5281/zenodo.6532325) and Weiss et al., Neurobiology of Disease 2022;175:105928 (https://doi.org/10.1016/j.nbd.2022.105928).",
+  "ethics_approvals": [
+    "All data were acquired with approval from the local institutional review board (IRB) at Thomas Jefferson University (TJU) and University of California, Los Angeles (UCLA)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.6529724",
+    "https://doi.org/10.5281/zenodo.6532325",
+    "https://doi.org/10.1016/j.nbd.2022.105928",
+    "https://github.com/shenweiss/publishedcode"
+  ],
+  "generated_by": [
+    {
+      "Name": "d1k011_convert.py",
+      "Description": "Converted MATLAB signal blocks to BrainVision float32 in microvolts and omitted EDF Annotations rows. A subsequent correction consolidated four copies of one block into one recording."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.6529724",
+      "URL": "https://doi.org/10.5281/zenodo.6529724",
+      "Version": "v1"
+    },
+    {
+      "DOI": "10.5281/zenodo.6532325",
+      "URL": "https://doi.org/10.5281/zenodo.6532325",
+      "Version": "v1"
+    }
+  ],
+  "ingestion_fingerprint": "34ce49c003acec2400ae66f812c8dbb819a581e1a5501dddf1f0e14a943db431"
+}

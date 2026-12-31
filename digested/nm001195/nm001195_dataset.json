@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm001195",
+  "name": "Four-speaker EEG dataset (selective auditory attention, 16 normal-hearing listeners)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001195-blue)](https://doi.org/10.82901/nemar.nm001195)\n# Four-speaker EEG dataset (selective auditory attention, 16 normal-hearing listeners)\nThis BIDS conversion contains raw, continuous EEG from 16 Mandarin-speaking adults with normal hearing. Each listener attended to one of four simultaneous talkers during 40 trials in an anechoic chamber. The label `task-fourtalkerattention` denotes this four-talker auditory attention experiment.\n## Source\nYan, Yujie, Xu, Xiran, Zhu, Haolin, Tian, Pei, Ge, Zhongshu, Wu, Xihong and Chen, Jing (2024). **Four-speaker EEG dataset**. Zenodo, https://zenodo.org/records/10803229 (DOI 10.5281/zenodo.10803229). The record DOI identifies the release. Zenodo gives no separate version string, so `SourceDatasets` uses 1.0.0 for this initial release.\n## Scope and conversion\nThe source archive `EEG_raw.zip` contains one folder per listener. All 16 continuous EEG files and all 16 companion event files are included. The BDF headers use placeholder participant and recording fields and a fixed start of 01.01.85 at 00.00.00. Session metadata files are not included. The original speech audio is outside the Zenodo release.\nThe subject directories contain one EEG BDF per listener, with channel and event tables and acquisition metadata. Durations range from 3,969 to 5,494 seconds and total 70,657 seconds (19.63 hours). The quality report is in `derivatives/neuralreport/report.html`.\n## Reading the events\nThe 16 BDFs in `sourcedata/` preserve the recorder's event lists for comparison with the BIDS tables. They contain an empty signal and an annotation channel. They contribute no additional EEG recording time. The current tree references 32 BDFs in total, including the 16 event files previously omitted when their annotations were converted to tables.\nUse the `*_events.tsv` tables for analysis. To read an event BDF directly, use `mne.read_annotations`. A raw signal reader can truncate annotations at the end of the short empty signal. Onsets refer to the accompanying EEG timeline, as in the authors' Neuracle importer. The sample index is the onset in seconds multiplied by 1,000 and rounded.\nAll 1,284 markers retain their original integer codes and zero durations. Each recording contains codes 1 through 40, usually in pairs about 60 seconds apart. Thirteen event lists contain 80 markers, two contain 81 and one contains 82. Extra occurrences of codes 7, 12 and 22 have been retained.\nThe `attended_azimuth_deg` column combines the authors' trial assignments in `sb_dir/1.mat`, used by `preprocess_IIR.m`, with the class definitions in Yan et al. The [authors' analysis repository](https://github.com/xuxiran/AAD_4direction_code/tree/8264199ad976cd6d1bd3f7a5c12e08cd53865bde) supplies the assignments.\n| Trial codes | Cued azimuth |\n| --- | --- |\n| 1\u201310 | +30\u00b0 |\n| 11\u201320 | \u221230\u00b0 |\n| 21\u201330 | +90\u00b0 |\n| 31\u201340 | \u221290\u00b0 |\n## Acquisition and signal quality\nThe Neuracle NeuSen wireless system recorded 64 channels at 1000 Hz. The files retain 59 scalp EEG channels, four EOG channels and one ECG channel. The BDF prefilter fields indicate DC to 250 Hz. The acquisition reference, ground and mains frequency are undocumented. The conversion preserves the acquisition sampling rate and signal samples. The paper describes further filtering, re-referencing and downsampling for analysis.\nThe BDF physical dimension reads `?V`. The channel tables use `n/a` because the voltage prefix cannot be verified. Check the scaling before interpreting absolute amplitudes. One P3 channel is marked bad because it stays at the negative amplifier limit.\n## Ethics\nZenodo Methods, Participants, and section 2.1 of Yan et al. report the approval.\n> The design of the experiment was planned in accordance with ethics guidelines and was approved by the Peking University Institutional Review Board.\n## Licence and citation\nThe Zenodo release uses CC-BY-4.0. See `LICENSE`. Please cite the dataset and both papers identified by the authors.\n- Yan et al. (2024). [Auditory Attention Decoding in Four-Talker Environment with EEG](https://doi.org/10.21437/Interspeech.2024-739). Interspeech, 432\u2013436.\n- Xu et al. (2024). [A DenseNet-Based Method for Decoding Auditory Spatial Attention with EEG](https://doi.org/10.1109/ICASSP48485.2024.10448013). ICASSP, 1946\u20131950.\n## BIDS directory layout\n- The root contains dataset metadata, the participant table and its data dictionary, the task event dictionary, the licence and the change history.\n- Each `sub-*/eeg/` directory contains one Neuracle recording in BioSemi Data Format (BDF), its acquisition sidecar, the channel table and the event table.\n- Each per-subject directory under `sourcedata/` contains the companion NeuSen event file (`*_events.bdf`).\n- The `derivatives/neuralreport/` directory contains the quality report and its machine-readable summary.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Yan, Yujie",
+    "Xu, Xiran",
+    "Zhu, Haolin",
+    "Tian, Pei",
+    "Ge, Zhongshu",
+    "Wu, Xihong",
+    "Chen, Jing"
+  ],
+  "funding": [
+    "National Key Research and Development Program of China (No.2021ZD0201503)",
+    "National Natural Science Foundation of China (No.12074012)",
+    "High-performance Computing Platform of Peking University",
+    "Neuracle Technology (Changzhou) Co., Ltd."
+  ],
+  "dataset_doi": "10.82901/nemar.nm001195",
+  "associated_paper_doi": null,
+  "tasks": [
+    "fourtalkerattention"
+  ],
+  "sessions": [],
+  "total_files": 16,
+  "size_bytes": 13567093988,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 16,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Chen, Jing",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:25:57.647771+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 03:56:11"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001195",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-fourtalkerattention_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001195",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "The design of the experiment was planned in accordance with ethics guidelines and was approved by the Peking University Institutional Review Board."
+  ],
+  "references_and_links": [
+    "Yan, Y., Xu, X., Zhu, H., Tian, P., Ge, Z., Wu, X., Chen, J. (2024). Auditory Attention Decoding in Four-Talker Environment with EEG. Proc. Interspeech 2024, 432-436. doi:10.21437/Interspeech.2024-739",
+    "Xu, X., Wang, B., Yan, Y., Wu, X., Chen, J. (2024). A DenseNet-Based Method for Decoding Auditory Spatial Attention with EEG. ICASSP 2024, 1946-1950. doi:10.1109/ICASSP48485.2024.10448013",
+    "https://github.com/xuxiran/AAD_4direction_code",
+    "https://zenodo.org/records/10803229"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.10803229",
+      "URL": "https://zenodo.org/records/10803229",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "36f6d265dd3ec9067ab1e9ecd5583051c11acb99a19f0e80df2c4aa14e35e757"
+}

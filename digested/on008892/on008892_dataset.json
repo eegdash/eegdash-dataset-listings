@@ -1,0 +1,151 @@
+{
+  "dataset_id": "on008892",
+  "name": "CuBiAAD: A cue-masked bimodal auditory attention dataset based on EEG and fNIRS",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on008892-blue)](https://doi.org/10.82901/nemar.on008892)\n# CuBiAAD (BIDS EEG and fNIRS)\n## Included data\nThe BIDS raw dataset includes EEG for `sub-01` through `sub-30` and fNIRS for `sub-31` through `sub-40`. The participant table uses demographics reported in Table 1 of the accompanying paper. EEG recordings from one multi-epoch EEGLAB `.set` file were split into separate BIDS sessions, one epoch per matching event table.\nThe fNIRS runs were converted from the HOMER2 `.nirs` files supplied in `\u65b0\u5efa\u6587\u4ef6\u5939 (7)`. Each participant has one continuous BIDS SNIRF run with all original samples, 150 raw amplitude channels, 24 sources, 16 detectors, and three wavelengths. The three unlabeled HOMER2 stimulus columns are retained as `condition_1` through `condition_3`. The older NIRSPARK binary files from the original database were not used to generate the SNIRF files. They are in the maker's own format and are not part of the NEMAR copy. The fNIRS recordings of these ten participants are there as `.nirs` files under `sourcedata/homer2-nirs/` and as `.snirf` files.\nAvailable preprocessed EEG is in `derivatives/cubiaad-preproc/`; the separate original `derivatives/preproc/` subset is retained independently. Stimulus audio files are in `stimuli/audio/`.\nThe source paper reports 32 EEG electrodes, a 500 Hz sampling frequency, 50 Hz power-line frequency, a 10-20 placement scheme, and 69-second speech stimuli. The `.set` metadata was used for sample counts, channel labels, event-marker latencies, and EEGLAB channel coordinates. The `.fdt` signal samples were copied byte-for-byte; the `.set` pointers were updated only so each file opens its BIDS-named `.fdt` partner.\n## fNIRS conversion notes\nEach participant's original HOMER2 file is one continuous recording, so it is stored as one BIDS `run-01` rather than being cut into 12 artificial recordings. The time series and acquisition time vector were preserved, with time reset to zero at the first sample. All three source stimulus-marker columns are represented in both SNIRF `stim` groups and the associated events table. The 12 source event tables were associated to marker blocks by ascending `ses-XX` order; the marker-condition meanings are not documented, so they remain generic. Confirm the exact task/marker correspondence with the data owner before analysis.\nThe source supplies identical 2D probe-layout coordinates for all 10 participants, with `SpatialUnit=cm` and z=0. These are recorded as template positions and are not described as individually digitized or anatomically registered coordinates. Raw intensity units and device model are not stated in the HOMER2 files; no unit or manufacturer was inferred.\n## Session mapping used\nWhere one source `.set` contains 12 epochs and 12 event tables are available, epoch order is paired with ascending `ses-XX` order. Where the source contains separate one-trial `.set` files, natural numeric filename order is paired with ascending session order. The database supplies no explicit join key, so this mapping is provisional and must be confirmed with the data owner before scientific analyses. Participant-specific event tables from the accompanying derivatives were used for `sub-02` and `sub-27`, whose raw event folders contained duplicate tables labeled for other participants.\n| participant | BIDS session | source recording / epoch |\n|---|---:|---|\n| sub-01 | ses-01 | `1-.set` |\n| sub-01 | ses-02 | `2-.set` |\n| sub-01 | ses-03 | `3-.set` |\n| sub-01 | ses-04 | `4-.set` |\n| sub-01 | ses-05 | `5-.set` |\n| sub-01 | ses-06 | `7-.set` |\n| sub-01 | ses-07 | `8-.set` |\n| sub-01 | ses-08 | `9-.set` |\n| sub-01 | ses-09 | `11-.set` |\n| sub-01 | ses-10 | `12-.set` |\n| sub-01 | ses-11 | `14-.set` |\n| sub-01 | ses-12 | `15-.set` |\n| sub-02 | ses-01 | `all.set [epoch 1]` |\n| sub-02 | ses-02 | `all.set [epoch 2]` |\n| sub-02 | ses-03 | `all.set [epoch 3]` |\n| sub-02 | ses-04 | `all.set [epoch 4]` |\n| sub-02 | ses-05 | `all.set [epoch 5]` |\n| sub-02 | ses-06 | `all.set [epoch 6]` |\n| sub-02 | ses-07 | `all.set [epoch 7]` |\n| sub-02 | ses-08 | `all.set [epoch 8]` |\n| sub-02 | ses-09 | `all.set [epoch 9]` |\n| sub-02 | ses-10 | `all.set [epoch 10]` |\n| sub-02 | ses-11 | `all.set [epoch 11]` |\n| sub-02 | ses-12 | `all.set [epoch 12]` |\n| sub-03 | ses-01 | `all.set [epoch 1]` |\n| sub-03 | ses-02 | `all.set [epoch 2]` |\n| sub-03 | ses-03 | `all.set [epoch 3]` |\n| sub-03 | ses-04 | `all.set [epoch 4]` |\n| sub-03 | ses-05 | `all.set [epoch 5]` |\n| sub-03 | ses-06 | `all.set [epoch 6]` |\n| sub-03 | ses-07 | `all.set [epoch 7]` |\n| sub-03 | ses-08 | `all.set [epoch 8]` |\n| sub-03 | ses-09 | `all.set [epoch 9]` |\n| sub-03 | ses-10 | `all.set [epoch 10]` |\n| sub-03 | ses-11 | `all.set [epoch 11]` |\n| sub-03 | ses-12 | `all.set [epoch 12]` |\n| sub-04 | ses-01 | `all.set [epoch 1]` |\n| sub-04 | ses-02 | `all.set [epoch 2]` |\n| sub-04 | ses-03 | `all.set [epoch 3]` |\n| sub-04 | ses-04 | `all.set [epoch 4]` |\n| sub-04 | ses-05 | `all.set [epoch 5]` |\n| sub-04 | ses-06 | `all.set [epoch 6]` |\n| sub-04 | ses-07 | `all.set [epoch 7]` |\n| sub-04 | ses-08 | `all.set [epoch 8]` |\n| sub-04 | ses-09 | `all.set [epoch 9]` |\n| sub-04 | ses-10 | `all.set [epoch 10]` |\n| sub-04 | ses-11 | `all.set [epoch 11]` |\n| sub-04 | ses-12 | `all.set [epoch 12]` |\n| sub-05 | ses-01 | `all.set [epoch 1]` |\n| sub-05 | ses-02 | `all.set [epoch 2]` |\n| sub-05 | ses-03 | `all.set [epoch 3]` |\n| sub-05 | ses-04 | `all.set [epoch 4]` |\n| sub-05 | ses-05 | `all.set [epoch 5]` |\n| sub-05 | ses-06 | `all.set [epoch 6]` |\n| sub-05 | ses-07 | `all.set [epoch 7]` |\n| sub-05 | ses-08 | `all.set [epoch 8]` |\n| sub-05 | ses-09 | `all.set [epoch 9]` |\n| sub-05 | ses-10 | `all.set [epoch 10]` |\n| sub-05 | ses-11 | `all.set [epoch 11]` |\n| sub-05 | ses-12 | `all.set [epoch 12]` |\n| sub-06 | ses-01 | `all.set [epoch 1]` |\n| sub-06 | ses-02 | `all.set [epoch 2]` |\n| sub-06 | ses-03 | `all.set [epoch 3]` |\n| sub-06 | ses-04 | `all.set [epoch 4]` |\n| sub-06 | ses-05 | `all.set [epoch 5]` |\n| sub-06 | ses-06 | `all.set [epoch 6]` |\n| sub-06 | ses-07 | `all.set [epoch 7]` |\n| sub-06 | ses-08 | `all.set [epoch 8]` |\n| sub-06 | ses-09 | `all.set [epoch 9]` |\n| sub-06 | ses-10 | `all.set [epoch 10]` |\n| sub-06 | ses-11 | `all.set [epoch 11]` |\n| sub-06 | ses-12 | `all.set [epoch 12]` |\n| sub-07 | ses-01 | `all.set [epoch 1]` |\n| sub-07 | ses-02 | `all.set [epoch 2]` |\n| sub-07 | ses-03 | `all.set [epoch 3]` |\n| sub-07 | ses-04 | `all.set [epoch 4]` |\n| sub-07 | ses-05 | `all.set [epoch 5]` |\n| sub-07 | ses-06 | `all.set [epoch 6]` |\n| sub-07 | ses-07 | `all.set [epoch 7]` |\n| sub-07 | ses-08 | `all.set [epoch 8]` |\n| sub-07 | ses-09 | `all.set [epoch 9]` |\n| sub-07 | ses-10 | `all.set [epoch 10]` |\n| sub-07 | ses-11 | `all.set [epoch 11]` |\n| sub-07 | ses-12 | `all.set [epoch 12]` |\n| sub-08 | ses-01 | `all.set [epoch 1]` |\n| sub-08 | ses-02 | `all.set [epoch 2]` |\n| sub-08 | ses-03 | `all.set [epoch 3]` |\n| sub-08 | ses-04 | `all.set [epoch 4]` |\n| sub-08 | ses-05 | `all.set [epoch 5]` |\n| sub-08 | ses-06 | `all.set [epoch 6]` |\n| sub-08 | ses-07 | `all.set [epoch 7]` |\n| sub-08 | ses-08 | `all.set [epoch 8]` |\n| sub-08 | ses-09 | `all.set [epoch 9]` |\n| sub-08 | ses-10 | `all.set [epoch 10]` |\n| sub-08 | ses-11 | `all.set [epoch 11]` |\n| sub-08 | ses-12 | `all.set [epoch 12]` |\n| sub-09 | ses-01 | `all.set [epoch 1]` |\n| sub-09 | ses-02 | `all.set [epoch 2]` |\n| sub-09 | ses-03 | `all.set [epoch 3]` |\n| sub-09 | ses-04 | `all.set [epoch 4]` |\n| sub-09 | ses-05 | `all.set [epoch 5]` |\n| sub-09 | ses-06 | `all.set [epoch 6]` |\n| sub-09 | ses-07 | `all.set [epoch 7]` |\n| sub-09 | ses-08 | `all.set [epoch 8]` |\n| sub-09 | ses-09 | `all.set [epoch 9]` |\n| sub-09 | ses-10 | `all.set [epoch 10]` |\n| sub-09 | ses-11 | `all.set [epoch 11]` |\n| sub-09 | ses-12 | `all.set [epoch 12]` |\n| sub-10 | ses-01 | `all.set [epoch 1]` |\n| sub-10 | ses-02 | `all.set [epoch 2]` |\n| sub-10 | ses-03 | `all.set [epoch 3]` |\n| sub-10 | ses-04 | `all.set [epoch 4]` |\n| sub-10 | ses-05 | `all.set [epoch 5]` |\n| sub-10 | ses-06 | `all.set [epoch 6]` |\n| sub-10 | ses-07 | `all.set [epoch 7]` |\n| sub-10 | ses-08 | `all.set [epoch 8]` |\n| sub-10 | ses-09 | `all.set [epoch 9]` |\n| sub-10 | ses-10 | `all.set [epoch 10]` |\n| sub-10 | ses-11 | `all.set [epoch 11]` |\n| sub-10 | ses-12 | `all.set [epoch 12]` |\n| sub-11 | ses-01 | `all.set [epoch 1]` |\n| sub-11 | ses-02 | `all.set [epoch 2]` |\n| sub-11 | ses-03 | `all.set [epoch 3]` |\n| sub-11 | ses-04 | `all.set [epoch 4]` |\n| sub-11 | ses-05 | `all.set [epoch 5]` |\n| sub-11 | ses-06 | `all.set [epoch 6]` |\n| sub-11 | ses-07 | `all.set [epoch 7]` |\n| sub-11 | ses-08 | `all.set [epoch 8]` |\n| sub-11 | ses-09 | `all.set [epoch 9]` |\n| sub-11 | ses-10 | `all.set [epoch 10]` |\n| sub-11 | ses-11 | `all.set [epoch 11]` |\n| sub-11 | ses-12 | `all.set [epoch 12]` |\n| sub-12 | ses-01 | `all.set [epoch 1]` |\n| sub-12 | ses-02 | `all.set [epoch 2]` |\n| sub-12 | ses-03 | `all.set [epoch 3]` |\n| sub-12 | ses-04 | `all.set [epoch 4]` |\n| sub-12 | ses-05 | `all.set [epoch 5]` |\n| sub-12 | ses-06 | `all.set [epoch 6]` |\n| sub-12 | ses-07 | `all.set [epoch 7]` |\n| sub-12 | ses-08 | `all.set [epoch 8]` |\n| sub-12 | ses-09 | `all.set [epoch 9]` |\n| sub-12 | ses-10 | `all.set [epoch 10]` |\n| sub-12 | ses-11 | `all.set [epoch 11]` |\n| sub-12 | ses-12 | `all.set [epoch 12]` |\n| sub-13 | ses-01 | `all.set [epoch 1]` |\n| sub-13 | ses-02 | `all.set [epoch 2]` |\n| sub-13 | ses-03 | `all.set [epoch 3]` |\n| sub-13 | ses-04 | `all.set [epoch 4]` |\n| sub-13 | ses-05 | `all.set [epoch 5]` |\n| sub-13 | ses-06 | `all.set [epoch 6]` |\n| sub-13 | ses-07 | `all.set [epoch 7]` |\n| sub-13 | ses-08 | `all.set [epoch 8]` |\n| sub-13 | ses-09 | `all.set [epoch 9]` |\n| sub-13 | ses-10 | `all.set [epoch 10]` |\n| sub-13 | ses-11 | `all.set [epoch 11]` |\n| sub-13 | ses-12 | `all.set [epoch 12]` |\n| sub-14 | ses-01 | `all.set [epoch 1]` |\n| sub-14 | ses-02 | `all.set [epoch 2]` |\n| sub-14 | ses-03 | `all.set [epoch 3]` |\n| sub-14 | ses-04 | `all.set [epoch 4]` |\n| sub-14 | ses-05 | `all.set [epoch 5]` |\n| sub-14 | ses-06 | `all.set [epoch 6]` |\n| sub-14 | ses-07 | `all.set [epoch 7]` |\n| sub-14 | ses-08 | `all.set [epoch 8]` |\n| sub-14 | ses-09 | `all.set [epoch 9]` |\n| sub-14 | ses-10 | `all.set [epoch 10]` |\n| sub-14 | ses-11 | `all.set [epoch 11]` |\n| sub-14 | ses-12 | `all.set [epoch 12]` |\n| sub-15 | ses-01 | `all.set [epoch 1]` |\n| sub-15 | ses-02 | `all.set [epoch 2]` |\n| sub-15 | ses-03 | `all.set [epoch 3]` |\n| sub-15 | ses-04 | `all.set [epoch 4]` |\n| sub-15 | ses-05 | `all.set [epoch 5]` |\n| sub-15 | ses-06 | `all.set [epoch 6]` |\n| sub-15 | ses-07 | `all.set [epoch 7]` |\n| sub-15 | ses-08 | `all.set [epoch 8]` |\n| sub-15 | ses-09 | `all.set [epoch 9]` |\n| sub-15 | ses-10 | `all.set [epoch 10]` |\n| sub-15 | ses-11 | `all.set [epoch 11]` |\n| sub-15 | ses-12 | `all.set [epoch 12]` |\n| sub-16 | ses-01 | `all.set [epoch 1]` |\n| sub-16 | ses-02 | `all.set [epoch 2]` |\n| sub-16 | ses-03 | `all.set [epoch 3]` |\n| sub-16 | ses-04 | `all.set [epoch 4]` |\n| sub-16 | ses-05 | `all.set [epoch 5]` |\n| sub-16 | ses-06 | `all.set [epoch 6]` |\n| sub-16 | ses-07 | `all.set [epoch 7]` |\n| sub-16 | ses-08 | `all.set [epoch 8]` |\n| sub-16 | ses-09 | `all.set [epoch 9]` |\n| sub-16 | ses-10 | `all.set [epoch 10]` |\n| sub-16 | ses-11 | `all.set [epoch 11]` |\n| sub-16 | ses-12 | `all.set [epoch 12]` |\n| sub-17 | ses-01 | `all.set [epoch 1]` |\n| sub-17 | ses-02 | `all.set [epoch 2]` |\n| sub-17 | ses-03 | `all.set [epoch 3]` |\n| sub-17 | ses-04 | `all.set [epoch 4]` |\n| sub-17 | ses-05 | `all.set [epoch 5]` |\n| sub-17 | ses-06 | `all.set [epoch 6]` |\n| sub-17 | ses-07 | `all.set [epoch 7]` |\n| sub-17 | ses-08 | `all.set [epoch 8]` |\n| sub-17 | ses-09 | `all.set [epoch 9]` |\n| sub-17 | ses-10 | `all.set [epoch 10]` |\n| sub-17 | ses-11 | `all.set [epoch 11]` |\n| sub-17 | ses-12 | `all.set [epoch 12]` |\n| sub-18 | ses-01 | `all.set [epoch 1]` |\n| sub-18 | ses-02 | `all.set [epoch 2]` |\n| sub-18 | ses-03 | `all.set [epoch 3]` |\n| sub-18 | ses-04 | `all.set [epoch 4]` |\n| sub-18 | ses-05 | `all.set [epoch 5]` |\n| sub-18 | ses-06 | `all.set [epoch 6]` |\n| sub-18 | ses-07 | `all.set [epoch 7]` |\n| sub-18 | ses-08 | `all.set [epoch 8]` |\n| sub-18 | ses-09 | `all.set [epoch 9]` |\n| sub-18 | ses-10 | `all.set [epoch 10]` |\n| sub-18 | ses-11 | `all.set [epoch 11]` |\n| sub-18 | ses-12 | `all.set [epoch 12]` |\n| sub-19 | ses-01 | `all.set [epoch 1]` |\n| sub-19 | ses-02 | `all.set [epoch 2]` |\n| sub-19 | ses-03 | `all.set [epoch 3]` |\n| sub-19 | ses-04 | `all.set [epoch 4]` |\n| sub-19 | ses-05 | `all.set [epoch 5]` |\n| sub-19 | ses-06 | `all.set [epoch 6]` |\n| sub-19 | ses-07 | `all.set [epoch 7]` |\n| sub-19 | ses-08 | `all.set [epoch 8]` |\n| sub-19 | ses-09 | `all.set [epoch 9]` |\n| sub-19 | ses-10 | `all.set [epoch 10]` |\n| sub-19 | ses-11 | `all.set [epoch 11]` |\n| sub-19 | ses-12 | `all.set [epoch 12]` |\n| sub-20 | ses-01 | `all.set [epoch 1]` |\n| sub-20 | ses-02 | `all.set [epoch 2]` |\n| sub-20 | ses-03 | `all.set [epoch 3]` |\n| sub-20 | ses-04 | `all.set [epoch 4]` |\n| sub-20 | ses-05 | `all.set [epoch 5]` |\n| sub-20 | ses-06 | `all.set [epoch 6]` |\n| sub-20 | ses-07 | `all.set [epoch 7]` |\n| sub-20 | ses-08 | `all.set [epoch 8]` |\n| sub-20 | ses-09 | `all.set [epoch 9]` |\n| sub-20 | ses-10 | `all.set [epoch 10]` |\n| sub-20 | ses-11 | `all.set [epoch 11]` |\n| sub-20 | ses-12 | `all.set [epoch 12]` |\n| sub-21 | ses-01 | `all.set [epoch 1]` |\n| sub-21 | ses-02 | `all.set [epoch 2]` |\n| sub-21 | ses-03 | `all.set [epoch 3]` |\n| sub-21 | ses-04 | `all.set [epoch 4]` |\n| sub-21 | ses-05 | `all.set [epoch 5]` |\n| sub-21 | ses-06 | `all.set [epoch 6]` |\n| sub-21 | ses-07 | `all.set [epoch 7]` |\n| sub-21 | ses-08 | `all.set [epoch 8]` |\n| sub-21 | ses-09 | `all.set [epoch 9]` |\n| sub-21 | ses-10 | `all.set [epoch 10]` |\n| sub-21 | ses-11 | `all.set [epoch 11]` |\n| sub-21 | ses-12 | `all.set [epoch 12]` |\n| sub-22 | ses-01 | `all.set [epoch 1]` |\n| sub-22 | ses-02 | `all.set [epoch 2]` |\n| sub-22 | ses-03 | `all.set [epoch 3]` |\n| sub-22 | ses-04 | `all.set [epoch 4]` |\n| sub-22 | ses-05 | `all.set [epoch 5]` |\n| sub-22 | ses-06 | `all.set [epoch 6]` |\n| sub-22 | ses-07 | `all.set [epoch 7]` |\n| sub-22 | ses-08 | `all.set [epoch 8]` |\n| sub-22 | ses-09 | `all.set [epoch 9]` |\n| sub-22 | ses-10 | `all.set [epoch 10]` |\n| sub-22 | ses-11 | `all.set [epoch 11]` |\n| sub-22 | ses-12 | `all.set [epoch 12]` |\n| sub-23 | ses-01 | `all.set [epoch 1]` |\n| sub-23 | ses-02 | `all.set [epoch 2]` |\n| sub-23 | ses-03 | `all.set [epoch 3]` |\n| sub-23 | ses-04 | `all.set [epoch 4]` |\n| sub-23 | ses-05 | `all.set [epoch 5]` |\n| sub-23 | ses-06 | `all.set [epoch 6]` |\n| sub-23 | ses-07 | `all.set [epoch 7]` |\n| sub-23 | ses-08 | `all.set [epoch 8]` |\n| sub-23 | ses-09 | `all.set [epoch 9]` |\n| sub-23 | ses-10 | `all.set [epoch 10]` |\n| sub-23 | ses-11 | `all.set [epoch 11]` |\n| sub-23 | ses-12 | `all.set [epoch 12]` |\n| sub-24 | ses-01 | `all.set [epoch 1]` |\n| sub-24 | ses-02 | `all.set [epoch 2]` |\n| sub-24 | ses-03 | `all.set [epoch 3]` |\n| sub-24 | ses-04 | `all.set [epoch 4]` |\n| sub-24 | ses-05 | `all.set [epoch 5]` |\n| sub-24 | ses-06 | `all.set [epoch 6]` |\n| sub-24 | ses-07 | `all.set [epoch 7]` |\n| sub-24 | ses-08 | `all.set [epoch 8]` |\n| sub-24 | ses-09 | `all.set [epoch 9]` |\n| sub-24 | ses-10 | `all.set [epoch 10]` |\n| sub-24 | ses-11 | `all.set [epoch 11]` |\n| sub-24 | ses-12 | `all.set [epoch 12]` |\n| sub-25 | ses-01 | `all.set [epoch 1]` |\n| sub-25 | ses-02 | `all.set [epoch 2]` |\n| sub-25 | ses-03 | `all.set [epoch 3]` |\n| sub-25 | ses-04 | `all.set [epoch 4]` |\n| sub-25 | ses-05 | `all.set [epoch 5]` |\n| sub-25 | ses-06 | `all.set [epoch 6]` |\n| sub-25 | ses-07 | `all.set [epoch 7]` |\n| sub-25 | ses-08 | `all.set [epoch 8]` |\n| sub-25 | ses-09 | `all.set [epoch 9]` |\n| sub-25 | ses-10 | `all.set [epoch 10]` |\n| sub-25 | ses-11 | `all.set [epoch 11]` |\n| sub-25 | ses-12 | `all.set [epoch 12]` |\n| sub-26 | ses-01 | `all.set [epoch 1]` |\n| sub-26 | ses-02 | `all.set [epoch 2]` |\n| sub-26 | ses-03 | `all.set [epoch 3]` |\n| sub-26 | ses-04 | `all.set [epoch 4]` |\n| sub-26 | ses-05 | `all.set [epoch 5]` |\n| sub-26 | ses-06 | `all.set [epoch 6]` |\n| sub-26 | ses-07 | `all.set [epoch 7]` |\n| sub-26 | ses-08 | `all.set [epoch 8]` |\n| sub-26 | ses-09 | `all.set [epoch 9]` |\n| sub-26 | ses-10 | `all.set [epoch 10]` |\n| sub-26 | ses-11 | `all.set [epoch 11]` |\n| sub-26 | ses-12 | `all.set [epoch 12]` |\n| sub-27 | ses-01 | `all.set [epoch 1]` |\n| sub-27 | ses-02 | `all.set [epoch 2]` |\n| sub-27 | ses-03 | `all.set [epoch 3]` |\n| sub-27 | ses-04 | `all.set [epoch 4]` |\n| sub-27 | ses-05 | `all.set [epoch 5]` |\n| sub-27 | ses-06 | `all.set [epoch 6]` |\n| sub-27 | ses-07 | `all.set [epoch 7]` |\n| sub-27 | ses-08 | `all.set [epoch 8]` |\n| sub-27 | ses-09 | `all.set [epoch 9]` |\n| sub-27 | ses-10 | `all.set [epoch 10]` |\n| sub-27 | ses-11 | `all.set [epoch 11]` |\n| sub-27 | ses-12 | `all.set [epoch 12]` |\n| sub-28 | ses-01 | `all.set [epoch 1]` |\n| sub-28 | ses-02 | `all.set [epoch 2]` |\n| sub-28 | ses-03 | `all.set [epoch 3]` |\n| sub-28 | ses-04 | `all.set [epoch 4]` |\n| sub-28 | ses-05 | `all.set [epoch 5]` |\n| sub-28 | ses-06 | `all.set [epoch 6]` |\n| sub-28 | ses-07 | `all.set [epoch 7]` |\n| sub-28 | ses-08 | `all.set [epoch 8]` |\n| sub-28 | ses-09 | `all.set [epoch 9]` |\n| sub-28 | ses-10 | `all.set [epoch 10]` |\n| sub-28 | ses-11 | `all.set [epoch 11]` |\n| sub-28 | ses-12 | `all.set [epoch 12]` |\n| sub-29 | ses-01 | `all.set [epoch 1]` |\n| sub-29 | ses-02 | `all.set [epoch 2]` |\n| sub-29 | ses-03 | `all.set [epoch 3]` |\n| sub-29 | ses-04 | `all.set [epoch 4]` |\n| sub-29 | ses-05 | `all.set [epoch 5]` |\n| sub-29 | ses-06 | `all.set [epoch 6]` |\n| sub-29 | ses-07 | `all.set [epoch 7]` |\n| sub-29 | ses-08 | `all.set [epoch 8]` |\n| sub-29 | ses-09 | `all.set [epoch 9]` |\n| sub-29 | ses-10 | `all.set [epoch 10]` |\n| sub-29 | ses-11 | `all.set [epoch 11]` |\n| sub-29 | ses-12 | `all.set [epoch 12]` |\n| sub-30 | ses-01 | `all.set [epoch 1]` |\n| sub-30 | ses-02 | `all.set [epoch 2]` |\n| sub-30 | ses-03 | `all.set [epoch 3]` |\n| sub-30 | ses-04 | `all.set [epoch 4]` |\n| sub-30 | ses-05 | `all.set [epoch 5]` |\n| sub-30 | ses-06 | `all.set [epoch 6]` |\n| sub-30 | ses-07 | `all.set [epoch 7]` |\n| sub-30 | ses-08 | `all.set [epoch 8]` |\n| sub-30 | ses-09 | `all.set [epoch 9]` |\n| sub-30 | ses-10 | `all.set [epoch 10]` |\n| sub-30 | ses-11 | `all.set [epoch 11]` |\n| sub-30 | ses-12 | `all.set [epoch 12]` |\nThe BIDS `onset` values are derived from the EEGLAB event-marker latencies relative to each extracted epoch (MATLAB one-based samples converted to zero-based seconds). The task `duration` is 69 seconds, using the stimulus duration reported in the paper by default. The event tables preserve the original timestamp and audio filenames. `Target f/m` is interpreted as target speaker gender and `Target l/r` as target location; the source event-description JSON described those columns in reverse.\n## Metadata limits\n- The source `.set` files report `ref = common`; the exact reference-electrode location is not identified. The output records this value in `EEGReference`.\n- The supplied raw-file history does not document software filters, so `SoftwareFilters` is `n/a`. The paper's 0.4-32 Hz filtering and average re-reference describe its preprocessed data, and were not applied here.\n- The physical EEG signal units are not stated in the supplied files. `channels.tsv` therefore uses `n/a` instead of guessing a voltage unit.\n- Electrode coordinates are the normalized EEGLAB template locations in the `.set` files, not participant-specific digitized measurements; their coordinate units are marked `n/a`.\n- Preprocessed derivative metadata reports average re-reference and 0.4-32 Hz filtering; filter implementation details are not supplied.\n- fNIRS raw-intensity units were not specified in the source, so `channels.tsv` uses `n/a`. The optode positions are the shared planar template coordinates stored in HOMER2 and were not registered to individual anatomy.\n## Re-running the conversion\nInstall `numpy`, `scipy`, and `h5py`. First convert the EEG dataset, then append the HOMER2 fNIRS recordings:\n```bash\npython \"\u65b0\u5efa\u6587\u672c\u6587\u6863 (2).py\" \"C:/Users/<user>/Desktop/CuBiAAD\" \"C:/Users/<user>/Desktop/CuBiAAD_BIDS\"\npython \"\u65b0\u5efa\u6587\u672c\u6587\u6863 (2).py\" \"C:/Users/<user>/Desktop/CuBiAAD\" \"C:/Users/<user>/Desktop/CuBiAAD_BIDS\" --append-nirs-source \"C:/Users/<user>/Desktop/\u65b0\u5efa\u6587\u4ef6\u5939 (7)\"\n```\nThe original database is read-only during conversion; output is written to a separate directory.",
+  "recording_modality": [
+    "eeg",
+    "fnirs"
+  ],
+  "datatypes": [
+    "eeg",
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.11.1",
+  "license": "CC0",
+  "authors": [
+    "Keren Shi",
+    "Xue Yuan",
+    "Xu Liu",
+    "Ruiting Dai",
+    "Na Li",
+    "Yunfa Fu",
+    "Ning Jiang",
+    "Jiayuan He"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.on008892",
+  "associated_paper_doi": null,
+  "tasks": [
+    "auditory"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+  ],
+  "total_files": 370,
+  "size_bytes": 3811667777,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 40,
+    "ages": [
+      25,
+      29,
+      23,
+      22,
+      28,
+      17,
+      25,
+      32,
+      28,
+      27,
+      31,
+      23,
+      25,
+      22,
+      24,
+      23,
+      23,
+      22,
+      28,
+      21,
+      15,
+      27,
+      24,
+      22,
+      17,
+      25,
+      24,
+      23,
+      23,
+      24,
+      25,
+      32,
+      23,
+      25,
+      24,
+      28,
+      28,
+      24,
+      23,
+      27
+    ],
+    "age_min": 15,
+    "age_max": 32,
+    "age_mean": 24.525,
+    "species": null,
+    "sex_distribution": {
+      "m": 20,
+      "f": 20
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Jiayuan He",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:28:28.643913+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 06:07:00"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/on008892",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "datacite.yml",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/on008892",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "Research Ethics Committee of West China Hospital, Sichuan University (#2024582)"
+  ],
+  "generated_by": [
+    {
+      "Name": "convert_cubiaad_to_bids.py",
+      "Version": "1.0.0",
+      "Description": "Renamed EEGLAB files into BIDS, created metadata and event tables, and preserved .fdt samples byte-for-byte."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds008892.v1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "00f1907ecc14f58c3bf8ca29e464de9670d49ba7199e6bc0cc7b67e47a359345"
+}

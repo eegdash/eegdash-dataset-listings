@@ -1,0 +1,97 @@
+{
+  "dataset_id": "nm000712",
+  "name": "Understanding touching-touched interactions in self-touch using functional near-infrared spectroscopy (fNIRS)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000712-blue)](https://doi.org/10.82901/nemar.nm000712)\n# Understanding touching-touched interactions in self-touch using functional near-infrared spectroscopy (fNIRS)\nThis BIDS-NIRS derivative contains 60 continuous fNIRS intensity recordings from 60 participants, one SNIRF file per participant. The study acquired signals at 50 Hz. The OSF files already contain downsampled data at 10 Hz, totaling 36.843 hours. The study's later optical-density and hemoglobin analyses are outside this deposit.\n## Source\nAdam Enmalm, Trinh Nguyen and Rebecca Boehme released the data at https://osf.io/rmafj under CC-BY-SA-4.0 (see LICENSE). Source version 1 refers to the individual files in the OSF Snirf-data folder. The associated paper is available at https://doi.org/10.1109/TAFFC.2025.3642367.\nOSF lists 61 recordings, 31 from experiment 1 and 30 from experiment 2. This copy includes 30 from each. One experiment 1 recording was unavailable in the archive used for this revision. The paper separately reports excluding one participant for low signal quality. The matching totals do not establish that the same participant was omitted.\nThe current tree excludes duplicate native recordings, the video stimulus and the original analysis tables. The participant table retains group and questionnaire scores from the study. Both MeasurementDate and MeasurementTime are set to `unknown` in each included SNIRF. The BIDS conversion uses participant labels in the recording headers.\n## File organization and BIDS directory layout\nEach `sub-*/nirs/` directory contains one `*_task-selftouch_nirs.snirf` recording and its `*_nirs.json` acquisition sidecar. The corresponding `*_channels.tsv` and `*_events.tsv` tables describe the wavelength channels and event timing. The `*_optodes.tsv` and `*_coordsystem.json` files describe the optode layout. At the dataset root, `participants.json` defines the columns of `participants.tsv` and `task-selftouch_events.json` defines the event codes.\n## Task and events\n`task-selftouch` covers the touch protocol in both experiments. The group labels AEX and TWT denote experiments 1 and 2 respectively. In both, participants stroked their own forearm (Touch_self), stroked the experimenter's forearm (Touch_active) or received touch (Touch_other). Experiment 1 added touching a pillow (Touch_object). Experiment 2 added giving and receiving touch simultaneously (Touch_twt).\nThe 60 events tables contain 8,281 markers including instructions, rest, video and block boundaries. The source gives end markers (Run_over) a duration that sometimes extends beyond the final sample. Treat them as boundaries when extracting epochs.\n## Instrument and channel quality\nThe paper describes an Artinis Dual Brite system with a Brite-24 cap, 10 sources, 8 detectors and 22 channels. Each file stores 48 wavelength-specific amplitude channels from 24 source-detector pairs. Both wavelengths of S1\u2013D1 and S6\u2013D5 are marked bad throughout the dataset, leaving 22 other pairs. Eight additional wavelength channels are flagged across two recordings. The channel tables retain all signals and mark 266 of 2,880 entries bad: 40 flat, 208 flat or partially flat and 18 saturated entries. The stored wavelength pairs are 759 and 840 nm or 760.5 and 841 nm.\nThe current quality report is in `derivatives/neuralreport/report.html`. The aggregate conversion and quality summaries under `code/` describe the original 61-file conversion.\nEighteen of these entries, in three recordings, are saturated: the signal stands at its upper limit for at least half of the time. They are S3-D3 at both wavelengths in sub-AEX02, S3-D3 at 759 nm in sub-AEX06, and in sub-TWT08 S1-D2, S4-D2, S4-D4, S5-D4, S6-D6, S8-D7 and S9-D8 at both wavelengths and S8-D6 at 760 nm. S3-D3 at 840 nm in sub-AEX06 and S10-D7 in sub-TWT08 reach the limit for a part of the time and stay good. Check them before use.\n## Ethics\nEnmalm and colleagues report in the Methods section of the [study paper](https://doi.org/10.1109/TAFFC.2025.3642367) (p. 993).\n> This study was conducted in accordance with the principles of the Declaration of Helsinki and approved by the Swedish Ethical Review Authority (Approval number 2022-04267-01). All participants provided written consent prior to the start of the experiment.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-SA-4.0",
+  "authors": [
+    "Adam Enmalm",
+    "Trinh Nguyen",
+    "Rebecca Boehme"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000712",
+  "associated_paper_doi": null,
+  "tasks": [
+    "selftouch"
+  ],
+  "sessions": [],
+  "total_files": 60,
+  "size_bytes": 863404306,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 60,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Rebecca Boehme",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:24:08.035567+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:13:05"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000712",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-selftouch_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000712",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Enmalm, Nguyen and Boehme, Understanding touching-touched interactions in self-touch using functional near-infrared spectroscopy (fNIRS) (https://osf.io/rmafj, SNIRF file version 1), and the associated article (https://doi.org/10.1109/TAFFC.2025.3642367).",
+  "ethics_approvals": [
+    "This study was conducted in accordance with the principles of the Declaration of Helsinki and approved by the Swedish Ethical Review Authority (Approval number 2022-04267-01). All participants provided written consent prior to the start of the experiment."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1109/TAFFC.2025.3642367"
+  ],
+  "generated_by": [
+    {
+      "Name": "Homer",
+      "Version": "3",
+      "Description": "The study reports downsampling from 50 Hz to 10 Hz in its MATLAB and Homer 3 processing workflow."
+    },
+    {
+      "Name": "fnirs_bids",
+      "Version": "f39c2bb7ec",
+      "Description": "BIDS conversion of the 10 Hz OSF intensity recordings. Measurement dates and times were subsequently replaced with unknown."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/rmafj",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "da1c9e123d22330a7238c27c23679238a96f31a231ce2c0e5649161675048d43"
+}

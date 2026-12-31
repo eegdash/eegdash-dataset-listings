@@ -1,0 +1,84 @@
+{
+  "dataset_id": "nm001057",
+  "name": "MVM Study with newborns: fNIRS of 45 newborns in a verbal memory task with an interfering word (Benavides-Varela et al., 2024)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001057-blue)](https://doi.org/10.82901/nemar.nm001057)\n# MVM Study with newborns: fNIRS of 45 newborns in a verbal memory task with an interfering word (Benavides-Varela et al., 2024)\nThis BIDS release contains all 45 raw fNIRS recordings in SNIRF format from the newborn verbal memory study in Research Data Unipd item 1403. Each newborn has one continuous recording. The study tested whether newborns recognized a familiar word after hearing a different word during the retention interval. The Name begins with the title of the source record; neither the record's title and summary nor the paper explains the abbreviation MVM.\n## Source\nSilvia Benavides-Varela (2024). *MVM Study with newborns*. Research Data Unipd, [item 1403](https://researchdata.cab.unipd.it/1403/), deposited 2024-10-23, DOI [10.25430/researchdata.cab.unipd.it.00001403](https://doi.org/10.25430/researchdata.cab.unipd.it.00001403). The source files are `MVM_DATA-bids_NEW.zip` and `README.txt`. This conversion uses that deposit, predating the May 2025 update.\nThe data and accompanying metadata are available under Creative Commons Attribution 4.0 International (CC-BY-4.0, see `LICENSE`). Please cite the dataset and the associated paper, Visibelli et al., [Verbal Episodic Processing in Newborns](https://doi.org/10.7554/eLife.109096).\n## Cohort and sharing scope\nThe source participant table lists 45 newborns (22 female and 23 male). The paper describes 32 infants included in analysis and 11 excluded. That accounts for 43 infants. The source table does not identify the analysis subset or explain the difference of two. This release preserves the full recording cohort without assigning inclusion or exclusion status.\nThe public source table includes individual clinical and demographic information under CC BY 4.0. The current `participants.tsv` contains only `participant_id`, defined in `participants.json`. Linking each recording to its folder requires only this label. Age, sex, gestational age, birth measurements, delivery mode, Apgar scores and home languages are omitted to reduce identification risk. The source group column is empty throughout. Earlier revisions contain more detailed participant tables.\n## Task and timing\nThe source task label `mvm3` denotes the verbal memory experiment with interference. Each part comprised five blocks of familiarization with a two-syllable word (X), five blocks with an interfering word (y), then five test blocks with either the familiar word (X) or a new word (Z). Nine minutes of silence separated the two parts. Group A heard XyX followed by XyZ and group B heard the reverse order. The source protocol describes both orders but does not assign them to individual rows in the participant table.\n## Acquisition\nThe authors used a NIRx NIRSport system at 7.63 Hz with 16 sources and 15 detectors. The 42 source\u2013detector pairs each contribute two wavelengths (760 and 850 nm), giving 84 continuous-wave amplitude channels per recording. Channel tables report volts as in the source. The paper describes 10\u201320 placement over frontal, temporal and parietal regions and a mean source\u2013detector separation of 2.13 cm. The optode tables give template coordinates in millimetres. The deposited recordings are sampled at approximately 7.63 Hz.\n### Channels with almost no light\nIn 21 of the 45 recordings, some channels received almost no light. A channel is marked `bad` in `*_channels.tsv` when the median of its amplitude over the whole recording is below 0.1 mV (0.0001 V). This applies to 381 of the 3,780 channels. The median of the other channels is typically about 0.3 V. Number of bad channels out of 84:\n`sub-04` 2, `sub-05` 2, `sub-06` 2, `sub-08` 2, `sub-11` 53, `sub-13` 48, `sub-14` 80, `sub-17` 2, `sub-22` 49, `sub-23` 49, `sub-24` 44, `sub-25` 4, `sub-26` 4, `sub-27` 2, `sub-28` 4, `sub-29` 10, `sub-32` 4, `sub-33` 4, `sub-34` 7, `sub-37` 5, `sub-42` 4.\nNEMAR chose this limit. The authors used other criteria: saturation, signal-to-noise ratio and scalp coupling index. Eleven more channels lie between 0.1 and 0.3 mV and keep the status `good`. None lies between 0.3 and 1 mV. The status `good` says nothing about movement or contact with the scalp.\n### Auxiliary streams\nEach `*_channels.tsv` table lists 84 optical measurements, matching `NIRSChannelCount` in its NIRS sidecar. The SNIRF files also contain 66 auxiliary time series, stored separately from the optical data.\n| Recordings | Auxiliary streams per recording | Values |\n| ---: | --- | --- |\n| 21 | `aux1` and `aux2` | Both vary over time. |\n| 24 | `aux1` only | Every sample is zero. |\nEach auxiliary stream uses the same sample times as its recording\u2019s optical data, with zero time offset. The SNIRF labels give no signal type or physical unit.\n## Conversion and files\nEach `sub-*/nirs/` folder contains one `task-mvm3_run-01` SNIRF recording, its NIRS JSON sidecar, channel and optode tables with JSON dictionaries, and a coordinate-system JSON file. The archive and standalone documentation are omitted here. This README summarizes the protocol. Automated quality summaries are in `derivatives/neuralreport/`.\nThe current 45 SNIRF headers use neutral subject labels and store `unknown` for both `MeasurementDate` and `MeasurementTime`. Signals, relative sample times and stimulus timing are preserved. Stimulus markers remain in the SNIRF files. Git history also references 45 earlier SNIRF objects with the original timestamp fields. These represent earlier copies of the same recordings.\n## Ethics\nThe paper's ethics statement reads:\n> Informed consent for participation in the experiment was obtained from parents. The Ethics Committee for Clinical Research of the Province of Padova, Italy, approved the study.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Silvia Benavides-Varela"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001057",
+  "associated_paper_doi": null,
+  "tasks": [
+    "mvm3"
+  ],
+  "sessions": [],
+  "total_files": 45,
+  "size_bytes": 454078004,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 45,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Silvia Benavides-Varela",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:25:47.115280+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:25:27"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001057",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001057",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Informed consent for participation in the experiment was obtained from parents. The Ethics Committee for Clinical Research of the Province of Padova, Italy, approved the study."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.7554/elife.109096",
+    "https://researchdata.cab.unipd.it/1403/"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.25430/researchdata.cab.unipd.it.00001403",
+      "URL": "https://researchdata.cab.unipd.it/1403/",
+      "Version": "2024-10-23"
+    }
+  ],
+  "ingestion_fingerprint": "2803b5e0044d2932743fb141804734eeb64927124b11cafecc19d634c42ff912"
+}

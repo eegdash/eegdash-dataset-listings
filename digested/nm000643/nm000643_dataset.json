@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm000643",
+  "name": "fNIRS experimental data (Deng et al., 2026): food-safety rumour correction task, 72 participants",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000643-blue)](https://doi.org/10.82901/nemar.nm000643)\n# fNIRS experimental data (Deng et al., 2026): food-safety rumour correction task, 72 participants\nThis BIDS-NIRS conversion contains raw continuous-wave light intensities from 72 recordings of a food-safety rumour correction task. Each recording corresponds to one participant folder in the ScienceDB release.\n## Source\nZiyan Deng (2026). *fNIRS experimental data*. Science Data Bank, V1.\n[Dataset record](https://www.scidb.cn/detail?dataSetId=5c4581369d2a48a4a3e061c8e622ffc4) \u00b7 [DOI 10.57760/sciencedb.42071](https://doi.org/10.57760/sciencedb.42071).\nThe dataset record names Ziyan Deng as its only creator. The related article has Yi Ding as first author and Ziyan Deng as second, so the two are cited under different names.\nThe data are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Please cite the dataset and Ding et al. (2026), [Wired to believe: source-authority cues shape perceived AI capability and neural persuasion](https://doi.org/10.1080/00140139.2026.2734930), *Ergonomics*.\n## Scope and privacy\nAll 72 SNIRF recordings were converted, one per participant across three groups of 24. The article abstract reports 70 adults. This release retains all 72 source recordings without inferring which participants contributed to the reported analysis. The letters in the subject labels distinguish source groups. Their correspondence to the experimental conditions is undocumented.\nThe current tree omits the separate collection of 865 original files, including 72 ZIP archives and the unmodified SNIRFs. The 793 non-SNIRF files were excluded from conversion. The BIDS copies use participant labels in SubjectID and omit MeasurementDate and MeasurementTime. The intensity samples, relative time vectors, probe geometry and stimulus data match the source SNIRFs. The 72 recordings total 5.303 hours.\n## Acquisition and task\nThe label `rumourcorrection` denotes judgements before and after a robot delivered corrections attributed to social media users, local news outlets or national regulators. The 922 events retain the source trigger codes 9, 10, 11, 12, 13, 17 and 34. The source provides no condition key. The uniform 10-second durations come from the export and should not be interpreted as measured response times.\nEach recording contains 46 amplitude channels from 23 source\u2013detector pairs at 760 and 850 nm, with eight sources and eight detectors. The SNIRF headers identify NIRx Medizintechnik GmbH and the time vectors give 10.1725 Hz (10.17 Hz rounded). The ScienceDB description lists NIRSport2, Nanjing Jianchuang Technology Co., Ltd. and 7.8125 Hz. The sidecars use the header manufacturer and measured rate. The conversion did not resample the signals or apply the haemoglobin processing described in the record.\n## Ethics\nDing et al. (2026), participant methods and ethical approval statement, as quoted in the conversion record\n> Written informed consent was obtained from all participants prior to participation. The study received prior approval from the Ethics Committee of the Institute of Neuroscience and Cognitive Psychology, Anhui Polytechnic University (No. AHPU-SEM-2023-002).\n## Code and derivatives\nThe `code/` directory contains historical conversion, processing and quality-control scripts. Reproduction requires the original data and additional census inputs outside this tree. The acquisition comparison in `code/qc/source_comparison.md` summarizes the differences between the record and the files. The montage derivative provides estimated optode and channel positions. NeuralReport quality checks are in `derivatives/neuralreport/`.\n## Channel QC\nEight low-signal channel records (`S3_D4 760` and `S3_D4 850` in `sub-h6`, `sub-l3`, `sub-l15`, and `sub-l18`) are marked `status=\"bad\"` in their respective `*_channels.tsv` files with `status_description` noting low signal.\nSix more channels in five recordings are marked `bad`, because they receive almost no light and show no heartbeat in two tests: `S2_D2 760` in `sub-h6`, `S3_D4 760` in `sub-l13`, `sub-m11` and `sub-m13`, and `S3_D4` at both wavelengths in `sub-m4`. Seven others are as dark and stay `good`; check them before use. Six show a heartbeat: `S2_D2 850` in `sub-h6`, `S7_D7 760` in `sub-l6`, `S4_D4 760` in `sub-m2`, `S3_D4 760` in `sub-m8`, `S8_D8 760` in `sub-m15` and `S3_D5 760` in `sub-m19`. For `S3_D4 760` in `sub-h7` the two tests disagree.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-SA-4.0",
+  "authors": [
+    "Ziyan Deng"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000643",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rumourcorrection"
+  ],
+  "sessions": [],
+  "total_files": 72,
+  "size_bytes": 43215560,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 72,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Ziyan Deng",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:23:05.271266+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:08:55"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000643",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-rumourcorrection_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000643",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1080/00140139.2026.2734930).",
+  "ethics_approvals": [
+    "Written informed consent was obtained from all participants prior to participation. The study received prior approval from the Ethics Committee of the Institute of Neuroscience and Cognitive Psychology, Anhui Polytechnic University (No. AHPU-SEM-2023-002)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.57760/sciencedb.42071",
+    "https://www.scidb.cn/detail?dataSetId=5c4581369d2a48a4a3e061c8e622ffc4",
+    "https://doi.org/10.1080/00140139.2026.2734930"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "8f018278cb",
+      "Description": "BIDS-NIRS conversion followed by removal of acquisition dates and clock times from SNIRF metadata."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.57760/sciencedb.42071",
+      "URL": "https://www.scidb.cn/detail?dataSetId=5c4581369d2a48a4a3e061c8e622ffc4",
+      "Version": "V1"
+    }
+  ],
+  "ingestion_fingerprint": "53c4e2f663c990fd5e342e0a22a7156f847fec93bcd77d127a35c40e60db6516"
+}

@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nm000603",
+  "name": "The impact of high grade glial neoplasms on human cortical electrophysiology",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000603-blue)](https://doi.org/10.82901/nemar.nm000603)\n# The impact of high grade glial neoplasms on human cortical electrophysiology\nIntraoperative ECoG in patients with high-grade glioma (Bandt et al., 2017). NEMAR BIDS release of PLOS Figshare article 4766608, version 1, supporting the Bandt et al. (2017) publication. The source record and this dataset are licensed CC-BY-4.0.\n## Citation and source\nS. Kathleen Bandt, Jarod L. Roland, Mrinal Pahwa, Carl D. Hacker, David T. Bundy, Jonathan D. Breshears, Mohit Sharma, Joshua S. Shimony, Eric C. Leuthardt. \u201cThe impact of high grade glial neoplasms on human cortical electrophysiology.\u201d PLOS ONE 12(3): e0173448 (2017). Cite the article at doi:10.1371/journal.pone.0173448 and the versioned Figshare record at https://plos.figshare.com/articles/dataset/The_impact_of_high_grade_glial_neoplasms_on_human_cortical_electrophysiology/4766608/1.\n## Contents\n- Exactly 6 subjects: `sub-01` through `sub-06`.\n- Exactly 0 sessions: this is a single-session layout with no `ses-*` directories.\n- Exactly 6 BrainVision recordings, one `task-rest` recording per subject (`360.106667 s` for `sub-01`, `sub-02`, `sub-03`, `sub-06`; `305.55 s` for `sub-04`, `sub-05`), totaling `2051.526667 s` (`0.5699 h`).\n- Sampling rate: `1200 Hz` for every recording.\n- Channel counts: 64 channels for `sub-01`, `sub-02`, and `sub-05`; 48 channels for `sub-03`, `sub-04`, and `sub-06`.\n- The recordings are continuous intraoperative ECoG. Values are the stored float32 signal values; channel units, electrode coordinates, reference scheme, anesthesia/wakefulness state, and electrode placement relative to the tumor are not specified in the upstream release, so the corresponding BIDS fields use `n/a` where appropriate.\n## Conversion\nThe source BCI2000 `signals` arrays were written as BrainVision float32 files. `code/conversion_report.json` records the source-file hashes, dimensions, sampling rates, and read-back checks; all six recordings pass the byte/read-back and MNE checks. The original source files are not part of this copy.\n## Directory layout\nThe repository files and dataset files present are:\n```text\nLICENSE\nREADME.md\nCHANGES\ndataset_description.json\nparticipants.tsv\nparticipants.json\n.bidsignore\n.gitattributes\n.nemar/metadata.json\n.gitignore\n.github/workflows/bids-validation.yml\n.github/workflows/pr-merge.yml\n.github/workflows/version-check.yml\ncode/\ncode/PATHS.md\ncode/README.md\ncode/common_paths.py\ncode/convert_bnd_ecog.py\ncode/conversion_report.json\ncode/precision_report.json\ncode/summary.json\nderivatives/neuralreport/\nderivatives/neuralreport/README.md\nderivatives/neuralreport/dataset_description.json\nderivatives/neuralreport/report.html\nderivatives/neuralreport/summary.json\nsub-01/ieeg/\nsub-02/ieeg/\nsub-03/ieeg/\nsub-04/ieeg/\nsub-05/ieeg/\nsub-06/ieeg/\n```\nThe six `ieeg/` directories contain these real files:\n```text\nsub-01/ieeg/sub-01_task-rest_channels.tsv\nsub-01/ieeg/sub-01_task-rest_ieeg.eeg\nsub-01/ieeg/sub-01_task-rest_ieeg.json\nsub-01/ieeg/sub-01_task-rest_ieeg.vhdr\nsub-01/ieeg/sub-01_task-rest_ieeg.vmrk\nsub-01/ieeg/sub-01_space-Other_coordsystem.json\nsub-01/ieeg/sub-01_space-Other_electrodes.tsv\nsub-02/ieeg/sub-02_task-rest_channels.tsv\nsub-02/ieeg/sub-02_task-rest_ieeg.eeg\nsub-02/ieeg/sub-02_task-rest_ieeg.json\nsub-02/ieeg/sub-02_task-rest_ieeg.vhdr\nsub-02/ieeg/sub-02_task-rest_ieeg.vmrk\nsub-02/ieeg/sub-02_space-Other_coordsystem.json\nsub-02/ieeg/sub-02_space-Other_electrodes.tsv\nsub-03/ieeg/sub-03_task-rest_channels.tsv\nsub-03/ieeg/sub-03_task-rest_ieeg.eeg\nsub-03/ieeg/sub-03_task-rest_ieeg.json\nsub-03/ieeg/sub-03_task-rest_ieeg.vhdr\nsub-03/ieeg/sub-03_task-rest_ieeg.vmrk\nsub-03/ieeg/sub-03_space-Other_coordsystem.json\nsub-03/ieeg/sub-03_space-Other_electrodes.tsv\nsub-04/ieeg/sub-04_task-rest_channels.tsv\nsub-04/ieeg/sub-04_task-rest_ieeg.eeg\nsub-04/ieeg/sub-04_task-rest_ieeg.json\nsub-04/ieeg/sub-04_task-rest_ieeg.vhdr\nsub-04/ieeg/sub-04_task-rest_ieeg.vmrk\nsub-04/ieeg/sub-04_space-Other_coordsystem.json\nsub-04/ieeg/sub-04_space-Other_electrodes.tsv\nsub-05/ieeg/sub-05_task-rest_channels.tsv\nsub-05/ieeg/sub-05_task-rest_ieeg.eeg\nsub-05/ieeg/sub-05_task-rest_ieeg.json\nsub-05/ieeg/sub-05_task-rest_ieeg.vhdr\nsub-05/ieeg/sub-05_task-rest_ieeg.vmrk\nsub-05/ieeg/sub-05_space-Other_coordsystem.json\nsub-05/ieeg/sub-05_space-Other_electrodes.tsv\nsub-06/ieeg/sub-06_task-rest_channels.tsv\nsub-06/ieeg/sub-06_task-rest_ieeg.eeg\nsub-06/ieeg/sub-06_task-rest_ieeg.json\nsub-06/ieeg/sub-06_task-rest_ieeg.vhdr\nsub-06/ieeg/sub-06_task-rest_ieeg.vmrk\nsub-06/ieeg/sub-06_space-Other_coordsystem.json\nsub-06/ieeg/sub-06_space-Other_electrodes.tsv\n```\n## Privacy and ethics\nThis copy contains no patient names, acquisition dates or personal paths. The study protocol was approved by the Human Research and Protection Organization at Washington University School of Medicine, and participants provided written informed consent, as reported by Bandt et al. (2017).\n## Quality note\nLine noise at 60 Hz is present in all six recordings, strongest in `sub-01` and weakest in `sub-06`; apply an appropriate filter before analysis.\nThe release license is verified as CC-BY-4.0 for Figshare record 4766608 version 1, with the full license text retained in `LICENSE`; no license caveat applies. The root metadata pins `SourceDatasets` version `1` to `https://plos.figshare.com/articles/dataset/The_impact_of_high_grade_glial_neoplasms_on_human_cortical_electrophysiology/4766608/1`.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "S. Kathleen Bandt",
+    "Jarod L. Roland",
+    "Mrinal Pahwa",
+    "Carl D. Hacker",
+    "David T. Bundy",
+    "Jonathan D. Breshears",
+    "Mohit Sharma",
+    "Joshua S. Shimony",
+    "Eric C. Leuthardt"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000603",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rest"
+  ],
+  "sessions": [],
+  "total_files": 6,
+  "size_bytes": 551695403,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 6,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Eric C. Leuthardt",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:22:58.813506+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 02:53:36"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000603",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000603",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite Bandt SK, Roland JL, Pahwa M, et al. (2017) The impact of high grade glial neoplasms on human cortical electrophysiology. PLOS ONE 12(3): e0173448 (doi:10.1371/journal.pone.0173448), and the PLOS Figshare dataset record https://plos.figshare.com/articles/dataset/The_impact_of_high_grade_glial_neoplasms_on_human_cortical_electrophysiology/4766608/1.",
+  "ethics_approvals": [
+    "Human Research and Protection Organization at Washington University School of Medicine (Bandt et al. 2017)"
+  ],
+  "references_and_links": [
+    "https://plos.figshare.com/articles/dataset/The_impact_of_high_grade_glial_neoplasms_on_human_cortical_electrophysiology/4766608/1"
+  ],
+  "generated_by": [
+    {
+      "Name": "convert_bnd_ecog.py",
+      "Description": "BCI2000 `signals` exports written as BrainVision float32 (stored values exact). Code in code/."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://plos.figshare.com/articles/dataset/The_impact_of_high_grade_glial_neoplasms_on_human_cortical_electrophysiology/4766608/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "f38307c431f53470552e1c90578a22444520a1f0e530a4bc84e25cc045452a3f"
+}

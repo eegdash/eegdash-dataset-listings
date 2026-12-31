@@ -1,0 +1,157 @@
+{
+  "dataset_id": "nm001579",
+  "name": "FASTIMAGES - benchmark for human replay detection (MEG)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001579-blue)](https://doi.org/10.82901/nemar.nm001579)\n# FASTIMAGES - benchmark for human replay detection (MEG)\nMEG recordings from 30 healthy participants viewing fast visual sequences, plus resting-state and empty-room recordings. The participant recordings were Maxwell-filtered and resampled before release, so this is a **derivative** dataset, not unprocessed acquisition data.\n## Source\nKern, S., Wittkuhn, L., Buss, E., Schuck, N. W., & Feld, G. B. FASTIMAGES MEG BIDS repository, G-Node GIN, version 2.0. https://doi.org/10.12751/g-node.glw982, https://gin.g-node.org/skjerns/FASTIMAGES-MEG-bids (CC-BY-4.0).\nArticle: Kern et al. (2026), bioRxiv, https://doi.org/10.64898/2026.05.26.727586. Analysis code: https://github.com/CIMH-Clinical-Psychology/FASTIMAGES-benchmark\n## Contents\n- 31 `sub-*` directories: `sub-01` to `sub-30` and `sub-emptyroom`\n- `sub-01` to `sub-30`: three recordings each (`task-main`, `task-rest1` before the task, `task-rest2` after it), with behavioural data for the main task\n- `sub-emptyroom`: 11 empty-room `task-noise` sessions\n- 161 files with the `meg` suffix: 101 recordings, 30 crosstalk calibration FIF files and 30 fine-calibration files (the last 60 are not recordings)\n- `derivatives/sub-01` to `derivatives/sub-30`: outputs of mne-bids-pipeline (cleaned recordings at 100 Hz). The upstream processing log workbook (`task-main_log.xlsx`) is not included\n- `code/`: the authors' conversion and preprocessing scripts. They expect the authors' unreleased source files and local settings\nAnatomical MRI is not included.\n## Recording and processing\n- System: MEGIN (Elekta) TRIUX, 306 sensors; power line 50 Hz\n- Participant recordings: temporal signal-space separation with movement compensation, then resampled to 250 Hz (channel tables list 331 channels, of which 307 are the MEG and trigger channels)\n- Empty-room recordings: 1000 Hz, 319 channels\n- `acq_time` is `n/a`\n- For sub-03, sub-09 and sub-13 the post-task rest recording started after the start trigger, so only the stop trigger is present\n## Participants\nAll participants are healthy volunteers. The source `participants.tsv` gives a `sex` value that contradicts the article, so `sex` is set to `n/a` here. The article reports a mean age of 24.2 years (SD 2.9, range 20-35) for the MEG participants; the released `age` column does not reproduce that mean and should be used with caution. Body weight and height are not provided.\n## De-identification\nPersonal details and measurement dates in the FIF headers of this copy are blank or fixed placeholders; do not use them (files carrying annotations use a 1970-01-01 origin). Sample data are unchanged. The empty-room session labels (`ses-YYYYMMDD`, BIDS convention) still carry the date of each empty-room recording. `sub-emptyroom` is the BIDS name for noise recordings, not a participant.\n## Ethics\nQuoted verbatim from the article:\n> All participants provided written informed consent. The ethics commission of the German Psychological Society (DGPs) approved the fMRI study protocol (NS 012018) and the Ethics Committee II of the University of Heidelberg approved the MEG study protocol (2023-634).\n## Licence\nCC-BY-4.0; see `LICENSE`.\n## License\nUpstream GIN license file: https://gin.g-node.org/skjerns/FASTIMAGES-MEG-bids/raw/master/LICENSE",
+  "recording_modality": [
+    "meg"
+  ],
+  "datatypes": [
+    "meg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.8.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Simon Kern",
+    "Lennart Wittkuhn",
+    "Elena Buss",
+    "Nicolas W. Schuck",
+    "Gordon B. Feld"
+  ],
+  "funding": [
+    "DFG, Emmy-Noether Grant 404679789",
+    "European Union, ERC Consolidator Grant 101170886",
+    "German Academic Scholarship Foundation",
+    "Max Planck Society, Independent Max Planck Research Group Grant M.TN.A.BILD0004",
+    "European Union, ERC Starting Grant ERC-2019-StG REPLAY-852669"
+  ],
+  "dataset_doi": "10.82901/nemar.nm001579",
+  "associated_paper_doi": null,
+  "tasks": [
+    "main",
+    "noise",
+    "rest1",
+    "rest2"
+  ],
+  "sessions": [
+    "20240201",
+    "20240209",
+    "20240223",
+    "20240304",
+    "20240308",
+    "20240315",
+    "20240322",
+    "20240405",
+    "20240412",
+    "20240422",
+    "20240426"
+  ],
+  "total_files": 131,
+  "size_bytes": 38802644627,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 31,
+    "ages": [
+      24,
+      25,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      33,
+      25,
+      25,
+      25,
+      24,
+      24,
+      25,
+      25,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24
+    ],
+    "age_min": 24,
+    "age_max": 33,
+    "age_mean": 24.5,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": {
+      "r": 30
+    }
+  },
+  "senior_author": "Gordon B. Feld",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:26:11.628467+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 05:00:21"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001579",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "datacite.yml",
+      "participants.json",
+      "participants.tsv",
+      "requirements.txt",
+      "scans.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001579",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "This work was supported by an Emmy-Noether Grant (404679789) and an ERC consolidator grant (101170886) to GBF, a German Academic Scholarship Foundation stipend to SK, an Independent Max Planck Research Group grant awarded to NWS by the Max Planck Society (M.TN.A.BILD0004) and a Starting Grant awarded to NWS by the European Union (ERC-2019-StG REPLAY-852669).",
+  "how_to_acknowledge": "Please cite: Kern S, Wittkuhn L, Buss E, Schuck NW, Feld GB (2026). FASTIMAGES: Validating replay detection methods in human neuroimaging using a combined MEG and fMRI dataset. bioRxiv. https://doi.org/10.64898/2026.05.26.727586",
+  "ethics_approvals": [
+    "All participants provided written informed consent. The ethics commission of the German Psychological Society (DGPs) approved the fMRI study protocol (NS 012018) and the Ethics Committee II of the University of Heidelberg approved the MEG study protocol (2023-634)."
+  ],
+  "references_and_links": [
+    "Kern S, Wittkuhn L, Buss E, Schuck NW, Feld GB (2026). FASTIMAGES: Validating replay detection methods in human neuroimaging using a combined MEG and fMRI dataset. bioRxiv. https://doi.org/10.64898/2026.05.26.727586",
+    "https://github.com/CIMH-Clinical-Psychology/FASTIMAGES-benchmark",
+    "Wittkuhn L, Kern S, Schuck NW (2026). FASTIMAGES - benchmark for human replay detection (3T). G-Node. https://doi.org/10.12751/g-node.2ycp4w"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-Python Maxwell filtering",
+      "Description": "Temporal signal-space separation with movement compensation (code/run_maxfilter.py) applied before release."
+    },
+    {
+      "Name": "BIDS conversion (code/convert_to_bids.py, code/convert_rest_to_bids.py)",
+      "Description": "Participant recordings resampled to 250 Hz."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.12751/g-node.glw982",
+      "URL": "https://gin.g-node.org/skjerns/FASTIMAGES-MEG-bids",
+      "Version": "2.0"
+    }
+  ],
+  "ingestion_fingerprint": "f683c2a7a5eb2487f34de28dc4ef96b4184a2568533d14109fe19b5b13d43e23"
+}

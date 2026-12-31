@@ -1,0 +1,95 @@
+{
+  "dataset_id": "nm000599",
+  "name": "Micro-ECoG, unlabeled 2s windows",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000599-blue)](https://doi.org/10.82901/nemar.nm000599)\n# Micro-ECoG, unlabeled 2s windows\nThis BIDS derivative contains 2 human micro-ECoG recordings from 2 participants. Each BrainVision recording concatenates the participant\u2019s windows in release order. Window boundaries represent discontinuities. The source gives no timestamps or condition labels from which to reconstruct a continuous experiment.\n## Source\nNicholas Rogers (2019), *Micro-ECoG, unlabeled 2s windows*, Figshare version 4, https://doi.org/10.6084/m9.figshare.7633418.v4 (DOI 10.6084/m9.figshare.7633418.v4). The data are licensed under CC BY 4.0 (CC-BY-4.0). See LICENSE.\nBoth human MATLAB arrays were converted. The two mouse recordings were excluded because this dataset covers humans only. The original MATLAB files and source notes are available from Figshare and are absent from the current tree. The conversion omits grid maps, plotting order and undocumented trigger information.\n## Recordings and events\nThe paper describes an Intan RHD2000 system sampled at 20000 Hz, with larger nearby electrodes as references and a scalp ground. Acquisition used a built-in 0.1 Hz high-pass and 7500 Hz low-pass filter. The source notes describe downsampling to 4000 Hz and division into nominal 2 s windows. Each window has 8001 samples, or 2.00025 s of stored signal. The two recordings contain 527 windows with 37 channels and 326 windows with 44 channels, respectively. Together they contain 853 windows and 0.47395 hours of signal.\nThe task label `unstructured` follows the source notes. Each `epoch` event marks one window in release order. The source does not label task or anesthesia changes by window. The BrainVision signals are float32 casts of the deposited values. Physical units are undocumented. Channel tables retain the reference channel numbers and Intan metadata. Electrode coordinates are unavailable.\n## Ethics\nRogers et al. (2019), [Methods, Ethics statement](https://doi.org/10.1371/journal.pcbi.1006769)\n> All human subject research was conducted in accordance with a study protocol that was reviewed and approved by the UC San Diego Health Institutional Review Board (protocol #121090).\n## Conversion\nThe conversion script and numerical checks are in `code/`. See `code/README.md` for the input requirements. The two BrainVision triplets are accompanied by iEEG sidecars, channel tables, electrode tables and events.\n## Directory layout\nThe root contains participant tables and dataset metadata. Each `sub-*/ieeg/` directory contains one BrainVision triplet and accompanying sidecars. Quality reports are under `derivatives/neuralreport/`.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Nicholas Rogers"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000599",
+  "associated_paper_doi": null,
+  "tasks": [
+    "unstructured"
+  ],
+  "sessions": [],
+  "total_files": 2,
+  "size_bytes": 1083328597,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 2,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Nicholas Rogers",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:22:57.751706+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:10:19"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000599",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-unstructured_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000599",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite Nicholas Rogers (2019), Micro-ECoG, unlabeled 2s windows, Figshare v4, https://doi.org/10.6084/m9.figshare.7633418.v4 and Rogers et al. (2019), https://doi.org/10.1371/journal.pcbi.1006769.",
+  "ethics_approvals": [
+    "All human subject research was conducted in accordance with a study protocol that was reviewed and approved by the UC San Diego Health Institutional Review Board (protocol #121090)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.7633418.v4",
+    "https://doi.org/10.1371/journal.pcbi.1006769"
+  ],
+  "generated_by": [
+    {
+      "Name": "Authors' preprocessing (Rogers et al. 2019)",
+      "Description": "Downsampled from 20 kHz to 4 kHz, otherwise unfiltered LFP, split into 2.0 s windows (info.txt)."
+    },
+    {
+      "Name": "convert_rogers2019_bids.py",
+      "Description": "Windows concatenated per subject into BrainVision float32. Code in code/."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.7633418.v4",
+      "URL": "https://doi.org/10.6084/m9.figshare.7633418.v4",
+      "Version": "4"
+    }
+  ],
+  "ingestion_fingerprint": "ab7e551ac9247c01e1f2bc0121431ff243344408db6b2253dbd0dcda4c16c023"
+}

@@ -3,7 +3,7 @@
   "name": "InclusionStudy",
   "canonical_name": null,
   "source": "nemar",
-  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on006377-blue)](https://doi.org/10.82901/nemar.on006377)\n<!-- nemar:provenance -->\n## Provenance\nThis dataset is mirrored on NEMAR from OpenNeuro.\n- Source: [ds006377](https://openneuro.org/datasets/ds006377)\n- DOI: [10.18112/openneuro.ds006377.v1.0.2](https://doi.org/10.18112/openneuro.ds006377.v1.0.2)",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on006377-blue)](https://doi.org/10.82901/nemar.on006377)\n<!-- nemar:provenance -->\n## Provenance\nThis dataset is mirrored on NEMAR from OpenNeuro.\n- Source: [ds006377](https://openneuro.org/datasets/ds006377)\n- DOI: [10.18112/openneuro.ds006377.v1.0.2](https://doi.org/10.18112/openneuro.ds006377.v1.0.2)\n## Contributed notes (version 1.0.3)\n- The subject-level sub-<label>_optodes.tsv and coordsystem.json do not describe both hemisphere probes (LH and RH runs use different probes); the positions in each recording's SNIRF /nirs/probe are the reference. Example: the source positions in sub-277_task-003RestingLH_run-2_nirs.snirf differ from sub-277_optodes.tsv by up to 172 mm, while those of sub-390_task-002RestingRH_run-1_nirs.snirf equal sub-390_optodes.tsv.\n- sub-236 tasks 003RestingLH and 004RestingRH (run-2) have placeholder events tables (one row 0 0 0 0).\n- The associated paper describes two NIRSport2 systems with 16 dual-tip sources and 16 dual-tip detectors in total (doi:10.1038/s41562-025-02274-7, section 2.2); each recording holds the 8 sources of one hemisphere probe (NIRSSourceOptodeCount 8 in all 690 nirs.json files).",
   "recording_modality": [
     "fnirs"
   ],
@@ -59,7 +59,7 @@
   ],
   "sessions": [],
   "total_files": 690,
-  "size_bytes": 1486178012,
+  "size_bytes": 1487955827,
   "data_processed": true,
   "study_domain": null,
   "study_design": null,
@@ -197,9 +197,9 @@
   "senior_author": "David A. Boas",
   "contact_info": null,
   "timestamps": {
-    "digested_at": "2026-12-29T09:46:31.288301+00:00",
+    "digested_at": "2026-12-31T09:27:14.227666+00:00",
     "dataset_created_at": null,
-    "dataset_modified_at": "2026-06-18 19:14:34"
+    "dataset_modified_at": "2026-12-31 07:38:04"
   },
   "storage": {
     "backend": "nemar",
@@ -237,5 +237,5 @@
       "DOI": "doi:10.18112/openneuro.ds006377.v1.0.2"
     }
   ],
-  "ingestion_fingerprint": "a802ba45bb3e8cd93e4d6476d91bfe263291082e2f6c737205b700cc981367dd"
+  "ingestion_fingerprint": "bdbbb2d6ac2357e44e0b273552976476ed1ddead0f9a012741682c7060f7b785"
 }

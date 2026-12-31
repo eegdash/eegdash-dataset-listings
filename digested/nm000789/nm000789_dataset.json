@@ -1,0 +1,130 @@
+{
+  "dataset_id": "nm000789",
+  "name": "EEG-fNIRS\u89c6\u89c9\u5f71\u50cf\u6570\u636e\u96c6 (Li et al., 2026): simultaneous EEG and fNIRS during visual imagery, 23 participants",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000789-blue)](https://doi.org/10.82901/nemar.nm000789)\n# EEG-fNIRS\u89c6\u89c9\u5f71\u50cf\u6570\u636e\u96c6 (Li et al., 2026): simultaneous EEG and fNIRS during visual imagery, 23 participants\nEnglish title of the accompanying study: *A Simultaneous EEG-fNIRS Dataset for Multi-class Visual Imagery Classification*.\nThis BIDS conversion contains simultaneous raw EEG and continuous-wave fNIRS from 23 participants performing visual imagery. Each participant completed four runs in one session. There are 184 recordings across both modalities. Each of the 92 runs has one BDF and one SNIRF recording.\n## Source\nZhengshuang Li, [EEG-fNIRS\u89c6\u89c9\u5f71\u50cf\u6570\u636e\u96c6](https://figshare.com/articles/dataset/EEG-fNIRS_Dataset_for_Visual_Imagery/30958199/4), Figshare v4, 2026. Dataset DOI https://doi.org/10.6084/m9.figshare.30958199.v4.\nThe Figshare record lists one creator, Zhengshuang Li. The author-year suffix refers to the study team. The accompanying study is [A Simultaneous EEG-fNIRS Dataset for Multi-class Visual Imagery Classification](https://doi.org/10.1038/s41597-026-08421-7).\nThe versioned DataCite record and the upstream README.txt specify [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We use those terms for this conversion despite the CC0 field in the source EEG metadata.\n## Recording scope and conversion\nThe conversion used the raw runs in the 22 participant ZIP files and one participant 7z file with a hyphenated name. It copied 92 extensionless BioSemi recordings to BDF with neutral headers and converted 92 optical CSV tables to SNIRF. The current tree excludes all source archives, the processed MATLAB and ICA files, source analysis scripts and template electrode coordinates. The conversion and quality checks are documented in the code directory. The 184 recording files are stored in git-annex. Retrieve their contents before opening them in an analysis tool.\n- EEG was recorded at 1000 Hz with a BioSemi ActiveTwo. Each BDF file has 33 channels, including 32 EEG channels in microvolts and one Status trigger channel. The release specifies CPz as reference and Fpz as ground. The EEG sidecars follow the source run metadata for electrode placement (10-10 system). The Figshare README calls the layout 10-20. The channel names in the BDF files and channels tables identify the recorded electrodes. Large DC offsets can affect analyses of the raw EEG.\n- Twelve of the 92 EEG files store the signal in steps larger than 1 microvolt. The step is 11.4 microvolts in `sub-01` runs 2 to 4 and `sub-03` run 4, 4.2 in `sub-04` run 4, and 1.0 to 1.2 in the other seven (`sub-02` runs 1 and 2, `sub-03` run 1, `sub-12` runs 1 to 4). The source recordings have the same steps for all but `sub-12`, whose source file was not checked. Small signals are poorly resolved in the files with the largest steps.\n- EEG channel T7 of `sub-01` has no usable signal in runs 2 to 4 and is marked `bad` there.\n- The Hitachi ETG-one sampled at 10 Hz. The source describes eight emitters and seven detectors. The 22 measurement pairs at two nominal wavelengths (695 and 830 nm) yield 44 channels per SNIRF file. The CSV export lacks a physical pair map. SNIRF uses 22 numbered source and detector placeholders each to preserve channel order. Coordinates are unavailable. Intensity units are unspecified. Nonpositive samples in 39 runs need attention before logarithmic conversion.\n- The participant table contains one row per person. The source table combines age and hand in its header. The third and fourth fields give age and handedness respectively.\nIn the optical channel tables 72 channel entries across 33 runs are marked `bad`, with the reason. 25 of them are constant or stay at one extreme value. The other 47, in 28 runs of 11 participants, hold no usable light: 46 are zero or negative in at least half of the samples, and one is almost dark. Two more are weak and stay `good`, because the heartbeat test does not work in these runs: `S12_D12 695` in `sub-11` run 2 and `S18_D18 830` in `sub-12` run 3. The recordings retain all samples.\n## Tasks and timing\nSession 01 contains runs 1 through 4. Task VI means visual imagery. Each run has 30 cues, ten per image. The EEG trial labels A, cup and dog correspond to numeric values 1, 2 and 3. The optical trial labels use the numeric markers. Each modality has 2,760 event rows.\nEEG events come from the source event tables and optical events from the Mark column. The conversion report records full alignment after a constant time shift in 62 run pairs, partial alignment in 26 and poor alignment in four. Check timing before combining modalities.\n## Ethics\nThe [study article](https://doi.org/10.1038/s41597-026-08421-7) states\n> This study was conducted in accordance with the Declaration of Helsinki and was approved by the Ethics Committee of Kunming University of Science and Technology (Approval No. KMUST-MEC-2023-029).\n## Current contents\nThe release holds 92 BDF and 92 SNIRF files. It contains no FIF files, native archives, stimulus artwork or QC images.",
+  "recording_modality": [
+    "eeg",
+    "fnirs"
+  ],
+  "datatypes": [
+    "eeg",
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Zhengshuang Li"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000789",
+  "associated_paper_doi": null,
+  "tasks": [
+    "VI"
+  ],
+  "sessions": [
+    "01"
+  ],
+  "total_files": 184,
+  "size_bytes": 8698681693,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 23,
+    "ages": [
+      25,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      19,
+      19,
+      20,
+      20,
+      20,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      24,
+      24
+    ],
+    "age_min": 19,
+    "age_max": 25,
+    "age_mean": 21.91304347826087,
+    "species": null,
+    "sex_distribution": {
+      "m": 23
+    },
+    "handedness_distribution": {
+      "r": 23
+    }
+  },
+  "senior_author": "Zhengshuang Li",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:24:23.798219+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:12:17"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000789",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-VI_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000789",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Zhengshuang Li, EEG-fNIRS\u89c6\u89c9\u5f71\u50cf\u6570\u636e\u96c6, Figshare v4 (https://doi.org/10.6084/m9.figshare.30958199.v4) and the associated Scientific Data article (https://doi.org/10.1038/s41597-026-08421-7).",
+  "ethics_approvals": [
+    "This study was conducted in accordance with the Declaration of Helsinki and was approved by the Ethics Committee of Kunming University of Science and Technology (Approval No. KMUST-MEC-2023-029)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.30958199.v4",
+    "https://figshare.com/articles/dataset/EEG-fNIRS_Dataset_for_Visual_Imagery/30958199/4",
+    "https://doi.org/10.1038/s41597-026-08421-7"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "ca02b73ce3",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    },
+    {
+      "Name": "fnirs_modal modality complement (ieeg-discovery-agent, scripts/fnirs_modal)",
+      "Version": "439e3f3de7",
+      "Description": "Adds the EEG recordings of the same public release to this NEMAR deposit (BIDS 1.10 datatypes; fNIRS files unchanged)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.30958199.v4",
+      "URL": "https://figshare.com/articles/dataset/EEG-fNIRS_Dataset_for_Visual_Imagery/30958199/4",
+      "Version": "4"
+    }
+  ],
+  "ingestion_fingerprint": "383d6e6ce5ba5d0b7458930a300de9e6e4c9fe3d2d3b0ef06574611367d98a01"
+}

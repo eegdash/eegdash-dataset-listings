@@ -1,0 +1,101 @@
+{
+  "dataset_id": "nm000601",
+  "name": "Intracranial and behavioral data from \"Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000601-blue)](https://doi.org/10.82901/nemar.nm000601)\n# Intracranial and behavioral data from \"Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex\"\nThe original source files (upstream source files) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about upstream source files describe earlier versions.\nNEMAR BIDS derivative release of the preprocessed SEEG subset from Zenodo record 10.5281/zenodo.10023443. The record is openly released under CC-BY-4.0 (\"Creative Commons Attribution 4.0 International\").\n## Citation and contact\nColin Hoy, David R. Quiroga-Martinez, Eduardo Sandoval, David King-Stephens, Kenneth D. Laxer, Peter Weber, Jack J. Lin, Robert T. Knight. \"Intracranial and behavioral data from Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex\". https://zenodo.org/records/10023443. This deposit is the preprocessed SEEG subset converted to BIDS.\n## Source and licence\n- Zenodo: Hoy C, Quiroga-Martinez DR et al. (authors as listed on the record), \"Intracranial and behavioral data from 'Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex'\" (2023),\n  doi:10.5281/zenodo.10023443. Licence stated by the record: \"Creative Commons Attribution 4.0 International\" (CC-BY-4.0).\n- Paper: Nature Communications 2023, doi:10.1038/s41467-023-44248-1.\n## THESE ARE THE AUTHORS' PREPROCESSED RECORDINGS\nEach run is the release `02_preproc` FieldTrip data of one patient: the whole task recording after the authors' preprocessing,\nbipolar re-referenced. It is continuous, except for CP24, IR87, IR94: there the authors concatenated two\ntask runs (release `bhv.run_len`), so the run is discontinuous at the `run_boundary` event (`RecordingType` = discontinuous).\n## Contents\n- 10 subjects (`sub-CP24`, `sub-IR57`, `sub-IR66`, `sub-IR67`, `sub-IR68`, `sub-IR74`, `sub-IR84`, `sub-IR85`, `sub-IR87`, `sub-IR94`), 0 sessions, 5.6525 h of recording in total, sampling rates as released\n  (data.fsample; 500 or 1000 Hz).\n- The 10 BrainVision SEEG recordings have between 60 and 114 channels, a different number for each subject (60, 65, 66, 73, 80, 84, 86, 108, 112 and 114). The recordings are 500 Hz or 1000 Hz and total 5.6525 h.\n- Values: float32 BrainVision = float32 cast of the release float64 values (max relative difference 5.96e-08). The release states no unit (`n/a`); value magnitudes differ between\n  patients (code/conversion_report.json lists value_absmax per patient), so do not assume one unit for all.\n- `events.tsv`: per trial `trial_onset`, `response` and `feedback` rows at the release sample indices `bhv.trl_onset`,\n  `bhv.rsp_onset`, `bhv.fb_onset` (1-based samples of the preprocessed recording; onset = (sample - 1) / fs), with the release\n  per-trial fields (trial number, block, condition (release `cond`), hit, score, RT, tolerance, feedback, sound, ITI, run, time).\n- Channels: release bipolar labels; channels.tsv `description` gives the release elec ROI / gROI / atlas label / hemisphere /\n  tissue. MNI positions of the bipolar channels are preserved in the upstream Zenodo release (electrodes.tsv has `x, y, z = n/a`).\n- NOT included: the release MAT files themselves. Their FieldTrip `cfg` fields (02_preproc, 04_proc) contain the original raw\n  file names, which encode recording dates and times, and the authors' file-system paths; recording dates must not be stored in\n  this copy. Also not included: 04_proc (authors' high-frequency activity = a feature, not a time series), the FreeSurfer\n  colin27 template, the figure archive and the figure source-data spreadsheet. Behaviour (03_events bhv) is fully in events.tsv.\n## Review notes (Julien Gadonneix report, Oct 2026)\n- Units are `n/a`. The release's `elec` files state V for all participants, but CP24, IR57, IR66, IR68 and IR74 hold values about\n  1e6 larger than the other participants (i.e. on a \u00b5V-like scale), so one stated unit cannot hold for all files. Values are kept as\n  released; check the scale per participant before pooling.\n## Ethics\nCommittees on Human Research of the University of California, Berkeley, the University of California, Irvine, and California Pacific Medical Center; informed consent (doi:10.1038/s41467-023-44248-1).\n## Licence and ethics status (2026-12-02)\n- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).\n- Ethics approvals recorded in dataset_description.json: Committees on Human Research of the University of California, Berkeley, the University of California, Irvine, and California Pacific Medical Center; informed consent (doi:10.1038/s41467-023-44248-1).\n## At a glance\n- 10 participant(s); task(s): targettime (conversion is converted from upstream recordings).\n## Directory layout\n```text\nREADME.md, CHANGES, LICENSE, dataset_description.json\nparticipants.tsv, participants.json, .bidsignore\ncode/                         conversion script, helper, reports, and documentation\nderivatives/neuralreport/     neural report derivative and report metadata\nsub-<ID>/ieeg/                one BrainVision SEEG recording and BIDS sidecars per subject\n```",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Colin Hoy",
+    "David R. Quiroga-Martinez",
+    "Eduardo Sandoval",
+    "David King-Stephens",
+    "Kenneth D. Laxer",
+    "Peter Weber",
+    "Jack J. Lin",
+    "Robert T. Knight"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000601",
+  "associated_paper_doi": null,
+  "tasks": [
+    "targettime"
+  ],
+  "sessions": [],
+  "total_files": 10,
+  "size_bytes": 5512030053,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 10,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Robert T. Knight",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:22:57.775173+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:23:03"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000601",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000601",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the Zenodo record doi:10.5281/zenodo.10023443 and Hoy C, Quiroga-Martinez DR et al., 'Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex', Nature Communications 2023, doi:10.1038/s41467-023-44248-1.",
+  "ethics_approvals": [
+    "Committees on Human Research of the University of California, Berkeley, the University of California, Irvine, and California Pacific Medical Center; informed consent (doi:10.1038/s41467-023-44248-1)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.10023443",
+    "https://doi.org/10.1038/s41467-023-44248-1"
+  ],
+  "generated_by": [
+    {
+      "Name": "Authors' FieldTrip preprocessing (Hoy et al. 2023)",
+      "Description": "Preprocessed, bipolar-referenced continuous task recordings (release 02_preproc)."
+    },
+    {
+      "Name": "convert_seeg_rpe.py",
+      "Description": "data.trial{1} -> BrainVision float32 per patient; bhv -> events.tsv; elec -> channels.tsv descriptions and the upstream MNI electrode release/; release files in upstream source files. Code in code/."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.10023443",
+      "URL": "https://zenodo.org/records/10023443",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "de4cfd49f31d4688b2aac52a43d9f9286d85ed47bda2fbb89c4d526b52daf9bb"
+}

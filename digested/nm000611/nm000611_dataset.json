@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm000611",
+  "name": "iEEG Session Quality Control: example session with stereo-EEG of one patient during a courier free-recall task with open-loop stimulation",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000611-blue)](https://doi.org/10.82901/nemar.nm000611)\n# iEEG Session Quality Control: example session with stereo-EEG of one patient during a courier free-recall task with open-loop stimulation\nThe original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about sourcedata/ describe earlier versions.\n## Overview\nSource: https://osf.io/8yxde/ (\"iEEG Session Quality Control: Automated Reports for Brain Recordings, Stimulation, and Cognitive Experiments\"), file `Example_data_M1025_ses-0.zip`.\nThis release is a single-session example subset containing 1 participant (`sub-M1025`), 1 session (`ses-0`), and 2 continuous stereo-EEG (SEEG) EDF recordings of task `EfrCourierOpenLoop` (Externalized Free Recall Courier: virtual-town delivery and free recall with open-loop electrical stimulation at encoding), acquired on a Blackrock system at 1000 Hz (3199 s duration):\n- `acq-monopolar`: 199 SEEG contacts (mastoid reference)\n- `acq-bipolar`: 175 SEEG bipolar pairs\n## Conversion notes\n- EDF headers were anonymized (`patient` field `X X X X`, `recording` field `Startdate X X X X`, start date `01.01.85`, start time `00.00.00` per the EDF+ anonymization convention; signal data records are byte-identical and SHA-256 verified).\n- `sub-M1025_ses-0_space-Other_electrodes.tsv` lists the 199 monopolar contacts with `n/a` coordinates (coordinates are not included in the source release).\n- Source `channels.json` sidecars were retained (defining `lead`, `lead1`, and `lead2`); channel types were updated from `MISC` to `SEEG` matching the source `ieeg.json` counts, and `EEGReference` was updated to `iEEGReference`.\n## File layout\nTop level:\n- `dataset_description.json`: BIDS dataset metadata, source citation, license, and ethics approval.\n- `README.md`: dataset overview, conversion notes, and file layout.\n- `CHANGES`: release version history.\n- `LICENSE`: CC-BY-NC-4.0 license text.\n- `participants.tsv` / `participants.json`: participant table (1 participant).\n- `task-EfrCourierOpenLoop_events.json`: task event column definitions.\n- `.bidsignore`: excludes `sourcedata/` and `code/` from BIDS validation.\n- `.gitignore`: ignores `.nemar/`.\n- `.nemar/metadata.json`: NEMAR publication metadata.\n- `.github/workflows/`: repository CI workflows (`bids-validation.yml`, `pr-merge.yml`, `version-check.yml`).\n`sub-M1025/ses-0/`:\n- `sub-M1025_ses-0_scans.tsv`: scan list (the two EDF recordings; `acq_time` is `n/a`).\n- `ieeg/`: per acquisition (`acq-monopolar`, `acq-bipolar`): `*_ieeg.edf` recording, `*_ieeg.json` sidecar, `*_channels.tsv` and `*_channels.json` channel tables, and `*_events.tsv` event table. Also `sub-M1025_ses-0_space-Other_electrodes.tsv` and `sub-M1025_ses-0_space-Other_coordsystem.json` (coordinates `n/a`).\n`code/`:\n- `convert_osf_8yxde.py`: conversion entry point.\n- `bids_conversion_helpers.py` and `bids_io_helpers.py`: helper modules imported by the entry point.\n- `conversion_report.json` and `summary.json`: conversion summaries.\n- `README.md` and `PATHS.md`: usage notes and path placeholders.\n## Task and events summary\nThis dataset contains intracranial EEG recordings from the `EfrCourierOpenLoop` task (`acq-monopolar` and `acq-bipolar` acquisitions for `sub-M1025/ses-0`). Event onsets, durations, and trial markers for task phases and experimental events are stored in `*_events.tsv`, with full protocol and stimulation details in the associated publication (`doi:10.64898/2026.08.06.743130`).\n## License and ethics\nLicense: `CC-BY-NC-4.0` (see `LICENSE`), matching `dataset_description.json`. The dataset creator granted CC BY-NC 4.0 for this release on 2026-11-30, and the OSF API project license relationship (`https://osf.io/8yxde/`, license ID `60bf992258510b0009a5a9a6`) specifies CC BY-NC 4.0.\nEthics: De-identified intracranial EEG data collected under an experimental protocol approved by the Thomas Jefferson University Institutional Review Board (IRB #2023-2484), as reported in doi:10.64898/2026.08.06.743130.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-NC-4.0",
+  "authors": [
+    "Shiqi Qiu"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000611",
+  "associated_paper_doi": null,
+  "tasks": [
+    "EfrCourierOpenLoop"
+  ],
+  "sessions": [
+    "0"
+  ],
+  "total_files": 2,
+  "size_bytes": 2393415180,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Shiqi Qiu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:23:01.954439+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:16:28"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000611",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-EfrCourierOpenLoop_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000611",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the OSF project 8yxde (iEEG Session Quality Control: Automated Reports for Brain Recordings, Stimulation, and Cognitive Experiments).",
+  "ethics_approvals": [
+    "We illustrate the framework using de-identified intracranial EEG data collected under an experimental protocol approved by the Thomas Jefferson University Institutional Review Board (IRB #2023-2484). (Source: doi:10.64898/2026.08.06.743130)"
+  ],
+  "references_and_links": [
+    "https://osf.io/8yxde/",
+    "https://doi.org/10.64898/2026.08.06.743130"
+  ],
+  "generated_by": [
+    {
+      "Name": "code/convert_osf_8yxde.py",
+      "Description": "BIDS iEEG conversion of the OSF 8yxde example session (EDF headers anonymized, data records byte-identical)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/8yxde",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "aa3748079f6959c0ad68d64c27b7123c37223aef9fbf1bc06840e815d9a27deb"
+}

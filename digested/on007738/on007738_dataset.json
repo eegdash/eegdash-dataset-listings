@@ -3,7 +3,7 @@
   "name": "Whole-Head Cocktail Party fNIRS",
   "canonical_name": null,
   "source": "nemar",
-  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on007738-blue)](https://doi.org/10.82901/nemar.on007738)\nWhole-Head Cocktail Party fNIRS\nWhole-head functional near-infrared spectroscopy (fNIRS) recordings from\n38 subjects performing covert and overt spatial-attention tasks in a\ncocktail-party paradigm, with simultaneous eye-tracking.\nfNIRS: 56 sources, 144 detectors, 1134 measurement channels at ~8.99 Hz.\nTasks\n-----\novert:            Spatial attention with overt eye movements: subjects move\n                  their eyes to attend to audiovisual stimuli (videos) on the\n                  cued side.\ncovert:           Covert auditory attention: audio-only stimuli; subjects\n                  fixate the central plus sign and attend to left or right\n                  without moving their eyes.\nvisualorient:     Eye-movement-only baseline. Subjects make ~5 s eye orienting\n                  and fixation movements with no audiovisual stimuli and no\n                  fixation cross. Matches the overt task structure.\nresting:          Resting-state recording: 5 minutes of central-fixation on a\n                  plus sign with no task.\nlongvisualorient: Orienting + visual attention recording with events.tsv\n                  aligned to the audiovisual orienting cue. Subjects orient\n                  their eyes to the cue; ~15-17 s later a video clip appears\n                  on the attended side. Same SNIRF recording as videoattend;\n                  only the events.tsv differs.\nvideoattend:      Same SNIRF recording as longvisualorient, with events.tsv\n                  aligned to the onset of the video clip (~15-17 s after the\n                  orienting cue) for video-locked GLM analysis.\nPrivacy\n-------\nThis dataset contains only fNIRS optical measurements and eye-tracking time\nseries; no anatomical scans (MRI, CT, photographs, or otherwise) are\nincluded. Facial defacing is therefore not applicable to this dataset.\nData were acquired and shared under approved IRB consent.\nCompanion analysis code: https://github.com/duwadisudan/wholehead-cocktail-party-fnirs",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on007738-blue)](https://doi.org/10.82901/nemar.on007738)\nWhole-Head Cocktail Party fNIRS\nWhole-head functional near-infrared spectroscopy (fNIRS) recordings from\n38 subjects performing covert and overt spatial-attention tasks in a\ncocktail-party paradigm, with simultaneous eye-tracking.\nfNIRS: 56 sources, 144 detectors, 1134 measurement channels at ~8.99 Hz.\nTasks\n-----\novert:            Spatial attention with overt eye movements: subjects move\n                  their eyes to attend to audiovisual stimuli (videos) on the\n                  cued side.\ncovert:           Covert auditory attention: audio-only stimuli; subjects\n                  fixate the central plus sign and attend to left or right\n                  without moving their eyes.\nvisualorient:     Eye-movement-only baseline. Subjects make ~5 s eye orienting\n                  and fixation movements with no audiovisual stimuli and no\n                  fixation cross. Matches the overt task structure.\nresting:          Resting-state recording: 5 minutes of central-fixation on a\n                  plus sign with no task.\nlongvisualorient: Orienting + visual attention recording with events.tsv\n                  aligned to the audiovisual orienting cue. Subjects orient\n                  their eyes to the cue; ~15-17 s later a video clip appears\n                  on the attended side. Same SNIRF recording as videoattend;\n                  only the events.tsv differs.\nvideoattend:      Same SNIRF recording as longvisualorient, with events.tsv\n                  aligned to the onset of the video clip (~15-17 s after the\n                  orienting cue) for video-locked GLM analysis.\nPrivacy\n-------\nThis dataset contains only fNIRS optical measurements and eye-tracking time\nseries; no anatomical scans (MRI, CT, photographs, or otherwise) are\nincluded. Facial defacing is therefore not applicable to this dataset.\nData were acquired and shared under approved IRB consent.\nCompanion analysis code: https://github.com/duwadisudan/wholehead-cocktail-party-fnirs\n## Contributed notes (version 1.0.1)\n- The paper doi:10.1016/j.neuroimage.2026.122292 is linked to this dataset by matching facts only (same authors and topic); its data statement says \"Data are available on OpenNeuro.\" without an accession. The ReferencesAndLinks, HowToAcknowledge, EthicsApprovals and Funding values and the device keys added in version 1.0.1 come from that paper.\n- sub-24/nirs/sub-24_task-visualorient_run-01_nirs.snirf has no /nirs/probe group (no wavelengths, no optode positions; the file holds only /nirs/data1 and /nirs/metaDataTags) and cannot be loaded by MNE-Python.\n- sub-32 covert run-02: two event onsets (614.3 s, 632.9 s) fall after the end of the recording (RecordingDuration 597.635 s) and the event at 594.6 s (duration 5 s) runs past it.\n- sub-24 overt run-02 and sub-13 visualorient run-02 have no events.tsv.\n- The events.tsv of the resting runs hold one row with trial_type n/a and duration 10 s; its meaning is not stated.\n- The associated paper reports 43 recruited participants (26 in the main analysis, 8 returning for a control experiment) (doi:10.1016/j.neuroimage.2026.122292, Methods, Participants and Procedures); this release holds 38 subject folders.",
   "recording_modality": [
     "fnirs"
   ],
@@ -29,7 +29,9 @@
     "Meryem A. Y\u00fccel",
     "Kamal Sen"
   ],
-  "funding": [],
+  "funding": [
+    "National Science Foundation (NSF 2319321)"
+  ],
   "dataset_doi": "10.82901/nemar.on007738",
   "associated_paper_doi": null,
   "tasks": [
@@ -42,7 +44,7 @@
   ],
   "sessions": [],
   "total_files": 223,
-  "size_bytes": 40281973065,
+  "size_bytes": 40294998110,
   "data_processed": false,
   "study_domain": null,
   "study_design": null,
@@ -61,9 +63,9 @@
   "senior_author": "Kamal Sen",
   "contact_info": null,
   "timestamps": {
-    "digested_at": "2026-12-29T09:59:16.330156+00:00",
+    "digested_at": "2026-12-31T09:28:02.175629+00:00",
     "dataset_created_at": null,
-    "dataset_modified_at": "2026-06-19 05:14:26"
+    "dataset_modified_at": "2026-12-31 07:31:39"
   },
   "storage": {
     "backend": "nemar",
@@ -81,10 +83,17 @@
     "github_url": null,
     "paper_url": null
   },
+  "how_to_acknowledge": "Please cite the associated paper (doi:10.1016/j.neuroimage.2026.122292).",
+  "ethics_approvals": [
+    "The experiment was conducted in accordance with the Institutional Review Board of Boston University"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1016/j.neuroimage.2026.122292"
+  ],
   "source_datasets": [
     {
       "DOI": "doi:10.18112/openneuro.ds007738.v1.0.0"
     }
   ],
-  "ingestion_fingerprint": "7dacd5d5feca43e7f10e9f2c5fa577729220560bebaf8332b1b05561f2d5d5e9"
+  "ingestion_fingerprint": "522486b9f2fbbc86c5f6ae31f52f60b86f5b63cf95470ce36003eb464d37a437"
 }

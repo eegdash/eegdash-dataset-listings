@@ -1,0 +1,93 @@
+{
+  "dataset_id": "nm000931",
+  "name": "pWM-adults (Benavides-Varela, 2024): fNIRS of 38 adults during a phonological working memory task",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000931-blue)](https://doi.org/10.82901/nemar.nm000931)\n# pWM-adults (Benavides-Varela, 2024): fNIRS of 38 adults during a phonological working memory task\n## Overview and scope of this NEMAR deposit\nThis repository is a curated BIDS-NIRS (`BIDSVersion` `1.10.0`, SNIRF) release derived from the public dataset \"pWM-adults\" (`10.25430/researchdata.cab.unipd.it.00001405`, Version `2024-10-23`, https://researchdata.cab.unipd.it/1405/). This BIDS-NIRS conversion includes 38 continuous-wave fNIRS SNIRF recordings (`task-pWMAd`, 156 channels across two wavelengths at 5.20833 Hz; `MeasurementDate` and `MeasurementTime` are the placeholders 1985-01-01 and 00:00:00 in all 38 SNIRF files). The original upstream archive and auxiliary non-BIDS files are not included in this repository and remain documented via the upstream Research Data Unipd DOI.\n## Source and citation\n- **Source title**: pWM-adults\n- **Source dataset DOI**: https://doi.org/10.25430/researchdata.cab.unipd.it.00001405\n- **Source URL**: https://researchdata.cab.unipd.it/1405/\n- **Pinned source version**: `2024-10-23`\n- **Creators (repository metadata)**: Benavides-Varela, Silvia\n- **Licence**: `CC-BY-4.0`\n- **How to cite**: Please cite Benavides-Varela, Silvia (2024). \"pWM-adults\" (Research Data Unipd, Version 2024-10-23, https://doi.org/10.25430/researchdata.cab.unipd.it.00001405).\n## Dataset summary (measured at HEAD)\n- **Modality**: Functional near-infrared spectroscopy (`nirs`, continuous-wave SNIRF)\n- **Subjects**: 38 (`sub-01`, `sub-03`\u2013`sub-21`, and `sub-23`\u2013`sub-40`; `participants.tsv` has one row for each)\n- **Sessions**: 0 session labels; each subject has one recording directly under `sub-*/nirs/`.\n- **SNIRF recordings**: 38 files (`36.10` hours total), one for each subject listed above.\n- **BIDS task labels**: `pWMAd` (see `task-pWMAd_events.json`)\n- **Channels per recording**: every one of the 38 recordings has exactly 156 optical channels (2 wavelengths): `sub-01`, `sub-03`\u2013`sub-21`, and `sub-23`\u2013`sub-40` each have 156.\n- **Sampling frequency**: every one of the 38 recordings has exactly `5.20833` Hz: `sub-01`, `sub-03`\u2013`sub-21`, and `sub-23`\u2013`sub-40` each declare `5.20833` in its `*_nirs.json`.\n- **Per-recording facts**: `sub-01=156/5.20833`, `sub-03=156/5.20833`, `sub-04=156/5.20833`, `sub-05=156/5.20833`, `sub-06=156/5.20833`, `sub-07=156/5.20833`, `sub-08=156/5.20833`, `sub-09=156/5.20833`, `sub-10=156/5.20833`, `sub-11=156/5.20833`, `sub-12=156/5.20833`, `sub-13=156/5.20833`, `sub-14=156/5.20833`, `sub-15=156/5.20833`, `sub-16=156/5.20833`, `sub-17=156/5.20833`, `sub-18=156/5.20833`, `sub-19=156/5.20833`, `sub-20=156/5.20833`, `sub-21=156/5.20833`, `sub-23=156/5.20833`, `sub-24=156/5.20833`, `sub-25=156/5.20833`, `sub-26=156/5.20833`, `sub-27=156/5.20833`, `sub-28=156/5.20833`, `sub-29=156/5.20833`, `sub-30=156/5.20833`, `sub-31=156/5.20833`, `sub-32=156/5.20833`, `sub-33=156/5.20833`, `sub-34=156/5.20833`, `sub-35=156/5.20833`, `sub-36=156/5.20833`, `sub-37=156/5.20833`, `sub-38=156/5.20833`, `sub-39=156/5.20833`, `sub-40=156/5.20833` (each pair is `channel_count/sampling_rate_hz`).\n- **Measurement dates:** `MeasurementDate=1985-01-01` and `MeasurementTime=00:00:00` in the 38 SNIRF files are placeholders, not recording times.\n- **Ethics**: `dataset_description.json` records: \u201cThe study was approved by the Ethics Committee for research in psychology at our University\u201d. No protocol number is asserted here because protocol 5121 is not verified by the repository\u2019s source materials.\n## Quality-control derivatives\n- `derivatives/neuralreport/` contains the 4-file automated BIDS quality-control summary (`dataset_description.json`, `README.md`, `summary.json`, and `report.html`) tracked in regular Git under the dataset's `CC-BY-4.0` licence; `derivatives/fnirs-montage/` holds optode montage coordinates.\n## Conversion and provenance notes\n- Continuous-wave optical time-series samples, time vectors, optode/probe coordinates, and event onsets/durations were converted to BIDS-NIRS SNIRF without filtering, resampling, or rescaling (`code/` documents the conversion scripts).\n## Directory layout\n- `LICENSE`, `README`, `CHANGES`, `.bidsignore`, and `dataset_description.json` \u2014 deposit metadata and documentation.\n- `participants.tsv`, `participants.json`, and `task-pWMAd_events.json` \u2014 participant table, column metadata, and root event definitions.\n- `sub-*/nirs/` \u2014 38 subject directories, each with one SNIRF recording and its NIRS JSON, channels, events, optodes, and coordinate-system sidecars.\n- `code/` \u2014 conversion, processing, and quality-control source files and summaries; `code/README` lists the tracked files.\n- `derivatives/fnirs-montage/` \u2014 optode montage derivative; `derivatives/neuralreport/` \u2014 four-file quality-control derivative.\n## Experiment\nThis dataset contains **38 adult fNIRS recordings** from the **pWM-adults** (phonological working memory in adults) study (Research Data Unipd, `https://doi.org/10.25430/researchdata.cab.unipd.it.00001405`). Continuous-wave fNIRS recordings (`task-pWMAd`, `run-1`) are provided in BIDS-NIRS SNIRF format. Refer to the upstream dataset record and associated publication for full stimulus, condition, and procedure details.\n## Channel quality\n- Seven channels in two recordings are marked `bad`, with the reason in `status_description`: `S6_D20` at both wavelengths and `S18_D13`, `S18_D14`, `S18_D16` and `S18_D27` at 760 nm in `sub-10`, and `S18_D27` at 760 nm in `sub-09`. They receive too little light, and neither of two tests finds a heartbeat.\n- Three more are weak and stay `good`, because the heartbeat test does not work in these recordings: `S18_D13 760` in `sub-08`, `S18_D27 760` in `sub-08`, `S18_D16 760` in `sub-09`.\n- In all 38 recordings, `S21_D29` holds exactly the same data as `S9_D24`, at both wavelengths. Do not count the two as independent channels.\n## SNIRF stimulus groups\nEach of the 38 SNIRF files preserves duplicate upstream `stim` groups (e.g., `stim010` and `stim10` with identical data; 474 groups for 237 names, of which 191 hold a `0.0` placeholder row). The companion `*_events.tsv` sidecars are deduplicated (e.g., 512 rows in `sub-01`), so readers should prefer `*_events.tsv` over raw SNIRF `stim` groups.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Benavides-Varela, Silvia"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000931",
+  "associated_paper_doi": null,
+  "tasks": [
+    "pWMAd"
+  ],
+  "sessions": [],
+  "total_files": 38,
+  "size_bytes": 924599684,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 38,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Benavides-Varela, Silvia",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:25:14.182274+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 03:03:34"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000931",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-pWMAd_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000931",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Benavides-Varela, Silvia (2024). \"pWM-adults\" (Research Data Unipd, Version 2024-10-23, https://doi.org/10.25430/researchdata.cab.unipd.it.00001405).",
+  "ethics_approvals": [
+    "The study was approved by the Ethics Committee for research in psychology at our University"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.25430/researchdata.cab.unipd.it.00001405",
+    "https://researchdata.cab.unipd.it/1405/"
+  ],
+  "generated_by": [
+    {
+      "Name": "BIDS-NIRS conversion scripts (code/conversion/scripts/fnirs_bids)",
+      "Version": "64eccadb13",
+      "CodeURL": "https://github.com/nemarDatasets/nm000931/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.25430/researchdata.cab.unipd.it.00001405",
+      "URL": "https://researchdata.cab.unipd.it/1405/",
+      "Version": "2024-10-23"
+    }
+  ],
+  "ingestion_fingerprint": "0cbd07ace39aeaafa7e4ebc5a41af16eb0285e6436b81b33edba14b39aae6e09"
+}

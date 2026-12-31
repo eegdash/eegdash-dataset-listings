@@ -1,0 +1,105 @@
+{
+  "dataset_id": "nm000467",
+  "name": "How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000467-blue)](https://doi.org/10.82901/nemar.nm000467)\n# How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data\nThis raw BIDS iEEG conversion contains all three continuous stereotactic EEG recordings from three patients with epilepsy during bipolar cortical stimulation. The authors used the stimulation artifacts to test how closely finite element models reproduced measured voltages.\n## Source\nMaria Carla Piastra, Robert Oostenveld, Simon Hom\u00f6lle, Biao Han, Qi Chen and Thom Oostendorp (2024). *How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data*. Radboud University, version 1. https://doi.org/10.34973/j0jh-9j28\nCollection page \u2014 https://data.ru.nl/collections/di/dcmn/DSC_4020000.14_413\nStudy \u2014 Piastra et al. (2024), *Frontiers in Human Neuroscience* 18, 1279183. https://doi.org/10.3389/fnhum.2024.1279183\nThe authors request the acknowledgement \u201cData were provided (in part) by the Radboud University, Nijmegen, The Netherlands\u201d.\n## Recordings and stimulation\nThe task label `csep` means cortical stimulation evoked potentials. Each `stimulation_block` row in the events tables gives onset and duration in seconds and names the stimulated contact pair in `labelstart` and `labelstop`. The 84 rows describe blocks, not individual pulses. The BrainVision marker files have no pulse markers.\n| Recording | Sampling rate (Hz) | Duration (s) | SEEG channels | Total channels | Electrode rows | Blocks |\n|---|---:|---:|---:|---:|---:|---:|\n| sub-s1 | 1000 | 1035 | 145 | 147 | 146 | 20 |\n| sub-s2 | 2000 | 1779 | 123 | 125 | 110 | 38 |\n| sub-s3 | 1000 | 1175 | 181 | 183 | 175 | 26 |\nEach file includes one ECG and one trigger channel. The three recordings total 3,989 seconds (1.1081 hours). The paper describes Nihon Kohden monitoring, a white-matter reference, a 0.1\u2013300 Hz acquisition band and 1,000 Hz sampling. The second BrainVision header specifies a 500 \u00b5s interval (2,000 Hz), consistent with its sample count and the published duration. The sidecars follow the files. The high-pass filtering at 10 Hz, epoching and bipolar re-referencing described for analysis were not applied during conversion.\nThe paper counts implanted contacts. The table counts recorded signals and available coordinate rows separately. The authors registered the contact positions to MRI and CT in native space (millimetres). Electrode names use the channel suffix `-ref` where a matching channel exists. Two position rows lack a recorded SEEG channel across the cohort. The source position tables lack matches for 14 SEEG channels in the second recording and six in the third.\n## Scope and conversion\nThe version 1 manifest lists 287 files. Its BIDS folder has 40 files, including 24 iEEG files, four dataset-level files and 12 anatomical files. This conversion retains the three BrainVision signal files and adapts their headers, marker links, channel counts, stimulation tables, coordinates and dataset metadata. It excludes all six non-defaced T1w and CT volumes and their six sidecars. The other 247 manifest entries include documentation, analysis software, figures, meshes, masks and model outputs. The current tree excludes that source bundle. It includes conversion code and a light QC report in `derivatives/neuralreport/report.html`.\nThe signal checksums match the release manifest. The headers omit explicit units. The SEEG and ECG channels use the BrainVision default \u00b5V. The historical comparison in `code/receipts/2026-10-22_units-uv.md` corroborates the scale for SEEG. Trigger units are unspecified.\n## Historical files and redistribution review\nEarlier commits retain 273 distinct paths (263 distinct Git blobs, including annex pointers) under the former source directory. These include source metadata, scripts, simulation outputs and anatomical models. None of those paths is in the current tree. The following inventory covers the eight historical documents and figures, including earlier variants.\n- `readme.pdf` and `readme.docx` describe the collection and analysis. Both link two sets of participant pseudonyms. The text names the author and gives no patient names. Neither document contains embedded patient photographs.\n- `abs_error_large.eps` and `rel_error.eps` plot model errors with coded labels. Three `*_dist_hist.eps` files plot error by distance. Earlier histogram titles include a creator\u2019s local path. Later copies mask the home directory.\n- `schema_comparison.eps` illustrates the analysis with traces, anatomical views and a model rendering. Visual inspection of all six figures showed no patient names. The anatomical illustrations and the separate historical meshes and segmentations warrant privacy review before public distribution.\nThe original documents and figures match the version 1 manifest hashes. Radboud\u2019s collection record and top-level LICENSE.txt specify CC0-1.0, reproduced in LICENSE. The embedded BIDS metadata separately lists CC-BY-SA-4.0. This conversion follows the collection-level dedication and cites both the source and modifications. The source terms do not establish privacy clearance for linked pseudonyms or anatomical material. The present revision omits the label correspondence from its documentation and code. Earlier commits remain reachable.\n## Ethics\nThe study\u2019s Methods state the following.\n> The MRI, CT, and sEEG were all approved by the Ethics Committee of the School of Psychology, South China Normal University (SCNU-PSY-2020-1-050), and the Ethics Committee of Guangdong Sanjiu Brain Hospital. All the participants gave their written informed consent prior to the experiments in accordance with the Declaration of Helsinki.\n## License and history notes\n- **License:** Distributed under `CC0-1.0` (matching the Donders collection license, overriding any embedded legacy BIDS metadata license field from the original source).\n- **Anatomical files:** Earlier git-history anatomical files are excluded from current `HEAD`.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Maria Carla Piastra",
+    "Robert Oostenveld",
+    "Simon Hom\u00f6lle",
+    "Biao Han",
+    "Qi Chen",
+    "Thom Oostendorp"
+  ],
+  "funding": [
+    "STW (grant no. P40-12)",
+    "EU project ChildBrain (Marie Curie innovative training network, grant no. 641652)"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000467",
+  "associated_paper_doi": null,
+  "tasks": [
+    "csep"
+  ],
+  "sessions": [],
+  "total_files": 3,
+  "size_bytes": 3247920433,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 3,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Thom Oostendorp",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:22:33.478641+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 03:33:31"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000467",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "channels.json",
+      "participants.json",
+      "participants.tsv",
+      "task-csep_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000467",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the dataset (Piastra MC, Oostenveld R, Hom\u00f6lle S, Han B, Chen Q, Oostendorp T (2024). How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data. Radboud University, doi:10.34973/j0jh-9j28) and the article (Frontiers in Human Neuroscience 18:1279183, 2024, doi:10.3389/fnhum.2024.1279183). The Donders Repository asks: 'Data were provided (in part) by the Radboud University, Nijmegen, The Netherlands'.",
+  "ethics_approvals": [
+    "The MRI, CT, and sEEG were all approved by the Ethics Committee of the School of Psychology, South China Normal University (SCNU-PSY-2020-1-050), and the Ethics Committee of Guangdong Sanjiu Brain Hospital. All the participants gave their written informed consent prior to the experiments in accordance with the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.34973/j0jh-9j28",
+    "https://doi.org/10.3389/fnhum.2024.1279183",
+    "https://data.ru.nl/collections/di/dcmn/DSC_4020000.14_413"
+  ],
+  "generated_by": [
+    {
+      "Name": "o5c_D_convert_intl3.py",
+      "Description": "Repackaged the authors\u2019 continuous BrainVision export, corrected header links and channel counts, and retained stimulation blocks and electrode coordinates. Imaging volumes excluded."
+    },
+    {
+      "Name": "FieldTrip data2bids",
+      "Description": "Original BIDS export by the authors (release data/)"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.34973/j0jh-9j28",
+      "URL": "https://data.ru.nl/collections/di/dcmn/DSC_4020000.14_413",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "89fbe2d754ba9975cc5c91b3837e0240641b268d26674d03a81df2da1fb23baa"
+}

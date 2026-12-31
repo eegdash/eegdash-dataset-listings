@@ -1,0 +1,107 @@
+{
+  "dataset_id": "nm000909",
+  "name": "[MIRROR] Tufts fNIRS Mental Workload Dataset (whole_data mirror)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000909-blue)](https://doi.org/10.82901/nemar.nm000909)\n# [MIRROR] Tufts fNIRS Mental Workload Dataset (whole_data mirror)\nThis BIDS-NIRS derivative contains preprocessed forehead fNIRS measurements from 68 participants performing an n-back working memory task. Each participant contributed 16 task blocks. The conversion covers all 68 participant CSV files in the Zenodo mirror of whole_data.zip. The release excludes the original ZIP and the three large conversion, validation and loading logs. [The compact summary](code/summary.json) gives aggregate conversion counts. The paper reports 87 participants who completed the protocol. The mirror covers the 68 selected for analysis and omits the 19 excluded by the authors. Raw optical signals and intervening rest periods are outside the mirror's scope.\n## Source\n[Zenodo v1](https://zenodo.org/records/23635491) \u00b7 DOI [10.5281/zenodo.23635491](https://doi.org/10.5281/zenodo.23635491) \u00b7 [CC BY 4.0](LICENSE)\nZhe Huang, Liang Wang, Giles Blaney, Christopher Slaughter, Devon McKeon, Ziyu Zhou, Robert Jacob and Michael C. Hughes. [The Tufts fNIRS Mental Workload Dataset & Benchmark for Brain-Computer Interfaces that Generalize](https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/bd686fd640be98efaae0091fa301e613-Paper-round2.pdf). NeurIPS Datasets and Benchmarks, 2021.\n## Directory layout\nThe 2176 SNIRF recordings are in `sub-*/nirs/` alongside their NIRS sidecars, channels and events tables. There are no session directories. Each file has 4 channels. The participant list and data dictionaries are at the dataset root. The conversion scripts in `code/conversion/` enumerate the CSV files from a separately supplied whole_data.zip. Quality reports are under `derivatives/neuralreport/`.\n## Reading the recordings\n- `task-nback` identifies the working memory task. Each run represents one block in source order. The event table specifies the load as 0-back, 1-back, 2-back or 3-back. Each condition occurs in 272 blocks across participants.\n- Each block has two simultaneous views. `acq-intensity` uses intensity and `acq-phase` uses phase. Each SNIRF file contains four channels of oxyhemoglobin and deoxyhemoglobin changes in \u00b5mol/L from probes AB and CD, represented by S1_D1 and S2_D2. Each pair represents a dual-slope measurement. The source lacks optode coordinates, so positions are recorded as NaN in SNIRF and n/a in the optode tables.\n- The ISS Imagent recorded at 5.2 Hz. The authors derived dual-slope hemoglobin changes and applied a 0.001\u20130.2 Hz bandpass filter. The deposited series retain 5.2 Hz and 426 samples per block.\n- The 1,088 blocks cover 24.759 hours of task time. Summing the 2,176 files counts each interval twice, giving 49.518 hours in the [quality report](derivatives/neuralreport/report.html).\n## Working with the blocks\nEach event starts at zero and spans one block. There are no pre-block samples for baseline correction. The two acquisitions share the same n-back condition and timing. Count each run once when calculating task duration or counting blocks. Individual digit onsets and behavioral responses are outside the scope of the mirror.\nThe optional [processing example](code/processing/README) starts with hemoglobin concentrations. The original intensity and phase measurements cannot be recovered from these files.\n## Ethics\nThe [Tufts study website](https://tufts-hci-lab.github.io/code_and_datasets/fNIRS2MW.html) states \u201cProcedures to collect data were approved by Tufts institution's IRB, and our deidentified dataset was approved for public release (STUDY00000959).\u201d Section 4.1 of the paper states \u201cEach participant gave informed written consent and was compensated $20 US.\u201d",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Huang, Zhe",
+    "Wang, Liang",
+    "Blaney, Giles",
+    "Slaughter, Christopher",
+    "McKeon, Devon",
+    "Zhou, Ziyu",
+    "Jacob, Robert",
+    "Hughes, Michael C."
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000909",
+  "associated_paper_doi": null,
+  "tasks": [
+    "nback"
+  ],
+  "sessions": [],
+  "total_files": 2176,
+  "size_bytes": 102658670,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 68,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Hughes, Michael C.",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:25:08.024756+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 03:38:22"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000909",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "optodes.json",
+      "participants.json",
+      "participants.tsv",
+      "task-nback_channels.json",
+      "task-nback_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000909",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite Huang et al. (2021), The Tufts fNIRS Mental Workload Dataset & Benchmark for Brain-Computer Interfaces that Generalize, and the Zenodo v1 mirror (https://doi.org/10.5281/zenodo.23635491).",
+  "ethics_approvals": [
+    "Procedures to collect data were approved by Tufts institution's IRB, and our deidentified dataset was approved for public release (STUDY00000959)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.23635491",
+    "https://zenodo.org/records/23635491",
+    "https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/bd686fd640be98efaae0091fa301e613-Paper-round2.pdf",
+    "https://tufts-hci-lab.github.io/code_and_datasets/fNIRS2MW.html"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "Preprocessed/epoched as released by the depositor: this copy converts the released derivative files, not a raw recording. Zenodo record: 'Unmodified mirror of the preprocessed data of the Tufts fNIRS Mental Workload Dataset'. Paper section 4.3 / App. C.5: dual-slope changes of HbO/HbR computed from frequency-domain intensity and phase (ISS Imagent, 690/830 nm, 110 MHz), each series band-pass filtered (3rd-order zero-phase Butterworth, 0.001-0.2 Hz); Fig. C.2: 'only the task periods (trials 1-40) were pre-processed'. Each file stacks the 16 n-back blocks of 426 samples without the rest periods between them; each block is written as its own run (the gaps are not in the release). The raw Imagent recordings are not in this mirror."
+    },
+    {
+      "Name": "BIDS-NIRS converter",
+      "Version": "451bba8c48",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.23635491",
+      "URL": "https://zenodo.org/records/23635491",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "e646921c8bdfac4a2b7d7773ed3fdac9bb08a58ecd844cb72ebc56a8adc00883"
+}

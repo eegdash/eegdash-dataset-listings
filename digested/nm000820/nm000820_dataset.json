@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm000820",
+  "name": "A transdiagnostic prefrontal fNIRS dataset from 1,228 participants during a verbal fluency task",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000820-blue)](https://doi.org/10.82901/nemar.nm000820)\n# A transdiagnostic prefrontal fNIRS dataset from 1,228 participants during a verbal fluency task\nThe original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Obtain them from the figshare record cited below.\nThis is a BIDS-NIRS (BIDS 1.10, SNIRF) representation of the public figshare release cited below. The source release contains 1,228 participants; 1,227 (1227) participants were converted because `D/0338/0338_MES_Probe1.csv` contains Hb concentration rather than the raw intensity expected by the converter.\n## Source and citation\n- Source: figshare dataset 32022984, DOI [10.6084/m9.figshare.32022984](https://doi.org/10.6084/m9.figshare.32022984), version 1.\n- Licence: CC-BY-4.0.\n- Ethics approval: Huzhou Third Municipal Hospital Institutional Review Board (approval number: 2023-480), in accordance with the Declaration of Helsinki.\n- Please cite the original release: \u738b, \u6cfd\u5cf0, \u9ec4, \u5189, \u53f8, \u5955, \u6c88, \u4ef2\u590f, Peyrodie, Laurent, Nianga, Jean-Marie, \u5d14, \u745e\u82b3. *A transdiagnostic prefrontal fNIRS dataset from 1,228 participants during a verbal fluency task*.\n## Measurements\n- Participants: 1,227 (1227 `sub-*` directories).\n- Sessions: 0.\n- SNIRF recordings: 1,227, one per participant.\n- Channels: 44 per recording, described by each `*_channels.tsv`.\n- Sampling rate: 10.0 Hz, described by each `*_nirs.json`.\n- Task: `verbalfluency`.\n## Source data\nThe figshare release (DOI 10.6084/m9.figshare.32022984, version 1) is one archive, `fNIRS_Dataset.zip`. None of its files is part of this copy. It contains:\n- `Before preprocessing(.mat)/`: 1,228 MAT files.\n- `After preprocessing(.mat)/`: 1,228 MAT files.\n- `Original data(.csv)/`: 4,878 CSV files, the source of the recordings here.\n- One summary table.\n## Conversion notes\nThe 1,227 converted MES exports retain their signal samples as SNIRF continuous-wave amplitude data. The excluded source file `D/0338/0338_MES_Probe1.csv` has an Hb concentration header (`Probe1(Oxy)`) instead of raw intensity and was not converted.\nEvents are represented in the per-recording `*_events.tsv` files. Optode positions are unavailable in the source tables, so `*_optodes.tsv` uses unavailable coordinates. Signal units and the meaning of the source marker codes are not specified by the source release.\n## Directory layout\n```text\nCHANGES\nLICENSE\nREADME\ndataset_description.json\nparticipants.tsv\nparticipants.json\ntask-verbalfluency_events.json\ncode/\n  conversion/\n  pipeline/\n  processing/\n  qc/\n  review/\nderivatives/neuralreport/\n  README.md\n  dataset_description.json\n  report.html\n  summary.json\nsub-*/\n  nirs/\n    *_channels.tsv\n    *_coordsystem.json\n    *_events.tsv\n    *_nirs.json\n    *_nirs.snirf\n    *_optodes.tsv\n```\n## Reproducibility\nThe conversion and processing entry points are in `code/conversion/` and `code/processing/`. Processing can be run with `python3 code/processing/fnirs_pipeline.py --config code/processing/config.py` when the documented Python dependencies are available.\n## Channel quality control\nAcross the 1,227 SNIRF recordings, 141 channels in 54 `*_channels.tsv` sidecars were marked `status=\"bad\"` with `status_description`: 52 flatline/partial-flatline channels (`flatline` / `partial_flatline`) and 89 saturated ceiling channels (`saturated_ceiling`, constant at max/min for >=50% of samples).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "\u738b, \u6cfd\u5cf0",
+    "\u9ec4, \u5189",
+    "\u53f8, \u5955",
+    "\u6c88, \u4ef2\u590f",
+    "Peyrodie, Laurent",
+    "Nianga, Jean-Marie",
+    "\u5d14, \u745e\u82b3"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000820",
+  "associated_paper_doi": null,
+  "tasks": [
+    "verbalfluency"
+  ],
+  "sessions": [],
+  "total_files": 1227,
+  "size_bytes": 915773389,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1227,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "\u5d14, \u745e\u82b3",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:24:33.236022+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:54:31"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000820",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-verbalfluency_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000820",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite \u738b, \u6cfd\u5cf0, \u9ec4, \u5189, \u53f8, \u5955, \u6c88, \u4ef2\u590f, Peyrodie, Laurent, Nianga, Jean-Marie, \u5d14, \u745e\u82b3. \"A transdiagnostic prefrontal fNIRS dataset from 1,228 participants during a verbal fluency task\". https://figshare.com/articles/dataset/_b_A_transdiagnostic_prefrontal_fNIRS_dataset_from_1_228_participants_during_a_verbal_fluency_task_b_/32022984, and this NEMAR deposit.",
+  "ethics_approvals": [
+    "Approved by the Huzhou Third Municipal Hospital Institutional Review Board (approval number: 2023-480), in accordance with the Declaration of Helsinki."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.32022984",
+    "https://figshare.com/articles/dataset/_b_A_transdiagnostic_prefrontal_fNIRS_dataset_from_1_228_participants_during_a_verbal_fluency_task_b_/32022984"
+  ],
+  "generated_by": [
+    {
+      "Name": "BIDS-NIRS conversion scripts",
+      "Version": "1",
+      "Description": "Conversion of the source release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.32022984",
+      "URL": "https://figshare.com/articles/dataset/_b_A_transdiagnostic_prefrontal_fNIRS_dataset_from_1_228_participants_during_a_verbal_fluency_task_b_/32022984",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "e5454ff51298d892702623187eee7327bd3244b8a6e5a46d9758200097d62101"
+}

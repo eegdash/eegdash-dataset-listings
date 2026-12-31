@@ -1,7 +1,7 @@
 {
   "dataset": "on006392",
   "source": "nemar",
-  "digested_at": "2026-12-29T09:46:46.335684+00:00",
+  "digested_at": "2026-12-31T09:27:15.261756+00:00",
   "record_count": 1,
   "records_with_integrity_issues": 0,
   "records": [
@@ -35,6 +35,7 @@
         "base": "s3://nemar/on006392",
         "raw_key": "sub-ieegModulator/ses-ieeg01/ieeg/sub-ieegModulator_ses-ieeg01_task-photicstim_run-01_ieeg.mefd",
         "dep_keys": [
+          "sub-ieegModulator/ses-ieeg01/ieeg/sub-ieegModulator_ses-ieeg01_task-photicstim_run-01_channels.tsv",
           "sub-ieegModulator/ses-ieeg01/ieeg/sub-ieegModulator_ses-ieeg01_task-photicstim_run-01_events.tsv",
           "sub-ieegModulator/ses-ieeg01/ieeg/sub-ieegModulator_ses-ieeg01_task-photicstim_run-01_events.json",
           "sub-ieegModulator/ses-ieeg01/ieeg/sub-ieegModulator_ses-ieeg01_task-photicstim_run-01_ieeg.json",
@@ -826,13 +827,13 @@
       "nchans": 194,
       "ntimes": 443000,
       "duration_seconds": 865.235,
-      "digested_at": "2026-12-29T09:46:46.335684+00:00",
+      "digested_at": "2026-12-31T09:27:15.261756+00:00",
       "_has_missing_files": false,
       "_metadata_provenance": {
         "sampling_frequency": "mne_bids",
-        "nchans": "binary_parser",
+        "nchans": "mne_bids",
         "ntimes": "sidecar_arithmetic",
-        "ch_names": "binary_parser",
+        "ch_names": "mne_bids",
         "duration_seconds": "sidecar_arithmetic"
       },
       "power_line_frequency": 60,
@@ -850,6 +851,8 @@
       "institution_name": "Mayo Clinic",
       "recording_type": "continuous",
       "recording_duration": 865.235,
+      "bad_channels": [],
+      "bad_channels_count": 0,
       "montage_hash": "4d961c3e680cba90"
     }
   ]

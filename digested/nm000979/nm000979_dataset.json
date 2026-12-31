@@ -1,0 +1,107 @@
+{
+  "dataset_id": "nm000979",
+  "name": "WAY-EEG-GAL: Multi-channel EEG Recordings During 3,936 Grasp and Lift Trials with Varying Weight and Friction",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000979-blue)](https://doi.org/10.82901/nemar.nm000979)\n# WAY-EEG-GAL: Multi-channel EEG Recordings During 3,936 Grasp and Lift Trials with Varying Weight and Friction\nTwelve people reached for a small object, grasped it between index finger and thumb, lifted it\nand put it back, several hundred times each, while the weight and the contact surface of the\nobject changed without warning. EEG, arm and hand EMG, the position of hand and object and the\nforces on the object were recorded together. BIDS conversion of the WAY-EEG-GAL dataset\n(\"Wearable interfaces for hAnd function recoverY, EEG Grasp And Lift\").\n## Dataset Overview\n- **Code**: Luciw2014\n- **Paradigm**: cued reach, grasp and lift of an object with the right hand\n- **Source data DOI**: 10.6084/m9.figshare.c.988376 (figshare collection)\n- **Paper DOI**: 10.1038/sdata.2014.47\n- **Subjects**: 12\n- **Recordings**: 10 per subject (9 lifting series with all signals and events, 1 series with EEG only)\n- **Lifts with events**: 3528 (the paper counts 3,936 lifts including the EEG-only series)\n- **License**: CC0-1.0. The 12 figshare items of collection 10.6084/m9.figshare.c.988376 that hold the files (one item per participant) are each released under CC0; the collection page itself lists no licence. This copy is released under CC0-1.0 (LICENSE, dataset_description.json License).\n## Acquisition\n| | |\n|---|---|\n| Site | Department of Integrative Medical Biology, Ume\u00e5 University, Sweden |\n| EEG | 32 electrodes, ActiCap, BrainAmp amplifier (Brain Products) |\n| EEG sampling | sampled at 5 kHz, band-pass 0.016 to 1000 Hz, stored at 500 Hz by the amplifier software (with its anti-aliasing low-pass) through BCI2000 |\n| EMG | 5 muscles of the right arm: anterior deltoid, brachioradialis, flexor digitorum, common extensor digitorum, first dorsal interosseus; sampled at 4 kHz |\n| Kinematics | 4 Polhemus FASTRAK sensors (object, index finger, thumb, wrist), position and orientation, 500 Hz |\n| Forces | two ATI Nano 17 force/torque sensors behind the contact plates of the object, 500 Hz |\n| Other | state of the object (weight, surface), the LED seen by the participant, the LED and button of the researcher, magnet state, two temperatures, 500 Hz |\n| Synchronisation | a random signal recorded by both systems; error of 2 ms or less (paper) |\n| Line frequency | 50 Hz |\nThe paper does not state the EEG reference. Electrode positions were not measured; the channel\nnames are standard 10-20 names, and the authors' utilities\n(https://github.com/luciw/way-eeg-gal-utilities) hold a template layout.\n## Participants\nTwelve right-handed adults (8 female, 19 to 35 years old). The source gives no age or sex per\nparticipant. All signed a consent form in accordance with the Declaration of Helsinki; the\nEthical Committee at Ume\u00e5 University approved the procedures.\n## Experimental Protocol\nThe participant sat at a table with the right hand at rest. When the LED turned on, they reached\nfor the object, grasped it with index finger and thumb, lifted it about 5 cm into a marked\ncircle and held it there until the LED turned off, then put it back and returned the hand to\nrest. The object weighed 165, 330 or 660 g and its contact plates were sandpaper, suede or silk;\nneither change could be seen.\n- weight series: 34 lifts, the weight changes between lifts, sandpaper surface;\n- friction series: 34 lifts, the surface changes between lifts, 330 g;\n- mixed series: 28 lifts, both change.\nEach participant did six weight series, two friction series and two mixed series. One weight\nseries per participant was released with its EEG only (the other signals were held back for a\ncompetition): it is the EEG-only recording here.\n## Data Structure\n- `sub-XX/eeg/sub-XX_task-graspandlift_run-NN_eeg.bdf`: run 01 to 09 are the series 1 to 9 of\n  the source (`HS_P<X>_S<N>.mat`, the continuous files); run 10 is the EEG-only series\n  (`HS_P<X>_ST.mat`). Run numbers are the series numbers of the source files; the order in which\n  the series were recorded is in Supplementary File 1 of the paper.\n- Runs 01 to 09 hold 81 channels (and run 10 holds 32 EEG-only channels): 32 EEG, 5 EMG (`EMG_AD`, `EMG_BR`, `EMG_FD`, `EMG_CED`,\n  `EMG_FDI`), 36 kinematic and force channels, 2 object-state channels and 6 other channels.\n  `*_channels.tsv` gives the name of every channel in the source.\n  - `Px`, `Py`, `Pz`, `Ae`, `Ar`, `Az` with sensor number 1 (object), 2 (index finger), 3 (thumb),\n    4 (wrist): position and orientation (azimuth, elevation, roll). `Pz1` is the height of the object.\n  - `FX`, `FY`, `FZ`, `TX`, `TY`, `TZ` with plate number 1 or 2: forces (N) and torques on the\n    two contact plates; x is the lift (load) direction and z the grip direction. The authors\n    compute grip force as -0.5 * (FZ1 + FZ2) and load force as FX1 + FX2.\n  - `Weight` (g) and `Surface`: state of the object. `ParticipantLED`: the cue.\n- `*_events.tsv` (runs 01 to 09): up to 21 events per lift, taken from the lift table of the\n  authors (`P<X>_AllLifts.mat`): the two cues (`led_on`, `led_off`) and the moments found by the\n  authors in the force and position signals (`hand_start`, `first_digit_touch`,\n  `both_start_load_phase`, `lift_off`, `replace`, `both_released`, ...). Every row also gives the\n  lift number, the weight and surface of that lift (with the codes of the source) and the kind\n  of series. `*_events.json` describes all names.\n- The original source files are not part of this dataset. The twelve zip files (one per\n  participant) are available from the figshare collection. They hold the continuous files (HS),\n  the files cut into one window per lift (WS) and the lift table (`P<X>_AllLifts.mat`), which\n  also has per-lift measures (largest forces, durations of the phases) that are not repeated here.\n- `code/`: the conversion scripts.\n## Conversion Notes\n- **Event times.** The paper says that all times of the lift table except `StartTime` count from\n  the start of the lift window. In the files, the LED channel rises exactly at `StartTime`, the\n  column `LEDOn` is always 2, and the EEG of every window of the WS files equals the continuous\n  EEG from `StartTime - 2` on. So an event is at `StartTime - 2 + t` in the continuous recording,\n  and that is what the events files hold. The converter checks for every lift that the LED\n  channel rises at the `led_on` event. The authors' script `WEEG_GetEventsInHS.m` adds the times\n  to `StartTime` and therefore lands 2 s late.\n- **Surface codes.** In the files, code 1 is silk, 2 is suede and 3 is sandpaper (texts of the WS\n  files and the authors' scripts). Table 1 of the paper lists them the other way round.\n- **EEG units.** The source stores the EEG in units of 0.1 microvolt; the BDF files store\n  microvolts (`uV` in the BDF header, `\u00b5V` in `channels.tsv`, scaled to volts on load by MNE).\n- **EMG.** The EMG was resampled from 4000 Hz to 500 Hz (polyphase filter) so that all channels\n  of a recording share one rate. The full-rate EMG is in the original files on figshare. The source does not\n  state the unit of the EMG, positions and torques, so their unit is \"n/a\" in `channels.tsv`.\n- BDF files hold whole seconds, so a file can be up to one second longer than the source\n  series. The added samples are at the end, after the last event, and the file marks them\n  with a `BAD_ACQ_SKIP` annotation.\n- The two columns `tPeakVelHandReach` and `tPeakVelHandRetract` of the lift table do not hold\n  times (their values are far outside the lift window) and were not turned into events.\n- In the BIDS files, participants are identified only by the neutral labels `sub-XX`.\n- In 24 of the 108 recordings with 81 channels, `Temperature1` holds one constant value for the\n  whole recording.\n## Funding and Acknowledgements\nThe source article states: \"The European Commission primarily supported this work, under the WAY\nproject (Wearable interfaces for hAnd function recoverY, FP7-ICT-288551; www.wayproject.eu). The\nSwedish Research Council (VR 2011\u20133128), the Deutsche Forschungsgemeinschaft (DFG, SO932-2) and\nthe Federal Ministry of Research and Education (BMBF, 16SV5840 and 01GQ0831) also provided\nsupport. The authors ask that any researcher who uses this data acknowledges WAY\n(FP7-ICT-288551) in any resulting presentation or publication.\"\n## References\nLuciw, M. D., Jarocka, E., Edin, B. B. (2014). Multi-channel EEG recordings during 3,936 grasp\nand lift trials with varying weight and friction. Scientific Data 1:140047.\nhttps://doi.org/10.1038/sdata.2014.47\nLuciw, M. D., Jarocka, E., Edin, B. B. (2014). WAY-EEG-GAL: Multi-channel EEG Recordings During\n3,936 Grasp and Lift Trials with Varying Weight and Friction. figshare. Collection.\nhttps://doi.org/10.6084/m9.figshare.c.988376\nAppelhoff, S., et al. (2019). MNE-BIDS: Organizing electrophysiological data into the BIDS format\nand facilitating their analysis. Journal of Open Source Software 4:1896.\nhttps://doi.org/10.21105/joss.01896\nPernet, C. R., et al. (2019). EEG-BIDS, an extension to the brain imaging data structure for\nelectroencephalography. Scientific Data 6:103. https://doi.org/10.1038/s41597-019-0104-8\n---\nConverted with mne-bids by `code/luciw2014_to_bids.py`.\n## Citation and contact\nMatthew D. Luciw, Ewa Jarocka, Benoni B. Edin. \"WAY-EEG-GAL: Multi-channel EEG Recordings During 3,936 Grasp and Lift Trials with Varying Weight and Friction\". https://doi.org/10.6084/m9.figshare.c.988376. This deposit is a BIDS derivative conversion of that release (EEG scaled to microvolts and EMG resampled from 4000 Hz to 500 Hz; see Conversion Notes).\n## Source\nfigshare collection, version 1.0.0 in `SourceDatasets`: https://doi.org/10.6084/m9.figshare.c.988376\n## Ethics\n\"The experimental procedures were approved by the Ethical Committee at Ume\u00e5 University.\" (Luciw et al. 2014, https://doi.org/10.1038/sdata.2014.47). Participants signed a consent form.\n## At a glance\n- 12 participant(s); 120 BDF recordings (10 runs per participant: runs 01-09 with 81 channels and run 10 with 32 EEG-only channels, all at 500 Hz); task: graspandlift (see Conversion Notes above).\n## Dataset Summary\n- Subjects: 12\n- Recordings: 120 recordings (`.bdf`, 500 Hz; 81 channels in runs 01-09, 32 channels in run 10)",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC0-1.0",
+  "authors": [
+    "Matthew D. Luciw",
+    "Ewa Jarocka",
+    "Benoni B. Edin"
+  ],
+  "funding": [
+    "European Union FP7 project WAY (FP7-ICT-288551)",
+    "Swedish Research Council (VR 2011-3128)",
+    "Deutsche Forschungsgemeinschaft (DFG SO932-2)",
+    "German Federal Ministry of Education and Research (BMBF 16SV5840 and 01GQ0831)"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000979",
+  "associated_paper_doi": null,
+  "tasks": [
+    "graspandlift"
+  ],
+  "sessions": [],
+  "total_files": 120,
+  "size_bytes": 4919201859,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 12,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": {
+      "r": 12
+    }
+  },
+  "senior_author": "Benoni B. Edin",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:25:34.397487+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 03:30:18"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000979",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000979",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "From the Acknowledgements of Luciw et al. (2014): the lifting object and all technologies associated with it were designed and manufactured by G\u00f6ran Westling, Anders B\u00e4ckstr\u00f6m and Per Utsi (Department of Integrative Medical Biology, Ume\u00e5 University). EMG electrodes were mounted by Carola Hj\u00e4lt\u00e9n and Ewa Jarocka. Surjo Soekadar made available the EEG recording equipment. The ActiCap was applied by Farid Shiman and Paulo Rog\u00e9rio. Rupesh Srivastava created scripts for importing to EEGLAB.",
+  "how_to_acknowledge": "Cite Luciw, M. D., Jarocka, E., Edin, B. B. (2014). Multi-channel EEG recordings during 3,936 grasp and lift trials with varying weight and friction. Scientific Data 1:140047. doi:10.1038/sdata.2014.47 The authors ask that any researcher who uses these data acknowledges WAY (FP7-ICT-288551) in any resulting presentation or publication.",
+  "ethics_approvals": [
+    "The experimental procedures were approved by the Ethical Committee at Ume\u00e5 University."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/sdata.2014.47",
+    "https://doi.org/10.6084/m9.figshare.c.988376",
+    "https://github.com/luciw/way-eeg-gal-utilities"
+  ],
+  "generated_by": [
+    {
+      "Name": "mne-bids",
+      "Version": "0.20.0",
+      "Description": "Converted from the original files with the scripts in code/.",
+      "CodeURL": "https://github.com/mne-tools/mne-bids"
+    },
+    {
+      "Name": "luciw2014_to_bids.py",
+      "Description": "Conversion script in code/ (with common.py and fetch.py). Changes to the data: EEG scaled from units of 0.1 microvolt; EMG resampled from 4000 Hz to 500 Hz (polyphase filter) so that all channels share one rate; BDF files hold whole seconds, so a file can end with up to one second of added samples marked BAD_ACQ_SKIP; event times are StartTime - 2 + t of the authors' lift table (see README). The original source files are not included."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.c.988376",
+      "URL": "https://doi.org/10.6084/m9.figshare.c.988376",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "44c975e9902b94140cd93d2ed5ead4adc9be2407a068d7d40953ba7b7302e369"
+}

@@ -1,0 +1,111 @@
+{
+  "dataset_id": "nm000451",
+  "name": "Intracerebral Epileptic Discharges Without and During Concurrent tDCS in an Epileptic Patient",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000451-blue)](https://doi.org/10.82901/nemar.nm000451)\n# Intracerebral Epileptic Discharges Without and During Concurrent tDCS in an Epileptic Patient\nThis is a **derivative** BIDS-iEEG dataset. It repackages five 60-second stereo-EEG (SEEG) segments containing ictal epileptic discharges from one patient, published by Koessler, Louviot, Colnat-Coulbois, Tyvaert and Maillard on Mendeley Data (version 1, https://doi.org/10.17632/3krd4hrk86.1). The authors selected the segments and exported them in a bipolar montage. The continuous recording with its original reference was not released.\n## Contents\n- 1 participant (`sub-01`: female, 19 years, refractory insulo-opercular epilepsy) and 5 EDF recordings, 300 s in total.\n- 207 bipolar SEEG channels per recording, sampled at 1024 Hz, in \u00b5V.\n- Five of the 207 channels contain only digital zeros in every recording, as in the source files: `T'_6 - T'_6`, `I'_2 - I'_2`, `W_9 - W'_10`, `A_3 - A'_4` and `A_9 - A'_10`. EDF calibration maps digital zero to about 0.0763 \u00b5V, so these traces appear flat at a small offset in readers such as MNE. They are marked `bad` in `channels.tsv`; exclude them from analysis. Their labels repeat a contact or mix shaft names. The source record lists 17 electrodes, all with primed names, so `electrodes.tsv` has no entry for `W_9`, `A_3` or `A_9`.\n- Eleven further channels are copies (see the ` #2` suffix below), which leaves 191 distinct channels with nonzero digital samples.\n- Task label `ied`: segments containing ictal epileptic discharges, taken from clinical SEEG monitoring. The source uses IED for ictal epileptic discharges recorded during seizures.\n| Recording (`sub-01/ieeg/`) | File in the source record | Condition |\n|---|---|---|\n| `sub-01_task-ied_acq-noTDCS_run-1_ieeg.edf` | IED1 | outside tDCS |\n| `sub-01_task-ied_acq-noTDCS_run-2_ieeg.edf` | IED2 | outside tDCS |\n| `sub-01_task-ied_acq-noTDCS_run-3_ieeg.edf` | IED3 | outside tDCS |\n| `sub-01_task-ied_acq-noTDCS_run-4_ieeg.edf` | IED4 | outside tDCS |\n| `sub-01_task-ied_acq-tDCS_run-1_ieeg.edf` | IED* | during tDCS |\nEach file is a continuous 60-second segment. The EDFs contain no event annotations. The study reports that the fifth seizure occurred eight minutes into stimulation, but gives no onset sample within the selected segment. The source gives no electrode coordinates, so `electrodes.tsv` lists contact names with `n/a` positions and the target region stated for each electrode.\n## Acquisition (from the source record)\n- Amplifier: 256-channel Micromed SD LTM 256 Headbox. The recording reference was an iEEG contact in the white matter.\n- tDCS: +1 mA at the anode (T7) and -1 mA at the cathode (C6) for 20 minutes, through two HD electrodes (12 mm external diameter, Soterix Medical).\n## De-identification and changes from the source\n- In all five EDF files the patient field is `X X X X`, the recording field is `Startdate X X X X`, the start date is `01.01.85` and the start time is `00.00.00`. These are fixed placeholders, not acquisition dates. `acq_time` in `sub-01_scans.tsv` is `n/a`. The [conversion script](code/f2_convert_tdcs.py) now applies the same fixed values before writing each EDF. It omits acquisition timestamps from its conversion report and writes no duplicate recordings or electrode figure.\n- Signal samples and timing within each recording are unchanged: no filtering, resampling or re-referencing was applied here.\n- Eleven channel labels on electrode O' occur twice in the source files with identical traces. The second occurrence has the suffix ` #2`.\n- Not included: the original ZIP archive and the authors' electrode figure. There is no `sourcedata/` folder. The five EDFs in the archive are all represented here.\n## Quality control\nThe [NeuralReport summary](derivatives/neuralreport/report.html) covers the converted recordings.\n## Ethics\nConsent: the Mendeley Data record and the related Brain Stimulation paper (https://doi.org/10.1016/j.brs.2023.03.040) both state, \u201cShe gave informed consent to participate in this study (NCT03644732).\u201d\nApproval: neither of these two sources names an ethics committee. The approval of the study is documented elsewhere:\n- The ClinicalTrials.gov record [NCT03644732](https://clinicaltrials.gov/study/NCT03644732), \u201cAtlas of Human Cognition by SEEG (MAPCOG-SEEG)\u201d, gives the study number 2017-A03248-45 (ID RCB). The sponsor is the University Hospital, Grenoble, and CHRU Nancy is one of the sites.\n- Two other papers with data from this study state its approval under the same number: https://doi.org/10.7554/elife.76544 (PMC9457683), \u201capproved by the human investigation committee (CHRU Nancy, reference center; MAPCOG-SEEG 2017-A03248-45)\u201d, and https://doi.org/10.1016/j.isci.2025.113874 (PMC12648984), \u201capproved by the National French Science Ethical Committee\u201d.\n## Source\n- Koessler L, Louviot S, Colnat-Coulbois S, Tyvaert L, Maillard L. Intracerebral Epileptic Discharges Without and During Concurrent tDCS in an Epileptic Patient. Mendeley Data, V1. https://doi.org/10.17632/3krd4hrk86.1 (record page: https://data.mendeley.com/datasets/3krd4hrk86/1). Please cite this record when using the data.\n- Related paper on this patient: Koessler L, Louviot S, Dmochowski J, et al. Transcranial direct current stimulation reduces intracerebrally-recorded epileptic seizures and behavioral disturbances. Brain Stimulation 2023;16:667-669. https://doi.org/10.1016/j.brs.2023.03.040\n- Licence: CC BY 4.0, unchanged from the source record; see `LICENSE`.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Laurent Koessler",
+    "Samuel Louviot",
+    "Sophie Colnat-Coulbois",
+    "Louise Tyvaert",
+    "Louis Maillard"
+  ],
+  "funding": [
+    "DrEAM (City College of New York; Universite de Lorraine)",
+    "PhD grant, Conseil regional du Grand Est"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000451",
+  "associated_paper_doi": null,
+  "tasks": [
+    "ied"
+  ],
+  "sessions": [],
+  "total_files": 5,
+  "size_bytes": 127696055,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [
+      19
+    ],
+    "age_min": 19,
+    "age_max": 19,
+    "age_mean": 19.0,
+    "species": null,
+    "sex_distribution": {
+      "f": 1
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Louis Maillard",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:22:30.156687+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:39:47"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000451",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000451",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the data: Koessler, L. et al. (2023), 'Intracerebral Epileptic Discharges Without and During Concurrent tDCS in an Epileptic Patient', Mendeley Data, V1, doi:10.17632/3krd4hrk86.1.",
+  "ethics_approvals": [
+    "She gave informed consent to participate in this study (NCT03644732). (Source: https://doi.org/10.1016/j.brs.2023.03.040)",
+    "ClinicalTrials.gov NCT03644732 (MAPCOG-SEEG, IdRCB: 2017-A03248-45) was approved by the human investigation committee (CHRU Nancy reference center) / National French Science Ethical Committee with written informed consent (see PMC9457683, https://doi.org/10.7554/elife.76544; PMC12648984, https://doi.org/10.1016/j.isci.2025.113874)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17632/3krd4hrk86.1",
+    "https://data.mendeley.com/datasets/3krd4hrk86/1",
+    "https://doi.org/10.1016/j.brs.2023.03.040",
+    "https://clinicaltrials.gov/study/NCT03644732",
+    "https://doi.org/10.7554/elife.76544",
+    "https://doi.org/10.1016/j.isci.2025.113874"
+  ],
+  "generated_by": [
+    {
+      "Name": "Authors' segment selection and bipolar export (data authors)",
+      "Description": "Per the record: five 60-s segments with ictal epileptic discharges, outside (IED1-4) and during tDCS (IED*), selected and exported in a bipolar montage as EDF (1024 Hz). Raw referential recordings not released."
+    },
+    {
+      "Name": "NEMAR iEEG repackaging (f2_convert_tdcs.py)",
+      "Version": "1.0.0",
+      "Description": "EDF header de-identification only: patient and recording fields masked, header start date and clock time replaced by the fixed values 01.01.85 and 00.00.00, 11 repeated channel labels suffixed ' #2'. Signal samples unchanged. Sidecars added."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/3krd4hrk86.1",
+      "URL": "https://data.mendeley.com/datasets/3krd4hrk86/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "4d951429d6cae93c5c1c7cfef30ee3b50becb092d964d336f68f10ac4e0afb52"
+}

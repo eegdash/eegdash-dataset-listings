@@ -1,0 +1,114 @@
+{
+  "dataset_id": "nm000965",
+  "name": "fNIRS Audio & Visual Speech. Broad vs Restricted Regions of Interest",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000965-blue)](https://doi.org/10.82901/nemar.nm000965)\n# fNIRS Audio & Visual Speech. Broad vs Restricted Regions of Interest\nThis raw BIDS-NIRS dataset contains all eight fNIRS recordings from the auditory-only and visual-only speech experiment by Shader and colleagues. Each adult contributed one continuous recording in one session. The task label `AudioVisualBroadVsRestricted` follows the OSF release. Broad and restricted regions of interest refer to the paper\u2019s analyses of the same recordings.\n## Source\nRobert Luke and Maureen Shader. [fNIRS Audio & Visual Speech. Broad vs Restricted Regions of Interest](https://osf.io/u23rb). Dataset DOI [10.17605/osf.io/u23rb](https://doi.org/10.17605/osf.io/u23rb). The source is [OSF file xwerv, version 1](https://osf.io/download/xwerv/?version=1). The OSF record and this copy use CC-BY-4.0. See `LICENSE`.\nPlease also cite Maureen J. Shader, Robert Luke, Nathalie Gouailhardou and Colette M. McKay (2021). The use of broad vs restricted regions of interest in functional near-infrared spectroscopy for measuring cortical activation to auditory-only and visual-only speech. *Hearing Research*, 406, 108256. https://doi.org/10.1016/j.heares.2021.108256\n## Scope and privacy\nNothing is retained under `sourcedata/` in this revision. The original ZIP, its extracted copy, manifests and all eight scan tables with acquisition times are excluded. The OSF link above identifies the source archive. The conversion scripts in `code/conversion/` cannot be run as they are: the main converter script, `convert.py`, is not part of this release. They are kept for reference.\nThe eight SNIRF files retain the original samples, relative time vectors, probe geometry and stimulus groups. Repacking replaced the measurement date and clock time with fixed placeholders (`1985-01-01` and `00:00:00`) and set SubjectID to the BIDS label. Birth dates are excluded. The participant table reports age in years, sex and handedness. No filtering or resampling was applied during conversion.\n## Acquisition\nThe authors used a continuous-wave NIRx NIRScout. The released files contain 16 sources and 23 detector positions. The paper describes 16 detectors plus eight short-channel detectors. The optode tables follow the 23 detector positions stored in each probe. The 44 standard and eight short source\u2013detector pairs each yield two intensity channels at 760 and 850 nm, giving 104 channels per recording. The channel tables retain the source units of volts. Sampling at 3.90625 Hz gives 4.405 hours across 61,948 time points.\n## Events\nEach event table contains 18 auditory-only speech blocks (Audio, 1), 18 visual-only speech blocks (Video, 3) and 10 control blocks (Control, 2). The tables assign 12.5 seconds to each block, for 368 events across eight runs. The upstream conversion configuration reverses codes 2 and 3 relative to the released tables. This copy preserves the tables\u2019 labels and values. Marker 15 remains in the SNIRF stimulus groups only.\n## Ethics\nShader et al. (2021) report the following in the participant methods.\n> This study was approved by and conducted in accordance with the ethical standards of the Royal Victorian Eye and Ear Hospital human ethics committee, and all participants provided their written informed consent prior to testing.\n## Derivatives\n`derivatives/fnirs-montage/` contains optode and channel positions in template space. `derivatives/neuralreport/report.html` contains the quality report.\n## Acquisition Parameters\nSampling frequency: 3.91 Hz.\n## File Organization\nThis dataset follows the BIDS-NIRS layout:\n- `dataset_description.json`, `participants.tsv`, `participants.json`, `LICENSE`, `README`, `CHANGES`: dataset-level metadata and documentation.\n- `code/`: conversion scripts for reference (incomplete, see above), processing scripts and quality checks.\n- `sub-*/ses-01/nirs/`: SNIRF recordings (`*_nirs.snirf`) with corresponding `*_channels.tsv`, `*_events.tsv`, `*_nirs.json`, and optode files.\n- `derivatives/neuralreport/`: automated QC report.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Maureen J Shader",
+    "Robert Luke",
+    "Nathalie Gouailhardou",
+    "Colette M. McKay"
+  ],
+  "funding": [
+    "Australian Research Council",
+    "National Health and Medical Research Council"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000965",
+  "associated_paper_doi": null,
+  "tasks": [
+    "AudioVisualBroadVsRestricted"
+  ],
+  "sessions": [
+    "01"
+  ],
+  "total_files": 8,
+  "size_bytes": 55798450,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 8,
+    "ages": [
+      27,
+      31,
+      34,
+      32,
+      29,
+      31,
+      30,
+      24
+    ],
+    "age_min": 24,
+    "age_max": 34,
+    "age_mean": 29.75,
+    "species": null,
+    "sex_distribution": {
+      "m": 4,
+      "f": 4
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Colette M. McKay",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:25:26.311036+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:38:35"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000965",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-AudioVisualBroadVsRestricted_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000965",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1016/j.heares.2021.108256).",
+  "ethics_approvals": [
+    "This study was approved by and conducted in accordance with the ethical standards of the Royal Victorian Eye and Ear Hospital human ethics committee, and all participants provided their written informed consent prior to testing."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17605/osf.io/u23rb",
+    "https://osf.io/u23rb",
+    "https://doi.org/10.1016/j.heares.2021.108256"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "b3e5c9f975",
+      "CodeURL": "https://github.com/nemarDatasets/nm000965/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/osf.io/u23rb",
+      "URL": "https://osf.io/u23rb",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "1a44b957e6ff4ff9930f90713a078b486a576ee1a04ea36efdafa5b7ef796a31"
+}

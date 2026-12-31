@@ -3,7 +3,7 @@
   "name": "EEG recordings for 200 object images presented in RSVP sequences at 5Hz or 20Hz",
   "canonical_name": null,
   "source": "nemar",
-  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on004018-blue)](https://doi.org/10.82901/nemar.on004018)\nGrootswagers T.*, Robinson A.K.*, Carlson T.A. (2019). The representational dynamics of visual objects in rapid serial visual processing streams. NeuroImage, 188, 668-679 https://doi.org/10.1016/j.neuroimage.2018.12.046\nSee also https://osf.io/a7knv/",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on004018-blue)](https://doi.org/10.82901/nemar.on004018)\nGrootswagers T.*, Robinson A.K.*, Carlson T.A. (2019). The representational dynamics of visual objects in rapid serial visual processing streams. NeuroImage, 188, 668-679 https://doi.org/10.1016/j.neuroimage.2018.12.046\nSee also https://osf.io/a7knv/\n## NEMAR curation changes (2026-05-21, revised 2026-05-27)\nThe BIDS validator went from 0 errors + 2148 warnings to 0 errors + 1858 warnings. None of the raw `.eeg`/`.vhdr`/`.vmrk` files were modified \u2014 every change is to a text sidecar.\n**Dataset description (`dataset_description.json`)**\n- Added `DatasetType: \"raw\"` so the validator applies raw-dataset rules instead of derivative-dataset rules. This dataset is raw (top-level subjects, no `derivatives/` directory).\n- Updated `BIDSVersion` from `\"1.0.0 + bep006\"` to `1.11.1` (the version the current validator checks against). The old string did not parse as a known BIDS schema version and fired the unknown-BIDS-version warning; this dataset already conforms to the modern EEG schema.\n- `GeneratedBy` was left absent, exactly as the source published it \u2014 nothing was added there.\n**Participants sidecar (`participants.json`, new)**\n- Created a sidecar describing the three non-`participant_id` columns already in `participants.tsv`: `testing_date` (free-text DD-MM-YYYY date), `sex` (with a `Levels` mapping `M`/`F` to \"male\"/\"female\", matching the values in the TSV), and `age` (with `Units: \"years\"`). This documents the columns per BIDS and closes the undefined-columns warning, without altering any underlying TSV cell.\n**Root recording sidecar (`task-rsvp_eeg.json`)**\n- Added `MISCChannelCount: 0` and `TriggerChannelCount: 0`. The 63-channel BrainVision recordings are exclusively EEG \u2014 the channel-name list captured during load is 63 standard 10-10 scalp electrodes with no `MISC*` or `STIM*`/`TRIG*` channels \u2014 so both counts are zero by inspection. Adding them at the root sidecar applies to every recording without duplicating the value per file.\n- Added `EEGPlacementScheme: \"10-10\"`. The channel set includes intermediate 10-10 electrodes (FC1/FC5/CP1/CP5/AF4/AF8/FCz, plus T7/T8/P7/P8 rather than the 10-20-only T3-T6 naming), which uniquely identifies the 10-10 system.\n**Remaining warnings (1858) \u2014 left on purpose**\n- These are all \"recommended but missing\" fields that need information from the study, lab, or equipment that isn't in the dataset (for example: `Manufacturer`, `ManufacturersModelName`, `SoftwareVersions`, `DeviceSerialNumber`, `CapManufacturer`, `CapManufacturersModelName`, `EEGGround`, `HardwareFilters`, `HeadCircumference`, `SubjectArtefactDescription`, `TaskDescription`, `Instructions`, `CogAtlasID`, `CogPOID`, `InstitutionName`/`Address`/`DepartmentName`, `RecordingDuration`, `RecordingType`, `StimulusPresentation`, `HEDVersion`, and `GeneratedBy`). They were left blank rather than filled with guesses.",
   "recording_modality": [
     "eeg"
   ],
@@ -11,7 +11,7 @@
     "eeg"
   ],
   "experimental_modalities": null,
-  "bids_version": "1.0.0 + bep006",
+  "bids_version": "1.11.1",
   "license": "CC0",
   "authors": [
     "Grootswagers, T.",
@@ -26,7 +26,7 @@
   ],
   "sessions": [],
   "total_files": 32,
-  "size_bytes": 11334175448,
+  "size_bytes": 11334180778,
   "data_processed": false,
   "study_domain": null,
   "study_design": null,
@@ -63,9 +63,9 @@
   "senior_author": "Carlson, T.A.",
   "contact_info": null,
   "timestamps": {
-    "digested_at": "2026-12-28T10:09:44.012286+00:00",
+    "digested_at": "2026-12-31T09:26:52.915560+00:00",
     "dataset_created_at": null,
-    "dataset_modified_at": "2026-05-13 06:51:19"
+    "dataset_modified_at": "2026-12-31 08:04:46"
   },
   "storage": {
     "backend": "nemar",
@@ -74,6 +74,7 @@
     "dep_keys": [
       "CHANGES",
       "README.md",
+      "participants.json",
       "participants.tsv",
       "task-rsvp_eeg.json",
       "task-rsvp_events.json"
@@ -95,5 +96,5 @@
       "DOI": "doi:10.18112/openneuro.ds004018.v2.0.0"
     }
   ],
-  "ingestion_fingerprint": "c27397aac3f07967574041a58e3cb30f759fb2d162bcfa8a1f21a3dac89b0afe"
+  "ingestion_fingerprint": "2fab5489b4718733f557f9151bca4ad770cbd9e4bf96a34adb90dbd6e46bd603"
 }

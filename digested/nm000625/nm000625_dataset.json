@@ -1,0 +1,98 @@
+{
+  "dataset_id": "nm000625",
+  "name": "PRJ_Stroop Data: intracranial EEG (ECoG and SEEG) of 23 patients with epilepsy during a Stroop task",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000625-blue)](https://doi.org/10.82901/nemar.nm000625)\n# PRJ_Stroop Data: intracranial EEG (ECoG and SEEG) of 23 patients with epilepsy during a Stroop task\n## Overview\nThis is a derivative BIDS dataset of preprocessed human intracranial EEG (iEEG). It holds 23 continuous recordings, one from\neach of 23 patients with epilepsy who performed a color-word Stroop task (`task-stroop`). There are 1,768 channels (331\nECoG and 1,437 SEEG) and 7.097 hours of signal. The data accompany Khan, Hoy et al. (2025), \"Neural dynamics of proactive\nand reactive cognitive control in medial and lateral prefrontal cortex\", iScience.\n## Source\n- Data: Zenodo record 15795023, \"PRJ_Stroop Data\", by Colin W. Hoy and Anas Khan.\n  https://zenodo.org/records/15795023 (doi:10.5281/zenodo.15795023), licence CC-BY-4.0.\n- Paper: https://doi.org/10.1016/j.isci.2025.113375\n- Authors' analysis code: https://github.com/bentleylab/PRJ_Stroop\nAll 23 files of the Zenodo record were converted, one per participant. The original MATLAB files are not copied here.\n## Participants and task\nThe paper reports 31 patients recorded at the University of California Irvine Medical Center and California Pacific Medical\nCenter, of whom 23 were available for analysis. Patients named the ink color of the words \"BLUE\", \"RED\" and \"GREEN\" or of\n\"XXXX\". Trials were congruent, neutral or incongruent, and the proportion of congruent trials varied between blocks.\nElectrode placement was decided on clinical grounds only.\nSeven of the 23 participants also took part in a different task that the authors released as Zenodo record 10023443 (Hoy et\nal., 2023). Do not count the participants of the two Zenodo records as distinct people.\n## Recording and preprocessing\nThe paper describes acquisition with a 256-channel Nihon Kohden Neurofax EEG-1200 system, sampled at 500, 1000 or 5000 Hz.\nThe released files are sampled at 1000 Hz (21 recordings) or 500 Hz (2 recordings).\nThe signals were preprocessed by the authors before release; unprocessed recordings are not available. The settings below\ncome from the paper and from the authors' `main_ft` pipeline, whose output file name matches the released files:\n- high-pass filter at 0.5 Hz; the paper gives a 0.5-250 Hz band, and the pipeline sets the low-pass at 300 Hz;\n- re-referencing: neighbouring bipolar pairs for SEEG, common average for ECoG;\n- band-stop filters, 2 Hz wide, at 60 Hz and its harmonics. The exact bands are in `SoftwareFilters` of each `_ieeg.json`,\n  which lists only this step because it is the one stored in the released files;\n- resampling. The paper reports analysis at 500 Hz, but most released files are at 1000 Hz.\nThe conversion (`code/convert_hoy.py`) stored the released values as 32-bit floats and applied no further processing.\n## Files\n- `sub-01/ieeg/` to `sub-23/ieeg/`: the BrainVision recording (`.vhdr`, `.eeg`, `.vmrk`), `_ieeg.json`, `_channels.tsv`,\n  `_electrodes.tsv` and `_coordsystem.json`.\n- `derivatives/neuralreport/`: automated signal quality report.\n- `code/`: conversion scripts and check notes.\nThe number of channels differs between recordings. `participants.tsv` gives the channel count and duration of each one; the count is\nthe number of rows in its `_channels.tsv`.\n## Limitations\n- **Events:** the release has no event markers or trial timing, so there are no `events.tsv` files. The `.vmrk` files hold\n  only the start-of-recording marker.\n- **Coordinates:** the release has no contact positions, so the coordinates in `_electrodes.tsv` are `n/a`.\n- **Regions:** the paper analyzes electrodes in dorsomedial and dorsolateral prefrontal cortex. The tables here do not mark which\n  channels these are.\n- **Units:** the release does not state a unit, so `_channels.tsv` and the `.vhdr` headers both give `n/a`. The values are\n  not on one scale: in sub-16, sub-21 and sub-22 they are about a million times smaller than in the other 20 recordings.\n  Normalise each recording before comparing amplitudes.\n- **Channel types:** the release does not state them. They come from the probe types in the authors' code. All channels of\n  sub-01, sub-05 and sub-10 and most channels of sub-07 are ECoG; the rest are SEEG. `_channels.tsv` gives the type of each channel.\n## Privacy\nParticipants are identified only by `sub-` labels. The `[Comment]` section of all 23 `.vhdr` headers is empty. Earlier versions\nof these headers carried a source note with the surnames of the dataset authors, Hoy and Khan; those are not participant names.\n## Ethics\nThe approval statement for this Stroop study is in Colin W. Hoy's dissertation (University of California, Berkeley, 2021,\npage 69, https://escholarship.org/uc/item/9132c4dr), written when the study had 17 patients:\n\"Patients were observed in the hospital for approximately a week, and those willing to participate performed a color-word Stroop behavioral task during breaks in their clinical treatment and after informed consent was obtained according to experimental protocols approved by the University of California, Berkeley, University of California, Irvine, and California Pacific Medical Center Committees on Human Research.\"\n## Licence and citation\nThe data are shared under CC-BY-4.0, the licence of the Zenodo record. Please cite the dataset\n(https://doi.org/10.5281/zenodo.15795023) and the paper (https://doi.org/10.1016/j.isci.2025.113375).",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Colin W. Hoy",
+    "Anas Khan"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000625",
+  "associated_paper_doi": null,
+  "tasks": [
+    "stroop"
+  ],
+  "sessions": [],
+  "total_files": 23,
+  "size_bytes": 7240730680,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 23,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Anas Khan",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:23:03.070622+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 03:49:09"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000625",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000625",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "BIDS conversion of Zenodo record 15795023 (doi:10.5281/zenodo.15795023, 'PRJ_Stroop Data'), which accompanies Khan, Hoy et al. (2025), iScience, doi:10.1016/j.isci.2025.113375.",
+  "how_to_acknowledge": "Cite the paper doi:10.1016/j.isci.2025.113375 (Neural dynamics of proactive and reactive cognitive control in medial and lateral prefrontal cortex) and the dataset doi:10.5281/zenodo.15795023.",
+  "ethics_approvals": [
+    "Patients were observed in the hospital for approximately a week, and those willing to participate performed a color-word Stroop behavioral task during breaks in their clinical treatment and after informed consent was obtained according to experimental protocols approved by the University of California, Berkeley, University of California, Irvine, and California Pacific Medical Center Committees on Human Research."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.15795023",
+    "https://doi.org/10.1016/j.isci.2025.113375",
+    "https://escholarship.org/uc/item/9132c4dr"
+  ],
+  "generated_by": [
+    {
+      "Name": "PRJ_Stroop main_ft pipeline",
+      "Description": "Preprocessing by the data authors before release (FieldTrip): filtering, re-referencing, line-noise band-stop filtering and resampling.",
+      "CodeURL": "https://github.com/bentleylab/PRJ_Stroop"
+    },
+    {
+      "Name": "convert_hoy.py",
+      "Description": "Conversion of the released FieldTrip structures to continuous BrainVision float32 files (code/convert_hoy.py)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.15795023",
+      "Version": "1",
+      "URL": "https://zenodo.org/records/15795023"
+    }
+  ],
+  "ingestion_fingerprint": "68dc6a67d70543801736d66d70da37e040e76c10d4e8ece7d9c9833c27f7e933"
+}

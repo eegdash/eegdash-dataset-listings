@@ -1,0 +1,136 @@
+{
+  "dataset_id": "nm000604",
+  "name": "ML-STIM: Machine Learning for SubThalamic nucleus Intraoperative Mapping",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000604-blue)](https://doi.org/10.82901/nemar.nm000604)\n# ML-STIM: Machine Learning for SubThalamic nucleus Intraoperative Mapping\n## What this dataset is\nBIDS (raw) iEEG dataset: ML-STIM: intraoperative subthalamic nucleus microelectrode recordings in Parkinson's disease. This deposit contains 36 participant(s); 59 iEEG recording(s); task(s): stnmapping. Source record: https://zenodo.org/records/23259894.\nNEMAR BIDS release of Zenodo record 10.5281/zenodo.23259894 (ML-STIM v2.0.0; concept 10.5281/zenodo.14894225). The record is openly released under CC-BY-4.0 (\"Creative Commons Attribution 4.0 International\").\n## Citation and contact\nFabrizio Sciscenti, Valentina Agostini, Laura Rizzi, Michele Lanotte, Marco Ghislieri. \"ML-STIM: intraoperative subthalamic nucleus microelectrode recordings in Parkinson's disease\". https://zenodo.org/records/23259894. This deposit is a signal-identical BIDS conversion of that release.\n## Source\nhttps://zenodo.org/records/23259894 (DOI 10.5281/zenodo.23259894, version 2.0.0)\n## Source and licence\n- Zenodo: Sciscenti F, Agostini V, Rizzi L, Lanotte M, Ghislieri M, \"ML-STIM: Machine Learning for SubThalamic nucleus\n  Intraoperative Mapping\", version 2.0.0, doi:10.5281/zenodo.23259894 (all versions: 10.5281/zenodo.14894225; v1.0.0 =\n  10.5281/zenodo.14894226 = the NeuroSet cohort, unchanged in v2). Licence stated by the record: CC-BY-4.0.\n- Release README: \"intraoperative MicroElectrode Recordings (MERs) and associated de-identified patient/recording metadata for\n  SubThalamic Nucleus (STN) mapping in patients with Parkinson's disease undergoing Deep Brain Stimulation (DBS) surgery\";\n  NeuroSet (NeuroStar) 20 kHz, high-pass 200 Hz, 36 patients; AlphaMap (Alpha Omega) 12 kHz, high-pass 100 Hz, 86 patients;\n  \"Raw MERs data are already expressed in 'uV'\"; Stereotactic and Functional Neurosurgery Unit, University of Turin.\n## Contents\n- 36 participants (`sub-P01`..`sub-P36` = NeuroSet cohort; release codes), 59 runs (`acq-left` / `acq-right` = hemisphere), 688 MER recordings, 7.6087 h of signal in total.\n- Each run = the release recordings of one hemisphere written back to back in release order, each trimmed to its stated `length` (the release pads rows to the longest recording); the run is therefore DISCONTINUOUS at every recording boundary. `events.tsv` gives per recording the onset/duration in the run, the release row, electrode label, depth relative to the estimated target (um) and the authors' class (1 = inside STN, 0 = outside STN). Release rows whose stated `length` is 0 (no samples) are not written; they are listed in `code/summary.json` (`rows_with_zero_length`).\n- Values in uV (release README). The retained NeuroSet rows are stored as float32 in the release and written exactly (`code/conversion_report.json` lists SHA-256 checksums for the 59 NeuroSet `.npz` files of the release; like this deposit, the conversion code in `code/` covers only the 36 NeuroSet patients).\n- `participants.tsv` carries sex, age and disease duration for the 36 NeuroSet subjects. The 86-patient AlphaMap cohort from Zenodo v2.0.0 was removed in v1.0.3 (see `CHANGES`).\n## Ethics\nQuoted from the ML-STIM paper (Sciscenti et al. 2025, *Journal of Neural Engineering*, doi:10.1088/1741-2552/adf579), which describes the 36 patients of the NeuroSet cohort:\n> This study received approval from the Ethics Committee of A.O.U. Citt\u00e0 della Salute e della Scienza di Torino\u2014A.O. Ordine Mauriziano\u2014A.S.L. \u2018Citt\u00e0 di Torino\u2019 (Approval No. 0092029, granted on 11 September 2018). In accordance with the Declaration of Helsinki, all participants provided written informed consent for the experimental procedure.\n## Conversion\nConverted to BIDS iEEG (`DatasetType`: `raw`) using convert_mlstim_bids.py without altering the underlying signal values. Sidecar sampling frequency: 20000.0 Hz.\n## Source Data\nOriginal upstream source tables are not part of this NEMAR copy (no `sourcedata/` directory).",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Fabrizio Sciscenti",
+    "Valentina Agostini",
+    "Laura Rizzi",
+    "Michele Lanotte",
+    "Marco Ghislieri"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000604",
+  "associated_paper_doi": null,
+  "tasks": [
+    "stnmapping"
+  ],
+  "sessions": [],
+  "total_files": 59,
+  "size_bytes": 2191695088,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 36,
+    "ages": [
+      69,
+      62,
+      60,
+      51,
+      68,
+      65,
+      64,
+      59,
+      65,
+      45,
+      49,
+      64,
+      62,
+      67,
+      61,
+      59,
+      57,
+      65,
+      58,
+      56,
+      66,
+      61,
+      60,
+      51,
+      45,
+      46,
+      52,
+      65,
+      58,
+      63,
+      56,
+      61,
+      44,
+      69,
+      37,
+      63
+    ],
+    "age_min": 37,
+    "age_max": 69,
+    "age_mean": 58.416666666666664,
+    "species": null,
+    "sex_distribution": {
+      "m": 25,
+      "f": 11
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Marco Ghislieri",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:22:58.853303+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:34:10"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000604",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-stnmapping_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000604",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the Zenodo record doi:10.5281/zenodo.23259894 (ML-STIM v2.0.0) and Sciscenti F, Agostini V, Rizzi L, Lanotte M, Ghislieri M (2025) ML-STIM: Machine Learning for SubThalamic nucleus Intraoperative Mapping. Journal of Neural Engineering, doi:10.1088/1741-2552/adf579.",
+  "ethics_approvals": [
+    "This study received approval from the Ethics Committee of A.O.U. Citt\u00e0 della Salute e della Scienza di Torino\u2014A.O. Ordine Mauriziano\u2014A.S.L. \u2018Citt\u00e0 di Torino\u2019 (Approval No. 0092029, granted on 11 September 2018). In accordance with the Declaration of Helsinki, all participants provided written informed consent for the experimental procedure. (Sciscenti et al. 2025, Journal of Neural Engineering, doi:10.1088/1741-2552/adf579)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.23259894",
+    "https://doi.org/10.5281/zenodo.14894225",
+    "https://doi.org/10.1088/1741-2552/adf579"
+  ],
+  "generated_by": [
+    {
+      "Name": "convert_mlstim_bids.py",
+      "Description": "Per patient x hemisphere, the release MER rows (trimmed to their stated length) written back to back as BrainVision float32 in uV; per-recording depth/class in events.tsv. Code in code/."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.23259894",
+      "URL": "https://zenodo.org/records/23259894",
+      "Version": "2.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "d45cd37f5333735dc66c336b63fefe999b47fb79d23303bc9e43e3009a626c35"
+}

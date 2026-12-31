@@ -1,0 +1,99 @@
+{
+  "dataset_id": "nm000670",
+  "name": "RAW DATA \"Systemic psychophysiological response to auditory stimuli\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000670-blue)](https://doi.org/10.82901/nemar.nm000670)\n# RAW DATA \"Systemic psychophysiological response to auditory stimuli\"\nThe original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25.\n## Overview and scope of this NEMAR deposit\nThis repository is a curated BIDS-NIRS (`BIDSVersion` `1.10.0`, SNIRF) release derived from the public dataset \"RAW DATA \"Systemic psychophysiological response to auditory stimuli\"\" (`10.6084/m9.figshare.12980765.v3`, Version `3`, https://figshare.com/articles/dataset/RAW_DATA_Systemic_psychophysiological_response_to_auditory_stimuli_/12980765/3). This BIDS-NIRS conversion holds the fNIRS modality subset of Figshare `10.6084/m9.figshare.12980765.v3` (Version 3): 31 participants and 31 continuous-wave fNIRS SNIRF recordings (`task-unknown`, auditory tone-intensity paradigm described in Mu\u00f1oz-Caracuel et al. 2021, 152 channels: 76 source-detector pairs across two wavelengths at 3.68 Hz (3.67647 Hz)) converted from the 31 Homer `.nirs` files. All four upstream native ZIP archives (`RAW DATA BIOPAC.zip`, `RAW DATA EEG 1-15.zip`, `RAW DATA EEG 16-31.zip`, `RAW DATA NIRS.zip`) are omitted from this repository and remain available on Figshare.\n## Source and citation\n- **Source title**: RAW DATA \"Systemic psychophysiological response to auditory stimuli\"\n- **Source dataset DOI**: https://doi.org/10.6084/m9.figshare.12980765.v3\n- **Source URL**: https://figshare.com/articles/dataset/RAW_DATA_Systemic_psychophysiological_response_to_auditory_stimuli_/12980765/3\n- **Pinned source version**: `3`\n- **Creators (repository metadata)**: Caracuel, Manuel Mu\u00f1oz; Ru\u00edz-Mart\u00ednez, Francisco J.; Domenico, Dalila Di; Mu\u00f1oz, Vanesa; Brigadoi, Sabrina; G\u00f3mez, Carlos M.\n- **Licence**: `CC-BY-4.0`\n- **How to cite**: Please cite Mu\u00f1oz-Caracuel, M. et al. (2021), Experimental Physiology (https://doi.org/10.1113/ep089125) and Caracuel, M. M. et al. (2020), 'RAW DATA \"Systemic psychophysiological response to auditory stimuli\"' (Figshare Version 3, https://doi.org/10.6084/m9.figshare.12980765.v3).\n## Dataset summary (measured at HEAD)\n- **Modality**: Functional near-infrared spectroscopy (`nirs`, continuous-wave SNIRF)\n- **Participants**: 31 (`participants.tsv` columns: `participant_id`)\n- **SNIRF recordings**: 31 files (`19.94` hours total)\n- **BIDS task labels**: `unknown` (auditory tone-intensity paradigm)\n- **Channels per recording**: 152 optical channels (2 wavelengths)\n- **Sampling frequency**: 3.68 Hz (3.67647 Hz)\n- **Header acquisition dates (`MeasurementDate`)**: `unknown` (coarsened so no day-level acquisition dates are retained)\n## Licence and ethics\n- **Licence**: Distributed under `CC-BY-4.0`, matching the open licence of the upstream release.\n- **Ethics**: Research ethics review for the companion Experimental Physiology study (https://doi.org/10.1113/ep089125) was conducted through the Biomedical Research Ethics Portal of the Regional Government of Andalusia (Portal de \u00c9tica de la Investigaci\u00f3n Biom\u00e9dica de la Junta de Andaluc\u00eda) in accordance with the Declaration of Helsinki; written informed consent was obtained from all participants (recorded in `dataset_description.json` `EthicsApprovals`).\n## Quality-control derivatives\n- `derivatives/neuralreport/` contains the 4-file automated BIDS quality-control summary (`dataset_description.json`, `README.md`, `summary.json`, and `report.html`) tracked in regular Git under the dataset's `CC-BY-4.0` licence; `derivatives/fnirs-montage/` holds optode montage coordinates.\n## Conversion and provenance notes\n- Continuous-wave optical time-series samples, time vectors, optode/probe coordinates, and event onsets/durations were converted to BIDS-NIRS SNIRF without filtering, resampling, or rescaling (`code/` documents the conversion scripts).\n- Upstream archives, native non-BIDS data copies and auxiliary documents are not included. The source release is cited above.\n## File Layout\n- `sub-p001/` through `sub-p031/` (31 participants): per-participant `nirs/` directories containing `*_task-unknown_nirs.snirf`, `*_nirs.json`, `*_channels.tsv`, `*_events.tsv`, `*_optodes.tsv`, and `*_coordsystem.json` (152 optical channels per recording at 3.68 Hz (3.67647 Hz)).\n- `code/`: conversion and QC scripts (with local paths and personal contact details replaced by placeholders).\n- `derivatives/neuralreport/` (`README.md`, `dataset_description.json`, `report.html`, `summary.json`) and `derivatives/fnirs-montage/`: automated QC report and optode montage files.\n- Root metadata: `dataset_description.json`, `participants.tsv`, `participants.json`, `task-unknown_events.json`, `CHANGES`, `LICENSE`, and `README`.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Caracuel, Manuel Mu\u00f1oz",
+    "Ru\u00edz-Mart\u00ednez, Francisco J.",
+    "Domenico, Dalila Di",
+    "Mu\u00f1oz, Vanesa",
+    "Brigadoi, Sabrina",
+    "G\u00f3mez, Carlos M."
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000670",
+  "associated_paper_doi": null,
+  "tasks": [
+    "unknown"
+  ],
+  "sessions": [],
+  "total_files": 31,
+  "size_bytes": 339753983,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 31,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "G\u00f3mez, Carlos M.",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:23:33.690177+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:26:48"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000670",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-unknown_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000670",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Mu\u00f1oz-Caracuel, M. et al. (2021), Experimental Physiology (https://doi.org/10.1113/ep089125) and Caracuel, M. M. et al. (2020), 'RAW DATA \"Systemic psychophysiological response to auditory stimuli\"' (Figshare Version 3, https://doi.org/10.6084/m9.figshare.12980765.v3).",
+  "ethics_approvals": [
+    "Approved by the Biomedical Research Ethics Portal of the Regional Government of Andalusia (Portal de \u00c9tica de la Investigaci\u00f3n Biom\u00e9dica de la Junta de Andaluc\u00eda) in accordance with the Declaration of Helsinki; written informed consent was obtained from all participants (Mu\u00f1oz-Caracuel et al., Experimental Physiology 2021, doi:10.1113/ep089125)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.12980765.v3",
+    "https://figshare.com/articles/dataset/RAW_DATA_Systemic_psychophysiological_response_to_auditory_stimuli_/12980765/3",
+    "https://doi.org/10.1113/ep089125"
+  ],
+  "generated_by": [
+    {
+      "Name": "BIDS-NIRS converter (scripts/fnirs_bids)",
+      "Version": "18aefc6924",
+      "CodeURL": "https://github.com/nemarDatasets/nm000670/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS for this NEMAR deposit"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.12980765.v3",
+      "URL": "https://figshare.com/articles/dataset/RAW_DATA_Systemic_psychophysiological_response_to_auditory_stimuli_/12980765/3",
+      "Version": "3"
+    }
+  ],
+  "ingestion_fingerprint": "e23aa8fc4e7b77ae755fd4293050b42451262b4849fc96ef13ac23d91b52f4d6"
+}

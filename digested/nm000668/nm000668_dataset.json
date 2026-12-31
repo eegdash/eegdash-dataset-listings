@@ -1,0 +1,125 @@
+{
+  "dataset_id": "nm000668",
+  "name": "Evaluating task-evoked neurovascular coupling using integrated OPM-MEG and fNIRS imaging",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000668-blue)](https://doi.org/10.82901/nemar.nm000668)\n# Evaluating task-evoked neurovascular coupling using integrated OPM-MEG and fNIRS imaging\nThis release contains raw OPM-MEG and continuous-wave fNIRS recordings made simultaneously while five healthy adults performed right-hand motor tasks. Head scans are not part of this copy.\n[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1016%2Fj.neuroimage.2025.121644-blue)](https://doi.org/10.1016/j.neuroimage.2025.121644)\nNEMAR BIDS release (BIDS 1.10.0) of Mendeley Data Version 1 (`10.17632/h52s5bvb43.1`, `CC-BY-4.0`): 40 recordings in total, made of 20 fNIRS runs (`.snirf`, `10.62 hours`) and the 20 concurrent OPM-MEG runs (`.fif`, `10.97 hours`), from `5` participants across `10` sessions.\n## File inventory\nGit lists **303 tracked files** in release 1.0.26 (`git ls-tree -r --name-only HEAD`). The participant directories contain 170 files, including 20 SNIRF and 20 FIF recordings. The other 133 files comprise 75 under `code/`, 43 under `derivatives/` and 15 elsewhere, including repository metadata and workflows.\nThe 20 SNIRF paths under `sub-*/` each have two revisions. Git history therefore contains **40 distinct SNIRF file objects under the participant directories**, 20 current and 20 superseded. The former `sourcedata/` directory accounts for another 20 historical SNIRF objects. These versions represent the same 20 fNIRS runs. The 20 current FIF files and 20 earlier source FIF files likewise represent 20 MEG runs. Only the current files contribute to the recording durations above.\n## Study design\nThis dataset was acquired to non-invasively evaluate neurovascular coupling (NVC) in the human brain during voluntary motor tasks. Neural activity was measured with magnetoencephalography (MEG) using optically pumped magnetometers (OPM), and hemodynamic responses were measured using functional near-infrared spectroscopy (fNIRS) over left sensorimotor cortex during self-paced ball squeezing and sequential finger opposition.\n## Citation\nTappayuthpijarn, Pichaya, Wojtkiewicz, Stanislaw, Sawosz, Piotr, Jazbin\u0161ek, Vojko, Liebert, Adam, Sander, Tilmann, & Marhl, Urban (2025). \"Evaluating task-evoked neurovascular coupling using integrated OPM-MEG and fNIRS imaging\" (Version 1). Mendeley Data, `doi:10.17632/h52s5bvb43.1` (https://data.mendeley.com/datasets/h52s5bvb43/1, CC-BY-4.0). Companion article: Tappayuthpijarn et al. (2026). Evaluating task-evoked neurovascular coupling using integrated OPM-MEG and fNIRS imaging. *NeuroImage*, 325, 121644 (https://doi.org/10.1016/j.neuroimage.2025.121644).\n## Source\n- Repository: Mendeley Data (`mendeley:h52s5bvb43`, Version 1, issued 2025-12-12)\n- Dataset DOI: https://doi.org/10.17632/h52s5bvb43.1\n- URL: https://data.mendeley.com/datasets/h52s5bvb43/1\n- Creators (repository metadata): Tappayuthpijarn, Pichaya; Wojtkiewicz, Stanislaw; Sawosz, Piotr; Jazbin\u0161ek, Vojko; Liebert, Adam; Sander, Tilmann; Marhl, Urban\n- Publication year: 2025\n- Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)\n- Associated paper (confirmed): https://doi.org/10.1016/j.neuroimage.2025.121644 (*NeuroImage*, 2026, Vol. 325, 121644)\n## Licence and ethics\n- Licence recorded for this deposit: `CC-BY-4.0` (matching the Creative Commons Attribution 4.0 International licence declared on Mendeley Data Version 1 `10.17632/h52s5bvb43.1`).\n- Ethics approvals recorded in `dataset_description.json`: `\"The study was approved by the PTB institutional review board (IRB) with ID 2021\u20132 and title \u201cfNIRS-OPM imager\u201d.\"` (verbatim from Tappayuthpijarn et al., 2026, Section 2.1, `doi:10.1016/j.neuroimage.2025.121644`).\n- Informed consent (Tappayuthpijarn et al., 2026, Section 2.1): `\"All participants were informed about the experimental procedures and provided written informed consent before participation.\"`\n## At a glance\n- 5 participants (`10` sessions total); `20` SNIRF recordings (`10.62 hours` total; `10` `task-ball` runs and `10` `task-finger` runs); in-house fibre-coupled continuous-wave fNIRS at 750 and 850 nm (`15` sources, `9` detectors, `81` source-detector pairs = `162` channels; nominally 15 Hz, `14.9477 Hz` in the sidecars, rounded to 14.95 Hz in the recording summary).\n- `20` OPM-MEG FIF files (`10.97 hours` total; one per fNIRS run). Six recordings from 2024 have 41 channels per recording (38 magnetometer and 3 auxiliary channels) at 500 Hz. Of the 14 recordings from 2025, eight have 51 channels (48 magnetometer and 3 auxiliary) at 375 Hz and six have 57 channels (54 magnetometer and 3 auxiliary). Four of these six were sampled at 375 Hz and two at 750 Hz.\n## Contents of this BIDS release and omitted upstream files\n- Recordings included: 20 of 20 OPM-MEG FIF recordings and 20 of 20 fNIRS `.snirf` recordings across 5 participants (10.618 h of fNIRS and 10.967 h of MEG in total; 3 sessions each for two participants, 2 sessions for one participant, and 1 session each for two participants, with one `task-ball` and one `task-finger` run per session).\n- Tasks (`task-*` BIDS entities): `ball` (self-paced rubber ball squeezing) and `finger` (sequential thumb-to-finger opposition), designed as 45 alternating 20 s task and 20 s rest blocks; the event tables mark 42 to 45 task blocks per run, except the shorter `sub-03` `ses-02` runs (28 for `ball`, 29 for `finger`). Rest onsets are marked only in the 2024 sessions (`1,133` total events across the 20 `*_events.tsv` tables).\n- Signal type: raw continuous-wave light amplitude (`SNIRF dataType 1`, `162` channels per recording = `3,240` channel time series total; `channels.tsv` preserves upstream `V` units).\n- Channel status: 31 of the 3,240 fNIRS channel series, in 5 of 20 recordings, receive too little light and are marked `bad`, with the reason in `status_description`. They are below 1% of the typical channel intensity in most of the recording, and neither of two tests finds a heartbeat. 27 of them are in the two runs of `sub-03` `ses-02`; the others are in `sub-02` `ses-01` (3) and `ses-02` (1). Two more are as weak and stay `good`; check them before use: `S7_D9 850` in `sub-03` `ses-02` `task-finger`, with a faint heartbeat, and `S11_D2 750` in `sub-02` `ses-02` `task-finger`, where the first test does not work.\n- Not included: the 20 MEG event tables with their JSON sidecars, and the 10 `*_scans.tsv` tables.\n## OPM-MEG recordings\n- Files: `sub-*/ses-*/meg/*_meg.fif`, with `*_meg.json`, `*_channels.tsv` and `*_coordsystem.json`. Upstream label `run-01` is written `run-1`, as for the fNIRS files.\n- The acquisition date was removed from the FIF headers. The FIF files retain the raw signals.\n- Sensors (Mendeley Data record): March 2024 sessions used 18 QuSpin OPM sensors (16 dual-axis QZFM-Gen2, 2 triple-axis QZFM-Gen3); the 2025 sessions used the QuSpin Neuro-1 system with 18 triple-axis QZFM-Gen3 sensors. Two sensors served as references in 2024 and one in 2025 according to the source record. However, the files do not mark which channels these are, so all are listed as magnetometers.\n- `Manufacturer` in `*_meg.json` is set to QuSpin, as stated in the source record; the upstream sidecars say \"Elekta\".\n- Sensor positions: the FIF files contain no digitised head points or fiducials.\n- Auxiliary channels: `stim1`-`stim3` (2024) or `AI 2`-`AI 4` (2025). The record describes them as a synchronisation channel from the fNIRS device, a trigger channel for the task command and a pressure channel, without saying which is which.\n- Events: no `*_events.tsv` is provided next to the MEG files. The `*_events.tsv` in `nirs/` are timed on the fNIRS clock and must not be applied to the MEG files directly; use the auxiliary channels to align the two.\n## Participants and reconciliation with Tappayuthpijarn et al. (2026)\n- `participants.tsv` lists the 5 participants included in the public Mendeley Data deposit with `age` (28\u201363 years), `sex` (1 F, 4 M), `hand`, `weight`, and `height` copied from the upstream BIDS `participants.tsv`.\n- Cohort size note: Tappayuthpijarn et al. (2026, Section 2.1 & Section 3) report 9 participants recorded across two measurement campaigns (3 measured in repeated sessions), of whom 4 were excluded (3 with fewer than 20 usable fNIRS channels and 1 with strong magnetic artifacts), leaving the 5 analysed participants (`10` sessions, `20` fNIRS runs) deposited by the authors on Mendeley Data.\n## Conversion and timing\nAll 20 SNIRF files use the fixed placeholders `MeasurementDate=\"1985-01-01\"` and `MeasurementTime=\"00:00:00\"`. These values carry no acquisition timing information. The conversion retained the raw light amplitudes and relative time vectors. In the fNIRS event tables, value 1 marks rest and 2 marks the motor task. The sample column counts from zero. Two task-level JSON files describe the event columns in place of the 20 run-level fNIRS event sidecars at source.\n## Code and derivatives\n- `code/README` describes the fNIRS conversion, processing examples and original quality checks.\n- The fNIRS and MEG quality summaries each count 20 recordings from five participants. The light-tier reports use the selection `subject_index < 3` for detailed plots. See `derivatives/neuralreport/report.html` for fNIRS and `derivatives/neuralreport-meg/report.html` for MEG.\n- `derivatives/fnirs-montage/` contains the fNIRS montage projected onto fsaverage.",
+  "recording_modality": [
+    "fnirs",
+    "meg"
+  ],
+  "datatypes": [
+    "fnirs",
+    "meg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Tappayuthpijarn, Pichaya",
+    "Wojtkiewicz, Stanislaw",
+    "Sawosz, Piotr",
+    "Jazbin\u0161ek, Vojko",
+    "Liebert, Adam",
+    "Sander, Tilmann",
+    "Marhl, Urban"
+  ],
+  "funding": [
+    "National Science Centre",
+    "The Slovenian Research and Innovation Agency",
+    "Deutsche Forschungsgemeinschaft",
+    "German Research Foundation, 505063244",
+    "National Science Centre Poland, 2021/43/I/ST7/02900",
+    "Slovenian Research and Innovation Agency, P2-0348",
+    "Slovenian Research and Innovation Agency, N1-0283"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000668",
+  "associated_paper_doi": "10.1016/j.neuroimage.2025.121644",
+  "tasks": [
+    "ball",
+    "finger"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03"
+  ],
+  "total_files": 40,
+  "size_bytes": 4197171531,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 5,
+    "ages": [
+      58,
+      32,
+      63,
+      31,
+      28
+    ],
+    "age_min": 28,
+    "age_max": 63,
+    "age_mean": 42.4,
+    "species": null,
+    "sex_distribution": {
+      "m": 4,
+      "f": 1
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Marhl, Urban",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:23:31.675418+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 03:53:51"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000668",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-ball_events.json",
+      "task-finger_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000668",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Tappayuthpijarn, Pichaya, Wojtkiewicz, Stanislaw, Sawosz, Piotr, Jazbin\u0161ek, Vojko, Liebert, Adam, Sander, Tilmann, & Marhl, Urban (2025), \"Evaluating task-evoked neurovascular coupling using integrated OPM-MEG and fNIRS imaging\" (Mendeley Data Version 1, https://doi.org/10.17632/h52s5bvb43.1), Tappayuthpijarn et al. (2026, NeuroImage, 325, 121644, https://doi.org/10.1016/j.neuroimage.2025.121644), and this NEMAR deposit.",
+  "ethics_approvals": [
+    "The study was approved by the PTB institutional review board (IRB) with ID 2021\u20132 and title \u201cfNIRS-OPM imager\u201d."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17632/h52s5bvb43.1",
+    "https://data.mendeley.com/datasets/h52s5bvb43/1",
+    "https://doi.org/10.1016/j.neuroimage.2025.121644"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Version": "4efc8a880f",
+      "CodeURL": "https://github.com/nemarDatasets/nm000668/tree/main/code",
+      "Description": "Conversion of the fNIRS recordings of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/h52s5bvb43.1",
+      "URL": "https://data.mendeley.com/datasets/h52s5bvb43/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "37833c46f4c8cd7f038a4d49500bfb57db33a33dd2c85340eb79f7431eedd8e1"
+}

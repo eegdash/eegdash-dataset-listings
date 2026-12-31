@@ -3,7 +3,7 @@
   "name": "HED schema library for SCORE annotations example",
   "canonical_name": null,
   "source": "nemar",
-  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on006392-blue)](https://doi.org/10.82901/nemar.on006392)\n# BIDS example with HED-SCORE schema library annotations\nThe HED schema library for the Standardized Computer-based Organized Reporting of EEG (SCORE) can be used to add annotations for BIDS datasets. The annotations are machine readable and validated with the BIDS and HED validators.\nThis example is related to the following preprint:\nDora Hermes, Tal Pal Attia, S\u00e1ndor Beniczky, Jorge Bosch-Bayard, Arnaud Delorme, Brian Nils Lundstrom, Christine Rogers, Stefan Rampp, Seyed Yahya Shirazi, Dung Truong, Pedro Valdes-Sosa, Greg Worrell, Scott Makeig, Kay Robbins. Hierarchical Event Descriptor library schema for EEG data annotation. arXiv preprint arXiv:2310.15173. 2024 Oct 27.\n# General information\nThis BIDS example dataset includes iEEG data from one subject that were measured during clinical photic stimulation. Intracranial EEG data were collected at Mayo Clinic Rochester, MN under IRB#: 15-006530.\n# Events\nThe events are annotated according to the HED-SCORE schema library. Data are annotated by adding a column for annotations in the _events.tsv. The levels and annotations in this column are defined in the _events.json sidecar as HED tags.\n# More information\nHED: https://www.hedtags.org/\nHED schema library for SCORE: https://github.com/hed-standard/hed-schema-library\n# Contact\nDora Hermes: hermes.dora@mayo.edu",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on006392-blue)](https://doi.org/10.82901/nemar.on006392)\n# BIDS example with HED-SCORE schema library annotations\nThe HED schema library for the Standardized Computer-based Organized Reporting of EEG (SCORE) can be used to add annotations for BIDS datasets. The annotations are machine readable and validated with the BIDS and HED validators.\nThis example is related to the following preprint:\nDora Hermes, Tal Pal Attia, S\u00e1ndor Beniczky, Jorge Bosch-Bayard, Arnaud Delorme, Brian Nils Lundstrom, Christine Rogers, Stefan Rampp, Seyed Yahya Shirazi, Dung Truong, Pedro Valdes-Sosa, Greg Worrell, Scott Makeig, Kay Robbins. Hierarchical Event Descriptor library schema for EEG data annotation. arXiv preprint arXiv:2310.15173. 2024 Oct 27.\n# General information\nThis BIDS example dataset includes iEEG data from one subject that were measured during clinical photic stimulation. Intracranial EEG data were collected at Mayo Clinic Rochester, MN under IRB#: 15-006530.\n# Events\nThe events are annotated according to the HED-SCORE schema library. Data are annotated by adding a column for annotations in the _events.tsv. The levels and annotations in this column are defined in the _events.json sidecar as HED tags.\n# More information\nHED: https://www.hedtags.org/\nHED schema library for SCORE: https://github.com/hed-standard/hed-schema-library\n# Contact\nDora Hermes: hermes.dora@mayo.edu\n## Channels table generated from the data header (18 Oct 2026)\n1 recording(s) had no channels.tsv, which BIDS requires for iEEG (bids-validator and `mne_bids` could not attach channel types or units). `sub-ieegModulator_ses-ieeg01_task-photicstim_run-01_channels.tsv` now lists the 194 channels of the MEF 3 channel directories (`<name>.timd`; rows first in acquisition_channel_number order, reordered on 19 Oct 2026, see below) and their `.tmet` metadata (sampling frequency, units): names and sampling frequency from the header, units from the header, type from the name (ECG/EMG/EOG/trigger) or, for contacts listed in electrodes.tsv, the iEEG type of the *_ieeg.json channel counts, scalp 10-20 labels not in electrodes.tsv EEG, otherwise MISC (types: ECG 1, EEG 21, SEEG 172); status n/a (no former status exists).\nNote: `sub-ieegModulator_ses-ieeg01_task-photicstim_run-01_ieeg.json` channel counts set to the generated channels.tsv: SEEGChannelCount 166 -> 172.\n## Channel order of the MEF 3 recordings (19 Oct 2026)\nThe rows of the channels.tsv of the MEF 3 recordings were in acquisition order (`acquisition_channel_number` of each channel's `.tmet`). The MEF 3 readers return the channels sorted by name: pymef's session metadata, and MNE's `read_raw_mef`, which takes its order from pymef. This order does not depend on the order of the channel directories on disk: a copy with the `.timd` directories created in reverse order is read in the same order. `mne_bids.read_raw_bids` (0.20) therefore stopped with \"Channel mismatch between channels.tsv and the raw data file\" unless called with `on_ch_mismatch='reorder'`. The rows are now in the reader's order (sorted by channel name). Every row is unchanged; only the order changed. The acquisition order is still available from `acquisition_channel_number` in the `.tmet` files.\nFiles: `sub-ieegModulator_ses-ieeg01_task-photicstim_run-01_channels.tsv`.",
   "recording_modality": [
     "ieeg"
   ],
@@ -31,7 +31,7 @@
     "ieeg01"
   ],
   "total_files": 1,
-  "size_bytes": 33605366,
+  "size_bytes": 33617243,
   "data_processed": false,
   "study_domain": null,
   "study_design": null,
@@ -50,9 +50,9 @@
   "senior_author": "Dora Hermes",
   "contact_info": null,
   "timestamps": {
-    "digested_at": "2026-12-29T09:46:46.335684+00:00",
+    "digested_at": "2026-12-31T09:27:15.261756+00:00",
     "dataset_created_at": null,
-    "dataset_modified_at": "2026-06-28 23:09:25"
+    "dataset_modified_at": "2026-12-31 03:18:26"
   },
   "storage": {
     "backend": "nemar",
@@ -83,5 +83,5 @@
       "DOI": "doi:10.18112/openneuro.ds006392.v1.0.1"
     }
   ],
-  "ingestion_fingerprint": "e4c75c3bba86859fd09b28192956f5e8b96ab6bfd1092cc3f743bf03aac003ad"
+  "ingestion_fingerprint": "4cc434215afe61dd3ed5d72f1a72b6d8a064e35f56db3ffa9b83973b28c03c05"
 }

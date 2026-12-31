@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm000636",
+  "name": "Causal Cortical and Thalamic Connections in the Human Brain",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000636-blue)](https://doi.org/10.82901/nemar.nm000636)\n# Causal Cortical and Thalamic Connections in the Human Brain\nThis BIDS iEEG derivative contains **trial-averaged CCEPs** from single-pulse electrical stimulation in all 27 participants. It includes the time-domain responses from Zenodo v4. Continuous raw recordings, individual trials, time-frequency matrices, UMAP inputs and results, brain surfaces, cohort tables, figures, figure source data and the authors\u2019 analysis scripts are outside this conversion.\n## Source\nDian Lyu, *Causal Cortical and Thalamic Connections in the Human Brain*, Zenodo version 4, https://zenodo.org/records/16939708 (DOI 10.5281/zenodo.16939708). The data are licensed under CC-BY-4.0. See LICENSE for the terms.\nThe accompanying paper is Lyu et al., *Mapping human thalamocortical connectivity with electrical stimulation and recording*, Nature Neuroscience (2025), https://doi.org/10.1038/s41593-025-02009-x.\n## Recordings and events\nThe study acquired intracranial signals at 1000 Hz with a Nihon Kohden system. The authors describe notch filtering at 60, 120 and 180 Hz, artifact exclusion and bipolar re-referencing. The deposited averages are baseline z-scores sampled at 1000 Hz. Their values are dimensionless, with units recorded as `n/a`.\nThe conversion used `zccep_clean` in `DATA/CCEP/time_domain/CCEP_all_flat_meanTr_cleaned.mat` and the corresponding rows of `DATA/metaTable.csv` from DATA.zip. The 275336 traces are grouped by participant, stimulation block and stimulated bipolar pair into 1852 BrainVision recordings (27 subjects, 0 session directories). Each run contains one averaged epoch. The 1.1323 hours total represents the duration of these averages.\nThe source overview describes a window ending at +1000 ms. The converted matrix has 2201 samples per trace. At 1000 Hz with stimulation at zero-based sample 200, the samples span \u2212200 through +2000 ms (2.201 seconds of data). For `task-ccep`, the event `single_pulse_stimulation_average` marks this alignment point at 0.2 seconds. The `stim_contact` column identifies the stimulated pair.\nThe electrode tables give bipolar midpoint coordinates in millimetres from the MNI fields of the source metadata. The study methods identify MNI305 as the MNI space used for electrode localization.\nEach SEEG channel represents a response trace for a bipolar recording pair. Repeated names within a run receive numeric suffixes. The per-run channel counts are 75, 82, 88, 89, 99, 101, 103, 111, 112, 119, 122, 125, 131, 138, 140, 141, 142, 143, 148, 149, 153, 154, 155, 156, 157, 171, 181, 195, 205, 1143 and 1152. Traces flagged in `badChan` or lacking finite samples have status `bad`.\nThe grouping and export logic is in `code/conv_lyu.py`. It requires the source data and a separate BrainVision writer module (`bv`). The conversion checks in `code/conversion_report.json` compare exported values with the source after float32 conversion. The QC summary is in `derivatives/neuralreport/report.html`.\n## Ethics\nLyu et al., [Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12664536/), state\n> Before their involvement, all participants provided written informed consent, and the study protocol was approved by the institutional review board for human experimentation.\n## Directory layout\n- `dataset_description.json`, `participants.tsv` and `participants.json` describe the dataset and per-participant run counts.\n- `sub-*/ieeg/` contains the BrainVision header (.vhdr), markers (.vmrk), samples (.eeg), iEEG JSON sidecar, channels and events tables for each run. Each participant also has an electrode table and coordinate-system JSON file.\n- `space-Other_electrodes.json` and `task-ccep_events.json` provide shared metadata for electrodes and events.\n- `code/` contains the converter and conversion reports. `derivatives/neuralreport/` contains the quality control report and summary.\n## Ethics\nThe associated paper reports generic IRB approval without naming a specific institutional review board or protocol number.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Dian Lyu"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000636",
+  "associated_paper_doi": null,
+  "tasks": [
+    "ccep"
+  ],
+  "sessions": [],
+  "total_files": 1852,
+  "size_bytes": 2454669596,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 27,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Dian Lyu",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:23:05.198719+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 03:43:04"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000636",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "space-Other_electrodes.json",
+      "task-ccep_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000636",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite Lyu D. et al. (2025) Nature Neuroscience, doi:10.1038/s41593-025-02009-x, and Zenodo doi:10.5281/zenodo.16939708.",
+  "ethics_approvals": [
+    "Before their involvement, all participants provided written informed consent, and the study protocol was approved by the institutional review board for human experimentation."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.16939708",
+    "https://doi.org/10.1038/s41593-025-02009-x"
+  ],
+  "generated_by": [
+    {
+      "Name": "conv_lyu.py",
+      "Description": "Converted trial-averaged z-scored responses to BrainVision float32, grouped by participant, block and stimulation pair."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/16939708",
+      "DOI": "10.5281/zenodo.16939708",
+      "Version": "4"
+    }
+  ],
+  "ingestion_fingerprint": "0dd7a10c3f81cae04789827990029ab28249a3e1ab5f71b50d88b42d70089a91"
+}

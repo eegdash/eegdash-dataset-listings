@@ -1,0 +1,138 @@
+{
+  "dataset_id": "nm000391",
+  "name": "Data related to the article: Y. Norman et al., Science 365, eaax1030 (2019): intracranial EEG of 15 epilepsy patients who viewed and recalled faces and places",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000391-blue)](https://doi.org/10.82901/nemar.nm000391)\n# Data related to the article: Y. Norman et al., Science 365, eaax1030 (2019): intracranial EEG of 15 epilepsy patients who viewed and recalled faces and places\nThe original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25.\n## What this dataset is\nBIDS (derivative) iEEG dataset: Data related to the article: Y. Norman et al., Science 365, eaax1030 (2019). This deposit contains 15 participants (`sub-01`..`sub-15`), 2 explicit session labels (`ses-implant1` and `ses-implant2` on `sub-13`, 16 implantations total), and 375 total recording and derivative objects (192 BrainVision `.vhdr` iEEG recordings at 500 Hz with 3 channels each, plus 183 MATLAB `.mat` ripple, recall, stimulus-list, and group analysis files); task(s): counting, faces, places, rest, restbaseline, stimuli. Source record: https://zenodo.org/records/3259369.\nThis is a **processed-data (derivative) dataset**. It repackages the data and analysis release of Norman Y, Yeagle EM, Khuvis S, Harel M, Mehta AD, Malach R. Hippocampal sharp-wave ripples linked to visual episodic recollection in humans. Science 365(6454):eaax1030 (2019). doi:10.1126/science.aax1030\n(Zenodo [10.5281/zenodo.3259369](https://doi.org/10.5281/zenodo.3259369), version FreeRecallSWRv1.0.0, CC-BY-4.0).\n**Raw recordings are not part of this release**: the release holds the authors' preprocessed hippocampal signals\n(three channels per patient), ripple times, recall-event tables and group-level results, not the full intracranial recordings.\n## Study (from the article and its Supplementary Materials)\n15 patients with intracranial electrodes (Northwell Health / Feinstein Institutes) viewed photographs of famous faces and\nplaces and then freely recalled them aloud. Hippocampal sharp-wave ripples were detected in a CA1/subicular recording site\n(SM Fig. S1); ripple rate, ripple-triggered cortical activity and multivariate patterns of visual cortex were related to\nviewing and recall. Patient 13 had two implantations; the experiment was run twice and the results were collapsed\n(Table S1 note). Ages, sex, language and electrode counts per patient are in `participants.tsv` (Table S1).\n## Layout\n- `sub-XX/ieeg/sub-XX_task-<segment>_run-<1|2>_desc-hippocampus_ieeg.vhdr|.vmrk|.eeg` (192 recordings): the hippocampal\n  signals of each task segment, exported from the authors' EEGLAB structures (`hippocampal_signal_for_ripple_detection.mat`,\n  variables `ALLEEG<k>R<run>`), 500 Hz, float32 values unchanged (round-trip exact), bipolar channel labels as given.\n  Segments: counting, faces, places, rest, rest_baseline, stimuli. `_events.tsv` lists the EEGLAB events (picture onsets such as `Face010`/`Place060`,\n  onset = (latency - 1)/500 s; `eeglab_latency` keeps the original sample latency). `_channels.tsv` marks the auxiliary channel.\n  `_electrodes.tsv`/`_coordsystem.json`: coordinates of the contacts forming the bipolar channels, copied from the authors'\n  EEGLAB channel-location content (coordinate space and units not stated in the release, so `Other` / `n/a`).\n  Units: the release does not state them; EEGLAB data are conventionally microvolts.\n  Filters: the signals are band-passed, not broadband. The hippocampal channel and `CREF` (common average of all iEEG\n  channels) carry the 70-180 Hz ripple band, `IED` the 25-60 Hz band used to detect interictal discharges (authors'\n  `detect_SWR_events_in_hippocampus.m`; measured over all 192 recordings: at least 98% and 97% of the power in-band).\n- Patient 13: `sub-13/ses-implant1` (first implantation) and `sub-13/ses-implant2` (second implantation).\n- `sub-XX/ripples/*_ripples.mat`: the authors' ripple-time tables per segment and run (MATLAB `table` objects, unchanged;\n  open in MATLAB R2018b or later) with ripple statistics (`ripples_stat`: fractions rejected as noise and as interictal discharges) and the time axis.\n- `sub-XX/recall/*_RecallEvents.mat`, `*_stimulilistrun1.mat`, `*_stimulilistrun2.mat`: the authors' recall-event tables\n  (struct `RecallEvents.run1|run2.faces|places`, cell arrays with 4 columns per recall event) and stimulus lists, unchanged.\n- `group/`: group-level data of each analysis folder, signals and results unchanged (`group/file_map.tsv` gives the md5 of every MATLAB file and of the recall/search durations table):\n  ripple-triggered averages in hippocampus (`RTA_hippocampus.mat`, MATLAB v7.3), in category-selective and all visual channels,\n  multivariate patterns of all visual channels (MVPA / recall decoder), ripple PSTH data, recall and memory-search periods,\n  and the per-patient recall/search durations table (CSV). The files load\n  in MATLAB/EEGLAB as before.\n- `code/`: the repackaging scripts, kept as a record of the original build, without the details of the de-identification step. They refer to `sourcedata/` files that are not in this copy.\n## De-identification\nParticipant codes and recording dates were removed from this copy: codes are replaced by the subject labels (`sub-XX`; `sub-13b` = the\nsecond implantation of patient 13), and dates are reduced to the year. No signal, event, ripple time or result was changed.\n`group/file_map.tsv` gives the md5 of every MATLAB file in this copy. The section on the retained MATLAB files below describes the check for\nremaining identifiers.\n## Known issues\n**Faces/places labels of the recall segments (2026-11-26; identified during external review).** The BIDS task labels `faces` and `places` of the recall segments were taken from the authors' EEGLAB setnames (`SUBxx_freerecall_<faces|places>_<run>_...`). The picture identifiers in the `_events.tsv` files belong to the opposite category: over all 16 sessions (15 participants; sub-13 has two implantations), the 32 `task-faces` recall segments hold 167 `Place` and 9 `Face` picture events and the 32 `task-places` segments hold 189 `Face` and 26 `Place` picture events; in 60 of 64 segments the more frequent picture category is the opposite of the task label (the other 4 have no majority). The reporter further finds that the authors' `sub-XX/recall/*_RecallEvents.mat` tables and the label of the ripple tables `sub-XX/ripples/*_task-<faces|places>_*` show the same swap; that part was not re-checked for this note. The picture IDs (`trial_type`) are unaffected. The labels, file names and BrainVision headers are left as released (they match the authors' setnames and ripple-table names), so read `task-faces` as the segment the authors named \"faces\", whose picture events are places, and `task-places` as the segment named \"places\", whose events are faces, until the segments are relabelled.\n## How to load\n```python\nimport mne\nraw = mne.io.read_raw_brainvision(\"sub-01/ieeg/sub-01_task-faces_run-1_desc-hippocampus_ieeg.vhdr\", preload=True)\n```\nMATLAB: `load('group/Ripple_detection/data/hippocampal_signal_for_ripple_detection.mat')` gives the ALLEEG structures used by the\nauthors' scripts (the scripts are not in this copy; get them from the Zenodo record and set the paths in `startup_script.m`).\n## Ethics\nNorman et al. (2019), Materials and Methods (verbatim):\n> The study was conducted according to the latest version of the Declaration of Helsinki, and all participants provided a fully informed consent according to NIH guidelines, as monitored by the institutional review board at the Feinstein Institute for Medical Research.\nNorman Y, Yeagle EM, Khuvis S, Harel M, Mehta AD, Malach R (2019). Hippocampal sharp-wave ripples linked to visual episodic recollection in humans. Science 365(6454):eaax1030. https://doi.org/10.1126/science.aax1030.\nThe Zenodo readme (doi:10.5281/zenodo.3259369) states: \"The data does not contain identifying details about the patients, nor voice recordings.\"\n## Funding\n\"Supported by U.S.-Israel Binational Foundation grant 2017015 (R.M. and A.D.M.) and a CIFAR Tanenbaum Fellowship (R.M.).\" (Norman et al. 2019, Acknowledgments).\n## License and citation\nCC-BY-4.0 (Zenodo record). Cite Norman Y, Yeagle EM, Khuvis S, Harel M, Mehta AD, Malach R. Hippocampal sharp-wave ripples linked to visual episodic recollection in humans. Science 365(6454):eaax1030 (2019). doi:10.1126/science.aax1030 and doi:10.5281/zenodo.3259369. Third-party code inside the zip keeps its own licenses\n(EEGLAB-dependent scripts, DRtoolbox, superbar, export_fig; see the record readme).\n## Channel types of the three signals\nEach recording holds one hippocampal bipolar derivation (type SEEG) and two signals derived by the authors for ripple\ndetection, both typed MISC: `CREF` (common average of all iEEG channels, 70-180 Hz) and `IED` (the hippocampal signal in\nthe 25-60 Hz band, used to detect interictal discharges; authors' `detect_SWR_events_in_hippocampus.m`, lines 4-6). `IED`\nwas typed SEEG before; it is not a separate contact, so `SEEGChannelCount` is now 1 per recording. Values unchanged.\n## Citation and contact\nYitzhak Norman, Erin M. Yeagle, Simon Khuvis, Michal Harel, Ashesh D. Mehta, Rafael Malach. \"Data related to the article: Y. Norman et al., Science 365, eaax1030 (2019)\". https://doi.org/10.5281/zenodo.3259369. This deposit is a signal-identical BIDS conversion of that release.\n## Conversion\n- Derivative BIDS packaging of Zenodo `10.5281/zenodo.3259369` (`FreeRecallSWRv1.0.0`): hippocampal bipolar signals (3 channels, 500 Hz) exported losslessly as float32 BrainVision runs (`sub-*/ieeg/`, 192 recordings across 15 participants / 16 implant sessions), alongside unpacked per-subject ripple/recall tables (`sub-*/ripples/`, `sub-*/recall/`) and group MAT files (`group/`).\n## Licence and ethics status\n- Licence recorded for this deposit: CC-BY-4.0, matching Zenodo record 10.5281/zenodo.3259369 (CC-BY-4.0).\n- Ethics approvals recorded in dataset_description.json: the sentence quoted under Ethics above (Norman et al. 2019, doi:10.1126/science.aax1030).\n## At a glance\n- 15 participant(s) (16 implant sessions); 192 BrainVision iEEG recording(s) (3 channels, 500 Hz); task(s): counting, faces, places, rest, restbaseline, stimuli (conversion is signal-identical; details in Conversion above).\n## Exact source version\nConverted from Zenodo record 3259369, version FreeRecallSWRv1.0.0 (DOI 10.5281/zenodo.3259369, https://zenodo.org/records/3259369). The all-versions (concept) DOI 10.5281/zenodo.3259368 is listed here only as a pointer to the other releases; the data in this deposit come from version FreeRecallSWRv1.0.0.\n## Retained MATLAB files (183) and identifier screening\nAll 183 MATLAB files at the current revision were read in full on 2026-12-26 (181 in MATLAB v5 format, 2 in v7.3 format). For the v5 files every compressed element was decompressed; for the v7.3 files every HDF5 text dataset was read. The check covered every text value (2,781 distinct values) and found no patient name code, no e-mail address and no calendar date.\n1. `sub-*/ripples/*_ripples.mat` and `sub-13/ses-*/ripples/*_ripples.mat` (128 files): ripple onset, peak and offset tables, rejection fractions, and a time vector in seconds.\n2. `sub-*/recall/` and `sub-13/ses-*/recall/` (48 files): `*_RecallEvents.mat` holds the names of the famous faces and places that were recalled (free text, for example \"Aladin\") with onset and offset times; `*_stimulilistrun1.mat` and `*_stimulilistrun2.mat` hold picture labels such as `Face040`. There is no voice audio.\n3. `group/` (7 files): group-level arrays with electrode names, anatomical region labels and event labels.\nWhat the text values do contain: the authors' own workstation folder paths and one toolbox folder path that includes a short form of an author's first name. Each file header also gives the 2019 date on which the authors saved the file, which is not a recording date.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Yitzhak Norman",
+    "Erin M. Yeagle",
+    "Simon Khuvis",
+    "Michal Harel",
+    "Ashesh D. Mehta",
+    "Rafael Malach"
+  ],
+  "funding": [
+    "Supported by U.S.-Israel Binational Foundation grant 2017015 (R.M. and A.D.M.) and a CIFAR Tanenbaum Fellowship (R.M.)."
+  ],
+  "dataset_doi": "10.82901/nemar.nm000391",
+  "associated_paper_doi": null,
+  "tasks": [
+    "counting",
+    "faces",
+    "places",
+    "rest",
+    "restbaseline",
+    "stimuli"
+  ],
+  "sessions": [
+    "implant1",
+    "implant2"
+  ],
+  "total_files": 192,
+  "size_bytes": 3636037402,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 15,
+    "ages": [
+      28,
+      50,
+      38,
+      44,
+      29,
+      22,
+      34,
+      30,
+      29,
+      32,
+      41,
+      55,
+      27,
+      33,
+      57
+    ],
+    "age_min": 22,
+    "age_max": 57,
+    "age_mean": 36.6,
+    "species": null,
+    "sex_distribution": {
+      "m": 5,
+      "f": 10
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Rafael Malach",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:22:21.935117+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:45:50"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000391",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-counting_events.json",
+      "task-faces_events.json",
+      "task-places_events.json",
+      "task-rest_events.json",
+      "task-restbaseline_events.json",
+      "task-stimuli_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000391",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Norman Y, Yeagle EM, Khuvis S, Harel M, Mehta AD, Malach R. Hippocampal sharp-wave ripples linked to visual episodic recollection in humans. Science 365(6454):eaax1030 (2019). doi:10.1126/science.aax1030, and the data/code release doi:10.5281/zenodo.3259369.",
+  "ethics_approvals": [
+    "The study was conducted according to the latest version of the Declaration of Helsinki, and all participants provided a fully informed consent according to NIH guidelines, as monitored by the institutional review board at the Feinstein Institute for Medical Research."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1126/science.aax1030",
+    "https://doi.org/10.5281/zenodo.3259369",
+    "https://www.science.org/doi/suppl/10.1126/science.aax1030/suppl_file/aax1030_norman_sm.pdf",
+    "https://doi.org/10.5281/zenodo.3259368"
+  ],
+  "generated_by": [
+    {
+      "Name": "Norman et al. 2019 analysis pipeline (MATLAB R2018b, EEGLAB 14.1.2, Mass Univariate ERP Toolbox)",
+      "Description": "Authors' preprocessing of the intracranial recordings into EEGLAB structures (bipolar hippocampal montage, 500 Hz), ripple detection (folder name: hamming window, 2-4 SD thresholds, 70-180 Hz ripple band, 20/30 ms duration criteria), ripple-triggered averages, ripple rate/PSTH analyses and multivariate pattern analysis, as released with the article (Zenodo 3259369 readme).",
+      "CodeURL": "https://doi.org/10.5281/zenodo.3259369"
+    },
+    {
+      "Name": "ieeg-nemar repackaging",
+      "Version": "2026-10-07",
+      "Description": "Participant codes and recording dates removed; hippocampal signals exported per subject/segment to BrainVision float32 (values unchanged) with events/channels; other files copied. Scripts in code/."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/3259369",
+      "DOI": "10.5281/zenodo.3259369",
+      "Version": "FreeRecallSWRv1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "73e27e33380d96393376384e36097ddfd271af22abfd60b5e4ca0bf0ffcd2074"
+}

@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nm000647",
+  "name": "Auditory- and visual-evoked activity in newly implanted adult CI recipients: fNIRS of 12 adults with cochlear implants listening to and watching a story",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000647-blue)](https://doi.org/10.82901/nemar.nm000647)\n# Auditory- and visual-evoked activity in newly implanted adult CI recipients: fNIRS of 12 adults with cochlear implants listening to and watching a story\n[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1016%2Fj.isci.2022.104737-blue)](https://doi.org/10.1016/j.isci.2022.104737)\nNEMAR BIDS-NIRS release converted from the public Mendeley Data v1 fNIRS deposit (BIDS 1.10.0, SNIRF). Please cite the original release and companion paper.\n## Original description (repository metadata)\nData reported in Shader et al. (2022), *Contralateral dominance to speech in the adult auditory cortex immediately after cochlear implantation*, iScience.\n## Citation and contact\nMaureen Shader, Robert Luke (2022). \"Auditory- and visual-evoked activity in newly implanted adult CI recipients\" (Version 1). Mendeley Data. https://doi.org/10.17632/377b4ff8p6.1. This deposit is a BIDS-NIRS conversion of the 12 SNIRF recordings in that release preserving raw continuous-wave optical intensity sample values.\n## Source\n- Repository: Mendeley Data (`10.17632/377b4ff8p6.1`, Version 1)\n- Dataset DOI: https://doi.org/10.17632/377b4ff8p6.1\n- URL: https://data.mendeley.com/datasets/377b4ff8p6/1\n- Creators / contributors (repository metadata): Maureen Shader (DataCite creator; Mendeley publisher), Robert Luke (Mendeley Data contributor)\n- Publication year: 2022\n- Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)\n- Associated paper: https://doi.org/10.1016/j.isci.2022.104737 (*Contralateral dominance to speech in the adult auditory cortex immediately after cochlear implantation*, iScience 25(8), 104737, 2022)\n## Licence and ethics status (2026-12-11)\n- Licence recorded for this deposit: CC-BY-4.0 (matching Mendeley Data Version 1 `10.17632/377b4ff8p6.1`; full legal text in `LICENSE`).\n- Ethics approvals recorded in `dataset_description.json` (verbatim from Shader et al., 2022, `10.1016/j.isci.2022.104737`, Experimental model and subject details): \"This study was approved by and conducted in accordance with the ethical standards of the Royal Victorian Eye and Ear Hospital human ethics committee, and all participants provided their written informed consent prior to testing.\"\n## At a glance\n- 12 participants (`sub-01` to `sub-12`); 1 session (`ses-01`); 12 SNIRF recordings (`*_task-AVCI_nirs.snirf`); 104 NIRS channels per recording.\n- Task: `AVCI`. Sampling rate: 3.91 Hz (3.90625 Hz exact, as stored in each `*_nirs.json`).\n- Total duration 6.521 h. Raw continuous-wave optical intensity is preserved.\n## Contents of this copy (converted vs omitted upstream files)\n- Converted and included: the 12 SNIRF recordings, one per participant (`sub-01/ses-01/nirs/` to `sub-12/ses-01/nirs/`), each with `_nirs.json`, `_channels.tsv`, `_events.tsv`, `_optodes.tsv` and `_coordsystem.json` companions, totaling 6.521 hours. The root `task-AVCI_events.json` describes the events columns.\n- Omitted from this repository: the 120 upstream files of Mendeley Data v1 (`10.17632/377b4ff8p6.1`): 12 SNIRF source files, which were converted, and 108 native NIRx export files.\n- Device and channels: NIRx continuous-wave fNIRS at 760 and 850 nm; every recording has 104 `NIRSCWAMPLITUDE` channels (16 sources, 23 detectors, 52 source-detector pairs x 2 wavelengths, including 8 short-separation pairs < 15 mm) sampled at 3.90625 Hz (31.5 to 33.6 minutes per recording).\n- Events: 576 events across the 12 `*_events.tsv` files. Each recording has 48: 18 of code `1.0`, 18 of `2.0`, 10 of `3.0` and 2 of `15.0`, each with the 5 s duration stored in the source SNIRF file. The upstream files do not say which condition each code is. The paper reports 18 auditory-only, 18 visual-only and 10 silent control trials per participant, so the count of code `3.0` matches the control trials, but codes `1.0` and `2.0` have equal counts and cannot be told apart from the counts alone. The two `15.0` events are not explained. `trial_type` therefore keeps the source codes.\n## Participants\n- `participants.tsv` lists the 12 newly implanted adult cochlear-implant (CI) recipients (`sub-01` to `sub-12`); its only column is `participant_id`.\n## Task (from the paper)\nParticipants followed a children's story presented in short segments of 10 to 16 s, each randomly either auditory-only or visual-only and in chronological order. Auditory segments were played from a loudspeaker at 55 dBA and heard through the newly implanted CI only. Silent control trials lasted 10 s. Segments were separated by random intervals of 15 to 30 s, and three on-screen text summaries of 10 s were shown during the session. Data were acquired with a NIRx NIRScout. See Shader et al. (2022), https://doi.org/10.1016/j.isci.2022.104737.\n## Conversion\n- Known SNIRF limitations, left as they are: none of the 12 files has the `/formatVersion` field, and `dataType` is present in only 1 of the 104 `measurementList` groups per file. Strict SNIRF validators may report both.\n- Signal arrays, time vectors, optode positions (3-D NIRx template coordinates in MNE head RAS frame, metres), and stimulus groups were copied from the 12 upstream Mendeley SNIRF files without filtering, resampling, cropping, or rescaling. The unit and channel checks in `code/qc/` read all 12 recordings.\n- Headers: in all 12 BIDS SNIRF files, `SubjectID` is the two-digit subject number (`01` to `12`), `MeasurementDate` is the placeholder `1985-01-01` and `MeasurementTime` is `00:00:00`. They hold no participant details and no recording date.\n- Subject labels: `sub-01` to `sub-12`.\n## Quality-control derivatives\n- `derivatives/neuralreport/` contains the 4-file automated BIDS quality-control summary (`dataset_description.json`, `README.md`, `summary.json`, and `report.html`) generated during NEMAR curation under the same CC-BY-4.0 licence. It is not part of the upstream Mendeley Data archive.\n- Unit and channel-distribution checks are in `code/qc/` (`units.json`, `channels.json`, `recordings.tsv`; see `code/qc/README`).\n## Source data and code\n- `code/` holds the scripts and reports that produced and checked this copy. Local paths, login and campaign names were replaced with placeholders (`<PATH_TO_DATA>`, `<PATH_TO_WORK>`, `<PATH_TO_GROUP>`) and contact addresses with `contact@example.org`. The shell scripts in `code/pipeline/` read `PATH_TO_WORK`, and `code/pipeline/fnirs_deposit.sh` also reads `PATH_TO_DATA` and `PATH_TO_GROUP`, from the environment. The Python scripts contain the placeholders and need them replaced before use. See `code/README`.\n  - `code/pipeline/`: gate, load-check, enrichment, QC and deposit scripts used by the campaign.\n  - `code/processing/`: `config.py` and `fnirs_pipeline.py` for one-command processing (see `code/processing/README`).\n  - `code/qc/` and `code/review/`: unit and channel checks, and the code review, gate report, load check and deposit verification of this conversion.\n  - `code/summary.json`: conversion summary written by the converter.\n## Sampling Rate\n- 3.91 Hz (3.90625 Hz exact, `SamplingFrequency` in every `*_nirs.json`), for all 12 recordings.\n## Directory layout\nFiles and directories present in this repository:\n```\n.bidsignore\n.gitattributes\n.gitignore\n.github/workflows/        bids-validation.yml, pr-merge.yml, version-check.yml\n.nemar/metadata.json      NEMAR publication metadata\nCHANGES                   version history (TAB-separated version headers)\nLICENSE                   CC-BY-4.0 licence text\nREADME                    this file\ndataset_description.json\nparticipants.tsv\nparticipants.json\ntask-AVCI_events.json     description of the events columns\ncode/                     conversion, pipeline, processing, qc and review scripts and reports (see above)\nderivatives/neuralreport/ dataset_description.json, README.md, summary.json, report.html\nsub-01/ ... sub-12/ses-01/nirs/\n    sub-XX_ses-01_coordsystem.json\n    sub-XX_ses-01_optodes.tsv\n    sub-XX_ses-01_task-AVCI_channels.tsv\n    sub-XX_ses-01_task-AVCI_events.tsv\n    sub-XX_ses-01_task-AVCI_nirs.json\n    sub-XX_ses-01_task-AVCI_nirs.snirf\n```\nThere is no `sub-*_scans.tsv` in this repository.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Maureen Shader",
+    "Robert Luke"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000647",
+  "associated_paper_doi": "10.1016/j.isci.2022.104737",
+  "tasks": [
+    "AVCI"
+  ],
+  "sessions": [
+    "01"
+  ],
+  "total_files": 12,
+  "size_bytes": 81048151,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 12,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Robert Luke",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:23:13.366918+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 03:28:25"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000647",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-AVCI_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000647",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.1016/j.isci.2022.104737).",
+  "ethics_approvals": [
+    "This study was approved by and conducted in accordance with the ethical standards of the Royal Victorian Eye and Ear Hospital human ethics committee, and all participants provided their written informed consent prior to testing."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17632/377b4ff8p6.1",
+    "https://data.mendeley.com/datasets/377b4ff8p6/1",
+    "https://doi.org/10.1016/j.isci.2022.104737"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter (code/conversion/scripts/fnirs_bids)",
+      "Version": "4efc8a880f",
+      "Description": "Conversion of the public Mendeley Data v1 release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17632/377b4ff8p6.1",
+      "URL": "https://data.mendeley.com/datasets/377b4ff8p6/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "8cdb8fff826dd68d98b7f2168e96bd73713361a286afa051605c2ed1dc4d7d1b"
+}

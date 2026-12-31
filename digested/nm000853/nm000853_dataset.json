@@ -1,0 +1,107 @@
+{
+  "dataset_id": "nm000853",
+  "name": "Cerebral Mechanisms Underlying the Effects of Auditory Stimuli During Submaximal Exercise: seven fNIRS pilot recordings during cycling",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000853-blue)](https://doi.org/10.82901/nemar.nm000853)\n# Cerebral Mechanisms Underlying the Effects of Auditory Stimuli During Submaximal Exercise: seven fNIRS pilot recordings during cycling\nThis is a derivative fNIRS dataset: seven pilot recordings of oxygenated (HbO) and deoxygenated (HbR) haemoglobin changes during cycle ergometry, converted to BIDS-NIRS (SNIRF) from the haemoglobin text exports in Zenodo record 8108750, Version 4. The recordings come from the pilot tests of a registered report on music, audiobook and no-audio conditions during exercise. They are not the main-study recordings.\n## Source\n- Dataset record: Zenodo, \"Cerebral Mechanisms Underlying the Effects of Auditory Stimuli During Submaximal Exercise\", Version 4, published 2023-07-03\n- DOI: https://doi.org/10.5281/zenodo.8108750\n- URL: https://zenodo.org/records/8108750\n- Licence of the record: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)\n- Creators: the record was blinded for peer review. `Authors` in `dataset_description.json` are the authors of the published article.\n- Article: Gu\u00e9rin, S. M. R., Karageorghis, C. I., Coeugnet, M. R., Bigliassi, M., & Delevoye-Turrell, Y. N. (2026). Effects of auditory stimuli during exhaustive exercise on cerebral oxygenation and psychophysical responses. Imaging Neuroscience. https://doi.org/10.1162/imag.a.1166\n- Registered-report recommendation (Stage 2): https://doi.org/10.24072/pci.rr.101114\nPlease cite the Zenodo record and the article.\n## Ethics\nThe published article states: \"The present protocol has been reviewed and accepted by the ethics committee of the University of Lille (ref. D2021-001).\" The Stage 1 manuscript in the Zenodo record gives the same reference number. The article describes the pilot tests as a check that this protocol was feasible.\n## What was converted\n- Converted: the 7 raw haemoglobin text exports of the record, giving 7 SNIRF recordings from 3 participant labels (3.086 hours in total).\n- Not converted: 7 filtered text exports of the same recordings, 1 manuscript PDF, 4 supplementary DOCX files and 1 R Markdown power analysis. The 2021 export also has absorbance columns at 780, 805 and 830 nm, which were not converted. All of these are available from the Zenodo record.\n- The original files are not included in this copy.\n## Participants, sessions and task\n- `sub-S01` and `sub-S02` use the participant codes of the record. `sub-p001` is the 2021 pilot recording; the record does not say who took part in it, so it has its own label.\n- `task-cycling`: cycle-ergometer exercise. In the protocol, a 5-minute warm-up and a 1-minute transition are followed by exercise at 5% above the first ventilatory threshold, then active and passive recovery.\n- `ses-A`, `ses-C` and `ses-M` keep the condition letters of the source file names. The record does not define the letters. They match the initials of the three protocol conditions (audiobook, control without audio, music), which is the likely meaning.\n- `participants.tsv` holds only `participant_id`, because the record has no participant table.\n## Recordings\nThere are 7 recordings: 6 sessions from 2 participants (`sub-S01` and `sub-S02`, 3 sessions each) and 1 recording without a session label (`sub-p001`). Recordings have 78, 81 or 105 channels in total. Of these, 52, 54 or 70 are haemoglobin channels (HbO and HbR); automated reports such as `derivatives/neuralreport/` count only those.\n| Recording | Sampling rate (Hz) | Channels in total | HbO + HbR channels | Total-Hb channels (MISC) | Source-detector pairs | Duration (s) |\n|---|---|---|---|---|---|---|\n| sub-S01 ses-A | 10 | 78 | 52 | 26 | 26 | 1763.70 |\n| sub-S01 ses-C | 10 | 78 | 52 | 26 | 26 | 1805.00 |\n| sub-S01 ses-M | 5.26 | 105 | 70 | 35 | 35 | 1804.43 |\n| sub-S02 ses-A | 10 | 78 | 52 | 26 | 26 | 1076.40 |\n| sub-S02 ses-C | 10 | 78 | 52 | 26 | 26 | 1133.00 |\n| sub-S02 ses-M | 10 | 78 | 52 | 26 | 26 | 1263.90 |\n| sub-p001 | 7.69 | 81 | 54 | 27 | 27 | 2262.13 |\n- Device: Shimadzu FOIRE-3000/16. The model and the wavelengths (780, 805 and 830 nm) come from the study protocol.\n- Events: 41 markers over the 7 recordings. Every marker has the code `1`, and the record does not state what each one marks.\n## Conversion\n- Each text export was written to SNIRF. HbO and HbR are stored as processed channels and total haemoglobin as `MISC`. No signal was filtered, resampled, cropped or rescaled.\n- The record does not say how the haemoglobin values were computed from the measured light intensities. This is why `DatasetType` is `derivative`.\n- Unit: `mM.cm` in `channels.tsv` follows the convention of the Shimadzu software; the record does not state a unit. An automated check in `code/qc/` flags the unit as uncertain, so confirm it before interpreting absolute amplitudes.\n- Optode positions: the exports hold none, so the coordinates in `optodes.tsv` are `n/a`.\n## Files\n- `sub-*/`: SNIRF recordings with their channel, event, optode, coordinate-system and metadata sidecars.\n- `task-cycling_events.json`: description of the event columns.\n- `derivatives/neuralreport/`: automated signal quality report.\n- `code/`: conversion, processing and quality-check scripts, kept for reference (see `code/README`).\n## Channel QC\nEvery channel of the 7 recordings was checked over the full duration for a constant value. The channel tables have 78 rows in five recordings, 81 rows in `sub-p001` and 105 rows in `sub-S01` `ses-M`, one for each channel in the SNIRF file. The files keep HbO and HbR in `data1` and total haemoglobin in `data2`. The rows of the tables are in another order than the columns of the files, so match channels by name.\nIn `sub-S01` `ses-M`, the pairs `S14_D7`, `S14_D10` and `S14_D11` are zero throughout. Their HbO, HbR and total-Hb channels (9 rows) are marked `bad` with the reason in `status_description`. No other recording has a constant channel.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "S\u00e9gol\u00e8ne M.R. Gu\u00e9rin",
+    "Costas I. Karageorghis",
+    "Marine R. Coeugnet",
+    "Marcelo Bigliassi",
+    "Yvonne N. Delevoye-Turrell"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000853",
+  "associated_paper_doi": null,
+  "tasks": [
+    "cycling"
+  ],
+  "sessions": [
+    "A",
+    "C",
+    "M"
+  ],
+  "total_files": 7,
+  "size_bytes": 67398077,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 3,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Yvonne N. Delevoye-Turrell",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:24:54.618981+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 02:58:03"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000853",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-cycling_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000853",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the Zenodo record (Version 4, https://doi.org/10.5281/zenodo.8108750) and the article: Gu\u00e9rin, S. M. R., Karageorghis, C. I., Coeugnet, M. R., Bigliassi, M., & Delevoye-Turrell, Y. N. (2026). Effects of auditory stimuli during exhaustive exercise on cerebral oxygenation and psychophysical responses. Imaging Neuroscience. https://doi.org/10.1162/imag.a.1166",
+  "ethics_approvals": [
+    "The present protocol has been reviewed and accepted by the ethics committee of the University of Lille (ref. D2021-001)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.8108750",
+    "https://zenodo.org/records/8108750",
+    "https://doi.org/10.24072/pci.rr.101114",
+    "https://doi.org/10.1162/imag.a.1166"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. Processing not described by the source: neither the repository record nor the files of the release say how these values were produced from the measured intensities. Source format as read by the converter: Shimadzu LABNIRS/FOIRE text exports."
+    },
+    {
+      "Name": "fnirs_bids",
+      "Version": "db69ab7eac",
+      "CodeURL": "https://github.com/nemarDatasets/nm000853/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.8108750",
+      "URL": "https://zenodo.org/records/8108750",
+      "Version": "4"
+    }
+  ],
+  "ingestion_fingerprint": "ad64e606e625e555ed7abbb83392218d64268d0a37efa5f432f6201b58db4923"
+}

@@ -1,0 +1,90 @@
+{
+  "dataset_id": "nm000971",
+  "name": "Frontal Hemodynamic Responses and Inter-Brain Synchrony During Shared Exposure to Differing Naturalistic Stimuli: fNIRS of 46 pairs (audio, comic and horror stimuli)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000971-blue)](https://doi.org/10.82901/nemar.nm000971)\n# Frontal Hemodynamic Responses and Inter-Brain Synchrony During Shared Exposure to Differing Naturalistic Stimuli: fNIRS of 46 pairs (audio, comic and horror stimuli)\nSource: doi:10.5281/zenodo.24202317 (CC-BY-4.0). Authors as listed by the Zenodo record: Xusheng Fang, Shane O'Mara.\nRelated publication: https://doi.org/10.64898/2026.11.17.767060\nThis is a BIDS-NIRS conversion of 92 recording file(s) from 92 participant label(s).\nSubject, task and run labels are derived from the upstream file names; see participants.json for what each column means and how much the source documents it.\n## What was changed\n- Signal arrays, time vectors, wavelengths and optode positions are copied unchanged from the source files.\n- The SNIRF metadata tags are reduced to subject ID, units, and measurement date and time, which read 'unknown'; `acq_time` in the scans files is n/a. Removed tags: DPF, DeviceFW, DeviceID, DeviceManufacturer, ExportDate, ExportTime, RecordingApp, SampleRate.\n- The recording day and a time of day are still in all 92 SNIRF files, in places that usual SNIRF readers do not show (unused bytes and HDF5 time stamps).\n- Files have BIDS names.\n## Channel quality\n- Eight channels in four recordings are marked `bad`, with the reason in `status_description`: `S6_D6` and `S8_D6` at both wavelengths in `sub-stranger10d215`, `S6_D4` at 755 nm in `sub-stranger12d330`, `S4_D2` at 842 nm in `sub-stranger15d330`, and `S3_D3` at both wavelengths in `sub-stranger21d215`.\n- Three more channels in `sub-stranger12d330` are weak and stay `good`, because the heartbeat test does not work in this recording: `S4_D4` at both wavelengths and `S6_D4` at 842 nm.\n## Optode positions\nPositions are kept inside each SNIRF file (probe group, units per LengthUnit) exactly as the source gives them. No optodes.tsv/coordsystem.json is written because the source does not state the coordinate system.\n## Not stated by the source\n- The coordinate system of the optode positions (positions are kept only inside the SNIRF files).\n## Ethics\nEthics statement, verbatim from the Ethics Statement of Fang, Byrd, Ahmad, Tropea & O'Mara, bioRxiv preprint doi:10.64898/2026.11.17.767060 (same 92 female participants in 46 dyads; its data availability statement points to Zenodo):\n> The study involving human participants was reviewed and approved by the Research Ethics Committee of the School of Psychology at Trinity College Dublin (REAMs No. 5291; approval letter dated 19 January 2026). The study was conducted in accordance with applicable institutional and national ethical requirements. All participants provided written informed consent prior to participation.\n## Citation and contact\nXusheng Fang, Shane O'Mara. \"Frontal Hemodynamic Responses and Inter-Brain Synchrony During Shared Exposure to Differing Naturalistic Stimuli\". https://zenodo.org/records/24202317 (doi:10.5281/zenodo.24202317). This deposit is a signal-identical BIDS conversion of that release.\n## Licence and ethics status (2026-12-01)\n- Licence recorded for this deposit: CC-BY-4.0.\n- Ethics approvals recorded in dataset_description.json: The study involving human participants was reviewed and approved by the Research Ethics Committee of the School of Psychology at Trinity College Dublin (REAMs No. 5291; approval letter dated 19 January 2026). The study was conducted in accordance with applicable institutional and national ethical requirements. All participants provided written informed consent prior to participation.\n## At a glance\n- 92 participant(s); 92 SNIRF recording(s); task(s): coviewing; device (sidecar): Artinis Brite; sampling 25.000057220458984 Hz (conversion is signal-identical; details in the dataset metadata).\n## File layout\n- `dataset_description.json`: BIDS dataset metadata, source citation, license, and ethics approval.\n- `README.md`: dataset overview, conversion notes, citation, and file layout.\n- `CHANGES`: release version history.\n- `LICENSE`: CC-BY-4.0 license text.\n- `participants.tsv` / `participants.json`: participant table (92 participants with dyad, group, device_serial, and order_code metadata).\n- `sub-*/sub-*_scans.tsv` and `sub-*/nirs/`: 92 continuous Artinis Brite SNIRF recordings (48 NIRS channels, ~25 Hz) with BIDS sidecars (`*_nirs.json`, `*_channels.tsv`, `*_events.tsv`, `*_events.json`).",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Xusheng Fang",
+    "Shane O'Mara"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000971",
+  "associated_paper_doi": null,
+  "tasks": [
+    "coviewing"
+  ],
+  "sessions": [],
+  "total_files": 92,
+  "size_bytes": 1763346851,
+  "data_processed": false,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 92,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Shane O'Mara",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2026-12-31T09:25:34.373812+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 04:31:04"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000971",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000971",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Xusheng Fang, Shane O'Mara. \"Frontal Hemodynamic Responses and Inter-Brain Synchrony During Shared Exposure to Differing Naturalistic Stimuli\" (Zenodo, https://doi.org/10.5281/zenodo.24202317), the associated preprint (https://doi.org/10.64898/2026.11.17.767060), and this NEMAR deposit.",
+  "ethics_approvals": [
+    "The study involving human participants was reviewed and approved by the Research Ethics Committee of the School of Psychology at Trinity College Dublin (REAMs No. 5291; approval letter dated 19 January 2026). The study was conducted in accordance with applicable institutional and national ethical requirements. All participants provided written informed consent prior to participation."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.64898/2026.11.17.767060"
+  ],
+  "generated_by": [
+    {
+      "Name": "BIDS-NIRS converter",
+      "Description": "Format conversion to BIDS-NIRS; signal values unchanged; identifying metadata removed (see README.md)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/24202317",
+      "DOI": "10.5281/zenodo.24202317",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "94d9606f8dc01f99692cbc59d7ebaa4b34dd3df692b7f1d94dde7206fe33ca95"
+}
