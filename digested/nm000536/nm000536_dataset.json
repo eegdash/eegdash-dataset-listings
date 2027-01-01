@@ -1,0 +1,178 @@
+{
+  "dataset_id": "nm000536",
+  "name": "Epidynamics: Navigating the map of seizure dynamics - Code & Data",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000536-blue)](https://doi.org/10.82901/nemar.nm000536)\n# Epidynamics: Navigating the map of seizure dynamics - Code & Data\nThis BIDS derivative contains downsampled, single-channel intracranial EEG from seven epilepsy centres. Each of the 120 patients contributed one seizure. The 171 BrainVision recordings span 13.7232 hours when both review versions of DC-coupled seizures are counted.\n## Source\nCrisp, Saggio, Scott, Stacey, Nakatani, Gliske and Lin (2019), University of Michigan Deep Blue Data, [doi:10.7302/ejhy-5h41](https://doi.org/10.7302/ejhy-5h41). The [source record](https://deepblue.lib.umich.edu/data/concern/data_sets/6q182k142) was published on 16 April 2019 and revised on 31 May and 15 July 2019. The conversion used `REVISED_Epidynamics_Code_Repository.zip`. The data are licensed under CC BY-NC 4.0 (CC-BY-NC-4.0). See `LICENSE` for the terms.\nThe conversion covers three human waveform arrays under `Data Analysis/Data` and selected clinical fields from the metadata workbook. The current tree excludes the source archive, workbook, simulated seizures, reviewer widgets, individual reviewer markings, feature analyses and simulation code. The five MATLAB figures in the earlier simulation directory show model parameters for amplitude, frequency and unfolding. They are separate from the human recordings.\n## Recording specifications\nThe centres acquired grid or depth recordings above 200 Hz using XLTek, Nicolet, Natus, Nihon Kohden or NeuroVista equipment. Kyoto and Michigan contributed the DC-coupled recordings. The release gives neither a manufacturer nor a reference for each individual trace. Those fields are marked `n/a`. The single channel is labelled `iEEG` and typed `MISC` because the contact type is unspecified. Electrode coordinates are unavailable.\nThe conversion writes the released samples as BrainVision float32 at the supplied rates of 100\u2013128 Hz. Rounded to two decimal places, these rates are 100, 100.48, 102.4, 124.98 and 128 Hz. The microvolt label in the headers is a conversion assumption. The source does not establish absolute units. Five traces have large offsets and one has unusually low amplitude, as documented in the channel tables. Check the baseline and scale before comparing amplitudes.\n## Task and events\n`task-seizure` denotes a spontaneous seizure. Each events table gives the authors\u2019 onset and duration from the start and stop times in the source. The acquisition labels distinguish the source arrays.\n- `acq-nodc` covers 69 AC-coupled recordings from `noDC_All_SteveStyle.mat`.\n- `acq-dconset` covers 51 onset reviews from `DC_Coupled_onsetAll_SteveStyle.mat`.\n- `acq-dcoffset` covers the same 51 patients for offset review from `DC_Coupled_offsetAll_SteveStyle.mat`.\nFifty paired recordings have identical sample files. One pair differs. For one trace per patient, use the AC-coupled recordings and the DC onset versions. Keep both versions of a seizure in the same analysis split.\n## Directory layout\nThe participant table and dictionary describe the recording group, age at admission, sex, seizure onset class, lobes, pathology and reviewer agreement. Clinical fields unavailable for 23 patients without a matching workbook entry are marked `n/a`. Subject folders contain scan lists and an `ieeg/` directory with BrainVision files, channel and event tables, and sidecars. The conversion script is in `code/convert_epidynamics.py`. The quality report is in `derivatives/neuralreport/report.html`.\n## Privacy\nThe link between BIDS labels and source study codes has been removed and is not part of the current dataset. The current files exclude the conversion report and clinical workbook. The participant table omits source identifiers, and the BrainVision headers omit source row numbers and patient codes.\nEarlier versions show the study codes that the source release publishes. Even without names, rare combinations of clinical attributes or matching waveforms could identify corresponding records in other collections. Treat the data as coded clinical information and do not attempt re-identification.\n## Ethics and citation\nSaggio et al. (2020), [A taxonomy of seizure dynamotypes](https://doi.org/10.7554/eLife.55632), eLife 9:e55632, state in the human subjects section\n> All patients consented to have their data saved, deidentified, and shared, as approved by each local institution's review board policy.\nPlease cite both the Deep Blue dataset and the eLife article.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-NC-4.0",
+  "authors": [
+    "Dakota N. Crisp",
+    "Maria L. Saggio",
+    "Jared Scott",
+    "William C. Stacey",
+    "Mitsuyoshi Nakatani",
+    "Stephen V. Gliske",
+    "Jack Lin"
+  ],
+  "funding": [
+    "National Institutes of Health (NIH) AWD002118"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000536",
+  "associated_paper_doi": null,
+  "tasks": [
+    "seizure"
+  ],
+  "sessions": [],
+  "total_files": 171,
+  "size_bytes": 20851110,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 120,
+    "ages": [
+      20,
+      20,
+      33,
+      16,
+      6,
+      14,
+      4,
+      27,
+      34,
+      39,
+      10,
+      16,
+      23,
+      9,
+      22,
+      58,
+      26,
+      44,
+      48,
+      51,
+      50,
+      43,
+      50,
+      49,
+      42,
+      37,
+      32,
+      14,
+      42,
+      3,
+      34,
+      18,
+      21,
+      35,
+      46,
+      43,
+      25,
+      26,
+      38,
+      25,
+      9,
+      32,
+      24,
+      36,
+      43,
+      7,
+      29,
+      27,
+      41,
+      59,
+      45,
+      30,
+      40,
+      29,
+      31,
+      17,
+      22,
+      26,
+      14,
+      48,
+      5,
+      13,
+      41,
+      5,
+      50,
+      43,
+      34,
+      23,
+      32,
+      27,
+      23,
+      27,
+      38,
+      34
+    ],
+    "age_min": 3,
+    "age_max": 59,
+    "age_mean": 29.68918918918919,
+    "species": null,
+    "sex_distribution": {
+      "m": 43,
+      "f": 32
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Jack Lin",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2027-01-01T09:55:26.224561+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 19:28:06"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000536",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000536",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite Crisp DN, Saggio ML, Scott J, Stacey WC, Nakatani M, Gliske SV, Lin J (2019) Epidynamics: Navigating the map of seizure dynamics - Code & Data, University of Michigan Deep Blue Data, https://doi.org/10.7302/ejhy-5h41 and Saggio et al. (2020), A taxonomy of seizure dynamotypes, https://doi.org/10.7554/eLife.55632.",
+  "ethics_approvals": [
+    "All patients consented to have their data saved, deidentified, and shared, as approved by each local institution's review board policy."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.7302/ejhy-5h41",
+    "https://deepblue.lib.umich.edu/data/concern/data_sets/6q182k142",
+    "https://doi.org/10.1101/2020.02.08.940072",
+    "https://doi.org/10.7554/eLife.55632"
+  ],
+  "generated_by": [
+    {
+      "Name": "convert_epidynamics.py",
+      "Description": "Converted the authors\u2019 downsampled single-channel seizure segments to BrainVision float32 with seizure events and selected clinical attributes."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.7302/ejhy-5h41",
+      "URL": "https://deepblue.lib.umich.edu/data/concern/data_sets/6q182k142",
+      "Version": "Deep Blue Data record published 2019-04-16, revised 2019-05-31 / 2019-07-15 (REVISED_Epidynamics_Code_Repository.zip)"
+    }
+  ],
+  "ingestion_fingerprint": "abf9c6b9e9921d25124993fc6c40927bc25b308b78ffbdae81bc03a7fae4a162"
+}

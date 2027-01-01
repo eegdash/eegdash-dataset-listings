@@ -3,7 +3,7 @@
   "name": "Cambridge_data_resting",
   "canonical_name": null,
   "source": "nemar",
-  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on007719-blue)](https://doi.org/10.82901/nemar.on007719)\n<!-- nemar:provenance -->\n## Provenance\nThis dataset is mirrored on NEMAR from OpenNeuro.\n- Source: [ds007719](https://openneuro.org/datasets/ds007719)\n- DOI: [10.18112/openneuro.ds007719.v1.0.0](https://doi.org/10.18112/openneuro.ds007719.v1.0.0)",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on007719-blue)](https://doi.org/10.82901/nemar.on007719)\n<!-- nemar:provenance -->\n## Provenance\nThis dataset is mirrored on NEMAR from OpenNeuro.\n- Source: [ds007719](https://openneuro.org/datasets/ds007719)\n- DOI: [10.18112/openneuro.ds007719.v1.0.0](https://doi.org/10.18112/openneuro.ds007719.v1.0.0)\n## Contributed notes (version 1.0.1)\n- The SNIRF files do not open in MNE-Python 1.13: read_raw_snirf stops with \"The time unit None is not supported by MNE\" (checked on sub-s24 and sub-s58). The files need regenerating with SNIRF v1.1 TimeUnit, LengthUnit and dataUnit; this version changes no SNIRF file.\n- trial_type in the events.tsv files uses single-letter codes (G, H, J, L, Z); the events.json files hold only the template description of trial_type, so the meaning of the codes is not stated in this dataset.\n- 34 of the 65 events.tsv files are not sorted by onset (BIDS validator warning EVENT_ONSET_ORDER).\n- participants.tsv lists 10 participants with no subject folder: sub-s07, sub-s39, sub-s46, sub-s49, sub-s56, sub-s64, sub-s72, sub-s73, sub-s74 and sub-s77 (all their values are n/a).\n- Associated paper: doi:10.1162/imag.a.1208. The link rests on matching facts (the same three creators among its authors, 65 participants, 5-minute resting state, LUMO at 12.5 Hz); the paper does not name this record. Likely device, per this inferred paper link: LUMO (Gowerlabs Ltd., London, UK; section 2.2); it is not written into the nirs.json sidecars because the link is inferred. Its section 2.1 states that the study was approved by Wales Research Ethics Committee; its Funding section names the Gianna Angelopoulos Programme for Science and Technology Innovation, the Isaac Newton Trust, a Cambridge NeuroWorks Fellowship and an Alzheimer's Society Clinical Research Fellowship.\n- dataset_description.json Authors, EthicsApprovals and ReferencesAndLinks are populated (doi:10.18112/openneuro.ds007719.v1.0.0 and doi:10.1162/imag.a.1208). Acknowledgements, HowToAcknowledge and Funding still hold template text; cite both the OpenNeuro record and the paper.",
   "recording_modality": [
     "fnirs"
   ],
@@ -14,7 +14,9 @@
   "bids_version": "1.10.0",
   "license": "CC0",
   "authors": [
-    "Enter author names here"
+    "Emilia Butters",
+    "Gemma Bale",
+    "John O'Brien"
   ],
   "funding": [
     "Enter funding details here, if applicable."
@@ -26,7 +28,7 @@
   ],
   "sessions": [],
   "total_files": 65,
-  "size_bytes": 9266597451,
+  "size_bytes": 9279102066,
   "data_processed": false,
   "study_domain": null,
   "study_design": null,
@@ -42,12 +44,12 @@
     "sex_distribution": null,
     "handedness_distribution": null
   },
-  "senior_author": "Enter author names here",
+  "senior_author": "John O'Brien",
   "contact_info": null,
   "timestamps": {
-    "digested_at": "2026-12-29T09:58:27.266739+00:00",
+    "digested_at": "2027-01-01T09:56:07.394647+00:00",
     "dataset_created_at": null,
-    "dataset_modified_at": "2026-06-19 03:38:48"
+    "dataset_modified_at": "2026-12-31 19:14:55"
   },
   "storage": {
     "backend": "nemar",
@@ -70,15 +72,16 @@
   "acknowledgements": "Enter acknowledgements here (e.g., funding sources, institutions).",
   "how_to_acknowledge": "Provide details on how to cite or acknowledge this dataset.",
   "ethics_approvals": [
-    "Enter ethics approval details here, if applicable."
+    "This study was approved by Wales Research Ethics Committee."
   ],
   "references_and_links": [
-    "Enter references or related links here, if applicable."
+    "https://doi.org/10.18112/openneuro.ds007719.v1.0.0",
+    "https://doi.org/10.1162/imag.a.1208"
   ],
   "source_datasets": [
     {
       "DOI": "doi:10.18112/openneuro.ds007719.v1.0.0"
     }
   ],
-  "ingestion_fingerprint": "cc29f4285192eeb00b22e49bda7d27d28797913aee3d521b04ddb84c88477315"
+  "ingestion_fingerprint": "ce35a316b8329e9e4cb71a4e9ce8968b7698c0b5dcdf9bc953171353e98ddf99"
 }

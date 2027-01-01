@@ -1,0 +1,197 @@
+{
+  "dataset": "nm000862",
+  "source": "nemar",
+  "digested_at": "2027-01-01T09:55:29.890695+00:00",
+  "record_count": 2,
+  "records_with_integrity_issues": 0,
+  "records": [
+    {
+      "dataset": "nm000862",
+      "data_name": "nm000862_sub-932_task-emotion_eeg.vhdr",
+      "bidspath": "nm000862/sub-932/eeg/sub-932_task-emotion_eeg.vhdr",
+      "bids_relpath": "sub-932/eeg/sub-932_task-emotion_eeg.vhdr",
+      "datatype": "eeg",
+      "suffix": "eeg",
+      "extension": ".vhdr",
+      "recording_modality": [
+        "eeg"
+      ],
+      "entities": {
+        "subject": "932",
+        "session": null,
+        "task": "emotion",
+        "run": null,
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "932",
+        "session": null,
+        "task": "emotion",
+        "run": null,
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm000862",
+        "raw_key": "sub-932/eeg/sub-932_task-emotion_eeg.vhdr",
+        "dep_keys": [
+          "sub-932/eeg/sub-932_task-emotion_channels.tsv",
+          "sub-932/eeg/sub-932_task-emotion_events.tsv",
+          "sub-932/eeg/sub-932_task-emotion_events.json",
+          "sub-932/eeg/sub-932_task-emotion_eeg.json",
+          "sub-932/eeg/sub-932_task-emotion_eeg.eeg",
+          "sub-932/eeg/sub-932_task-emotion_eeg.vmrk"
+        ],
+        "annex_keys": {
+          "sub-932/eeg/sub-932_task-emotion_eeg.eeg": "SHA256E-s165575168--2cc895f1318b19ab97b607091e976e03b91f47579fe82e89a9a7a38d5dfb62be.eeg"
+        }
+      },
+      "ch_names": [
+        "AFp5",
+        "AFp6",
+        "AFF9h",
+        "AFF10h",
+        "F3",
+        "Fz",
+        "F4",
+        "FT7",
+        "FT8",
+        "FTT7h",
+        "FCC5h",
+        "FCC6h",
+        "FFC6h",
+        "C5",
+        "C1",
+        "Cz",
+        "C2",
+        "C6",
+        "CCP3h",
+        "CCP4h",
+        "CP1",
+        "CP2",
+        "P7",
+        "P3",
+        "Pz",
+        "P4",
+        "P8",
+        "PO7",
+        "PO3",
+        "PO4",
+        "PO8",
+        "Oz"
+      ],
+      "sampling_frequency": 500.0,
+      "nchans": 32,
+      "ntimes": 1293556,
+      "duration_seconds": 2587.112,
+      "digested_at": "2027-01-01T09:55:29.890695+00:00",
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "binary_parser",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "power_line_frequency": 50,
+      "eeg_reference": "A2 (right earlobe at acquisition)",
+      "software_filters": "n/a",
+      "hardware_filters": {
+        "Highpass": {
+          "CutoffFrequency": 0.1
+        },
+        "Notch": {
+          "LowerFrequency": 48,
+          "UpperFrequency": 52
+        }
+      },
+      "manufacturer": "g.tec medical engineering GmbH",
+      "manufacturers_model_name": "g.Nautilus RESEARCH",
+      "eeg_placement_scheme": "10/5",
+      "recording_type": "continuous",
+      "recording_duration": 2587.112,
+      "eeg_ground": "AFz",
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": "f63c131f06f97ba9"
+    },
+    {
+      "dataset": "nm000862",
+      "data_name": "nm000862_sub-932_task-emotion_run-3_nirs.snirf",
+      "bidspath": "nm000862/sub-932/nirs/sub-932_task-emotion_run-3_nirs.snirf",
+      "bids_relpath": "sub-932/nirs/sub-932_task-emotion_run-3_nirs.snirf",
+      "datatype": "fnirs",
+      "suffix": "fnirs",
+      "extension": ".snirf",
+      "recording_modality": [
+        "fnirs"
+      ],
+      "entities": {
+        "subject": "932",
+        "session": null,
+        "task": "emotion",
+        "run": "3",
+        "acquisition": null
+      },
+      "entities_mne": {
+        "subject": "932",
+        "session": null,
+        "task": "emotion",
+        "run": "3",
+        "acquisition": null
+      },
+      "storage": {
+        "backend": "nemar",
+        "base": "s3://nemar/nm000862",
+        "raw_key": "sub-932/nirs/sub-932_task-emotion_run-3_nirs.snirf",
+        "dep_keys": [
+          "sub-932/nirs/sub-932_task-emotion_run-3_channels.tsv",
+          "sub-932/nirs/sub-932_optodes.tsv",
+          "sub-932/nirs/sub-932_task-emotion_run-3_nirs.json",
+          "sub-932/nirs/sub-932_coordsystem.json"
+        ],
+        "annex_keys": {
+          "sub-932/nirs/sub-932_task-emotion_run-3_nirs.snirf": "SHA256E-s293680--d40448673e7bbee3f3ea0d21527553812974613d349172c81ed06451780ee210"
+        }
+      },
+      "ch_names": [
+        "S1_D1 844",
+        "S1_D1 758",
+        "S2_D1 844",
+        "S2_D1 758",
+        "S3_D1 844",
+        "S3_D1 758",
+        "S4_D1 844",
+        "S4_D1 758",
+        "S5_D2 844",
+        "S5_D2 758",
+        "S6_D2 844",
+        "S6_D2 758",
+        "S7_D2 844",
+        "S7_D2 758",
+        "S8_D2 844",
+        "S8_D2 758"
+      ],
+      "sampling_frequency": 50.0,
+      "nchans": 16,
+      "ntimes": 1559,
+      "duration_seconds": 31.18,
+      "digested_at": "2027-01-01T09:55:29.890695+00:00",
+      "_has_missing_files": false,
+      "_metadata_provenance": {
+        "sampling_frequency": "mne_bids",
+        "nchans": "mne_bids",
+        "ntimes": "remote_header",
+        "ch_names": "mne_bids",
+        "duration_seconds": "derived"
+      },
+      "manufacturer": "Artinis Medical Systems",
+      "manufacturers_model_name": "OctaMon+",
+      "recording_type": "continuous",
+      "recording_duration": 31.18,
+      "bad_channels": [],
+      "bad_channels_count": 0,
+      "montage_hash": null
+    }
+  ]
+}

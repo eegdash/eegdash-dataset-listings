@@ -1,0 +1,114 @@
+{
+  "dataset_id": "nm001333",
+  "name": "Manual Material Handling Dataset for Biomechanical and Ergonomics Analysis.",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001333-blue)](https://doi.org/10.82901/nemar.nm001333)\n# Manual Material Handling Dataset for Biomechanical and Ergonomics Analysis.\nThis raw surface EMG subset contains 676 distinct continuous BDF recordings from all 14 participants. The eight EMG channels cover the upper limb during load handling, isokinetic movements and calibration. The BDF records span 47,623 seconds (13.23 hours), including end padding marked BAD_ACQ_SKIP. Exclude those intervals from analysis.\n## Source\nGiulia Bassani, Alessandro Filippeschi and Carlo Alberto Avizzano released the data under CC BY 4.0 (see LICENSE). This conversion uses the first Zenodo release, https://zenodo.org/records/4633087 (DOI 10.5281/zenodo.4633087). Please cite the dataset and the [companion paper](https://doi.org/10.1109/JSEN.2021.3113123).\nThe paper\u2019s abstract describes the wider motion and EMG experiment with 16 EMG channels and 18.6 hours of recordings. The files here follow the eight raw voltage columns used by the authors\u2019 Process.m script. The deposited duration is measured from these BDF headers.\n## Scope and conversion\nOf 679 converted EMG files from EMG_Data.7z, three calibration files repeated another recording and event window for the same participant. Only one copy of each is included. EMG_Labels.7z supplies the event intervals and Subjs_info.7z supplies participant characteristics. The normalized and RMS columns, motion recordings and motion labels, original archives and MATLAB programs are omitted.\nThe converter exported Raw_V_1 through Raw_V_8 as 24-bit BDF in microvolts. It estimated each file\u2019s sampling frequency from the number of sample intervals divided by elapsed time in the millisecond Time column, rounded to whole hertz (367\u20131006 Hz). This represents each trial on a uniform time axis.\nThe authors\u2019 MATLAB guide estimates frequency as N / T, where N is the sample count and T is the elapsed time in seconds between the first and last timestamps. The BDF conversion uses (N \u2212 1) / T before rounding. For event timing in these files, use the SamplingFrequency in each EMG sidecar. The original millisecond timestamps are available in the source CSV files.\nThe converter did not apply the filtering, rectification or normalization in the source analysis script. Its amplitude conversion used a magnitude threshold to infer scale and allowed channel mean subtraction for large offsets. Check the original CSVs before absolute amplitude analysis.\nThe [authors\u2019 MATLAB guide](https://github.com/GiuliaBassani/Manual-Material-Handling-Dataset-for-Biomechanical-and-Ergonomics-Analysis.) assigns channels 1\u20132 to extensor digitorum, 3\u20134 to brachioradialis, 5\u20136 to triceps brachii and 7\u20138 to biceps brachii. The acquisition system was developed in the laboratory. The reference location is unverified.\n## Tasks and events\nThe Zenodo protocol describes 37 trials per participant. Of these, 21 involved lifting, lowering or carrying loads with one or both hands, and 16 involved one-handed isokinetic lifts. The table counts BDF files, including separate side recordings and MVC calibrations.\n| Task | Recordings | Activity |\n| --- | ---: | --- |\n| mmhbimanual | 252 | Two-handed material handling |\n| mmhonehand | 168 | One-handed material handling |\n| isokinetic | 223 | Isokinetic protocol including static trials |\n| mvc | 33 | Maximum voluntary contraction calibration |\nThe source EMG label archive contains 252 bimanual, 168 one-handed and 223 isokinetic label files (111 left and 112 right for the isokinetic set). It also contains 36 MVC range files, of which 33 correspond to the retained calibration recordings.\nThe acquisition label preserves the source condition in lowercase without separators. The prefixes mmhbim, mmhone, isokin and mvc identify the four activities. The l and r codes retain the source side, kg gives load, trial gives repetition, bpm gives pacing and st denotes a static trial. MVC labels retain the source grouping (all or the corresponding activity).\nThe event tables contain 10,643 intervals. Start_Frame was converted from one-based indexing to a zero-based sample index. End_Frame was treated as inclusive. Two source rows with the end before the start were omitted. Some source intervals overlap. Use trial_type for the source action codes and MVC_window for calibration ranges. In the 223 isokinetic *_events.tsv files (167 updated to remove per-recording numbering differences), numeric value codes are harmonized to a single consistent mapping: K=1, LT=2, N=3, PT=4. Numeric value codes for other tasks remain local to each task/recording.\n## Ethics\nThe [companion paper](https://doi.org/10.1109/JSEN.2021.3113123) (Bassani, Filippeschi and Avizzano, IEEE Sensors Journal 21(21), 2021) states:\n> Approval of all ethical and experimental procedures and protocols was granted by the Joint Ethics Committee of Scuola Superiore Sant'Anna and Scuola Normale Superiore under Application No. 10/2019.\nIts Experimental Protocol section states that, before the experiment, participants received an information sheet about the protocol and goals \"and they signed an informed consent form.\"\n## File Layout\n```text\ndataset_description.json\nparticipants.tsv\nparticipants.json\nREADME.md\nCHANGES\nLICENSE\nsub-<label>/\n  emg/\n    sub-<label>_task-*_emg.*\n    sub-<label>_task-*_channels.tsv\n    sub-<label>_task-*_events.tsv\nderivatives/\n  neuralreport/\n    report.html\n```\n## Signal Scale and Duplicate Check\n- **`sub-07` scale correction:** `mmhbimr08kgtrial3`, `mmhbimr12kgtrial1`, `mmhbimr12kgtrial2`, `isokinr02kg40bpm` and `isokinr02kgst` (all right arm) had been converted 1000 times too small. Their BDF calibration now matches the source CSV `Raw_V_*` columns read as volts, as in the other recordings of this participant; digital samples are unchanged. In the source CSVs themselves, the three two-handed files are still much larger than most `sub-07` files (largest absolute values 1.6-2.0 V, against 0.15 V or less), while the two isokinetic files are in the usual range. The deposit does not explain the three large recordings, so inspect them before amplitude analysis.\n- **`sub-11` repeated MVC signal:** `mvcisokinl` and `mvcmmhbiml` hold the same signal because the two source files in Zenodo `EMG_Data.7z` (`Subj_11_MVC_Isokin_L_EMG_data.csv` and `Subj_11_MVC_MMH_Bim_L_EMG_data.csv`) are identical (same size, CRC 99A600C5). The authors' label files give them different windows (frames 5000-7000 for isokinetic, 4600-6600 for two-handed handling), and each `events.tsv` follows its own label file. The deposit does not say in which of the two acquisitions the signal was recorded, so treat these as one recording with two analysis windows, not as independent calibrations. The right-arm pair is also identical, with the same window (frames 2000-4000), and only one copy is included.",
+  "recording_modality": [
+    "emg"
+  ],
+  "datatypes": [
+    "emg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.11.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Giulia Bassani",
+    "Alessandro Filippeschi",
+    "Carlo Alberto Avizzano"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001333",
+  "associated_paper_doi": null,
+  "tasks": [
+    "isokinetic",
+    "mmhbimanual",
+    "mmhonehand",
+    "mvc"
+  ],
+  "sessions": [],
+  "total_files": 676,
+  "size_bytes": 673764729,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 14,
+    "ages": [
+      38,
+      37,
+      35,
+      28,
+      25,
+      28,
+      27,
+      28,
+      27,
+      37,
+      34,
+      27,
+      30,
+      27
+    ],
+    "age_min": 25,
+    "age_max": 38,
+    "age_mean": 30.571428571428573,
+    "species": null,
+    "sex_distribution": {
+      "m": 12,
+      "f": 2
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Carlo Alberto Avizzano",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2027-01-01T09:55:35.650195+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 18:34:39"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001333",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001333",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
+  "ethics_approvals": [
+    "Approval of all ethical and experimental procedures and protocols was granted by the Joint Ethics Committee of Scuola Superiore Sant'Anna and Scuola Normale Superiore under Application No. 10/2019 (Bassani, Filippeschi and Avizzano 2021, doi:10.1109/JSEN.2021.3113123). Participants signed an informed consent form."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1109/JSEN.2021.3113123"
+  ],
+  "generated_by": [
+    {
+      "Name": "MNE-BIDS",
+      "Version": "0.20.0",
+      "CodeURL": "https://mne.tools/mne-bids/"
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/4633087",
+      "DOI": "10.5281/zenodo.4633087",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "902331286afd7b42d90500ba782cfcf19f1785ee681ed211936e3c20862a7814"
+}

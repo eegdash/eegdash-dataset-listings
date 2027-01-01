@@ -1,0 +1,99 @@
+{
+  "dataset_id": "nm000626",
+  "name": "Dataset: Decoding brain-wide signatures of uninformed choices for BCI assisted decision-making",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000626-blue)](https://doi.org/10.82901/nemar.nm000626)\n# Dataset: Decoding brain-wide signatures of uninformed choices for BCI assisted decision-making\nSource: https://osf.io/pex8r ; paper: https://doi.org/10.1016/j.isci.2026.118544 (iScience; preprint https://doi.org/10.1101/2025.11.12.688013). Maastricht UMC+ / Kempenhaeghe stereo-EEG (Herff lab).\n6 participants, 6 continuous runs, total 0.597 h. Arrays were written unchanged (float32\nBrainVision); units are not stated in the release (written as uV). Sampling rate 1024 Hz (the value set in the authors' analysis code; see\n\"Sampling rate\" below). Events are the release's per-sample label/marker arrays, run-length encoded (onset, duration, label).\nelectrodes.tsv has one row per row of the release's `P##contact_coordinates_MNI_and_native_space.csv` (native-space\nx/y/z, mm), named by its `contact_name` column, so every channel in channels.tsv has a row (717 of 717; 109 listed\ncontacts have no channel).\nRecorded channels per run: sub-P01 127, sub-P02 122, sub-P03 157, sub-P04 127, sub-P05 57, sub-P06 127.\nParticipant codes (P##) are the release's. Four of the six people also appear in other NEMAR datasets, see the next section.\n## Person overlap with other releases\nFour of the six participants very probably took part in other studies of the same group as well:\n| Here | nm000628 | nm000516 | nm000371 |\n|---|---|---|---|\n| sub-P02 | sub-P10 | sub-prep04 | sub-10 |\n| sub-P04 | sub-P11 | sub-prep05 | |\n| sub-P05 | sub-P12 | | |\n| sub-P06 | sub-P14 | | |\nThis was inferred from the contact names, not stated by the authors: the sets of names are identical in these pairs, while no other\npair shares more than about two thirds of the names. For sub-P01 and sub-P03 no match was found in these three datasets. The tasks and\nrecordings differ. Do not count these people twice when pooling datasets.\n## Source\nOSF project \"Dataset: Decoding brain-wide signatures of uninformed choices for BCI assisted decision-making\": https://osf.io/pex8r (doi:10.17605/OSF.IO/PEX8R). Data of:\n- Gimple et al., \"Decoding brain-wide signatures of information coding during decision-making\", iScience 30(1), 118544, https://doi.org/10.1016/j.isci.2026.118544 (published version).\n- Gimple et al. (2025), \"Decoding brain-wide signatures of uninformed choices for BCI assisted decision-making\", bioRxiv, https://doi.org/10.1101/2025.11.12.688013 (preprint).\nAuthors' analysis code, linked from the OSF wiki: https://github.com/GimpleSophia/Decoding-brain-wide-signatures-of-uninformed-choices-for-BCI-assisted-decision-making\n## License\nCC BY 4.0, as stated on the OSF project (see LICENSE). Credit the authors and cite the paper and the OSF project.\n## Ethics\nParticipants volunteered to participate in the research and signed an informed consent form. The study was approved by the\nreview board of Maastricht University and Epilepsy Center Kempenhaeghe (METC 20180451).\n## Sampling rate (Oct 2026)\nSamplingFrequency is 1024 Hz, the value the authors set in their analysis code for these data (`eeg_sr=1024`, commented\n\"sampling rate of the eeg data\", in `Load_data_Extract_features.py`: https://github.com/GimpleSophia/Decoding-brain-wide-signatures-of-uninformed-choices-for-BCI-assisted-decision-making).\nThe published paper and the preprint name the Micromed SD LTM amplifiers but do not state a sampling rate. Up to Oct 2026 this copy gave a\nrate derived from the release's LSL timestamps (1023.998-1024.123 Hz; external review by J. Gadonneix, issue 2). Those\ntimestamps are receive times of the recording computer: they are not monotonic (90-3,964 backward steps per run, down to\n-36 ms; 2-46 ms from a straight line), and the rates derived from them scatter around 1024 Hz (4 of 6 runs within 7 ppm, at\nmost +120 ppm in sub-P01) without a common offset, so they measure the computer clock, not the amplifier. The samples are\ncontiguous. Changed together: .vhdr SamplingInterval 976.5625 us (plain git files: the deposited headers, verified against their\nannex keys, with only this line changed), _ieeg.json SamplingFrequency and RecordingDuration (the timestamp rate is kept in\nSubjectArtefactDescription), channels.tsv sampling_frequency, events.tsv onset = sample / 1024 and duration (the `sample`\ncolumn is unchanged; onsets move by at most 45 ms, at the end of sub-P01), participants.tsv duration_s. Data unchanged.\nEvidence: code/sampling_lsl_timestamps.json (fc_lsl626.py); script code/sampling_nominal_fs.py; per-run report\ncode/sampling_nominal_fs_report.json.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Sophia Gimple",
+    "Christian Herff"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000626",
+  "associated_paper_doi": null,
+  "tasks": [
+    "uninformedchoice"
+  ],
+  "sessions": [],
+  "total_files": 6,
+  "size_bytes": 1049640206,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 6,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Christian Herff",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2027-01-01T09:55:26.927111+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 18:33:42"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000626",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-uninformedchoice_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000626",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "acknowledgements": "Data of Gimple et al., 'Decoding brain-wide signatures of information coding during decision-making', iScience 30(1), 118544, doi:10.1016/j.isci.2026.118544 (preprint: 'Decoding brain-wide signatures of uninformed choices for BCI assisted decision-making', bioRxiv doi:10.1101/2025.11.12.688013), Maastricht UMC+ / Kempenhaeghe, Herff lab, shared on OSF (https://osf.io/pex8r).",
+  "how_to_acknowledge": "Cite the paper (https://doi.org/10.1016/j.isci.2026.118544) and the OSF project (https://osf.io/pex8r).",
+  "ethics_approvals": [
+    "Participants volunteered to participate in the research and signed an informed consent form. The study was approved by the review board of Maastricht University and Epilepsy Center Kempenhaeghe (METC 20180451)."
+  ],
+  "references_and_links": [
+    "https://osf.io/pex8r",
+    "https://doi.org/10.1016/j.isci.2026.118544",
+    "https://doi.org/10.1101/2025.11.12.688013",
+    "https://github.com/GimpleSophia/Decoding-brain-wide-signatures-of-uninformed-choices-for-BCI-assisted-decision-making"
+  ],
+  "generated_by": [
+    {
+      "Name": "convert_herff.py",
+      "Description": "find9 literature lane (uninformed): numpy arrays -> continuous BrainVision"
+    },
+    {
+      "Name": "dep1027lit_stage.py",
+      "Description": "Packaging of the BIDS conversion (README and licence text only; data files unchanged)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/pex8r",
+      "DOI": "10.17605/OSF.IO/PEX8R",
+      "Version": "2026-12-28"
+    }
+  ],
+  "ingestion_fingerprint": "b15ebc7af98078040ccbe63dbe9051b4279ecc78b5b4ef7ca1c7f9225c244f6b"
+}

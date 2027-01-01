@@ -3,7 +3,7 @@
   "name": "Cambridge_data",
   "canonical_name": null,
   "source": "nemar",
-  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on007714-blue)](https://doi.org/10.82901/nemar.on007714)\n<!-- nemar:provenance -->\n## Provenance\nThis dataset is mirrored on NEMAR from OpenNeuro.\n- Source: [ds007714](https://openneuro.org/datasets/ds007714)\n- DOI: [10.18112/openneuro.ds007714.v1.0.0](https://doi.org/10.18112/openneuro.ds007714.v1.0.0)",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on007714-blue)](https://doi.org/10.82901/nemar.on007714)\n<!-- nemar:provenance -->\n## Provenance\nThis dataset is mirrored on NEMAR from OpenNeuro.\n- Source: [ds007714](https://openneuro.org/datasets/ds007714)\n- DOI: [10.18112/openneuro.ds007714.v1.0.0](https://doi.org/10.18112/openneuro.ds007714.v1.0.0)\n## Contributed notes (version 1.0.1)\n- The SNIRF files do not open in MNE-Python 1.13: read_raw_snirf stops with \"The time unit None is not supported by MNE\" (checked on sub-s08 and sub-s61). The files need regenerating with SNIRF v1.1 TimeUnit, LengthUnit and dataUnit; this version changes no SNIRF file.\n- sub-s45/nirs/sub-s45_task-visual_nirs.snirf is truncated in OpenNeuro ds007714 1.0.0: the published file holds 7,771,051 bytes, while its HDF5 superblock gives an end-of-file address of 14,432,504 bytes, so HDF5 readers report a truncated file.\n- The sidecars of sub-s45 (whose SNIRF file is truncated) are left as published: its channels.tsv keeps the published channel names and its coordsystem.json has no NIRSCoordinateSystemDescription, so sub-s45 uses a different channel naming style from the other 63 subjects.\n- 42 of the 64 events.tsv files are not sorted by onset (BIDS validator warning EVENT_ONSET_ORDER).\n- participants.tsv lists 11 participants with no subject folder: sub-s03, sub-s07, sub-s39, sub-s46, sub-s49, sub-s56, sub-s64, sub-s72, sub-s73, sub-s74 and sub-s77 (all their values are n/a).\n- dataset_description.json Authors and ReferencesAndLinks are populated from doi:10.18112/openneuro.ds007714.v1.0.0 (Gemma Bale, John O'Brien, Emilia Butters); the template EthicsApprovals placeholder was removed without fabricating unverified ethics and awaits Cambridge author confirmation (parent ONAC protocol IRAS 319284 / Wales REC 3 22/WA/0328 covers PMC12407020 bNIRS and PMC13112212 LUMO resting, not explicitly ds007714 task-visual). Acknowledgements, HowToAcknowledge and Funding still hold template text.",
   "recording_modality": [
     "fnirs"
   ],
@@ -14,7 +14,9 @@
   "bids_version": "1.10.0",
   "license": "CC0",
   "authors": [
-    "Enter author names here"
+    "Gemma Bale",
+    "John O'Brien",
+    "Emilia Butters"
   ],
   "funding": [
     "Enter funding details here, if applicable."
@@ -26,7 +28,7 @@
   ],
   "sessions": [],
   "total_files": 64,
-  "size_bytes": 1338015617,
+  "size_bytes": 1341038205,
   "data_processed": false,
   "study_domain": null,
   "study_design": null,
@@ -42,12 +44,12 @@
     "sex_distribution": null,
     "handedness_distribution": null
   },
-  "senior_author": "Enter author names here",
+  "senior_author": "Emilia Butters",
   "contact_info": null,
   "timestamps": {
-    "digested_at": "2026-12-29T09:57:56.227074+00:00",
+    "digested_at": "2027-01-01T09:56:07.375308+00:00",
     "dataset_created_at": null,
-    "dataset_modified_at": "2026-06-19 03:08:36"
+    "dataset_modified_at": "2026-12-31 19:15:01"
   },
   "storage": {
     "backend": "nemar",
@@ -69,16 +71,13 @@
   },
   "acknowledgements": "Enter acknowledgements here (e.g., funding sources, institutions).",
   "how_to_acknowledge": "Provide details on how to cite or acknowledge this dataset.",
-  "ethics_approvals": [
-    "Enter ethics approval details here, if applicable."
-  ],
   "references_and_links": [
-    "Enter references or related links here, if applicable."
+    "https://doi.org/10.18112/openneuro.ds007714.v1.0.0"
   ],
   "source_datasets": [
     {
       "DOI": "doi:10.18112/openneuro.ds007714.v1.0.0"
     }
   ],
-  "ingestion_fingerprint": "35dd789964ad4395836a762957e316b2899eef8dd77cc6a0a97c9f13ec3a299c"
+  "ingestion_fingerprint": "4dae299b95acc6eabcc2f57a3ef6c1f3b089458bdcb1af7bc1c45e66d87280a9"
 }

@@ -1,0 +1,113 @@
+{
+  "dataset_id": "nm001566",
+  "name": "Dataset of high-density and screw EEG recordings under chronic sleep restriction in mice",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001566-blue)](https://doi.org/10.82901/nemar.nm001566)\n# Dataset of high-density and screw EEG recordings under chronic sleep restriction in mice\nThis derivative contains 156 EEGLAB recordings from nine male mice during baseline, chronic sleep restriction and recovery. The source authors downsampled high-density EEG from 1 kHz to 500 Hz. Screw EEG was acquired at 500 Hz. Both streams are stored at 500 Hz and overlap in time.\n## Source\nHan, Hio-Been, Kim, Bowon, Kim, Youngsoo, and Choi, Jee Hyun. [Dataset of high-density and screw EEG recordings under chronic sleep restriction in mice](https://doi.org/10.12751/g-node.mvi0dp). DataCite registers the dataset as version 2.0. The [GIN repository](https://gin.g-node.org/hiobeen/Mouse_EEG_ChronicSleepRestriction_Kim_et_al) identifies the source snapshot as 2.0.4 in its README.\nThe [data descriptor by Han et al. (2022)](https://doi.org/10.1038/s41597-022-01354-x) describes the acquisition, animal care and sleep scoring. The nine mice were 12 weeks old at surgery. Sleep restriction lasted 18 hours per day for five consecutive days.\n## Scope and labels\nThe conversion includes all 81 screw and 75 high-density recording pairs in the deposited tree, their channel and event tables, and the source montage table (`montage.csv`). The upstream tutorial notebook and figures are excluded. The BIDS filenames pair each `.set` header with its same-stem `.fdt` signal file. The original headers retain their source filenames. Use a reader that resolves a renamed pair by matching stems, such as MNE-Python.\n| Sessions | Task labels | Condition |\n| --- | --- | --- |\n| 01 | BL | Baseline |\n| 02\u201306 | SR1\u2013SR5 | Successive sleep restriction days |\n| 07\u201309 | R1\u2013R3 | Successive recovery days |\n* `acq-screw` covers approximately 24 hours per day. All files contain frontal and parietal EEG (\u00b5V) and one accelerometer channel (G). The reference electrode was on the interparietal bone. Only 51 files also contain a fourth trigger channel. The other 30 have three channels. The channel tables follow the EEGLAB header counts. The accelerometer is classified as miscellaneous.\n* `acq-hdeeg` covers approximately two hours per session with 36 EEG channels (\u00b5V). The paper describes the second recovery day as missing. The deposited tree has three HD recordings for that day and nine for each other day. Across both acquisitions, the channel tables flag 546 channel rows as bad. The authors describe zero padding of bad signals.\n* The source event tables contain sleep labels in 52 screw sessions and only column headings in the other 29 and in all HD sessions. Each scored recording has 8,640 stages lasting ten seconds each. The source onset and sample fields advance by only one second per row. The [GIN tutorial, section 3-4](https://gin.g-node.org/hiobeen/Mouse_EEG_ChronicSleepRestriction_Kim_et_al) distributes the stage rows evenly across the screw recording. Following that method, row zero starts at sample zero and each subsequent row starts 5,000 samples (10 seconds) later. The original timing columns are available as `source_onset` and `source_sample`. Stage order, durations and labels are unchanged. Use the BIDS event tables for this alignment. The embedded EEGLAB events retain the source timing.\n## Directory layout\nEach mouse has nine session folders. Within each `sub-*/ses-*/eeg/` directory, the task and acquisition labels link each EEGLAB pair to its recording sidecar, channel table and event table.\n```text\ndataset_description.json\nparticipants.tsv\nparticipants.json\nevents.json\nchannels.json\nmontage.csv\nsub-*/ses-*/eeg/\n    *_eeg.set\n    *_eeg.fdt\n    *_eeg.json\n    *_channels.tsv\n    *_events.tsv\nderivatives/neuralreport/\n    report.html\n    summary.json\n```\n## Quality control\nThe NeuralReport in `derivatives/neuralreport/` covers the 18 baseline recordings from all nine mice. Each mouse contributes one screw and one high-density recording. The 234 recording-hours include overlapping streams. The other 138 recordings from sleep restriction and recovery were outside the QC sample. This report used the original baseline files and source event timing. Use the corrected BIDS tables for stage alignment.\n## Ethics\nThe data descriptor states, \u201cAll animal experimental procedures were approved by the Institutional Animal Care and Use Committee at Korea Institute of Science and Technology (AP-2014L7002).\u201d\n## License\nThe [GIN license](https://gin.g-node.org/hiobeen/Mouse_EEG_ChronicSleepRestriction_Kim_et_al/raw/master/LICENSE) is Creative Commons Attribution 4.0 International (CC-BY-4.0). See LICENSE for the terms.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.8.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Han, Hio-Been",
+    "Kim, Bowon",
+    "Kim, Youngsoo",
+    "Choi, Jee Hyun"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001566",
+  "associated_paper_doi": null,
+  "tasks": [
+    "BL",
+    "R1",
+    "R2",
+    "R3",
+    "SR1",
+    "SR2",
+    "SR3",
+    "SR4",
+    "SR5"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09"
+  ],
+  "total_files": 156,
+  "size_bytes": 98937307415,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 9,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": {
+      "m": 9
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Choi, Jee Hyun",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2027-01-01T09:55:40.290331+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 15:09:10"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001566",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "channels.json",
+      "events.json",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001566",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "ethics_approvals": [
+    "All animal experimental procedures were approved by the Institutional Animal Care and Use Committee at Korea Institute of Science and Technology (AP-2014L7002)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.1038/s41597-022-01354-x"
+  ],
+  "generated_by": [
+    {
+      "Name": "Manual",
+      "Description": "Source authors converted recordings to EEGLAB and downsampled high-density EEG from 1 kHz to 500 Hz. BIDS curation standardized filenames and channel metadata and aligned sleep stages to ten-second epochs following the GIN tutorial."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://gin.g-node.org/hiobeen/Mouse_EEG_ChronicSleepRestriction_Kim_et_al",
+      "Version": "2.0.4",
+      "DOI": "10.12751/g-node.mvi0dp"
+    }
+  ],
+  "ingestion_fingerprint": "03fd35e60fce48eb5bd5a7a4b4354785b9a0771f9747440fbac23f8029ebec68"
+}

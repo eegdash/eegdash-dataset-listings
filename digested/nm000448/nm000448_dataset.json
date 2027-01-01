@@ -1,0 +1,127 @@
+{
+  "dataset_id": "nm000448",
+  "name": "An sEEG dataset of natural Mandarin narrative comprehension",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000448-blue)](https://doi.org/10.82901/nemar.nm000448)\n# An sEEG dataset of natural Mandarin narrative comprehension\nThis BIDS release contains raw stereo-EEG (sEEG) from 19 people listening to *The Straw House* in Mandarin. Each participant has one continuous sEEG EDF recording (the 19 structural T1-weighted MRI volumes from ScienceDB V1 are omitted from this release). The recordings total 29.74 hours, including time outside the approximately 80 minutes of story material.\n## Source\nJie Z, Zou J, Wu D, Chen D, Ma Y, Zhang X, Ding N, Wolpert M, Wang K (2026). An sEEG dataset of natural Mandarin narrative comprehension. Science Data Bank, V1. https://doi.org/10.57760/sciencedb.43127\n[ScienceDB record](https://www.scidb.cn/en/detail?dataSetId=d2a1d98967bf4bd3a2c997d066f3e383). The DOI now describes V2. This copy uses **V1**, published 20 July 2026. The [V1 checksum manifest](code/receipts/scidb_v1_md5_manifest.tsv) lists the 512 original paths, sizes, MD5 checksums and ScienceDB file identifiers. These describe the source before conversion, including files omitted here. The acquisition receipt records 512 successful MD5 checks.\nThe source and this redistribution are licensed under [CC BY 4.0](LICENSE). The license file reproduces the [SPDX v3.27.0 text for CC-BY-4.0](https://github.com/spdx/license-list-data/blob/v3.27.0/text/CC-BY-4.0.txt). Please credit the creators above and identify any changes you make.\n## Scope and changes\nAll 19 V1 EDF recordings are retained. The 19 post-implant CT volumes were excluded because faces could be reconstructed. The 19 T1w head MRI scans from ScienceDB V1 are also omitted from this sEEG release so no facial-feature uncertainty remains. The release includes contact coordinates, speech features and linguistic annotations, preprocessing and validation code, tutorials and derived analyses. It excludes 25 compiled Python files and the source Git ignore file. There is no second copy of the original files under sourcedata.\nParticipant columns use BIDS names. The participant table adds coordinate row counts and regional summaries. Electrode tables include native and MNI coordinates, source anatomical labels and a coarse AAL3 lookup. The 2,882 implanted contacts reported by the authors and the 2,934 rows in the coordinate tables are different counts. Use the `n_implanted_contacts` column for the reported total.\n18 of the 19 participants are also in NEMAR dataset nm000605, which holds the authors' processed version of recordings from this cohort at 128 Hz. This dataset holds the raw sEEG recordings. The participant labels differ between the two, so count these 18 people only once when you use both. No mapping between the labels is given.\n## File layout\nOutside `derivatives/`, the 20 signal files comprise 19 raw EDFs in `sub-*/ieeg/` and one example high-gamma FIF in `Tutorial/outputs/` (the 19 `sub-*/anat/` T1w MRI scans are omitted). The example reuses study data. Only the EDFs contribute to the recording hours.\n- `coords/` contains contact coordinates and anatomical labels. The participant folders also contain channel, event and electrode tables.\n- `stimuli/` contains speech features and annotations. The analysis scripts are in `code/` and the notebooks are in `Tutorial/`.\n- `derivatives/sEEGprep/` contains 40 FIF files for the broadband and high-gamma series, including two continuation files. `derivatives/Proc/` holds analysis outputs.\n- `derivatives/Figures/` retains seven SVG plots. The 28 rendered PNG plots are omitted from this revision because the identifier screen cannot inspect them. Their original paths and checksums remain in the V1 manifest.\n## Task and recording\n`task-TSH` denotes passive listening to the audiobook. Event labels such as `block_02` identify the source story blocks. Event times are in seconds from the recording start. Block markers vary across files. Two recordings end during the final block, so some stimulus annotations extend beyond the data. See the [timing analysis](code/receipts/2026-10-22_sub-08-rate-block08.md).\nThe authors used a Natus Quantum system with Sinovation depth electrodes. The raw acquisition reference is unspecified in V1 and recorded as `n/a`. The separately distributed preprocessed data in `derivatives/sEEGprep/` use bipolar referencing. The paper reports acquisition at 16384 Hz for two participants and 2048 Hz for the other 17. V1 instead has 18 EDFs at 2048 Hz and one at about 16385.05 Hz (64 samples per 0.003906-second record). The sidecars retain the deposited rates. The short EDF duration field may explain the deviation from 16384 Hz. The discrepancy in the number of high-rate files remains unresolved.\nEach EDF stores 276 channels, including auxiliary and unlocalized inputs. Across 19 channel tables, 4,762 rows are typed SEEG, 465 MISC and 17 ECG. These input counts include unused channels and do not measure implanted contacts. The conversion added the task label to channel filenames and reclassified unlocalized polysomnography inputs as MISC and ECG-labelled inputs as ECG. Some EDF physical minima exceed their maxima. Readers applying the header scaling will preserve that polarity.\n## Privacy and quality control\nIn all 19 EDFs, the patient, recording, start date and start time fields are blank. The blank date fields contain no calendar dates. There is no EDF annotation channel. Event timing comes from separate TSV files. The [timing receipt](code/receipts/2026-10-22_sub-08-rate-block08.md) records comparisons with V1 checksums.\nThe 19 T1-weighted structural head scans from ScienceDB V1 (along with their `IntendedFor` anatomical links in `sub-*_space-Other_coordsystem.json`) are omitted from this sEEG release; native and MNI152 contact coordinate tables remain in `sub-*/ieeg/` and `coords/`.\n[NeuralReport](derivatives/neuralreport/report.html) provides metadata and timeline quality checks for the 19 raw recordings.\n## Ethics\nJie et al., [*Scientific Data*, Methods](https://doi.org/10.1038/s41597-026-08918-1) report the following for this dataset.\n> This study was approved by the Ethics Committee of the First Affiliated Hospital, School of Medicine, Zhejiang University (Reference Number: 2017-326). Written informed consent was obtained from all participants to authorize data collection and the public release of anonymized data.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.8.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Zhenxiong Jie",
+    "Jiajie Zou",
+    "Dengchang Wu",
+    "Di Chen",
+    "Yuehui Ma",
+    "Xing Zhang",
+    "Nai Ding",
+    "Max Wolpert",
+    "Kang Wang"
+  ],
+  "funding": [
+    "National Natural Science Foundation of China (No. 32595493)",
+    "National Natural Science Foundation of China (No. 32300856)"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000448",
+  "associated_paper_doi": null,
+  "tasks": [
+    "TSH"
+  ],
+  "sessions": [],
+  "total_files": 19,
+  "size_bytes": 195919358445,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 19,
+    "ages": [
+      27,
+      38,
+      18,
+      41,
+      24,
+      24,
+      30,
+      23,
+      27,
+      18,
+      22,
+      47,
+      24,
+      28,
+      24,
+      31,
+      32,
+      38,
+      26
+    ],
+    "age_min": 18,
+    "age_max": 47,
+    "age_mean": 28.526315789473685,
+    "species": null,
+    "sex_distribution": {
+      "m": 11,
+      "f": 8
+    },
+    "handedness_distribution": {
+      "r": 18
+    }
+  },
+  "senior_author": "Kang Wang",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2027-01-01T09:55:23.591208+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 17:27:56"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000448",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "base_environment.yml",
+      "base_requirements.txt",
+      "mlab_vis_environment.yml",
+      "mlab_vis_requirements.txt",
+      "participants.json",
+      "participants.tsv",
+      "space-MNI152_electrodes.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000448",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Jie Z, Zou J, Wu D, Chen D, Ma Y, Zhang X, Ding N, Wolpert M, Wang K (2026). An sEEG dataset of natural Mandarin narrative comprehension. Science Data Bank, V1. https://doi.org/10.57760/sciencedb.43127",
+  "ethics_approvals": [
+    "This study was approved by the Ethics Committee of the First Affiliated Hospital, School of Medicine, Zhejiang University (Reference Number: 2017-326). Written informed consent was obtained from all participants to authorize data collection and the public release of anonymized data."
+  ],
+  "references_and_links": [
+    "https://github.com/ZhenxiongJie/TSH-sEEG-Dataset",
+    "https://doi.org/10.57760/sciencedb.43127",
+    "https://www.scidb.cn/en/detail?dataSetId=d2a1d98967bf4bd3a2c997d066f3e383",
+    "https://doi.org/10.1038/s41597-026-08918-1"
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.57760/sciencedb.43127",
+      "URL": "https://www.scidb.cn/en/detail?dataSetId=d2a1d98967bf4bd3a2c997d066f3e383",
+      "Version": "V1"
+    }
+  ],
+  "ingestion_fingerprint": "484164eba41bbe9e36ec460cfc45524344ae7e6ba728da5c8f77f9b7e6f30bd1"
+}

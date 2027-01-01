@@ -3,7 +3,7 @@
   "name": "Intracranial recordings using BCI2000 and the CorTec BrainInterchange",
   "canonical_name": null,
   "source": "nemar",
-  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on004624-blue)](https://doi.org/10.82901/nemar.on004624)\nAn Ecosystem of Technology and Protocols for Adaptive Neuromodulation Research in Humans\nThis study aims to develop an ecosystem for the purpose of neurmodulation using the Cortec BCI device and BCI2000 software.\nContact: For questions regarding this dataset, please contact\nmivalt.filip@mayo.edu or Miller.Kai@mayo.edu\nFunding: NIH U01NS128612",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.on004624-blue)](https://doi.org/10.82901/nemar.on004624)\nAn Ecosystem of Technology and Protocols for Adaptive Neuromodulation Research in Humans\nThis study aims to develop an ecosystem for the purpose of neurmodulation using the Cortec BCI device and BCI2000 software.\nContact: For questions regarding this dataset, please contact\nmivalt.filip@mayo.edu or Miller.Kai@mayo.edu\nFunding: NIH U01NS128612\n## Electrode locations (19 Oct 2026; revised 22 Oct 2026)\nsub-c03 has an electrodes.tsv but, in the deposit, no coordsystem.json. Version 1.0.2 adds one that declares `Other` / `mm` and states its limitation in `iEEGCoordinateSystemDescription`: no c03-specific source states the frame (sub-c02 and sub-c04 declare ACPC; c03 may use the same frame, but that is not confirmed), no image or surface is associated (no `IntendedFor`), and `mm` is inferred from the spread of the positions, which is physically plausible only in millimetres. No coordinate value changed. The MEF channel labels of c03 do not equal the electrodes.tsv contact names, so positions do not attach to channels in mne_bids or EEGDash; this file is metadata only. This dataset mirrors OpenNeuro; the same change belongs upstream.",
   "recording_modality": [
     "ieeg"
   ],
@@ -71,7 +71,7 @@
     "Sleep"
   ],
   "total_files": 614,
-  "size_bytes": 20739059738,
+  "size_bytes": 20739081072,
   "data_processed": false,
   "study_domain": null,
   "study_design": null,
@@ -93,9 +93,9 @@
   "senior_author": "K. J. Miller",
   "contact_info": null,
   "timestamps": {
-    "digested_at": "2026-12-29T23:11:35.546742+00:00",
+    "digested_at": "2027-01-01T09:55:54.248091+00:00",
     "dataset_created_at": null,
-    "dataset_modified_at": "2026-06-25 04:16:16"
+    "dataset_modified_at": "2026-12-31 09:46:07"
   },
   "storage": {
     "backend": "nemar",
@@ -122,5 +122,5 @@
       "DOI": "doi:10.18112/openneuro.ds004624.v2.0.0"
     }
   ],
-  "ingestion_fingerprint": "d9451eb58b0954d6dc40480decca2bd007c26b5e6f3c6ab0b8f61677b8de53b6"
+  "ingestion_fingerprint": "bef1caad550675c43f1ba541f9400c692d58e642ca753204e47b39c3a932be72"
 }

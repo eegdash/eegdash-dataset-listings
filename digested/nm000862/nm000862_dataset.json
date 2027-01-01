@@ -1,0 +1,100 @@
+{
+  "dataset_id": "nm000862",
+  "name": "Emotion Experiment_fNIRS and EEG data Preprocessing",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000862-blue)](https://doi.org/10.82901/nemar.nm000862)\n# Emotion Experiment_fNIRS and EEG data Preprocessing\nThis BIDS release contains the paired EEG and fNIRS subset of a passive image-viewing study. Only 1 participant among the 51 EEG participants has both modalities in the source release. The 50 EEG-only participants, FieldTrip analysis files, cap file and original project files are omitted. The source includes MATLAB preprocessing scripts. This conversion uses the continuous EEGLAB and OxySoft inputs, without applying those analysis scripts.\n## Source\nstrempfel, teja. Emotion Experiment_fNIRS and EEG data Preprocessing. figshare, version 1.\nhttps://figshare.com/articles/dataset/Emotion_Experiment_fNIRS_and_EEG_data_Preprocessing/30455372/1\nhttps://doi.org/10.6084/m9.figshare.30455372.v1\nThis release uses CC-BY-4.0. See LICENSE for the terms.\n## Recordings\nThere are 2 recordings and no session directories. The label `task-emotion` indicates passive viewing of emotional and neutral images. The fNIRS run number follows the source file suffix.\n* EEG contains 32 channels at 500 Hz in BrainVision format (2,587.112 seconds). The acquisition system was a g.tec g.Nautilus RESEARCH with A2 as reference and AFz as ground. The study reports acquisition filters of 0.1 Hz high-pass and 48\u201352 Hz notch. BrainVision is the export format.\n* fNIRS contains 16 continuous-wave amplitude channels at 50 Hz in SNIRF format (1,559 samples, 31.18 seconds). The Artinis OctaMon+ recorded two wavelengths per measurement pair. Optode coordinates are unavailable. The short segment has no event markers or verified offset relative to the EEG.\nThe EEG events table contains 300 stimuli, 75 per condition. Strah means fear, Nevtralno neutral, Gnus disgust and Veselje joy. Do not transfer their onsets to the fNIRS segment. The NeuralReport derivative covers EEG metadata and timing.\n## Files\n* `sub-932/eeg/`: one BrainVision recording (`.vhdr`, `.vmrk`, `.eeg`) with its sidecar, channels table and events table.\n* `sub-932/nirs/`: one SNIRF recording with its sidecar, channels table, optodes table and coordinate system file.\n* `code/`: conversion scripts and the review records of earlier versions.\n* `derivatives/neuralreport/`: the EEG quality report.\n## Ethics\nTeja \u0160trempfel's [2024 thesis](https://repozitorij.uni-lj.si/IzpisGradiva.php?id=160739), section 3.1, states:\n> Komisija za etiko Pedago\u0161ke fakultete Univerze v Ljubljani (KEPeF) je 12.4.2023 potrdila eti\u010dno ustreznost raziskave.\nSections 3.2.2 and 3.2.3 describe the equipment and acquisition rates, which match the deposited rates. The study recruited 51 people and reported analyses on 50. The paired subset here cannot reproduce the group analysis.",
+  "recording_modality": [
+    "eeg",
+    "fnirs"
+  ],
+  "datatypes": [
+    "eeg",
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "strempfel, teja"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000862",
+  "associated_paper_doi": null,
+  "tasks": [
+    "emotion"
+  ],
+  "sessions": [],
+  "total_files": 2,
+  "size_bytes": 167279879,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "strempfel, teja",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2027-01-01T09:55:29.890695+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2026-12-31 17:29:31"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000862",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000862",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Teja Strempfel, Emotion Experiment_fNIRS and EEG data Preprocessing, figshare version 1, https://doi.org/10.6084/m9.figshare.30455372.v1.",
+  "ethics_approvals": [
+    "Komisija za etiko Pedago\u0161ke fakultete Univerze v Ljubljani (KEPeF) je 12.4.2023 potrdila eti\u010dno ustreznost raziskave."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.6084/m9.figshare.30455372.v1",
+    "https://figshare.com/articles/dataset/Emotion_Experiment_fNIRS_and_EEG_data_Preprocessing/30455372/1",
+    "https://repozitorij.uni-lj.si/IzpisGradiva.php?id=160739"
+  ],
+  "generated_by": [
+    {
+      "Name": "fnirs_bids converter",
+      "Version": "a592a70c51",
+      "CodeURL": "https://github.com/nemarDatasets/nm000862/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    },
+    {
+      "Name": "fnirs_modal modality complement",
+      "Version": "439e3f3de7",
+      "Description": "Converted one continuous EEGLAB file to BrainVision format and extracted stimulus markers."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.6084/m9.figshare.30455372.v1",
+      "URL": "https://figshare.com/articles/dataset/Emotion_Experiment_fNIRS_and_EEG_data_Preprocessing/30455372/1",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "da29a0cdfb031054947498b3795a187e2681669f5f7ef2b86b81e3c1ee0a4005"
+}
