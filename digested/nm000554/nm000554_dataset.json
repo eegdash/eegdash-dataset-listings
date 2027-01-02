@@ -1,0 +1,103 @@
+{
+  "dataset_id": "nm000554",
+  "name": "Intonational Speech Prosody Encoding in Human Auditory Cortex",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000554-blue)](https://doi.org/10.82901/nemar.nm000554)\n# Intonational Speech Prosody Encoding in Human Auditory Cortex\n## Overview\nBIDS-iEEG (`BIDS 1.10.0`, `DatasetType: derivative`, BrainVision IEEE `float32`) conversion of the high-gamma electrocorticography (ECoG) speech-prosody dataset from Zenodo `doi:10.5281/zenodo.826950` (release `2017.7.17`, `CC-BY-SA-4.0`), accompanying Tang, Hamilton, and Chang (2017, *Science*, 357(6353), 797-801, `https://doi.org/10.1126/science.aam8577`).\n- **Cohort and recordings:** 10 subjects (`sub-EC113`, `sub-EC118`, `sub-EC122`, `sub-EC123`, `sub-EC125`, `sub-EC129`, `sub-EC131`, `sub-EC137`, `sub-EC142`, `sub-EC143` \u2014 all 10 UCSF ECoG patients in Zenodo `826950`) and 80 BrainVision iEEG recordings (`.vhdr`/`.eeg`/`.vmrk`) across three tasks (`task-intonation`, `task-missingf0`, `task-nonspeech`) and two high-gamma representations (`acq-hg` and `acq-loghg`).\n- **Acquisition and channels:** High-density ECoG grid high-gamma analytic amplitude (8 bands, 70-150 Hz) sampled at `100` Hz, with per-recording channel counts of `256`, `288`, or `320` ECoG channels depending on patient grid configuration. In runs `30`, `33` and `40` of `sub-EC122`, in both representations, channels `E289` to `E320` hold no values (`NaN`); they are marked `bad` in `*_channels.tsv`.\n- **Upstream package scope:** Non-BIDS upstream Python package assets from `intonatang-2017.7.17.tar.gz` (TIMIT acoustic HDF5 files, 2D brain `.png` renders, `.mat` arrays, and Sphinx documentation) are not duplicated in this BIDS repository and remain archived at `https://zenodo.org/records/826950`.\n## Directory layout\n- `sub-*/ieeg/`: 80 BrainVision iEEG recordings (`*_ieeg.vhdr`, `*_ieeg.eeg`, `*_ieeg.vmrk`, `*_ieeg.json`, `*_channels.tsv`, `*_events.tsv`) across 10 subjects.\n- `stimuli/`: researcher-synthesized intonation, missing-F0, and non-speech acoustic `.wav` tokens (`intonation_stimuli/`, `tokens/`, `tokens_missing_f0/`, `tokens_nonspeech/`). The 499 speech recordings from the TIMIT Acoustic-Phonetic Continuous Speech Corpus from the TIMIT tokens subfolder are omitted because TIMIT is distributed under a separate Linguistic Data Consortium license (obtainable from https://catalog.ldc.upenn.edu/LDC93S1); no `*_events.tsv` file links to those omitted TIMIT files.\n- `derivatives/neuralreport/`: automated QC summary outputs.\n- `code/convert_tang2017_bids.py`, `code/README.md`: BIDS conversion script and notes.\n- `participants.tsv`, `task-intonation_events.json`, `task-missingf0_events.json`, `task-nonspeech_events.json`, `dataset_description.json`, `LICENSE`, `CHANGES`: root BIDS metadata and official `CC-BY-SA-4.0` licence text.\n## Citation\n- **Upstream source (`SourceDatasets`):** https://zenodo.org/records/826950 (DOI `10.5281/zenodo.826950`, version `2017.7.17`)\n- **Associated publication:** Tang, C., Hamilton, L. S., & Chang, E. F. (2017). Intonational speech prosody encoding in human auditory cortex. *Science*, 357(6353), 797-801. `https://doi.org/10.1126/science.aam8577`\n## Licence and ethics status\n- **Licence recorded for this deposit:** `CC-BY-SA-4.0` (matching Zenodo record `10.5281/zenodo.826950`; full text in `LICENSE`).\n- **Ethics approvals recorded in `dataset_description.json`:** `\"All procedures were approved by the Institutional Review Board at the University of California, San Francisco (UCSF), and written informed consent was obtained from all participants before testing.\"` (`https://doi.org/10.1126/science.aam8577`).",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-SA-4.0",
+  "authors": [
+    "Tang, Claire",
+    "Hamilton, Liberty S.",
+    "Chang, Edward F."
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000554",
+  "associated_paper_doi": null,
+  "tasks": [
+    "intonation",
+    "missingf0",
+    "nonspeech"
+  ],
+  "sessions": [],
+  "total_files": 80,
+  "size_bytes": 3122354540,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 10,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Chang, Edward F.",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2027-01-02T09:18:55.070463+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2027-01-02 05:57:19"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000554",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "space-brain2D_electrodes.json",
+      "task-intonation_events.json",
+      "task-missingf0_events.json",
+      "task-nonspeech_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000554",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite \"Intonational Speech Prosody Encoding in Human Auditory Cortex\" (https://zenodo.org/records/826950) and the associated study (https://doi.org/10.1126/science.aam8577).",
+  "ethics_approvals": [
+    "All procedures were approved by the Institutional Review Board at the University of California, San Francisco (UCSF), and written informed consent was obtained from all participants before testing."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.826950",
+    "https://zenodo.org/records/826950",
+    "https://doi.org/10.1126/science.aam8577"
+  ],
+  "generated_by": [
+    {
+      "Name": "Chang lab preprocessing (authors)",
+      "Description": "High-gamma analytic amplitude (8 bands 70-150 Hz), 100 Hz; bad channels and bad time segments marked manually"
+    },
+    {
+      "Name": "convert_tang2017_bids.py",
+      "Description": "BIDS packaging: released float64 arrays from Zenodo 10.5281/zenodo.826950 written as float32 BrainVision (`code/convert_tang2017_bids.py`)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.826950",
+      "URL": "https://zenodo.org/records/826950",
+      "Version": "2017.7.17"
+    }
+  ],
+  "ingestion_fingerprint": "a27a564b697c4fc3c0a1e5c55cb97b79777d01aabd9430db956019326f7f94df"
+}

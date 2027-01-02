@@ -1,0 +1,130 @@
+{
+  "dataset_id": "nm001441",
+  "name": "Decoding Auditory Attention and Musical Emotions with Ear-EEG (DAAMEE)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001441-blue)](https://doi.org/10.82901/nemar.nm001441)\n# Decoding Auditory Attention and Musical Emotions with Ear-EEG (DAAMEE)\n## Overview\nThis dataset holds continuous scalp EEG and around-the-ear cEEGrid EEG recorded at the same time from **31 adult participants** at Aarhus University while they listened to original music. It was curated from Zenodo record `10.5281/zenodo.16738766` (v1.0.0, `CC-BY-4.0`).\n- **180 EEG recordings** (`89` already-fine `<= 1.0 uV` 16-bit EDF + `91` per-channel 24-bit BDF reconverted from native float32 TMSi Poly5 v2.03, `*_eeg.edf` / `*_eeg.bdf`, 1000 Hz, 57.48 hours in total, summed from `RecordingDuration`): 93 scalp (`acq-scalp`, 31 participants) and 87 cEEGrid (`acq-ceegrid`, 29 participants).\n- **124 behavioral tables** (`*_beh.tsv`): four per participant. With the 180 EEG recordings this makes 304 data files total.\n- No session level: recordings sit directly under each subject directory.\n## Tasks\n| Label | What participants did |\n|---|---|\n| `task-emotion` | Listened to 30 s music pieces and rated the emotion felt after each one with valence, arousal and dominance sliders. |\n| `task-attnMultInstOBs` | Listened to three spatially separated instruments (30 s of music, 5 s pause, music repeated), attended to one, and counted its pitch oddballs while ignoring those in the other two. |\n| `task-attnOneInstNoOBs` | Was told either to attend or not to attend to a 30 s piece, then briefly told the experimenter about the music or their thoughts. |\n| `task-questionnaire` | Questionnaire responses; behavioral table only, no EEG. |\n## Channels and event markers\n- Each `acq-scalp` recording contains 32 EEG channels, and each `acq-ceegrid` recording contains 21 EEG channels. These are the channels listed in `*_channels.tsv`.\n- The 89 retained EDF headers also include one additional `EDF Annotations` signal (giving 33 and 22 header signals), carrying only EDF+ record timekeeping; the 91 reconverted 24-bit BDF files carry purely the 32 or 21 EEG signals. **There is no separate trigger channel**, so `TriggerChannelCount` is 0 in all 180 `*_eeg.json` sidecars.\n- **Units are microvolts.** Every EEG signal header declares `uV`, and `units` in `*_channels.tsv` is `uV` to match. The Zenodo release lists `V` in these tables; only the tables were corrected. The 89 already-fine (`<= 1.0 uV`) EDF recordings retain original samples/scaling; the 91 coarse (`> 1.0 uV`) EDFs were reconverted from native float32 TMSi Poly5 v2.03 to per-channel 24-bit BDF (`0.000014-0.324 uV` step size). Some readers, such as MNE-Python, convert to volts on loading.\n- Event markers are in `*_events.tsv`: trial starts and ends, main-block start and end, and, for `task-attnMultInstOBs`, attended and unattended oddballs. The `task-*_events.json` files map each trigger value to its stimulus.\n- The 31 `sub-*_attnMultInstOBs_intendedOBonsets.txt` files give the intended oddball onsets within each stimulus. They are listed in `.bidsignore` because they are not a BIDS file type.\n## Known data limitations\nThese come from the README, `derivatives` and `misc` files of the Zenodo record. Please read them before analysis.\n- **sub-16 and sub-21 have no cEEGrid recordings.** The original authors report their cEEGrid data as unusable; only the scalp recordings are present.\n- **sub-06 has shortened cEEGrid recordings** because the cEEGrid ground electrode came loose. The final 10 trials of `task-attnMultInstOBs` and the first three trials of `task-attnOneInstNoOBs` (counting the practice trial) were unusable and are absent. The cEEGrid files therefore hold 6 and 13 trials, against 16 in each matching scalp file.\n- **Event timing errors.** Some events were recorded earlier or later than the experiment logs and expected oddball times indicate. The authors attribute this primarily to the signal rise time being set too low in earlier sessions, and to a lesser extent to minor software latency. In their per-recording summary, the mean absolute error over all events ranges from 2.2 to 41.3 ms (median 11.6 ms). They advise caution when using the recorded event timings. Onsets here are as released, without correction; the error tables are in `derivatives.zip` on Zenodo.\n- **Amplitude step size (resolved in v1.0.12\u2013v1.0.16).** The 91 upstream 16-bit EDF files with coarse step size (`> 1.0 uV`, up to `6.2 uV`) were reconverted from the native float32 TMSi Poly5 v2.03 recordings in Zenodo `sourcedata.zip` to per-channel 24-bit BDF (`0.000014-0.324 uV` step size). The remaining 89 EDF files already had step size `<= 1.0 uV` and are unchanged.\n- **Low-quality channels:** Upstream Zenodo had `status=\"good\"` on all channel rows; after verifying all 180 final recordings (`89` EDF + `91` repaired 24-bit BDF), this repository marks **482 of the 4,803 channels** across **113 `*_channels.tsv` files** as `status=\"bad\"`: **453** hold one constant value throughout the whole recording, **27** hold constant runs (`>= 1 s`) totaling at least half of the recording, and **2** sit at an extreme rail/limit value (`-5242007 uV`) for over 60% of the recording (`sub-01` `M1` at `67.78%` and `sub-02` `O1` at `61.01%` in `task-attnOneInstNoOBs` `acq-scalp`). Additional non-flat poor-SNR channels noted by the authors remain listed in `lowerQualityChannels.tsv` in Zenodo's `derivatives.zip`.\n- **cEL9 and cEL10 were accidentally switched** in the cEEGrid array at an unknown point, definitely before the sub-29 recording. The labels here are as released.\n## What is and is not included\n- **Included**: all 31 participants released in the main BIDS tree of the Zenodo record (`sub-01` to `sub-32`, without `sub-04`).\n- **sub-04** was excluded by the original authors because event triggers were not recorded.\n- **Not included, available on Zenodo**: `sourcedata.zip`, `derivatives.zip`, `code.zip`, and `misc.zip`, which contains additional interrupted runs for sub-09 (`attnMultInstOBsExtra`) and sub-28 (`attnOneInstNoOBsExtra`) and the authors' detailed dataset notes.\n- **Questionnaire tables**: these hold a subset of the questionnaire columns. Age and sex are also in `participants.tsv`.\n- **De-identification**: EDF and BDF headers contain no patient details or real recording dates (`01.01.85`), and acquisition times in `*_scans.tsv` are `n/a`.\n## Ethics & Informed Consent\n> \"Aarhus University Research Ethics Committee/Institutional Review Board (approval number TECH 2023-006)\" \u2014 Verbatim in upstream `dataset_description.json` (`EthicsApprovals`).\nThe ethics statement of the associated paper (Winnard et al., 2026, https://doi.org/10.1088/1741-2552/ae94b1) reads:\n> \"The research was conducted in accordance with the principles embodied in the Declaration of Helsinki and with local statutory requirements. All participants gave written informed consent to participate in the study. The research was given prior approval by the Aarhus University Research Ethics Committee (Institutional Review Board), approval number TECH 2023\u2013006.\"\n## Source\n- **Upstream Dataset Citation**: Winnard, C. J., Mikkelsen, K., Kidmose, P., & Pearce, M. (2025). *Decoding Auditory Attention and Musical Emotions with Ear-EEG (DAAMEE)* (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.16738766 (`CC-BY-4.0`).\n- **Associated paper**: Winnard, C., Mikkelsen, K. B., Kidmose, P., & Pearce, M. T. (2026). Music emotion recognition with cEEGrid. *Journal of Neural Engineering*, 23(4). https://doi.org/10.1088/1741-2552/ae94b1\n## Derivatives\n- `derivatives/neuralreport/`: Automated quality-control summary (`report.html` self-contained inline SVG, `summary.json`, `dataset_description.json`, `README.md`; 0 external image assets) generated by the automated NEMAR NeuralReport pipeline. Its 57.50-hour total comes from the EDF headers, where each file is padded to a whole number of 1 s records.\n## Directory layout\n- `LICENSE`: Official NEMAR `CC-BY-4.0` license text.\n- `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`: Dataset metadata and version history.\n- `task-attnMultInstOBs_events.json`, `task-attnOneInstNoOBs_events.json`, `task-emotion_events.json`: Task-level event sidecars.\n- `sub-01/` through `sub-32/`, excluding `sub-04/`: The 31 subject directories. Each contains `sub-XX_scans.tsv`, `beh/`, and `eeg/`.\n- `code/reconvert_poly5_to_bdf.py`: Reference script documenting the Poly5 v2.03 -> 24-bit BDF reconversion, `CEEGRID_FWD` vs `CEEGRID_REV` orientation mapping, and lossless `v1.0.16` channel/sample alignment fixes.\n- `sub-*/eeg/`: EEG recordings (`89` `*_eeg.edf` + `91` `*_eeg.bdf`), recording sidecars and tables (`*_channels.tsv`, `*_electrodes.tsv`, `*_coordsystem.json`), task event files, and the included `sub-*_intendedOBonsets.txt` auxiliary files.\n- `derivatives/neuralreport/`: `README.md`, `dataset_description.json`, `summary.json`, and self-contained `report.html`.\n## Channel QC\nAll **180 final recordings** (`89` fine EDF + `91` aligned 24-bit BDF; `4,803` EEG channel records total) were read completely from raw integer samples after the `v1.0.16` orientation and timing repairs:\n- **453** channels hold one constant value throughout the entire recording (`status=\"bad\"`, `status_description=\"constant value throughout recording\"`).\n- **27** channels hold contiguous constant stretches (`>= 1 s`) totaling at least half of the recording (`status=\"bad\"`, `status_description=\"constant value for at least half of recording\"`).\n- **2** channels sit at an extreme rail/limit value (`-5242007 uV`) for over 60% of the recording (`sub-01` `M1` at `67.78%` and `sub-02` `O1` at `61.01%` in `task-attnOneInstNoOBs` `acq-scalp`; `status=\"bad\"`).\n- **Total marked `bad`**: **482** of **4,803** channels across **113** `*_channels.tsv` files. All remaining active channels are marked `status=\"good\"`.\n## 24-bit BDF Reconversion & Alignment Verification (`code/reconvert_poly5_to_bdf.py`)\nAll **91 coarse (`> 1.0 uV`) 16-bit EDF recordings** (**33 `acq-scalp`** + **58 `acq-ceegrid`**) were reconverted from the native float32 TMSi Mobita **Poly5 v2.03** source (`sourcedata.zip`, Zenodo `16738766`) into **per-channel physical min/max 24-bit BDF** (`0.000014-0.324 uV` step size, scrubbed `01.01.85` headers, zero clipping, zero fabrication). The remaining **89 already-fine (`<= 1.0 uV`) EDF recordings** are kept intact (`91 BDF + 89 EDF = 180` total EEG recordings).\nComparison of all **91/91** BDF files against the original released EDFs verified and corrected two issues introduced during the `v1.0.12` reconversion (documented in `code/reconvert_poly5_to_bdf.py`):\n1. **9 mirrored cEEGrid recordings (losslessly un-mirrored, `ch -> 20 - ch`):** The Poly5 hardware connector used reversed order (`CEEGRID_REV`) only on `sub-01` and `sub-02` (which the authors already corrected in their EDFs) and forward order (`CEEGRID_FWD`) on `sub-03` through `sub-32` (with only the author-documented `cEL9/cEL10` swap prior to `sub-29`). In `v1.0.12`, 9 cEEGrid BDFs were inadvertently exported in `CEEGRID_REV` order (`task-emotion`: `sub-03, sub-11, sub-13, sub-30`; `task-attnMultInstOBs`: `sub-08, sub-15`; `task-attnOneInstNoOBs`: `sub-15, sub-26, sub-27`). Reversing per-signal header fields after `label` and data axis 1 losslessly restored `CEEGRID_FWD` alignment matching the authors' EDFs (`r = 0.9997-1.0000` on active channels).\n2. **4 two-sample (`2 ms`) alignment shifts (losslessly shifted to `shift = 0`):** Transient `-52.4 V` railed glitches caused a 2-sample cross-correlation offset in `v1.0.12` on `sub-06` `task-emotion` (`acq-ceegrid`, shifted left by 2), `sub-06` `task-attnOneInstNoOBs` (`acq-scalp`, shifted left by 2), `sub-03` `task-attnMultInstOBs` (`acq-ceegrid`, shifted left by 2), and `sub-15` `task-attnOneInstNoOBs` (`acq-ceegrid`, shifted right by 2). The authors' EDFs and `*_events.tsv` tables are authoritative (the final ~200-874 samples of the `sub-06` recordings are post-stop record padding, ~7 s after the last event). Shifting the 4 BDF byte arrays by 2 samples restored **91/91** BDFs to optimal `shift = 0` (`0.000 ms` offset) and forward orientation against the original released EDFs.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Winnard, Christopher James",
+    "Mikkelsen, Kaare",
+    "Kidmose, Preben",
+    "Pearce, Marcus"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001441",
+  "associated_paper_doi": null,
+  "tasks": [
+    "attnMultInstOBs",
+    "attnOneInstNoOBs",
+    "emotion"
+  ],
+  "sessions": [],
+  "total_files": 180,
+  "size_bytes": 13704673092,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 31,
+    "ages": [
+      21,
+      29,
+      28,
+      25,
+      29,
+      30,
+      27,
+      20,
+      28,
+      21,
+      29,
+      29,
+      33,
+      35,
+      28,
+      20,
+      23,
+      22,
+      28,
+      26,
+      25,
+      24,
+      24,
+      27,
+      30,
+      23,
+      22,
+      19,
+      23,
+      26,
+      32
+    ],
+    "age_min": 19,
+    "age_max": 35,
+    "age_mean": 26.0,
+    "species": null,
+    "sex_distribution": {
+      "f": 20,
+      "m": 11
+    },
+    "handedness_distribution": {
+      "r": 28,
+      "l": 3
+    }
+  },
+  "senior_author": "Pearce, Marcus",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2027-01-02T09:19:55.927494+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2027-01-02 07:41:50"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001441",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-attnMultInstOBs_events.json",
+      "task-attnOneInstNoOBs_events.json",
+      "task-emotion_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001441",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original Zenodo data release listed in SourceDatasets.",
+  "ethics_approvals": [
+    "Aarhus University Research Ethics Committee/Institutional Review Board (approval number TECH 2023-006)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.16738766",
+    "https://doi.org/10.1088/1741-2552/ae94b1"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://doi.org/10.5281/zenodo.16738766",
+      "DOI": "10.5281/zenodo.16738766",
+      "Version": "v1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "12ac18133844c3358955fe000e748290665736195d852eee21d2a6c3a6fc3b2f"
+}

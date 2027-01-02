@@ -1,0 +1,131 @@
+{
+  "dataset_id": "nm000524",
+  "name": "Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000524-blue)](https://doi.org/10.82901/nemar.nm000524)\n# Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS\nThis raw BIDS iEEG dataset contains 44 BrainVision recordings from 1 subject across 13 sessions. It covers all ECoG runs in the OSF release. The current files contain **126 channels per recording**, all ECoG, sampled at 1000 Hz. The audio files and all analog inputs are excluded.\n## Source\nMiguel Angrick, [OSF project 49rt7](https://osf.io/49rt7), 24 April 2024, CC-BY-4.0. The conversion used the snapshot retrieved on 11 October 2026. Each of the 132 OSF Storage files is at file version 1.\nThe 44 MATLAB exports supply the neural signals and stimulus states. The 31 matching trial label files supply additional timing rows. The current tree omits the native MATLAB and label files, the audio files and 26 spreadsheets. It has no sourcedata directory. The [study code](https://github.com/cronelab/delayed-speech-synthesis) describes the source formats.\n## Tasks and timing\n| Task label | Condition | Recordings |\n| --- | --- | ---: |\n| `keywordreading` | Reading displayed keywords aloud (26 training, 1 validation, 1 test) | 28 |\n| `keywordsynthesis` | Closed-loop keyword synthesis | 3 |\n| `syllablerepetition` | Overt repetition of syllables | 13 |\nSessions follow the chronological order of recording days. The sessions table gives relative day offsets. Run numbers follow the source run suffix where present, with a single repetition run per session. The scans tables identify the data splits.\nEach recording has an events table and JSON dictionary. Of 4,620 rows, 2,700 come from BCI2000 StimulusCode changes and 1,920 from the trial label files. The latter are marked `speech_label` and give label intervals, not audio samples. Onset and duration are in seconds. The event tables are unchanged by channel removal.\n## Acquisition and conversion\nTwo 8 \u00d7 8 PMT subdural grids were connected to a Blackrock NeuroPort system. Two subdural wires on the outward-facing surface of the grids served as references. Acquisition and export both used 1000 Hz. The common-average reference described in the paper for feature extraction was not applied to these recordings.\nThe converter applied the BCI2000 offset and gain to obtain microvolts. The current float32 BrainVision headers specify volts with a resolution of 0.1. The channel tables use volts to match the headers and describe the original gains in microvolts per count. The recordings total 13,009.158 seconds.\n## Audio exclusions\nThe study recorded a microphone signal through an analog input as well as separate high-quality audio. Earlier revisions removed the WAV and native source files and the analog inputs `ainp1` and `ainp2`. A later revision also excluded `ainp3`. Since version 1.0.14 the grid channels `chan38` and `chan52` are left out as well, because they carried a signal that may contain the participant's voice. 126 of the 128 grid channels remain, and their samples are unchanged.\n## Ethics\nAngrick et al. (2024) state in the Methods section that the participant was enrolled in clinical trial NCT03567213, approved by the Johns Hopkins University Institutional Review Board (IRB) and by the FDA (under an investigational device exemption).\n> All experiments conducted in this study complied with all relevant guidelines and regulations, and were performed according to a clinical trial protocol approved by the Johns Hopkins IRB.\n## Citation and license\nPlease cite the OSF dataset above and Angrick et al. (2024), *Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS*, Scientific Reports 14, 9617. https://doi.org/10.1038/s41598-024-60277-2\nThis conversion is distributed under CC-BY-4.0. See LICENSE.",
+  "recording_modality": [
+    "ieeg"
+  ],
+  "datatypes": [
+    "ieeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Miguel Angrick",
+    "Shiyu Luo",
+    "Qinwan Rabbani",
+    "Daniel N. Candrea",
+    "Samyak Shah",
+    "Griffin W. Milsap",
+    "William S. Anderson",
+    "Chad R. Gordon",
+    "Kathryn R. Rosenblatt",
+    "Lora Clawson",
+    "Donna C. Tippett",
+    "Nicholas Maragakis",
+    "Francesco V. Tenore",
+    "Matthew S. Fifer",
+    "Hynek Hermansky",
+    "Nick F. Ramsey",
+    "Nathan E. Crone"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000524",
+  "associated_paper_doi": null,
+  "tasks": [
+    "keywordreading",
+    "keywordsynthesis",
+    "syllablerepetition"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13"
+  ],
+  "total_files": 44,
+  "size_bytes": 6557799688,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 1,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Nathan E. Crone",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2027-01-02T09:18:52.658039+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2027-01-02 07:46:03"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000524",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000524",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite Miguel Angrick, OSF project https://osf.io/49rt7, and Angrick et al. (2024), Scientific Reports 14, 9617, https://doi.org/10.1038/s41598-024-60277-2.",
+  "ethics_approvals": [
+    "The participant was enrolled in a clinical trial (NCT03567213) approved by the Johns Hopkins University Institutional Review Board (IRB) and by the FDA (under an investigational device exemption); all experiments complied with relevant guidelines and regulations and were performed according to the protocol approved by the Johns Hopkins IRB."
+  ],
+  "references_and_links": [
+    "https://osf.io/49rt7",
+    "https://github.com/cronelab/delayed-speech-synthesis",
+    "https://doi.org/10.1038/s41598-024-60277-2"
+  ],
+  "generated_by": [
+    {
+      "Name": "c1014s5_conv_code4.py",
+      "Description": "Conversion of BCI2000 MATLAB exports to BrainVision and extraction of stimulus and label timings."
+    },
+    {
+      "Name": "pybv",
+      "Version": "0.8.1",
+      "Description": "BrainVision export after removing two analog inputs. The remaining auxiliary channel was subsequently excluded by selecting only the ECoG samples from each multiplexed frame."
+    },
+    {
+      "Name": "Removal of two channels",
+      "Description": "Removed chan38 and chan52 from all 44 recordings by copying the samples of the other 126 channels; updated headers, channels.tsv, electrodes.tsv and ECOGChannelCount (128 -> 126)."
+    }
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://osf.io/49rt7",
+      "Version": "2024-04-24 (OSF Storage file version 1, retrieved 2026-10-11)"
+    }
+  ],
+  "ingestion_fingerprint": "1b9fefc06fe8ffce4070d11a51e089f3615082969aa472d91c57e48469cd76d5"
+}

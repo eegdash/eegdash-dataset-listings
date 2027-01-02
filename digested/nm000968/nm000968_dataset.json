@@ -1,0 +1,102 @@
+{
+  "dataset_id": "nm000968",
+  "name": "Dataset of \"The Chameleon Paradigm: An Effective Method for Masking Biological Motion Stimuli\"",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000968-blue)](https://doi.org/10.82901/nemar.nm000968)\n# Dataset of \"The Chameleon Paradigm: An Effective Method for Masking Biological Motion Stimuli\"\nThis BIDS derivative contains fNIRS recordings from Studies 3a and 3b of the Chameleon Paradigm. The 60 participants each contributed one continuous SNIRF recording. There are 60 recordings and no BIDS session folders. Study 3b involved two visits. The first included fNIRS acquisition and the second involved awareness tests. Only the fNIRS recordings are included here.\n## Source\nJiaxu Zhao, Xin He, Yi Jiang and Min Bao (2025). Science Data Bank, V2. [Dataset record](https://www.scidb.cn/en/detail?dataSetId=8760c32114774bfcb713a083405b965d) \u00b7 [DOI 10.57760/sciencedb.25468](https://doi.org/10.57760/sciencedb.25468). The data are licensed under CC-BY-NC-4.0. The root [LICENSE](LICENSE) and [conversion copy](code/conversion/CC-BY-NC-4.0.txt) both reproduce the [SPDX license text](https://spdx.org/licenses/CC-BY-NC-4.0.html) verbatim. Please cite the dataset and the [study by Zhao et al. (2026)](https://doi.org/10.3758/s13428-025-02924-8).\n## Participants and tasks\n| Group | Task | Participants | Recordings | Condition |\n| --- | --- | ---: | ---: | --- |\n| E3a | consciousbm | 30 | 30 | Conscious viewing of point-light biological motion without masks |\n| E3b | unconsciousbm | 30 | 30 | Chameleon biological motion under continuous flash suppression and mask-only blocks |\nThe group column in participants.tsv identifies the study. Participant labels are pseudonyms.\n## Acquisition and conversion\nThe Shimadzu LABNIRS system acquired data at 55.56 Hz using 780, 805 and 830 nm light. The source exports were already resampled to 18.5185 Hz (18.52 Hz rounded, 54 ms between samples). The SNIRF files retain this sampling rate and total 23.367 hours.\nEach recording contains 48 channels from 24 source\u2013detector pairs using 10 sources and 8 detectors. Each pair has one oxygenated haemoglobin channel (HbO, NIRSCWHBO) and one deoxygenated haemoglobin channel (HbR, NIRSCWHBR). The channel tables use mM.cm following the Shimadzu path-length convention. The exports do not state a unit. The unit check in code/qc flagged the magnitudes, so interpret them as relative changes and verify the scale before comparing absolute concentrations. Optode coordinates are unavailable and represented by n/a in the tables and NaN in SNIRF.\n## Scope\nThe conversion used all 60 Study 3 Hb text exports and their event lists from Dataset.zip. It omitted total haemoglobin, the parallel absorbance exports, behavioural data and Study 2 eye tracking. The original archives, including code_ana.zip and code_exp.zip, remain at Science Data Bank. The code directory contains a partial conversion snapshot and historical checks. Reproduction requires the upstream files and the complete converter.\n## Events\nThe events tables contain 22,264 onsets from the LABNIRS event lists, with 11,464 in Study 3a and 10,800 in Study 3b. Durations are unavailable. Codes 1 and 2 mark leftward and rightward trials. The two task-specific events dictionaries define the block markers. In Study 3a, 11 recordings contain all 384 expected triggers and 19 contain 378\u2013383. Study 3b has 360 events in every recording. Missing triggers were left missing.\n## Quality control\nThe inventory in `derivatives/neuralreport/summary.json` covers all 60 recordings. The light analysis in `derivatives/neuralreport/report.html` uses the first three participants. Use the events tables for the full task counts. The analysis returned `no_signal_check`, so the report does not establish signal quality.\n## Ethics\nThe study\u2019s \u201cEthics approval\u201d and \u201cConsent to participate and publish\u201d sections state the following.\n> This study was performed in line with the principles of the Declaration of Helsinki. Approval was granted by the Institutional Review Board of the Institute of Psychology, Chinese Academy of Sciences.\n> All participants provided written informed consent for both study participation and the publication of anonymized data.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-NC-4.0",
+  "authors": [
+    "Jiaxu Zhao",
+    "Xin He",
+    "Yi Jiang",
+    "Min Bao"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000968",
+  "associated_paper_doi": null,
+  "tasks": [
+    "consciousbm",
+    "unconsciousbm"
+  ],
+  "sessions": [],
+  "total_files": 60,
+  "size_bytes": 621064873,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 60,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Min Bao",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2027-01-02T09:19:37.081936+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2027-01-02 07:28:56"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000968",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-consciousbm_events.json",
+      "task-unconsciousbm_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000968",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the original data release and the associated paper (doi:10.3758/s13428-025-02924-8).",
+  "ethics_approvals": [
+    "This study was performed in line with the principles of the Declaration of Helsinki. Approval was granted by the Institutional Review Board of the Institute of Psychology, Chinese Academy of Sciences."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.57760/sciencedb.25468",
+    "https://www.scidb.cn/en/detail?dataSetId=8760c32114774bfcb713a083405b965d",
+    "https://doi.org/10.3758/s13428-025-02924-8"
+  ],
+  "generated_by": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "Shimadzu LABNIRS Hb exports contain resampled haemoglobin changes at 18.5185 Hz. Acquisition was at 55.56 Hz."
+    },
+    {
+      "Name": "fnirs_bids",
+      "Version": "3d570aa3cf",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.57760/sciencedb.25468",
+      "URL": "https://www.scidb.cn/en/detail?dataSetId=8760c32114774bfcb713a083405b965d",
+      "Version": "V2"
+    }
+  ],
+  "ingestion_fingerprint": "969da7629bd1bf5622096d9e54fee06536137557605bae02b4fb0095b6779419"
+}

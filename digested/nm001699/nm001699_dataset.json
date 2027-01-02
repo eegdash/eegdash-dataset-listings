@@ -1,0 +1,92 @@
+{
+  "dataset_id": "nm001699",
+  "name": "Accuracy of EEG Biomarkers in the Detection of Clinical Outcome in Disorders of Consciousness after Severe Acquired Brain Injury: Preliminary Results of a Pilot Study Using a Machine Learning Approach",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001699-blue)](https://doi.org/10.82901/nemar.nm001699)\n# Accuracy of EEG Biomarkers in the Detection of Clinical Outcome in Disorders of Consciousness after Severe Acquired Brain Injury: Preliminary Results of a Pilot Study Using a Machine Learning Approach\nThis BIDS dataset contains raw resting-state clinical EEG from three patients with disorders of consciousness after severe acquired brain injury. The label `task-rest` follows the study protocol. Some annotations describe stimulation or bedside care during these recordings.\n## Source\n[Zenodo record 6951440](https://zenodo.org/records/6951440), version 1, DOI [10.5281/zenodo.6951440](https://doi.org/10.5281/zenodo.6951440). The nine creators appear in record order in `dataset_description.json`.\nDi Gregorio et al. (2022), [Biomedicines 10, 1897](https://doi.org/10.3390/biomedicines10081897), report a cohort of 33 patients. Zenodo contains four EDF files. This conversion includes three files, one per participant. The fourth, `04^01.edf`, is not included, because its EDF header is malformed and standard readers reject it. One byte seems to be missing near the start of the header, which shifts all later fields. A user reported that the file can be read after one space is inserted there. The file size supports this: with one more byte, it is exactly a header for 25 signals and 1,236 records of one second. The signals of this file were not checked for this dataset. The age range in `participants.tsv` describes the study cohort. It cannot be used to infer individual ages.\n## Signal provenance\nThe paper\u2019s Data Availability Statement identifies the Zenodo deposit as raw EEG. The methods describe acquisition at 1024 Hz and offline analysis at 500 Hz with a 1\u201330 Hz bandpass, artifact rejection, epoching and detrending. The deposited EDF signals are sampled at 256 Hz. The paper does not explain this difference. The BIDS conversion preserves the deposited signal samples without additional filtering or resampling.\nThe paper describes 19 scalp electrodes in the 10/20 system referenced to linked earlobes. Each file has those 19 positions plus one further EEG-labelled signal (`EEG 21` or `EEG A`) whose placement is unspecified. The methods mention EOG but do not map the lettered auxiliary signals to electrode types. The channel tables classify these signals as MISC and give the units and prefilter settings from the EDF headers. The amplifier manufacturer and model are unspecified.\n## Recordings and annotations\nAll three recordings are under `sub-*/eeg/` with matching `*_eeg.json` and `*_channels.tsv` sidecars. Counts exclude the EDF+ annotation stream. MISC includes the constant `MK` channel.\n| Participant | EDF format | EEG | MISC | Total channels | Recorded seconds | Text annotations |\n| --- | --- | ---: | ---: | ---: | ---: | ---: |\n| sub-02 | EDF+D | 20 | 5 | 25 | 1309 | 1 |\n| sub-19 | EDF+D | 20 | 4 | 24 | 1236 | 21 |\n| sub-32 | EDF+C | 20 | 4 | 24 | 2249 | 10 |\nDurations sum the one-second data records and exclude gaps. The first two files are discontinuous. Readers that concatenate data records can misplace or omit annotations after a gap. Use the EDF+ timekeeping entries to reconstruct elapsed time. Clinical observations and marker text remain in the EDF+ annotations. There are no separate BIDS event tables.\n## Privacy and quality control\nThe current EDF headers use placeholders for patient information, recording identification, start date and time. The displayed start date is artificial. The quality-control report and summary are in `derivatives/neuralreport/`.\n## Ethics\nThe paper\u2019s Institutional Review Board Statement reads as follows.\n> This study was approved by the Ethical Committee Area Vasta Emilia Centro (CE num. 841-2021-OSS-AUSLBO).\nThe paper's Informed Consent Statement reads as follows.\n> Informed consent was obtained from all subjects involved in the study.\n## License\n[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC-BY-4.0). See `LICENSE` for the full terms.\n## Data Format Note\nEDF recordings store 16-bit integer samples; the physical quantization step size (resolution) can exceed 1.0 uV on some channels (e.g., sub-02_task-rest_eeg.edf), reflecting the original upstream EDF encoding.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.9.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Francesco Di Gregorio",
+    "Fabio La Porta",
+    "Valeria Petrone",
+    "Simone Battaglia",
+    "Silvia Orlandi",
+    "Giuseppe Ippolito",
+    "Vincenzo Romei",
+    "Roberto Piperno",
+    "Giada Lullini"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001699",
+  "associated_paper_doi": null,
+  "tasks": [
+    "rest"
+  ],
+  "sessions": [],
+  "total_files": 3,
+  "size_bytes": 60179557,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 3,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Giada Lullini",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2027-01-02T09:19:57.929851+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2027-01-02 05:58:26"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001699",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001699",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Cite the EEG data at https://doi.org/10.5281/zenodo.6951440 and the study by Di Gregorio et al. (2022) at https://doi.org/10.3390/biomedicines10081897.",
+  "ethics_approvals": [
+    "This study was approved by the Ethical Committee Area Vasta Emilia Centro (CE num. 841-2021-OSS-AUSLBO)."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.3390/biomedicines10081897",
+    "https://zenodo.org/records/6951440"
+  ],
+  "source_datasets": [
+    {
+      "URL": "https://zenodo.org/records/6951440",
+      "DOI": "10.5281/zenodo.6951440",
+      "Version": "1"
+    }
+  ],
+  "ingestion_fingerprint": "dd788cce4ae069f8411a6a8d273b03d15892ef038d443df72d5272d64fdaa1ca"
+}

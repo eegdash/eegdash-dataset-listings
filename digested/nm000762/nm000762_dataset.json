@@ -1,0 +1,100 @@
+{
+  "dataset_id": "nm000762",
+  "name": "Diverse and distributed haemodynamic effects of theta burst stimulation in the prefrontal cortex",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000762-blue)](https://doi.org/10.82901/nemar.nm000762)\n# Diverse and distributed haemodynamic effects of theta burst stimulation in the prefrontal cortex\n## Overview and scope of this NEMAR deposit\nThis repository is a curated BIDS-NIRS (`BIDSVersion` `1.10.0`, SNIRF) release derived from the public dataset \u201cDiverse and distributed haemodynamic effects of theta burst stimulation in the prefrontal cortex\u201d (`10.17605/osf.io/ka4w3`, source version `2026-01-07`). It contains 169 continuous-wave fNIRS SNIRF recordings under 58 subject labels, one for each participant code in the source files. The paper reports 44 participants, and some labels may belong to the same person (see \"Participant count note\"). There are no session directories. The recordings use 24 optical channels (12 source-detector pairs across two wavelengths) and a 10.0 Hz sampling rate.\n## Source and citation\n- **Source title**: Diverse and distributed haemodynamic effects of theta burst stimulation in the prefrontal cortex\n- **Source dataset DOI**: https://doi.org/10.17605/osf.io/ka4w3\n- **Source URL**: https://osf.io/ka4w3/\n- **Pinned source version**: `2026-01-07`\n- **Creators**: Miller, A.; Burke, Melanie Rose\n- **Licence**: `CC-BY-4.0`\n- **How to cite**: Please cite Miller, A. & Burke, M. R. (2025), NeuroImage: Reports (https://doi.org/10.1016/j.ynirp.2025.100282) and Burke, Melanie Rose (2026), \u201cDiverse and distributed haemodynamic effects of theta burst stimulation in the prefrontal cortex\u201d (OSF, https://doi.org/10.17605/osf.io/ka4w3).\n## Dataset summary (measured from the repository tree)\n- **Modality**: Functional near-infrared spectroscopy (`nirs`, continuous-wave SNIRF)\n- **Participants**: 58 subject labels; the number of people is not established (see \"Participant count note\") (`participants.tsv` columns: `participant_id`)\n- **Sessions**: 0 session directories\n- **SNIRF recordings**: 169 files\n- **BIDS task labels**: `cTBS` and `iTBS` (90 and 79 recordings, respectively)\n- **Channels per recording**: 24 optical channels (2 wavelengths; 169 of 169 recordings)\n- **Sampling frequency**: 10.0 Hz (169 of 169 recordings)\n- **Header acquisition dates (`MeasurementDate`)**: `unknown` (coarsened so no day-level acquisition dates are retained)\n## Licence and ethics\n- **Licence**: Distributed under `CC-BY-4.0`, matching the open licence of the source release.\n- **Ethics**: Approved by the University of Leeds Ethics Committee (reference PSYC-698).\n## Quality-control derivatives\n- `derivatives/neuralreport/` contains the automated BIDS quality-control summary.\n- `derivatives/fnirs-montage/` holds optode montage coordinates.\n## Conversion and provenance notes\nContinuous-wave optical time-series samples, time vectors, optode/probe coordinates, and event onsets/durations were converted to BIDS-NIRS SNIRF without filtering, resampling, or rescaling. The reproducibility materials in `code/` describe the conversion and quality-control procedures. Auxiliary source archives and documents not needed for this BIDS release are not included; the cited source DOI identifies the upstream release.\n## Directory layout\n- `LICENSE`\n- `README`\n- `CHANGES`\n- `dataset_description.json`\n- `participants.tsv`\n- `participants.json`\n- `task-cTBS_events.json`\n- `task-iTBS_events.json`\n- `code/`\n- `derivatives/fnirs-montage/`\n- `derivatives/neuralreport/`\n- `sub-*/nirs/` containing each subject\u2019s optodes, coordinate-system, events, channels, sidecars, and SNIRF recordings\n## Study design and experimental protocol\nThe associated paper (Miller & Burke, 2025, *NeuroImage: Reports*, https://doi.org/10.1016/j.ynirp.2025.100282) describes a 2 \u00d7 2 within-subject design in human volunteers aged 18\u201325 years. The factors are stimulation type (`task-cTBS`, continuous theta burst stimulation; `task-iTBS`, intermittent theta burst stimulation) and stimulated hemisphere (`acq-LH`, left; `acq-RH`, right dorsolateral prefrontal cortex). The paper states that each participant performed all four conditions in random order, in separate sessions one week apart.\n- **Stimulation**: Magstim Rapid 2 with a figure-of-8 coil over F3 (left) or F4 (right), 600 pulses in total at 50 % of stimulator output. cTBS was 50 Hz triplets, uninterrupted for 40 s; iTBS was 50 Hz triplets repeated every 10 s for 190 s.\n- **fNIRS**: Artinis Oxymon Mk II, 8 sources and 3 detectors forming 12 source-detector pairs over the prefrontal cortex.\n- **Sampling rate**: the paper reports data collection at 100 Hz, whereas every deposited source file holds a 10 Hz time series. The conversion did not resample; the source release does not explain the difference.\n- **Events**: onsets, durations and condition markers are in `*_events.tsv`, described in `task-cTBS_events.json` and `task-iTBS_events.json`.\n## Channel quality\n38 channels in 10 recordings are marked `bad` in `channels.tsv`, with the reason in `status_description`. All samples are kept.\n- **`sub-p013_task-cTBS_acq-LH`:** all 24 channels hold one value for the first 302 of 550 seconds. After that they vary, with a visible heartbeat, and both events (at 469 and 512 s) lie in that part. So the later part may be usable.\n- **13 single channels in eight recordings** hold one value for 51 to 90% of the recording: `sub-p018_task-iTBS_acq-RH` S5_D1 (847 nm); `sub-p020_task-cTBS_acq-LH` S2_D2 (847 nm); `sub-p020_task-cTBS_acq-RH` S2_D2 (847 nm); `sub-p024_task-cTBS_acq-RH` S5_D1 (847 nm); `sub-p029_task-cTBS_acq-LH` S5_D1 (761 and 847 nm), S1_D1 (847 nm), S2_D2 (847 nm), S3_D2 (847 nm); `sub-p029_task-iTBS_acq-LH` S5_D1 (847 nm); `sub-p041_task-cTBS_acq-RH` S5_D1 (761 and 847 nm); `sub-p041_task-iTBS_acq-RH` S5_D1 (847 nm).\n- **`sub-p040_task-iTBS_acq-LH`:** S1_D1 (761 nm) receives too little light, below 1% of the typical channel intensity, and shows no heartbeat.\n## Participant count note\nThe paper reports 44 recruited participants. The source files hold 58 distinct participant codes, and this dataset has one `sub-` label for each code. The two numbers have not been reconciled:\n- 46 labels have a left-hemisphere cTBS recording, one each, so at least 46 people were recorded if nobody repeated that condition.\n- 21 labels have all four conditions, 20 have three, 8 have two and 9 have one.\n- Some labels may belong to the same person, because a code may have been entered differently at different sessions. The source release has no participant list that would settle this, so no labels were merged.\nTreat the number of labels as a likely upper limit on the number of people, and do not assume that recordings under different labels are from different people. This matters for subject-wise statistics and for cross-validation splits.\nOne cTBS recording is stored in the right-hemisphere folder of the source release but has the left hemisphere in its file name; its `acq` label follows the folder.",
+  "recording_modality": [
+    "fnirs"
+  ],
+  "datatypes": [
+    "fnirs"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Miller, A.",
+    "Burke, Melanie Rose"
+  ],
+  "funding": [
+    "University of Leeds",
+    "UK Research and Innovation"
+  ],
+  "dataset_doi": "10.82901/nemar.nm000762",
+  "associated_paper_doi": null,
+  "tasks": [
+    "cTBS",
+    "iTBS"
+  ],
+  "sessions": [],
+  "total_files": 169,
+  "size_bytes": 188335794,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 58,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Burke, Melanie Rose",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2027-01-02T09:19:24.489182+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2027-01-02 07:39:43"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000762",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-cTBS_events.json",
+      "task-iTBS_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000762",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Miller, A. & Burke, M. R. (2025), NeuroImage: Reports (https://doi.org/10.1016/j.ynirp.2025.100282) and Burke, Melanie Rose (2026), \"Diverse and distributed haemodynamic effects of theta burst stimulation in the prefrontal cortex\" (OSF, https://doi.org/10.17605/osf.io/ka4w3).",
+  "ethics_approvals": [
+    "The study was approved by the University of Leeds Ethics Committee on December 30, 2022 (PSYC-698)"
+  ],
+  "references_and_links": [
+    "https://doi.org/10.17605/osf.io/ka4w3",
+    "https://osf.io/ka4w3/",
+    "https://doi.org/10.1016/j.ynirp.2025.100282"
+  ],
+  "generated_by": [
+    {
+      "Name": "BIDS-NIRS converter",
+      "Version": "69461bf88c",
+      "CodeURL": "https://github.com/nemarDatasets/nm000762/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.17605/osf.io/ka4w3",
+      "URL": "https://osf.io/ka4w3",
+      "Version": "2026-01-07"
+    }
+  ],
+  "ingestion_fingerprint": "3dbfb08247b4f87fa52d9755e247f41104d2123f944540ed2058efaee6595770"
+}

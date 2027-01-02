@@ -1,0 +1,91 @@
+{
+  "dataset_id": "nm001355",
+  "name": "Cortical Excitability, Synaptic Plasticity and Learning in Benign Epilepsy with Centrotemporal Spikes (BECTS)",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001355-blue)](https://doi.org/10.82901/nemar.nm001355)\n# Cortical Excitability, Synaptic Plasticity and Learning in Benign Epilepsy with Centrotemporal Spikes (BECTS)\nThis dataset holds resting-state EEG of 3 participants, one recording each: 3 recordings, 619.1 seconds (0.172 hours) in total. It is a BIDS conversion of the eyes-open resting-state files in Zenodo record 6468705 by FM Baumer.\n## Source\n- Record: Cortical Excitability, Synaptic Plasticity and Learning in Benign Epilepsy with Centrotemporal Spikes (BECTS), Zenodo record 6468705, published 2022-04-18\n- URL: https://zenodo.org/records/6468705\n- DOI: https://doi.org/10.5281/zenodo.6468705\n- Licence: CC BY 4.0 (CC-BY-4.0), as stated by the record\nThe record describes its content as \"Raw resting state EEG, raw single pulse transcranial magnetic stimulation (spTMS) paired with EEG, and spTMS-EEG data preprocessed with AARATE Preprocessing pipeline\". It gives no age, sex or diagnosis for the individual participants, so participants.tsv lists only labels.\n## What was converted\nConverted: the 3 EEGLAB recordings named resteyesopen (3 .set headers with 3 .fdt data files).\nNot converted: the TMS-EEG and resting-state BrainVision files of the record. The record has 3 .vhdr headers and 3 .vmrk marker files for them, but no .eeg data files, so there is no signal to convert. The archive with electrode locations and an MRI template was also left out. This dataset therefore contains no TMS recording, although its title, which is the title of the source record, mentions cortical excitability and plasticity.\n## Recordings\nEach recording has 129 EEG channels, E1 to E129, sampled at 500 Hz on a HydroCel GSN 128 sensor net (Electrical Geodesics, Inc.). E129 is the reference channel named in the source files and is zero throughout.\n| participant | samples | duration (s) | samples missing at the boundary event |\n| --- | --- | --- | --- |\n| sub-01 | 104,686 | 209.372 | 759 |\n| sub-02 | 104,302 | 208.604 | 966 |\n| sub-03 | 100,587 | 201.174 | 13382 |\nThe float32 samples of the source .fdt files were copied unchanged to BrainVision format, in microvolts. No filter, resampling, re-referencing or channel rejection was applied. Channels keep the large constant offsets present in the source, so remove the mean or high-pass filter before plotting.\nEach recording has one EEGLAB boundary event near its start, where samples are missing in the source file; the table gives the length stored with that event. The recordings are therefore marked as discontinuous.\nThe events.tsv files hold the 4 events of each source file (SESS, CELL, boundary, reob). The source does not explain the codes SESS, CELL and reob. Event clock times in the source were not copied, and the files here contain no recording dates.\n## Ethics\nThe recordings were collected in the Stanford study reported by She et al., \"Repetitive transcranial magnetic stimulation modulates brain connectivity in children with self-limited epilepsy with centrotemporal spikes\", Brain Stimulation (2025), https://doi.org/10.1016/j.brs.2025.02.018 (ClinicalTrials.gov NCT04325282). The article states:\n\"This study was approved by the Stanford University Institutional Review Board and registered with clinicaltrials.gov (NCT04325282). Written consent was obtained from parents and assent from children.\"\n## Quality report\nderivatives/neuralreport/ holds an automatic quality report of the 3 recordings.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.8.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Baumer, FM"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm001355",
+  "associated_paper_doi": null,
+  "tasks": [
+    "resteyesopen"
+  ],
+  "sessions": [],
+  "total_files": 3,
+  "size_bytes": 159907917,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 3,
+    "ages": [],
+    "age_min": null,
+    "age_max": null,
+    "age_mean": null,
+    "species": null,
+    "sex_distribution": null,
+    "handedness_distribution": null
+  },
+  "senior_author": "Baumer, FM",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2027-01-02T09:19:54.993231+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2027-01-02 08:03:33"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm001355",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-resteyesopen_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm001355",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite the source record: https://doi.org/10.5281/zenodo.6468705",
+  "ethics_approvals": [
+    "This study was approved by the Stanford University Institutional Review Board and registered with clinicaltrials.gov (NCT04325282). Written consent was obtained from parents and assent from children."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.5281/zenodo.6468705",
+    "https://doi.org/10.1016/j.brs.2025.02.018"
+  ],
+  "generated_by": [
+    {
+      "Name": "EEGLAB to BrainVision conversion",
+      "Description": "The float32 samples of the source .fdt files were copied unchanged into BrainVision .eeg files; headers, events and sidecars were written from the .set files."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.6468705",
+      "URL": "https://zenodo.org/records/6468705",
+      "Version": "Zenodo record 6468705, published 2022-04-18"
+    }
+  ],
+  "ingestion_fingerprint": "3de2ca215ce7c858661ecb112e0d69bf2d21e860fd5314db59fa3ffc8d5f913b"
+}

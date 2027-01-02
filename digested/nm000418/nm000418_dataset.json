@@ -1,0 +1,121 @@
+{
+  "dataset_id": "nm000418",
+  "name": "AVMoments-EEG: A Large-Scale EEG Datasets of Naturalistic Audiovisual Event Perception",
+  "canonical_name": null,
+  "source": "nemar",
+  "readme": "[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000418-blue)](https://doi.org/10.82901/nemar.nm000418)\n# AVMoments-EEG: A Large-Scale EEG Datasets of Naturalistic Audiovisual Event Perception\nThis raw BIDS release contains continuous EEG and behavioral data from 10 adults who watched three-second audiovisual clips, plus ECG for 74 of the 80 sessions.\n## Source\nShuning Tang, Zitong Lu, Leiting Li and Dongwei Li published [Zenodo record 22227356](https://zenodo.org/records/22227356), version 1.0.0, DOI [10.5281/zenodo.22227356](https://doi.org/10.5281/zenodo.22227356). The data and documentation are licensed under [CC BY 4.0](LICENSE). Please cite the dataset and the [AVMoments-EEG preprint](https://doi.org/10.64898/2026.09.17.751663). The authors provide [experiment and preprocessing code](https://github.com/ShuningTangg/AVMoments-EEG) separately.\nWe used the continuous BIDS data from all ten participant archives. The ten epoch archives, the stimulus-averaged ERP archive and the source archives themselves are excluded. The original video clips are outside the data license and are absent from both the Zenodo deposit and this release. Event tables retain stimulus identifiers where available. The stim_file column is n/a throughout.\n## File layout\nEach participant directory contains eight session directories. The eeg folder holds the BrainVision header (.vhdr), signal (.eeg), markers (.vmrk), events, channel and electrode metadata, and available cardiac tables. The beh folder holds trial responses. Across the 80 sessions there are 154 physiological recordings (80 EEG and 74 ECG). Together with the 80 behavioral tables, these make 234 session-level data sets when each BrainVision triplet is counted once.\n## Design and recordings\nEach participant completed eight sessions (ses-01 through ses-08 in session order). The task-video label denotes free viewing with occasional detection trials. The design called for 10,368 trials per participant across 16 categories. Each of 896 training videos appeared three times. Each of 64 test videos appeared 40 times in each of three conditions, with intact sound and image, scrambled audio, or scrambled video. The 80 behavioral tables contain 103,680 trial rows. Acquisition gaps mean that a behavioral row does not guarantee a corresponding EEG event.\nThe 80 BrainVision recordings contain 64 channels each, comprising 63 EEG channels including the two mastoids and one EOG channel. The ANT Neuro eego mylab system recorded at 1000 Hz with Cz as the online reference. The deposited continuous signals retain that sampling rate. The 100 Hz processed epochs described by the authors are separate. Stimulus codes s1 through s16 indicate ordinary trials and s101 through s116 indicate detection trials for the same category indices. Code s66 denotes a pause.\n## Channel status\nIn 13 of the 80 recordings, 21 EEG channels are marked `bad` in `*_channels.tsv` because they have almost no signal: after a 1 Hz high-pass filter, their standard deviation is below 1 % of the median EEG channel in all seven 12 s ranges checked across the recording. The signals are unchanged.\nSix more EEG channels are marked `bad` because they have no signal for more than half of the recording. The share was measured in 80 parts of 5 s, spread evenly over the recording, with the same limit of 1 %:\n- `sub-001` `ses-07`: C2 (99 %)\n- `sub-002` `ses-04`: M2 (79 %)\n- `sub-002` `ses-07`: Oz (98 %)\n- `sub-003` `ses-07`: M1 (75 %)\n- `sub-005` `ses-02`: FC4 (69 %)\n- `sub-010` `ses-06`: P3 (93 %)\nThis makes 27 bad channels in 18 recordings. Another 17 channels have no signal in a smaller share of the parts and keep the status `good`:\n- `sub-001` `ses-03`: CP4 (1 %)\n- `sub-002` `ses-01`: M2 (1 %)\n- `sub-002` `ses-02`: M2 (2 %)\n- `sub-002` `ses-03`: M2 (38 %)\n- `sub-002` `ses-08`: M1 (14 %), M2 (1 %)\n- `sub-003` `ses-02`: C2 (29 %), M1 (36 %)\n- `sub-003` `ses-07`: M2 (4 %)\n- `sub-003` `ses-08`: M1 (32 %)\n- `sub-004` `ses-04`: CP2 (2 %)\n- `sub-005` `ses-03`: C1 (5 %), FC1 (34 %), Fpz (9 %)\n- `sub-005` `ses-04`: C1 (35 %), CP2 (1 %)\n- `sub-010` `ses-05`: P3 (16 %)\nChannels that are only noisy were not looked for.\n## ECG coverage\nThe 74 compressed physiological tables carry concurrent ECG samples at 2000 Hz. Six sessions lack ECG upstream. The cardiac column contains millivolts and 73 tables also include a digital trigger column. The paired JSON files specify column order and StartTime relative to EEG. The two streams were cropped independently, so check shared triggers before aligning trials.\nWe decompressed all 74 tables and checked every field in 797,266,643 rows against the column layout in the paired JSON files. We found 34,385 missing values (n/a) across 1 table. All remaining fields contained finite numbers. The trigger column contained integer codes where present. No column contained calendar dates or identifying free text.\n## Conversion and privacy\nParticipant labels are numeric. Scan acquisition times are n/a. Behavioral trial and pause times are relative to the first trial of each session. In 5 of the 80 behavioral tables, one of the three parts was recorded on another day, so its times are far from those of the other two parts. The BrainVision New Segment entries hold no absolute timestamps. All 80 marker files retain the marker types, descriptions, sample positions, durations and channel fields of the earlier revision.\n## Ethics\nFrom the [Participants section](https://www.biorxiv.org/content/10.64898/2026.09.17.751663v1.full) of the preprint by Tang and colleagues.\n> The study was approved by the ethics committee of Beijing Normal University, and written informed consent was obtained from all participants before the experiment.",
+  "recording_modality": [
+    "eeg"
+  ],
+  "datatypes": [
+    "eeg"
+  ],
+  "experimental_modalities": null,
+  "bids_version": "1.10.0",
+  "license": "CC-BY-4.0",
+  "authors": [
+    "Shuning Tang",
+    "Zitong Lu",
+    "Leiting Li",
+    "Dongwei Li"
+  ],
+  "funding": [],
+  "dataset_doi": "10.82901/nemar.nm000418",
+  "associated_paper_doi": null,
+  "tasks": [
+    "video"
+  ],
+  "sessions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08"
+  ],
+  "total_files": 80,
+  "size_bytes": 111385388180,
+  "data_processed": true,
+  "study_domain": null,
+  "study_design": null,
+  "contributing_labs": null,
+  "n_contributing_labs": null,
+  "demographics": {
+    "subjects_count": 10,
+    "ages": [
+      20,
+      22,
+      21,
+      21,
+      20,
+      21,
+      24,
+      25,
+      24,
+      26
+    ],
+    "age_min": 20,
+    "age_max": 26,
+    "age_mean": 22.4,
+    "species": null,
+    "sex_distribution": {
+      "f": 6,
+      "m": 4
+    },
+    "handedness_distribution": null
+  },
+  "senior_author": "Dongwei Li",
+  "contact_info": null,
+  "timestamps": {
+    "digested_at": "2027-01-02T09:18:50.757074+00:00",
+    "dataset_created_at": null,
+    "dataset_modified_at": "2027-01-02 07:37:16"
+  },
+  "storage": {
+    "backend": "nemar",
+    "base": "s3://nemar/nm000418",
+    "raw_key": "dataset_description.json",
+    "dep_keys": [
+      "CHANGES",
+      "LICENSE",
+      "README.md",
+      "participants.json",
+      "participants.tsv",
+      "task-video_beh.json",
+      "task-video_eeg.json",
+      "task-video_events.json"
+    ]
+  },
+  "external_links": {
+    "source_url": "https://nemar.org/dataexplorer/detail/nm000418",
+    "osf_url": null,
+    "github_url": null,
+    "paper_url": null
+  },
+  "how_to_acknowledge": "Please cite Tang, S., Lu, Z., Li, L., & Li, D. (2026), 'AVMoments-EEG: A Large-Scale EEG Dataset of Naturalistic Audiovisual Event Perception' (bioRxiv, doi:10.64898/2026.09.17.751663) and the Zenodo data release (doi:10.5281/zenodo.22227356).",
+  "ethics_approvals": [
+    "The study was approved by the ethics committee of Beijing Normal University, and written informed consent was obtained from all participants before the experiment."
+  ],
+  "references_and_links": [
+    "https://doi.org/10.64898/2026.09.17.751663",
+    "https://doi.org/10.5281/zenodo.22227356",
+    "https://github.com/ShuningTangg/AVMoments-EEG"
+  ],
+  "generated_by": [
+    {
+      "Name": "NEMAR BIDS curation",
+      "Version": "1.0.7",
+      "Description": "Curation of continuous BrainVision EEG, behavioral tables and available ECG from Zenodo 22227356. Numeric participant labels, relative behavioral timing and removal of absolute acquisition timestamps."
+    }
+  ],
+  "source_datasets": [
+    {
+      "DOI": "10.5281/zenodo.22227356",
+      "URL": "https://zenodo.org/records/22227356",
+      "Version": "1.0.0"
+    }
+  ],
+  "ingestion_fingerprint": "2b7e74644dee876cfa8daaaf3ae0ec19ba12c5110a030da5edf9435ed0216b8d"
+}
